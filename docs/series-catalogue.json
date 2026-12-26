@@ -1,6 +1,10 @@
 {
- "in_production": null,
- "maintenance": "Blueprint Error catalogue. E1 published 2026-12-24 (lr4J8vqgxd4). E2 Challenger owner-approved, scheduled 2026-12-26 19:00 America/New_York (SBu4PkQ3jHs) — closed. E3 Silver Bridge is queue head; do NOT start until owner says so (Hark Phase 2 pipeline PR first). From E2 onward, 10-line Topic Proof Card + owner approval before research/scripting.",
+ "in_production": {
+  "n": 3,
+  "card_title": "SILVER BRIDGE",
+  "topic": "Silver Bridge (1967)"
+ },
+ "maintenance": "E3 Silver Bridge in production 2026-12-26. BLOCKER: E4 queue-head topic/card_title not supplied by owner/parent; silent EndCard cannot name next episode until queue head is set. Do not render final until EndCard title equals queue-head card_title.",
  "published": [
   {
    "n": 1,
@@ -10,13 +14,7 @@
    "published": "2026-12-24"
   }
  ],
- "queue": [
-  {
-   "n": 3,
-   "card_title": "SILVER BRIDGE",
-   "topic": "Silver Bridge (1967)"
-  }
- ],
+ "queue": [],
  "record": "series-catalogue",
  "recorded_defects": [],
  "scheduled": [

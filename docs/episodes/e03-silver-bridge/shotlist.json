@@ -1,0 +1,6427 @@
+{
+ "episode": "E3",
+ "title": "Silver Bridge Fell at 41% Load \u2014 One Hidden Crack",
+ "version": "pre-render-phase2-v1",
+ "total_s": 588.058,
+ "narration_words": 1627,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-hook",
+   "title": "Nine Days Before",
+   "question": "How does a looked-at bridge fall at 41% load?",
+   "hero_shot": "E03_001",
+   "hero_hold_s": 4.792
+  },
+  {
+   "id": "2-chain",
+   "title": "A Bridge Made of Chain Links",
+   "question": "Why two bars per link?",
+   "hero_shot": "E03_009",
+   "hero_hold_s": 5.776
+  },
+  {
+   "id": "3-alternate",
+   "title": "The Cheaper Alternate",
+   "question": "What did stronger steel trade away?",
+   "hero_shot": "E03_023",
+   "hero_hold_s": 4.953
+  },
+  {
+   "id": "4-inspected",
+   "title": "Inspected, Repaired, Visited",
+   "question": "What did the system actually see?",
+   "hero_shot": "E03_032",
+   "hero_hold_s": 4.337
+  },
+  {
+   "id": "5-collapse",
+   "title": "Five O'Clock, December 15",
+   "question": "What happened in about a minute?",
+   "hero_shot": "E03_041",
+   "hero_hold_s": 5.009
+  },
+  {
+   "id": "6-eyebar330",
+   "title": "Eyebar 330",
+   "question": "Which bar broke first?",
+   "hero_shot": "E03_SEAM",
+   "hero_hold_s": 1.6
+  },
+  {
+   "id": "7-crack",
+   "title": "The Crack Nobody Could See",
+   "question": "Where did the flaw grow?",
+   "hero_shot": "E03_070",
+   "hero_hold_s": 4.71
+  },
+  {
+   "id": "8-paradox",
+   "title": "The Inspection Paradox",
+   "question": "Why could no inspection find it?",
+   "hero_shot": "E03_082",
+   "hero_hold_s": 6.523
+  },
+  {
+   "id": "9-ledger",
+   "title": "No Backup",
+   "question": "What does the ledger read?",
+   "hero_shot": "E03_092",
+   "hero_hold_s": 6.528
+  },
+  {
+   "id": "10-changed",
+   "title": "What Changed",
+   "question": "What did the country build after?",
+   "hero_shot": "E03_097",
+   "hero_hold_s": 4.168
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-hook",
+    "title": "Nine Days Before",
+    "question": "How does a looked-at bridge fall at 41% load?",
+    "hero_shot": "E03_001",
+    "hero_hold_s": 4.792
+   },
+   {
+    "id": "2-chain",
+    "title": "A Bridge Made of Chain Links",
+    "question": "Why two bars per link?",
+    "hero_shot": "E03_009",
+    "hero_hold_s": 5.776
+   },
+   {
+    "id": "3-alternate",
+    "title": "The Cheaper Alternate",
+    "question": "What did stronger steel trade away?",
+    "hero_shot": "E03_023",
+    "hero_hold_s": 4.953
+   },
+   {
+    "id": "4-inspected",
+    "title": "Inspected, Repaired, Visited",
+    "question": "What did the system actually see?",
+    "hero_shot": "E03_032",
+    "hero_hold_s": 4.337
+   },
+   {
+    "id": "5-collapse",
+    "title": "Five O'Clock, December 15",
+    "question": "What happened in about a minute?",
+    "hero_shot": "E03_041",
+    "hero_hold_s": 5.009
+   },
+   {
+    "id": "6-eyebar330",
+    "title": "Eyebar 330",
+    "question": "Which bar broke first?",
+    "hero_shot": "E03_SEAM",
+    "hero_hold_s": 1.6
+   },
+   {
+    "id": "7-crack",
+    "title": "The Crack Nobody Could See",
+    "question": "Where did the flaw grow?",
+    "hero_shot": "E03_070",
+    "hero_hold_s": 4.71
+   },
+   {
+    "id": "8-paradox",
+    "title": "The Inspection Paradox",
+    "question": "Why could no inspection find it?",
+    "hero_shot": "E03_082",
+    "hero_hold_s": 6.523
+   },
+   {
+    "id": "9-ledger",
+    "title": "No Backup",
+    "question": "What does the ledger read?",
+    "hero_shot": "E03_092",
+    "hero_hold_s": 6.528
+   },
+   {
+    "id": "10-changed",
+    "title": "What Changed",
+    "question": "What did the country build after?",
+    "hero_shot": "E03_097",
+    "hero_hold_s": 4.168
+   }
+  ],
+  "seam": {
+   "shot_id": "E03_SEAM",
+   "hold_s": 1.6,
+   "split_s": 279.852
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E03_001",
+   "start": 0.0,
+   "end": 4.792,
+   "duration_s": 4.792,
+   "asset": {
+    "file": "01-silver-bridge-postcard-dpla-a.jpg"
+   },
+   "asset_id": "01-silver-bridge-postcard-dpla-a.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "Nine days before the Silver Bridge fell, a state maintenance engineer visited it.",
+   "narration": {
+    "text": "Nine days before the Silver Bridge fell, a state maintenance engineer visited it.",
+    "word_count": 13,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S001"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "SILVER BRIDGE \u2014 INTACT, PRE-COLLAPSE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.242
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge (Point Pleasant\u2013Kanauga), colour postcard view across Ohio River, pre-collapse, date not stated. Columbus Metropolitan Library Kanauga00001 via DPLA"
+  },
+  {
+   "shot_id": "E03_002",
+   "start": 4.792,
+   "end": 9.727,
+   "duration_s": 4.935,
+   "asset": {
+    "file": "02-silver-bridge-collapsed-postcard-dpla-a.jpg"
+   },
+   "asset_id": "02-silver-bridge-collapsed-postcard-dpla-a.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "That summer, inspectors had checked it twice. And when it collapsed at rush hour, it was",
+   "narration": {
+    "text": "That summer, inspectors had checked it twice. And when it collapsed at rush hour, it was",
+    "word_count": 16,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S002"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "INTACT BRIDGE \u2014 POSTCARD VIEW",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.385
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge in distance, postcard with printed title about the collapse; bridge itself is standing. Kanauga00002 via DPLA"
+  },
+  {
+   "shot_id": "E03_003",
+   "start": 9.727,
+   "end": 14.269,
+   "duration_s": 4.542,
+   "asset": {
+    "file": "01-silver-bridge-postcard-dpla-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "01-silver-bridge-postcard-dpla-b.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "carrying only forty-one percent of the traffic load it was designed for. So how does a",
+   "narration": {
+    "text": "carrying only forty-one percent of the traffic load it was designed for. So how does a",
+    "word_count": 16,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S003"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "value": {
+     "text": "41",
+     "unit": "%",
+     "count": true,
+     "reveal": [
+      0.31,
+      1.51
+     ],
+     "out": 3.992,
+     "claim": "C05",
+     "sync": {
+      "word": "forty-one",
+      "cue": "E03_S003",
+      "onset_s": 0.31
+     }
+    },
+    "title": {
+     "text": "TRAFFIC LOAD",
+     "reveal": [
+      0.3,
+      0.7
+     ],
+     "out": 3.992
+    },
+    "label": {
+     "text": "TRAFFIC LOAD",
+     "reveal": [
+      1.563,
+      2.063
+     ],
+     "out": 3.992
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge (Point Pleasant\u2013Kanauga), colour postcard view across Ohio River, pre-collapse, date not stated. Columbus Metropolitan Library Kanauga00001 via DPLA"
+  },
+  {
+   "shot_id": "E03_004",
+   "start": 14.269,
+   "end": 19.39,
+   "duration_s": 5.121,
+   "asset": {
+    "file": "13-kanawha-ohio-confluence-usace-a.jpg"
+   },
+   "asset_id": "13-kanawha-ohio-confluence-usace-a.jpg",
+   "credit": "U.S. Army Corps of Engineers",
+   "line": "bridge that was looked at, repaired, and nowhere near overloaded drop into a river",
+   "narration": {
+    "text": "bridge that was looked at, repaired, and nowhere near overloaded drop into a river",
+    "word_count": 14,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S004"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "OHIO + KANAWHA CONFLUENCE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.571
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Aerial confluence of Kanawha and Ohio Rivers at Point Pleasant (foreground), Gallipolis in far distance, Charles Johnson, U.S. Army Corps of Engineers"
+  },
+  {
+   "shot_id": "E03_005",
+   "start": 19.39,
+   "end": 24.717,
+   "duration_s": 5.327,
+   "asset": {
+    "file": "20-ntsb-plate2-eyebar-chain-hanger-detail-a.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "20-ntsb-plate2-eyebar-chain-hanger-detail-a.jpg",
+   "credit": "NTSB",
+   "line": "in about a minute? The answer is one steel bar, one joint,",
+   "narration": {
+    "text": "in about a minute? The answer is one steel bar, one joint,",
+    "word_count": 12,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S005"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "ONE BAR \u00b7 ONE JOINT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "ONE",
+       "at": 0.3
+      },
+      {
+       "text": "BAR",
+       "at": 0.525
+      },
+      {
+       "text": "\u00b7",
+       "at": 0.75
+      },
+      {
+       "text": "ONE",
+       "at": 0.975
+      },
+      {
+       "text": "JOINT",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.777,
+     "zone": "center"
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Plate 2 / Fig.2c: typical detail of eyebar chain and hanger connection, pin joint diagram"
+  },
+  {
+   "shot_id": "E03_006",
+   "start": 24.717,
+   "end": 29.147,
+   "duration_s": 4.43,
+   "asset": {
+    "file": "26-ntsb-fig7-preexisting-crack-eyebar-330-a.jpg"
+   },
+   "asset_id": "26-ntsb-fig7-preexisting-crack-eyebar-330-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.7",
+   "line": "and one crack about an eighth of an inch deep, in the one place no inspector",
+   "narration": {
+    "text": "and one crack about an eighth of an inch deep, in the one place no inspector",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S006"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "PRE-EXISTING CRACK \u2014 EYEBAR 330",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.88
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.7 (p.33): small semi-circular crack (upper left, arrows) that existed prior to fracture in eyebar 330, NBS photo"
+  },
+  {
+   "shot_id": "E03_007",
+   "start": 29.147,
+   "end": 34.362,
+   "duration_s": 5.215,
+   "asset": {
+    "file": "20-ntsb-plate2-eyebar-chain-hanger-detail-b.jpg"
+   },
+   "asset_id": "20-ntsb-plate2-eyebar-chain-hanger-detail-b.jpg",
+   "credit": "NTSB",
+   "line": "on Earth could see. This is the story of eyebar three thirty, and of a design",
+   "narration": {
+    "text": "on Earth could see. This is the story of eyebar three thirty, and of a design",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S007"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EYEBAR CHAIN + HANGER DETAIL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.665
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Plate 2 / Fig.2c: typical detail of eyebar chain and hanger connection, pin joint diagram"
+  },
+  {
+   "shot_id": "E03_008",
+   "start": 34.362,
+   "end": 39.82,
+   "duration_s": 5.458,
+   "asset": {
+    "file": "01-silver-bridge-postcard-dpla-c.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "01-silver-bridge-postcard-dpla-c.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "with no backup. Start with what this bridge actually was, because it was not built the",
+   "narration": {
+    "text": "with no backup. Start with what this bridge actually was, because it was not built the",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S008"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "A DESIGN WITH NO BACKUP",
+     "headline": true,
+     "groups": [
+      {
+       "text": "A",
+       "at": 0.3
+      },
+      {
+       "text": "DESIGN",
+       "at": 0.525
+      },
+      {
+       "text": "WITH",
+       "at": 0.75
+      },
+      {
+       "text": "NO",
+       "at": 0.975
+      },
+      {
+       "text": "BACKUP",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.908,
+     "zone": "center"
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge (Point Pleasant\u2013Kanauga), colour postcard view across Ohio River, pre-collapse, date not stated. Columbus Metropolitan Library Kanauga00001 via DPLA"
+  },
+  {
+   "shot_id": "E03_009",
+   "start": 39.82,
+   "end": 45.596,
+   "duration_s": 5.776,
+   "asset": {
+    "file": "06-point-pleasant-rail-bridge-from-riverfront-2010-a.jpg"
+   },
+   "asset_id": "06-point-pleasant-rail-bridge-from-riverfront-2010-a.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "way you picture a suspension bridge. Most suspension bridges hang from cables, thousands of steel wires",
+   "narration": {
+    "text": "way you picture a suspension bridge. Most suspension bridges hang from cables, thousands of steel wires",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S009"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "POINT PLEASANT RAIL BRIDGE \u2014 2010",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.226
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge (Ohio River truss spans) from Point Pleasant riverfront, 2010, Richie Diesterheft. Not a coal barge photo"
+  },
+  {
+   "shot_id": "E03_010",
+   "start": 45.596,
+   "end": 51.596,
+   "duration_s": 6.0,
+   "asset": {
+    "file": "08-silver-memorial-bridge-2008-a.jpg"
+   },
+   "asset_id": "08-silver-memorial-bridge-2008-a.jpg",
+   "credit": "Scott Stewart / CC BY 2.0",
+   "line": "twisted together, so if one wire breaks, thousands remain. The Silver Bridge, carrying U.S.",
+   "narration": {
+    "text": "twisted together, so if one wire breaks, thousands remain. The Silver Bridge, carrying U.S.",
+    "word_count": 14,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S010"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "SILVER MEMORIAL BRIDGE \u2014 2008",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.45
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.45
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Silver Memorial Bridge (cantilever, opened 1969) Gallipolis\u2013Henderson, 2008, Scott Stewart"
+  },
+  {
+   "shot_id": "E03_011",
+   "start": 51.596,
+   "end": 57.091,
+   "duration_s": 5.495,
+   "asset": {
+    "file": "06-point-pleasant-rail-bridge-from-riverfront-2010-b.jpg"
+   },
+   "asset_id": "06-point-pleasant-rail-bridge-from-riverfront-2010-b.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "Route 35 over the Ohio River between Point Pleasant, West Virginia, and Kanauga, Ohio, hung from",
+   "narration": {
+    "text": "Route 35 over the Ohio River between Point Pleasant, West Virginia, and Kanauga, Ohio, hung from",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S011"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "POINT PLEASANT RAIL BRIDGE \u2014 2010",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.945
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge (Ohio River truss spans) from Point Pleasant riverfront, 2010, Richie Diesterheft. Not a coal barge photo"
+  },
+  {
+   "shot_id": "E03_012",
+   "start": 57.091,
+   "end": 63.147,
+   "duration_s": 6.056,
+   "asset": {
+    "file": "20-ntsb-plate2-eyebar-chain-hanger-detail-c.jpg"
+   },
+   "asset_id": "20-ntsb-plate2-eyebar-chain-hanger-detail-c.jpg",
+   "credit": "NTSB",
+   "line": "chains. Giant flat steel bars, each with a ring, an eye, forged into both ends.",
+   "narration": {
+    "text": "chains. Giant flat steel bars, each with a ring, an eye, forged into both ends.",
+    "word_count": 15,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S012"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR CHAIN + HANGER DETAIL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.506
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Plate 2 / Fig.2c: typical detail of eyebar chain and hanger connection, pin joint diagram"
+  },
+  {
+   "shot_id": "E03_013",
+   "start": 63.147,
+   "end": 69.091,
+   "duration_s": 5.944,
+   "asset": {
+    "file": "22-ntsb-fig2b-plate1-truss-to-chain-connection-a.jpg"
+   },
+   "asset_id": "22-ntsb-fig2b-plate1-truss-to-chain-connection-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.2b",
+   "line": "Pin the eyes together, bar after bar, tower to tower, and you have a suspension chain.",
+   "narration": {
+    "text": "Pin the eyes together, bar after bar, tower to tower, and you have a suspension chain.",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S013"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TRUSS-TO-CHAIN CONNECTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.394
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.2b Plate 1 (printed p.6): typical detail of truss-to-chain connection, joint U7 north truss"
+  },
+  {
+   "shot_id": "E03_014",
+   "start": 69.091,
+   "end": 73.762,
+   "duration_s": 4.671,
+   "asset": {
+    "file": "33-ntsb-fig19-fullscale-specimen-crack-plane-a.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "33-ntsb-fig19-fullscale-specimen-crack-plane-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.19",
+   "line": "Each link was just two bars side by side. Each bar was two inches thick, twelve",
+   "narration": {
+    "text": "Each link was just two bars side by side. Each bar was two inches thick, twelve",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S014"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "value": {
+     "text": "2",
+     "unit": "BARS",
+     "count": true,
+     "reveal": [
+      0.851,
+      2.051
+     ],
+     "out": 4.121,
+     "claim": "C10",
+     "sync": {
+      "word": "two",
+      "cue": "E03_S014",
+      "onset_s": 0.851
+     }
+    },
+    "title": {
+     "text": "BARS PER LINK",
+     "reveal": [
+      0.3,
+      0.7
+     ],
+     "out": 4.121
+    },
+    "label": {
+     "text": "BARS PER LINK",
+     "reveal": [
+      1.057,
+      1.557
+     ],
+     "out": 4.121
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.19 (p.53): full-scale fracture-test specimen configuration, crack and plane of flaw, strain-gage locations"
+  },
+  {
+   "shot_id": "E03_015",
+   "start": 73.762,
+   "end": 79.014,
+   "duration_s": 5.252,
+   "asset": {
+    "file": "22-ntsb-fig2b-plate1-truss-to-chain-connection-b.jpg"
+   },
+   "asset_id": "22-ntsb-fig2b-plate1-truss-to-chain-connection-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.2b",
+   "line": "inches wide, and forty-five to fifty-five feet long, joined to the next link by a steel",
+   "narration": {
+    "text": "inches wide, and forty-five to fifty-five feet long, joined to the next link by a steel",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S015"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "TRUSS-TO-CHAIN CONNECTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.702
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.2b Plate 1 (printed p.6): typical detail of truss-to-chain connection, joint U7 north truss"
+  },
+  {
+   "shot_id": "E03_016",
+   "start": 79.014,
+   "end": 84.828,
+   "duration_s": 5.814,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "pin eleven inches across. Two chains, one on each side of the road, carried a seven-hundred-foot",
+   "narration": {
+    "text": "pin eleven inches across. Two chains, one on each side of the road, carried a seven-hundred-foot",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S016"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "CENTER SPAN VS SIDE SPAN",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.514
+    },
+    "source": "WVDOT bridge history",
+    "chart": {
+     "before": {
+      "label": "CENTER SPAN FT",
+      "value": 700,
+      "valueText": "700",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "SIDE SPAN FT",
+      "value": 380,
+      "valueText": "380",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.514
+    },
+    "caption": {
+     "text": "1,460 FEET OF SUSPENDED BRIDGE",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 5.514
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_017",
+   "start": 84.828,
+   "end": 92.342,
+   "duration_s": 7.514,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "center span and two three-hundred-eighty-foot side spans. Fourteen hundred sixty feet of suspended bridge, hanging on",
+   "narration": {
+    "text": "center span and two three-hundred-eighty-foot side spans. Fourteen hundred sixty feet of suspended bridge, hanging on",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S017"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "CENTER SPAN VS SIDE SPAN",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 7.214
+    },
+    "source": "WVDOT bridge history",
+    "chart": {
+     "before": {
+      "label": "CENTER SPAN FT",
+      "value": 700,
+      "valueText": "700",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "SIDE SPAN FT",
+      "value": 380,
+      "valueText": "380",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 7.214
+    },
+    "caption": {
+     "text": "1,460 FEET OF SUSPENDED BRIDGE",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 7.214
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_018",
+   "start": 92.342,
+   "end": 97.687,
+   "duration_s": 5.345,
+   "asset": {
+    "file": "22-ntsb-fig2b-plate1-truss-to-chain-connection-c.jpg"
+   },
+   "asset_id": "22-ntsb-fig2b-plate1-truss-to-chain-connection-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.2b",
+   "line": "pairs of bars. Here is the detail the whole disaster turns on. A cable has thousands",
+   "narration": {
+    "text": "pairs of bars. Here is the detail the whole disaster turns on. A cable has thousands",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S018"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "TRUSS-TO-CHAIN CONNECTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.795
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.2b Plate 1 (printed p.6): typical detail of truss-to-chain connection, joint U7 north truss"
+  },
+  {
+   "shot_id": "E03_019",
+   "start": 97.687,
+   "end": 103.65,
+   "duration_s": 5.963,
+   "asset": {
+    "file": "35-ntsb-fig28-model-test-eyebar-chain-joint-a.jpg"
+   },
+   "asset_id": "35-ntsb-fig28-model-test-eyebar-chain-joint-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.28",
+   "line": "of wires. This chain had two bars per link. If one failed, the other held everything,",
+   "narration": {
+    "text": "of wires. This chain had two bars per link. If one failed, the other held everything,",
+    "word_count": 16,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S019"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "MODEL TEST \u2014 EYEBAR CHAIN JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.413
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.28 (p.74): general view of model test of eyebar chain joint, FHWA photo"
+  },
+  {
+   "shot_id": "E03_020",
+   "start": 103.65,
+   "end": 108.566,
+   "duration_s": 4.916,
+   "asset": {
+    "file": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-a.jpg"
+   },
+   "asset_id": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.5a",
+   "line": "alone, on the same pin. No third bar. No alternate path for the load.",
+   "narration": {
+    "text": "alone, on the same pin. No third bar. No alternate path for the load.",
+    "word_count": 14,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S020"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR 330 + EYEBAR 33 SPECIMENS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.366
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.5a (p.27): Group A specimens diagram incl. eyebar 330 and eyebar 33, segment cutting plan"
+  },
+  {
+   "shot_id": "E03_021",
+   "start": 108.566,
+   "end": 115.314,
+   "duration_s": 6.748,
+   "asset": {
+    "file": "35-ntsb-fig28-model-test-eyebar-chain-joint-b.jpg"
+   },
+   "asset_id": "35-ntsb-fig28-model-test-eyebar-chain-joint-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.28",
+   "line": "Engineers today call that fracture-critical: one part breaks, the structure falls. In nineteen twenty-eight, they called",
+   "narration": {
+    "text": "Engineers today call that fracture-critical: one part breaks, the structure falls. In nineteen twenty-eight, they called",
+    "word_count": 16,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S021"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "MODEL TEST \u2014 EYEBAR CHAIN JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.198
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.28 (p.74): general view of model test of eyebar chain joint, FHWA photo"
+  },
+  {
+   "shot_id": "E03_022",
+   "start": 115.314,
+   "end": 120.211,
+   "duration_s": 4.897,
+   "asset": {
+    "file": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-b.jpg"
+   },
+   "asset_id": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.5a",
+   "line": "it efficient. Because that is how the Silver Bridge got its chains. The J.E.",
+   "narration": {
+    "text": "it efficient. Because that is how the Silver Bridge got its chains. The J.E.",
+    "word_count": 14,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S022"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EYEBAR 330 + EYEBAR 33 SPECIMENS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.347
+    }
+   },
+   "chapter": "2-chain",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.5a (p.27): Group A specimens diagram incl. eyebar 330 and eyebar 33, segment cutting plan"
+  },
+  {
+   "shot_id": "E03_023",
+   "start": 120.211,
+   "end": 125.164,
+   "duration_s": 4.953,
+   "asset": {
+    "file": "02-silver-bridge-collapsed-postcard-dpla-b.jpg"
+   },
+   "asset_id": "02-silver-bridge-collapsed-postcard-dpla-b.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "Greiner Company designed it with conventional wire cables. But when the Gallia County Ohio River Bridge",
+   "narration": {
+    "text": "Greiner Company designed it with conventional wire cables. But when the Gallia County Ohio River Bridge",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S023"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "INTACT BRIDGE \u2014 POSTCARD VIEW",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.403
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge in distance, postcard with printed title about the collapse; bridge itself is standing. Kanauga00002 via DPLA"
+  },
+  {
+   "shot_id": "E03_024",
+   "start": 125.164,
+   "end": 130.398,
+   "duration_s": 5.234,
+   "asset": {
+    "file": "18-hercilio-luz-eyebar-bridge-a.jpg"
+   },
+   "asset_id": "18-hercilio-luz-eyebar-bridge-a.jpg",
+   "credit": "Rodrigo Soldon / CC BY 2.0",
+   "line": "Company put the job out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated",
+   "narration": {
+    "text": "Company put the job out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S024"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "HERCILIO LUZ, BRAZIL \u2014 EYEBAR CHAIN",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.684
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Herc\u00edlio Luz Bridge, Florian\u00f3polis, Brazil (1926 eyebar-chain predecessor), 2009, Rodrigo Soldon. NOT Silver Bridge/twin"
+  },
+  {
+   "shot_id": "E03_025",
+   "start": 130.398,
+   "end": 134.641,
+   "duration_s": 4.243,
+   "asset": {
+    "file": "18-hercilio-luz-eyebar-bridge-b.jpg"
+   },
+   "asset_id": "18-hercilio-luz-eyebar-bridge-b.jpg",
+   "credit": "Rodrigo Soldon / CC BY 2.0",
+   "line": "eyebars instead of cable. It came in at a lower price, and it won.",
+   "narration": {
+    "text": "eyebars instead of cable. It came in at a lower price, and it won.",
+    "word_count": 14,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S025"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "HERCILIO LUZ, BRAZIL \u2014 EYEBAR CHAIN",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.693
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Herc\u00edlio Luz Bridge, Florian\u00f3polis, Brazil (1926 eyebar-chain predecessor), 2009, Rodrigo Soldon. NOT Silver Bridge/twin"
+  },
+  {
+   "shot_id": "E03_026",
+   "start": 134.641,
+   "end": 140.863,
+   "duration_s": 6.222,
+   "asset": {
+    "file": "02-silver-bridge-collapsed-postcard-dpla-c.jpg"
+   },
+   "asset_id": "02-silver-bridge-collapsed-postcard-dpla-c.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "line": "The bridge opened on Memorial Day, May thirtieth, nineteen twenty-eight, painted with aluminum paint that gave",
+   "narration": {
+    "text": "The bridge opened on Memorial Day, May thirtieth, nineteen twenty-eight, painted with aluminum paint that gave",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S026"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "INTACT BRIDGE \u2014 POSTCARD VIEW",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.672
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Intact Silver Bridge in distance, postcard with printed title about the collapse; bridge itself is standing. Kanauga00002 via DPLA"
+  },
+  {
+   "shot_id": "E03_027",
+   "start": 140.863,
+   "end": 148.059,
+   "duration_s": 7.196,
+   "asset": {
+    "file": "18-hercilio-luz-eyebar-bridge-c.jpg"
+   },
+   "asset_id": "18-hercilio-luz-eyebar-bridge-c.jpg",
+   "credit": "Rodrigo Soldon / CC BY 2.0",
+   "line": "it its silver name. The steel was the selling point: heat-treated carbon steel, ultimate strength one",
+   "narration": {
+    "text": "it its silver name. The steel was the selling point: heat-treated carbon steel, ultimate strength one",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S027"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "HERCILIO LUZ, BRAZIL \u2014 EYEBAR CHAIN",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.646
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Herc\u00edlio Luz Bridge, Florian\u00f3polis, Brazil (1926 eyebar-chain predecessor), 2009, Rodrigo Soldon. NOT Silver Bridge/twin"
+  },
+  {
+   "shot_id": "E03_028",
+   "start": 148.059,
+   "end": 153.349,
+   "duration_s": 5.29,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "hundred five thousand pounds per square inch, maximum working stress fifty thousand. Stronger steel meant fewer",
+   "narration": {
+    "text": "hundred five thousand pounds per square inch, maximum working stress fifty thousand. Stronger steel meant fewer",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S028"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "ULTIMATE VS WORKING STRESS",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.99
+    },
+    "source": "Design figures via fact-check",
+    "chart": {
+     "before": {
+      "label": "ULTIMATE",
+      "value": 105000,
+      "valueText": "105,000",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "MAX WORKING",
+      "value": 50000,
+      "valueText": "50,000",
+      "claim": "C11"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.99
+    },
+    "caption": {
+     "text": "POUNDS PER SQUARE INCH",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 4.99
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_029",
+   "start": 153.349,
+   "end": 158.901,
+   "duration_s": 5.552,
+   "asset": {
+    "file": "27-ntsb-fig8-microstructure-eyebar-material-a.jpg"
+   },
+   "asset_id": "27-ntsb-fig8-microstructure-eyebar-material-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.8",
+   "line": "bars could carry the load. In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight",
+   "narration": {
+    "text": "bars could carry the load. In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S029"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR STEEL MICROSTRUCTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.002
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.8 (p.35): microstructure of eyebar material, outer surface / martensite at 0.2in / interior, NBS photos"
+  },
+  {
+   "shot_id": "E03_030",
+   "start": 158.901,
+   "end": 164.676,
+   "duration_s": 5.775,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "or nine bars into every link. At Point Pleasant, stronger steel justified just two.",
+   "narration": {
+    "text": "or nine bars into every link. At Point Pleasant, stronger steel justified just two.",
+    "word_count": 14,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S030"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "BARS IN EVERY LINK",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.475
+    },
+    "source": "Structure Magazine via fact-check",
+    "chart": {
+     "before": {
+      "label": "PITTSBURGH",
+      "value": 9,
+      "valueText": "9",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "POINT PLEASANT",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.475
+    },
+    "caption": {
+     "text": "PITTSBURGH NESTED 8 OR 9 PER LINK",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 5.475
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_031",
+   "start": 164.676,
+   "end": 171.218,
+   "duration_s": 6.542,
+   "asset": {
+    "file": "38-ntsb-fig32-charpy-impact-transition-a.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "38-ntsb-fig32-charpy-impact-transition-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.32",
+   "line": "Strength was traded for redundancy, and on paper, the arithmetic worked. For almost forty years, it",
+   "narration": {
+    "text": "Strength was traded for redundancy, and on paper, the arithmetic worked. For almost forty years, it",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S031"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "STRENGTH TRADED FOR REDUNDANCY",
+     "headline": true,
+     "groups": [
+      {
+       "text": "STRENGTH",
+       "at": 0.3
+      },
+      {
+       "text": "TRADED",
+       "at": 0.6
+      },
+      {
+       "text": "FOR",
+       "at": 0.9
+      },
+      {
+       "text": "REDUNDANCY",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.992,
+     "zone": "center"
+    }
+   },
+   "chapter": "3-alternate",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.32 (p.86): Charpy impact data for A7-24 type chain-bent-post steel, three laboratories, NDTT 36\u00b0F marked"
+  },
+  {
+   "shot_id": "E03_032",
+   "start": 171.218,
+   "end": 175.555,
+   "duration_s": 4.337,
+   "asset": {
+    "file": "11-downtown-point-pleasant-highsmith-2015-a.jpg"
+   },
+   "asset_id": "11-downtown-point-pleasant-highsmith-2015-a.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "line": "worked in fact. The state of West Virginia took the bridge over from its private owners,",
+   "narration": {
+    "text": "worked in fact. The state of West Virginia took the bridge over from its private owners,",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S032"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "DOWNTOWN POINT PLEASANT \u2014 2015",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.787
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Point Pleasant, WV, 2015, Carol M. Highsmith, Library of Congress LCCN2015631945"
+  },
+  {
+   "shot_id": "E03_033",
+   "start": 175.555,
+   "end": 181.511,
+   "duration_s": 5.956,
+   "asset": {
+    "file": "17-point-pleasant-rail-bridge-2012-a.jpg"
+   },
+   "asset_id": "17-point-pleasant-rail-bridge-2012-a.jpg",
+   "credit": "Nyttend / Public domain",
+   "line": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
+   "narration": {
+    "text": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S033"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "POINT PLEASANT RAIL BRIDGE \u2014 2012",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.406
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.406
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge approach/southern side, built 1919, photographed 2012, Nyttend"
+  },
+  {
+   "shot_id": "E03_034",
+   "start": 181.511,
+   "end": 186.639,
+   "duration_s": 5.128,
+   "asset": {
+    "file": "05-silver-bridge-collapse-signage-a.jpg"
+   },
+   "asset_id": "05-silver-bridge-collapse-signage-a.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "sixty-three, nineteen sixty-four. After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended repairs",
+   "narration": {
+    "text": "sixty-three, nineteen sixty-four. After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended repairs",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S034"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "SILVER BRIDGE COLLAPSE MARKER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.578
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "West Virginia historical marker \"Silver Bridge Collapse\", photographed 2010-10-07 by Richie Diesterheft"
+  },
+  {
+   "shot_id": "E03_035",
+   "start": 186.639,
+   "end": 192.527,
+   "duration_s": 5.888,
+   "asset": {
+    "file": "14-tu-endie-wei-ohio-kanawha-nara-1973-a.jpg"
+   },
+   "asset_id": "14-tu-endie-wei-ohio-kanawha-nara-1973-a.jpg",
+   "credit": "NARA",
+   "line": "were completed. In the summer of nineteen sixty-seven, inspectors came twice more. And on December sixth,",
+   "narration": {
+    "text": "were completed. In the summer of nineteen sixty-seven, inspectors came twice more. And on December sixth,",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S035"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TU-ENDIE-WEI PARK \u2014 1973",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.338
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "View from Tu-Endie-Wei Park, Point Pleasant, Aug 1973, Silver Memorial Bridge in distance. Harry Schaefer, NARA 551166"
+  },
+  {
+   "shot_id": "E03_036",
+   "start": 192.527,
+   "end": 198.639,
+   "duration_s": 6.112,
+   "asset": {
+    "file": "15-gallipolis-downtown-2018-a.jpg"
+   },
+   "asset_id": "15-gallipolis-downtown-2018-a.jpg",
+   "credit": "Kurt Tarvis / CC BY 4.0",
+   "line": "nineteen sixty-seven, the Commission's area maintenance engineer made a final visit. Nine days later, the bridge",
+   "narration": {
+    "text": "nineteen sixty-seven, the Commission's area maintenance engineer made a final visit. Nine days later, the bridge",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S036"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "DOWNTOWN GALLIPOLIS \u2014 2018",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.562
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Gallipolis, Ohio storefronts, 2018, Kurt Tarvis"
+  },
+  {
+   "shot_id": "E03_037",
+   "start": 198.639,
+   "end": 202.097,
+   "duration_s": 3.458,
+   "asset": {
+    "file": "11-downtown-point-pleasant-highsmith-2015-b.jpg"
+   },
+   "asset_id": "11-downtown-point-pleasant-highsmith-2015-b.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "line": "was in the river. Hold on to that, because it is the real mystery.",
+   "narration": {
+    "text": "was in the river. Hold on to that, because it is the real mystery.",
+    "word_count": 14,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S037"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "DOWNTOWN POINT PLEASANT \u2014 2015",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 2.908
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Point Pleasant, WV, 2015, Carol M. Highsmith, Library of Congress LCCN2015631945"
+  },
+  {
+   "shot_id": "E03_038",
+   "start": 202.097,
+   "end": 206.9,
+   "duration_s": 4.803,
+   "asset": {
+    "file": "23-ntsb-fig3-logic-framework-possible-causes-a.jpg"
+   },
+   "asset_id": "23-ntsb-fig3-logic-framework-possible-causes-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.3",
+   "line": "This was not a bridge nobody looked at. Either the safety system failed, or it was",
+   "narration": {
+    "text": "This was not a bridge nobody looked at. Either the safety system failed, or it was",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S038"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "POSSIBLE-CAUSES LOGIC FRAMEWORK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.253
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.3 (p.14): logic framework / possible causes of failure tree"
+  },
+  {
+   "shot_id": "E03_039",
+   "start": 206.9,
+   "end": 212.095,
+   "duration_s": 5.195,
+   "asset": {
+    "file": "05-silver-bridge-collapse-signage-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "05-silver-bridge-collapse-signage-b.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "never capable of seeing the thing that killed forty-six people. The federal investigation would say it",
+   "narration": {
+    "text": "never capable of seeing the thing that killed forty-six people. The federal investigation would say it",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S039"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "value": {
+     "text": "46",
+     "unit": "PEOPLE",
+     "count": true,
+     "reveal": [
+      1.674,
+      2.874
+     ],
+     "out": 4.645,
+     "claim": "C02",
+     "sync": {
+      "word": "forty-six",
+      "cue": "E03_S039",
+      "onset_s": 1.674
+     }
+    },
+    "title": {
+     "text": "PEOPLE KILLED",
+     "reveal": [
+      0.3,
+      0.7
+     ],
+     "out": 4.645
+    },
+    "label": {
+     "text": "PEOPLE KILLED",
+     "reveal": [
+      2.253,
+      2.753
+     ],
+     "out": 4.645
+    }
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "West Virginia historical marker \"Silver Bridge Collapse\", photographed 2010-10-07 by Richie Diesterheft"
+  },
+  {
+   "shot_id": "E03_040",
+   "start": 212.095,
+   "end": 218.656,
+   "duration_s": 6.561,
+   "asset": {
+    "file": "23-ntsb-fig3-logic-framework-possible-causes-b.jpg"
+   },
+   "asset_id": "23-ntsb-fig3-logic-framework-possible-causes-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.3",
+   "line": "was the second one, and that answer is more frightening. December fifteenth, nineteen sixty-seven, about five",
+   "narration": {
+    "text": "was the second one, and that answer is more frightening. December fifteenth, nineteen sixty-seven, about five",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S040"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "POSSIBLE-CAUSES LOGIC FRAMEWORK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.011
+    },
+    "docAspect": 0.7254,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "4-inspected",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.3 (p.14): logic framework / possible causes of failure tree"
+  },
+  {
+   "shot_id": "E03_041",
+   "start": 218.656,
+   "end": 223.665,
+   "duration_s": 5.009,
+   "asset": {
+    "file": "11-downtown-point-pleasant-highsmith-2015-c.jpg"
+   },
+   "asset_id": "11-downtown-point-pleasant-highsmith-2015-c.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "line": "in the evening. Ten days before Christmas, rush hour, two lanes of cars and trucks over",
+   "narration": {
+    "text": "in the evening. Ten days before Christmas, rush hour, two lanes of cars and trucks over",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S041"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "DOWNTOWN POINT PLEASANT \u2014 2015",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.459
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Point Pleasant, WV, 2015, Carol M. Highsmith, Library of Congress LCCN2015631945"
+  },
+  {
+   "shot_id": "E03_042",
+   "start": 223.665,
+   "end": 227.74,
+   "duration_s": 4.075,
+   "asset": {
+    "file": "08-silver-memorial-bridge-2008-b.jpg"
+   },
+   "asset_id": "08-silver-memorial-bridge-2008-b.jpg",
+   "credit": "Scott Stewart / CC BY 2.0",
+   "line": "the Ohio River in the December dark. Thirty-seven vehicles were on the bridge.",
+   "narration": {
+    "text": "the Ohio River in the December dark. Thirty-seven vehicles were on the bridge.",
+    "word_count": 13,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S042"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "SILVER MEMORIAL BRIDGE \u2014 2008",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.525
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 3.525
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Silver Memorial Bridge (cantilever, opened 1969) Gallipolis\u2013Henderson, 2008, Scott Stewart"
+  },
+  {
+   "shot_id": "E03_043",
+   "start": 227.74,
+   "end": 234.188,
+   "duration_s": 6.448,
+   "asset": {
+    "file": "41-ntsb-fig36-traffic-plan-collapse-sequence-a.jpg"
+   },
+   "asset_id": "41-ntsb-fig36-traffic-plan-collapse-sequence-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.36",
+   "line": "Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their words, folding like a",
+   "narration": {
+    "text": "Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their words, folding like a",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S043"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "TRAFFIC PLAN \u2014 COLLAPSE SEQUENCE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.898
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.36 (p.112), cropped to traffic plan/elevation only: vehicle positions related to collapse sequence. Survivor-name table excluded"
+  },
+  {
+   "shot_id": "E03_044",
+   "start": 234.188,
+   "end": 239.721,
+   "duration_s": 5.533,
+   "asset": {
+    "file": "41-ntsb-fig36-traffic-plan-collapse-sequence-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "41-ntsb-fig36-traffic-plan-collapse-sequence-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.36",
+   "line": "deck of cards. The National Transportation Safety Board, an agency that had only begun operations that",
+   "narration": {
+    "text": "deck of cards. The National Transportation Safety Board, an agency that had only begun operations that",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S044"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "quote": {
+     "text": "folding like a deck of cards",
+     "attribution": "Eyewitnesses, via WVDOT",
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 4.983,
+     "zone": "lower"
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.36 (p.112), cropped to traffic plan/elevation only: vehicle positions related to collapse sequence. Survivor-name table excluded"
+  },
+  {
+   "shot_id": "E03_045",
+   "start": 239.721,
+   "end": 245.553,
+   "duration_s": 5.832,
+   "asset": {
+    "file": "24-ntsb-fig4-master-chart-laboratory-specimens-a.jpg"
+   },
+   "asset_id": "24-ntsb-fig4-master-chart-laboratory-specimens-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.4",
+   "line": "April, put the full sequence at about one minute: the Ohio side span first, the collapse",
+   "narration": {
+    "text": "April, put the full sequence at about one minute: the Ohio side span first, the collapse",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S045"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "LABORATORY SPECIMEN MASTER CHART",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.282
+    },
+    "docAspect": 1.3559,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.4 (p.26): master chart for location of laboratory specimens, both trusses"
+  },
+  {
+   "shot_id": "E03_046",
+   "start": 245.553,
+   "end": 249.796,
+   "duration_s": 4.243,
+   "asset": {
+    "file": "40-ntsb-fig35-fractures-damage-on-towers-a.jpg"
+   },
+   "asset_id": "40-ntsb-fig35-fractures-damage-on-towers-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.35",
+   "line": "moving eastward, the center span, the far side span, and both towers gone.",
+   "narration": {
+    "text": "moving eastward, the center span, the far side span, and both towers gone.",
+    "word_count": 13,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S046"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TOWER FRACTURES + DAMAGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.693
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.35 (p.102): fractures and other structural damage on Ohio/West Virginia towers diagram"
+  },
+  {
+   "shot_id": "E03_047",
+   "start": 249.796,
+   "end": 255.758,
+   "duration_s": 5.962,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the river and seven onto",
+   "narration": {
+    "text": "Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the river and seven onto",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S047"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "THIRTY-SEVEN VEHICLES ON THE BRIDGE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.662
+    },
+    "source": "NTSB-HAR-71-1",
+    "chart": {
+     "segments": [
+      {
+       "label": "INTO RIVER",
+       "value": 24,
+       "valueText": "24",
+       "claim": "C02"
+      },
+      {
+       "label": "OHIO SHORE",
+       "value": 7,
+       "valueText": "7",
+       "claim": "C02"
+      },
+      {
+       "label": "DID NOT FALL",
+       "value": 6,
+       "valueText": "6",
+       "claim": "C02"
+      }
+     ],
+     "highlight": "INTO RIVER",
+     "total": {
+      "label": "VEHICLES",
+      "value": 37,
+      "valueText": "37",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 5.662
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_048",
+   "start": 255.758,
+   "end": 262.786,
+   "duration_s": 7.028,
+   "asset": {
+    "file": "05-silver-bridge-collapse-signage-c.jpg"
+   },
+   "asset_id": "05-silver-bridge-collapse-signage-c.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "the Ohio shore. Forty-six people died. Nine were injured. Two of the dead were never found.",
+   "narration": {
+    "text": "the Ohio shore. Forty-six people died. Nine were injured. Two of the dead were never found.",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "SILVER BRIDGE COLLAPSE MARKER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.478
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "West Virginia historical marker \"Silver Bridge Collapse\", photographed 2010-10-07 by Richie Diesterheft"
+  },
+  {
+   "shot_id": "E03_049",
+   "start": 262.786,
+   "end": 267.871,
+   "duration_s": 5.085,
+   "asset": {
+    "file": "24-ntsb-fig4-master-chart-laboratory-specimens-b.jpg"
+   },
+   "asset_id": "24-ntsb-fig4-master-chart-laboratory-specimens-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.4",
+   "line": "You may know Point Pleasant for the Mothman reports of the year before, and legend later",
+   "narration": {
+    "text": "You may know Point Pleasant for the Mothman reports of the year before, and legend later",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S049"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "LABORATORY SPECIMEN MASTER CHART",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.535
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.4 (p.26): master chart for location of laboratory specimens, both trusses"
+  },
+  {
+   "shot_id": "E03_050",
+   "start": 267.871,
+   "end": 273.665,
+   "duration_s": 5.794,
+   "asset": {
+    "file": "24-ntsb-fig4-master-chart-laboratory-specimens-c.jpg"
+   },
+   "asset_id": "24-ntsb-fig4-master-chart-laboratory-specimens-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.4",
+   "line": "welded the two stories together. The investigators who rebuilt this bridge piece by piece on land",
+   "narration": {
+    "text": "welded the two stories together. The investigators who rebuilt this bridge piece by piece on land",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S050"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "LABORATORY SPECIMEN MASTER CHART",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.244
+    },
+    "docAspect": 1.1923,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.4 (p.26): master chart for location of laboratory specimens, both trusses"
+  },
+  {
+   "shot_id": "E03_051",
+   "start": 273.665,
+   "end": 278.252,
+   "duration_s": 4.587,
+   "asset": {
+    "file": "23-ntsb-fig3-logic-framework-possible-causes-c.jpg"
+   },
+   "asset_id": "23-ntsb-fig3-logic-framework-possible-causes-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.3",
+   "line": "found no omen. They found steel, and a specific piece of it.",
+   "narration": {
+    "text": "found no omen. They found steel, and a specific piece of it.",
+    "word_count": 12,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S051"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "POSSIBLE-CAUSES LOGIC FRAMEWORK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.037
+    }
+   },
+   "chapter": "5-collapse",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.3 (p.14): logic framework / possible causes of failure tree"
+  },
+  {
+   "shot_id": "E03_SEAM",
+   "start": 278.252,
+   "end": 279.852,
+   "duration_s": 1.6,
+   "asset": {
+    "file": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-c.jpg"
+   },
+   "asset_id": "25-ntsb-fig5a-group-a-specimens-eyebar-330-33-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.5a",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S052"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EYEBAR 330",
+     "reveal": [
+      0.1,
+      0.3
+     ],
+     "out": 1.55
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "seam-bridge",
+   "notes": "silent chapter beat over 1.6s music bridge at two-part join; NTSB Fig.5a (p.27): Group A specimens diagram incl. eyebar 330 and eyebar 33, segment cutting plan"
+  },
+  {
+   "shot_id": "E03_052",
+   "start": 279.852,
+   "end": 286.514,
+   "duration_s": 6.662,
+   "asset": {
+    "file": "26-ntsb-fig7-preexisting-crack-eyebar-330-b.jpg"
+   },
+   "asset_id": "26-ntsb-fig7-preexisting-crack-eyebar-330-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.7",
+   "line": "The Safety Board traced the first failure to a single joint: C13N, the first chain joint",
+   "narration": {
+    "text": "The Safety Board traced the first failure to a single joint: C13N, the first chain joint",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S052"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "PRE-EXISTING CRACK \u2014 EYEBAR 330",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.112
+    },
+    "docAspect": 1.785,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.7 (p.33): small semi-circular crack (upper left, arrows) that existed prior to fracture in eyebar 330, NBS photo"
+  },
+  {
+   "shot_id": "E03_053",
+   "start": 286.514,
+   "end": 290.526,
+   "duration_s": 4.012,
+   "asset": {
+    "file": "33-ntsb-fig19-fullscale-specimen-crack-plane-b.jpg"
+   },
+   "asset_id": "33-ntsb-fig19-fullscale-specimen-crack-plane-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.19",
+   "line": "west of the Ohio tower, in the north chain, on the Ohio side span.",
+   "narration": {
+    "text": "west of the Ohio tower, in the north chain, on the Ohio side span.",
+    "word_count": 14,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S053"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "FULL-SCALE SPECIMEN \u2014 CRACK PLANE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.462
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.19 (p.53): full-scale fracture-test specimen configuration, crack and plane of flaw, strain-gage locations"
+  },
+  {
+   "shot_id": "E03_054",
+   "start": 290.526,
+   "end": 295.411,
+   "duration_s": 4.885,
+   "asset": {
+    "file": "26-ntsb-fig7-preexisting-crack-eyebar-330-c.jpg"
+   },
+   "asset_id": "26-ntsb-fig7-preexisting-crack-eyebar-330-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.7",
+   "line": "Two bars met there on one pin. The southern bar was eyebar thirty-three.",
+   "narration": {
+    "text": "Two bars met there on one pin. The southern bar was eyebar thirty-three.",
+    "word_count": 13,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S054"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "PRE-EXISTING CRACK \u2014 EYEBAR 330",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.335
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.7 (p.33): small semi-circular crack (upper left, arrows) that existed prior to fracture in eyebar 330, NBS photo"
+  },
+  {
+   "shot_id": "E03_055",
+   "start": 295.411,
+   "end": 301.224,
+   "duration_s": 5.813,
+   "asset": {
+    "file": "33-ntsb-fig19-fullscale-specimen-crack-plane-c.jpg"
+   },
+   "asset_id": "33-ntsb-fig19-fullscale-specimen-crack-plane-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.19",
+   "line": "The northern bar was eyebar three thirty. And eyebar three thirty broke first.",
+   "narration": {
+    "text": "The northern bar was eyebar three thirty. And eyebar three thirty broke first.",
+    "word_count": 13,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S055"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "FULL-SCALE SPECIMEN \u2014 CRACK PLANE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.263
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.19 (p.53): full-scale fracture-test specimen configuration, crack and plane of flaw, strain-gage locations"
+  },
+  {
+   "shot_id": "E03_056",
+   "start": 301.224,
+   "end": 306.588,
+   "duration_s": 5.364,
+   "asset": {
+    "file": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-a.jpg"
+   },
+   "asset_id": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.29",
+   "line": "Here is the sequence, exactly as the Board found it. The lower half of eyebar three",
+   "narration": {
+    "text": "Here is the sequence, exactly as the Board found it. The lower half of eyebar three",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S056"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "MODEL EYEBAR \u2014 BRITTLE FRACTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.814
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.29a/b (p.75): model eyebar Test A at instant of brittle fracture in lower limb, and final separation ~1.021s later, FHWA photos"
+  },
+  {
+   "shot_id": "E03_057",
+   "start": 306.588,
+   "end": 313.336,
+   "duration_s": 6.748,
+   "asset": {
+    "file": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-a.jpg"
+   },
+   "asset_id": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.30",
+   "line": "thirty's eye split in a cleavage fracture, a brittle snap, the way glass breaks, not the",
+   "narration": {
+    "text": "thirty's eye split in a cleavage fracture, a brittle snap, the way glass breaks, not the",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S057"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EYEBAR 330 FRAGMENT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.198
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.30a/b (p.76): outboard fragment of eyebar 330 \u2014 Test A model (top, FHWA) vs prototype/original (bottom, NBS)"
+  },
+  {
+   "shot_id": "E03_058",
+   "start": 313.336,
+   "end": 317.317,
+   "duration_s": 3.981,
+   "asset": {
+    "file": "28-ntsb-fig9-10-burr-eyebar-33-a.jpg"
+   },
+   "asset_id": "28-ntsb-fig9-10-burr-eyebar-33-a.jpg",
+   "credit": "NTSB HAR-71-1 Figs.9\u201310",
+   "line": "way steel is supposed to bend and tear. Then the upper half tore.",
+   "narration": {
+    "text": "way steel is supposed to bend and tear. Then the upper half tore.",
+    "word_count": 13,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S058"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "BURR ON EYEBAR 33",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.431
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Figs.9\u201310 (p.36): location and polished/etched detail of burr on eyebar 33, NBS photos"
+  },
+  {
+   "shot_id": "E03_059",
+   "start": 317.317,
+   "end": 323.672,
+   "duration_s": 6.355,
+   "asset": {
+    "file": "28-ntsb-fig9-10-burr-eyebar-33-b.jpg"
+   },
+   "asset_id": "28-ntsb-fig9-10-burr-eyebar-33-b.jpg",
+   "credit": "NTSB HAR-71-1 Figs.9\u201310",
+   "line": "The bar came free of the pin. And its partner, eyebar thirty-three, now alone on that",
+   "narration": {
+    "text": "The bar came free of the pin. And its partner, eyebar thirty-three, now alone on that",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S059"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "BURR ON EYEBAR 33",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.805
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Figs.9\u201310 (p.36): location and polished/etched detail of burr on eyebar 33, NBS photos"
+  },
+  {
+   "shot_id": "E03_060",
+   "start": 323.672,
+   "end": 328.214,
+   "duration_s": 4.542,
+   "asset": {
+    "file": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-a.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.12",
+   "line": "pin with the whole load of the north chain slamming into it from one side, slipped",
+   "narration": {
+    "text": "pin with the whole load of the north chain slamming into it from one side, slipped",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S060"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "THE NORTH CHAIN, CUT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE",
+       "at": 0.3
+      },
+      {
+       "text": "NORTH",
+       "at": 0.6
+      },
+      {
+       "text": "CHAIN,",
+       "at": 0.9
+      },
+      {
+       "text": "CUT",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.992,
+     "zone": "center"
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.12 (p.41): cleavage fracture in hanger U17\u2013C17N, normal and oblique (torsion) views, NBS photos. Secondary damage, not origin"
+  },
+  {
+   "shot_id": "E03_061",
+   "start": 328.214,
+   "end": 331.616,
+   "duration_s": 3.402,
+   "asset": {
+    "file": "40-ntsb-fig35-fractures-damage-on-towers-b.jpg"
+   },
+   "asset_id": "40-ntsb-fig35-fractures-damage-on-towers-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.35",
+   "line": "off the end of the pin. The north chain was cut in two.",
+   "narration": {
+    "text": "off the end of the pin. The north chain was cut in two.",
+    "word_count": 13,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S061"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TOWER FRACTURES + DAMAGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 2.852
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.35 (p.102): fractures and other structural damage on Ohio/West Virginia towers diagram"
+  },
+  {
+   "shot_id": "E03_062",
+   "start": 331.616,
+   "end": 338.682,
+   "duration_s": 7.066,
+   "asset": {
+    "file": "40-ntsb-fig35-fractures-damage-on-towers-c.jpg"
+   },
+   "asset_id": "40-ntsb-fig35-fractures-damage-on-towers-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.35",
+   "line": "From that instant, the Board concluded, total collapse was inevitable. The towers even stood on rocker",
+   "narration": {
+    "text": "From that instant, the Board concluded, total collapse was inevitable. The towers even stood on rocker",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S062"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "TOWER FRACTURES + DAMAGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.516
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.35 (p.102): fractures and other structural damage on Ohio/West Virginia towers diagram"
+  },
+  {
+   "shot_id": "E03_063",
+   "start": 338.682,
+   "end": 344.495,
+   "duration_s": 5.813,
+   "asset": {
+    "file": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-b.jpg"
+   },
+   "asset_id": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.29",
+   "line": "bearings, designed to sway with shifting loads. With one chain severed, there was nothing left to",
+   "narration": {
+    "text": "bearings, designed to sway with shifting loads. With one chain severed, there was nothing left to",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S063"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "MODEL EYEBAR \u2014 BRITTLE FRACTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.263
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.29a/b (p.75): model eyebar Test A at instant of brittle fracture in lower limb, and final separation ~1.021s later, FHWA photos"
+  },
+  {
+   "shot_id": "E03_064",
+   "start": 344.495,
+   "end": 350.794,
+   "duration_s": 6.299,
+   "asset": {
+    "file": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-b.jpg"
+   },
+   "asset_id": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.30",
+   "line": "hold the geometry together. But why did eyebar three thirty snap, that evening, under ordinary traffic?",
+   "narration": {
+    "text": "hold the geometry together. But why did eyebar three thirty snap, that evening, under ordinary traffic?",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S064"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR 330 FRAGMENT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.749
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.30a/b (p.76): outboard fragment of eyebar 330 \u2014 Test A model (top, FHWA) vs prototype/original (bottom, NBS)"
+  },
+  {
+   "shot_id": "E03_065",
+   "start": 350.794,
+   "end": 356.519,
+   "duration_s": 5.725,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "Remember the number from the opening. The bridge was carrying forty-one percent of its design live",
+   "narration": {
+    "text": "Remember the number from the opening. The bridge was carrying forty-one percent of its design live",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S065"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "OF EVERY 100 UNITS OF DESIGN LIVE LOAD",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.425
+    },
+    "source": "NTSB-HAR-71-1",
+    "chart": {
+     "highlighted": 41,
+     "total": 100,
+     "countText": "41 OF 100",
+     "reveal": [
+      3.376,
+      4.176
+     ],
+     "out": 5.425,
+     "sync": {
+      "word": "forty-one",
+      "cue": "E03_S065",
+      "onset_s": 3.376
+     }
+    },
+    "caption": {
+     "text": "TRAFFIC LOAD AT COLLAPSE",
+     "reveal": [
+      0.3,
+      0.8
+     ],
+     "out": 5.425
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_066",
+   "start": 356.519,
+   "end": 361.678,
+   "duration_s": 5.159,
+   "asset": {
+    "file": "10-hi-carpenter-twin-closed-1970-a.jpg"
+   },
+   "asset_id": "10-hi-carpenter-twin-closed-1970-a.jpg",
+   "credit": "J.B. Lenhart / Public domain",
+   "line": "load, the traffic load it was built for, and it had carried far heavier traffic before.",
+   "narration": {
+    "text": "load, the traffic load it was built for, and it had carried far heavier traffic before.",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S066"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "HI CARPENTER TWIN \u2014 CLOSED, 1970",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.609
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Original Hi Carpenter Bridge (Silver Bridge's eyebar twin, St. Marys) in 1970 after closure, temporary ferry with cars in foreground. J.B. Lenhart postcard, Mar 1970"
+  },
+  {
+   "shot_id": "E03_067",
+   "start": 361.678,
+   "end": 367.098,
+   "duration_s": 5.42,
+   "asset": {
+    "file": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-a.jpg"
+   },
+   "asset_id": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.13",
+   "line": "The cars were almost beside the point. Most of the force in those bars, every hour",
+   "narration": {
+    "text": "The cars were almost beside the point. Most of the force in those bars, every hour",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S067"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CLEAVAGE FRACTURE \u2014 CHORD L12-L13N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.87
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.13 (p.43): cleavage fracture in chord L12\u2013L13N, crack origin at rivet hole, NBS photos. Secondary"
+  },
+  {
+   "shot_id": "E03_068",
+   "start": 367.098,
+   "end": 372.612,
+   "duration_s": 5.514,
+   "asset": {
+    "file": "31-ntsb-fig14-rivet-fractures-hanger-u13n-a.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "31-ntsb-fig14-rivet-fractures-hanger-u13n-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.14",
+   "line": "of every day for forty years, was the bridge's own weight. Eyebar three thirty did not",
+   "narration": {
+    "text": "of every day for forty years, was the bridge's own weight. Eyebar three thirty did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S068"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "IT NEEDED ONLY TIME",
+     "headline": true,
+     "groups": [
+      {
+       "text": "IT",
+       "at": 0.3
+      },
+      {
+       "text": "NEEDED",
+       "at": 0.6
+      },
+      {
+       "text": "ONLY",
+       "at": 0.9
+      },
+      {
+       "text": "TIME",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.964,
+     "zone": "center"
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.14 (p.44): rivet fractures in hanger connection at U13N, NBS photo"
+  },
+  {
+   "shot_id": "E03_069",
+   "start": 372.612,
+   "end": 378.575,
+   "duration_s": 5.963,
+   "asset": {
+    "file": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-a.jpg"
+   },
+   "asset_id": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.15",
+   "line": "need an overload. It needed only time. Inside the eye of that bar, on the inner",
+   "narration": {
+    "text": "need an overload. It needed only time. Inside the eye of that bar, on the inner",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S069"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR GAGE LOCATIONS + CUT LINES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.413
+    }
+   },
+   "chapter": "6-eyebar330",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.15 (p.48): eyebar with strain-gage locations and initial cut lines, Battelle diagram (caption edge cropped in scan)"
+  },
+  {
+   "shot_id": "E03_070",
+   "start": 378.575,
+   "end": 383.285,
+   "duration_s": 4.71,
+   "asset": {
+    "file": "42-ntsb-cause-finding-page-126-a.jpg"
+   },
+   "asset_id": "42-ntsb-cause-finding-page-126-a.jpg",
+   "credit": "NTSB HAR-71-1",
+   "line": "surface of the hole, where the eleven-inch pin pressed against the steel, a flaw had been",
+   "narration": {
+    "text": "surface of the hole, where the eleven-inch pin pressed against the steel, a flaw had been",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S070"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "NTSB CAUSE FINDING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.16
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB HAR-71-1 printed p.126: VI. Cause finding and three contributing causes (incl. flaw inaccessible to visual inspection, undetectable without disassembly)"
+  },
+  {
+   "shot_id": "E03_071",
+   "start": 383.285,
+   "end": 388.201,
+   "duration_s": 4.916,
+   "asset": {
+    "file": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-b.jpg"
+   },
+   "asset_id": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.15",
+   "line": "growing for the life of the bridge. The National Bureau of Standards found the origin on",
+   "narration": {
+    "text": "growing for the life of the bridge. The National Bureau of Standards found the origin on",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S071"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "EYEBAR GAGE LOCATIONS + CUT LINES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.366
+    },
+    "docAspect": 0.7328,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "7-crack",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.15 (p.48): eyebar with strain-gage locations and initial cut lines, Battelle diagram (caption edge cropped in scan)"
+  },
+  {
+   "shot_id": "E03_072",
+   "start": 388.201,
+   "end": 393.285,
+   "duration_s": 5.084,
+   "asset": {
+    "file": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-a.jpg"
+   },
+   "asset_id": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-a.jpg",
+   "credit": "NTSB HAR-71-1 Fig.24",
+   "line": "the fracture face: a semicircular crack about an eighth of an inch deep, with a smaller",
+   "narration": {
+    "text": "the fracture face: a semicircular crack about an eighth of an inch deep, with a smaller",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S072"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "FRESHLY OPENED CRACK \u2014 EYEBAR STEEL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.534
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.24a/b (p.67): appearance and fracture regions of freshly opened crack in eyebar steel, U.S. Steel photo"
+  },
+  {
+   "shot_id": "E03_073",
+   "start": 393.285,
+   "end": 399.995,
+   "duration_s": 6.71,
+   "asset": {
+    "file": "27-ntsb-fig8-microstructure-eyebar-material-b.jpg"
+   },
+   "asset_id": "27-ntsb-fig8-microstructure-eyebar-material-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.8",
+   "line": "one beside it. The pin hole was the worst possible address. A hole concentrates stress at",
+   "narration": {
+    "text": "one beside it. The pin hole was the worst possible address. A hole concentrates stress at",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S073"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "EYEBAR STEEL MICROSTRUCTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.16
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.8 (p.35): microstructure of eyebar material, outer surface / martensite at 0.2in / interior, NBS photos"
+  },
+  {
+   "shot_id": "E03_074",
+   "start": 399.995,
+   "end": 404.799,
+   "duration_s": 4.804,
+   "asset": {
+    "file": "27-ntsb-fig8-microstructure-eyebar-material-c.jpg"
+   },
+   "asset_id": "27-ntsb-fig8-microstructure-eyebar-material-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.8",
+   "line": "its edge, rainwater could creep into the gap between pin and steel and sit there, and",
+   "narration": {
+    "text": "its edge, rainwater could creep into the gap between pin and steel and sit there, and",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S074"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EYEBAR STEEL MICROSTRUCTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.254
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.8 (p.35): microstructure of eyebar material, outer surface / martensite at 0.2in / interior, NBS photos"
+  },
+  {
+   "shot_id": "E03_075",
+   "start": 404.799,
+   "end": 410.706,
+   "duration_s": 5.907,
+   "asset": {
+    "file": "42-ntsb-cause-finding-page-126-b.jpg"
+   },
+   "asset_id": "42-ntsb-cause-finding-page-126-b.jpg",
+   "credit": "NTSB HAR-71-1",
+   "line": "hard heat-treated steel has little tolerance for a crack once one starts. The Board's cause, in",
+   "narration": {
+    "text": "hard heat-treated steel has little tolerance for a crack once one starts. The Board's cause, in",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S075"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "NTSB CAUSE FINDING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.357
+    },
+    "docAspect": 1.2654,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "7-crack",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB HAR-71-1 printed p.126: VI. Cause finding and three contributing causes (incl. flaw inaccessible to visual inspection, undetectable without disassembly)"
+  },
+  {
+   "shot_id": "E03_076",
+   "start": 410.706,
+   "end": 414.986,
+   "duration_s": 4.28,
+   "asset": {
+    "file": "42-ntsb-cause-finding-page-126-c.jpg"
+   },
+   "asset_id": "42-ntsb-cause-finding-page-126-c.jpg",
+   "credit": "NTSB HAR-71-1",
+   "line": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
+   "narration": {
+    "text": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S076"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "NTSB CAUSE FINDING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.73
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB HAR-71-1 printed p.126: VI. Cause finding and three contributing causes (incl. flaw inaccessible to visual inspection, undetectable without disassembly)"
+  },
+  {
+   "shot_id": "E03_077",
+   "start": 414.986,
+   "end": 421.547,
+   "duration_s": 6.561,
+   "asset": {
+    "file": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.24",
+   "line": "three thirty at joint C13N, from a critical-size flaw that developed, quote, over the forty-year life",
+   "narration": {
+    "text": "three thirty at joint C13N, from a critical-size flaw that developed, quote, over the forty-year life",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S077"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "quote": {
+     "text": "over the forty-year life of the structure",
+     "attribution": "NTSB-HAR-71-1 cause finding",
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 6.011,
+     "zone": "lower"
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.24a/b (p.67): appearance and fracture regions of freshly opened crack in eyebar steel, U.S. Steel photo"
+  },
+  {
+   "shot_id": "E03_078",
+   "start": 421.547,
+   "end": 425.865,
+   "duration_s": 4.318,
+   "asset": {
+    "file": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-c.jpg"
+   },
+   "asset_id": "34-ntsb-fig24-freshly-opened-crack-eyebar-steel-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.24",
+   "line": "of the structure, through the joint action of stress corrosion and corrosion fatigue.",
+   "narration": {
+    "text": "of the structure, through the joint action of stress corrosion and corrosion fatigue.",
+    "word_count": 13,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S078"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "FRESHLY OPENED CRACK \u2014 EYEBAR STEEL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.768
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.24a/b (p.67): appearance and fracture regions of freshly opened crack in eyebar steel, U.S. Steel photo"
+  },
+  {
+   "shot_id": "E03_079",
+   "start": 425.865,
+   "end": 433.309,
+   "duration_s": 7.444,
+   "asset": {
+    "file": "38-ntsb-fig32-charpy-impact-transition-b.jpg"
+   },
+   "asset_id": "38-ntsb-fig32-charpy-impact-transition-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.32",
+   "line": "Stress corrosion: steel under constant tension, in a wet, contaminated crevice, cracking slowly from the inside.",
+   "narration": {
+    "text": "Stress corrosion: steel under constant tension, in a wet, contaminated crevice, cracking slowly from the inside.",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S079"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CHARPY IMPACT \u2014 BRITTLE TRANSITION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.894
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.32 (p.86): Charpy impact data for A7-24 type chain-bent-post steel, three laboratories, NDTT 36\u00b0F marked"
+  },
+  {
+   "shot_id": "E03_080",
+   "start": 433.309,
+   "end": 441.159,
+   "duration_s": 7.85,
+   "asset": {
+    "file": "35-ntsb-fig28-model-test-eyebar-chain-joint-c.jpg"
+   },
+   "asset_id": "35-ntsb-fig28-model-test-eyebar-chain-joint-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.28",
+   "line": "Corrosion fatigue: every passing truck flexing that crack a fraction further. Forty years of both, in",
+   "narration": {
+    "text": "Corrosion fatigue: every passing truck flexing that crack a fraction further. Forty years of both, in",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S080"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "MODEL TEST \u2014 EYEBAR CHAIN JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 7.3
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.28 (p.74): general view of model test of eyebar chain joint, FHWA photo"
+  },
+  {
+   "shot_id": "E03_081",
+   "start": 441.159,
+   "end": 447.963,
+   "duration_s": 6.804,
+   "asset": {
+    "file": "38-ntsb-fig32-charpy-impact-transition-c.jpg"
+   },
+   "asset_id": "38-ntsb-fig32-charpy-impact-transition-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.32",
+   "line": "the dark, inside a joint. And now the inspection paradox resolves, in the worst way.",
+   "narration": {
+    "text": "the dark, inside a joint. And now the inspection paradox resolves, in the worst way.",
+    "word_count": 15,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S081"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CHARPY IMPACT \u2014 BRITTLE TRANSITION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.254
+    }
+   },
+   "chapter": "7-crack",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.32 (p.86): Charpy impact data for A7-24 type chain-bent-post steel, three laboratories, NDTT 36\u00b0F marked"
+  },
+  {
+   "shot_id": "E03_082",
+   "start": 447.963,
+   "end": 454.486,
+   "duration_s": 6.523,
+   "asset": {
+    "file": "10-hi-carpenter-twin-closed-1970-b.jpg"
+   },
+   "asset_id": "10-hi-carpenter-twin-closed-1970-b.jpg",
+   "credit": "J.B. Lenhart / Public domain",
+   "line": "The Board listed its contributing causes plainly. In nineteen twenty-seven, when the bridge was designed, stress",
+   "narration": {
+    "text": "The Board listed its contributing causes plainly. In nineteen twenty-seven, when the bridge was designed, stress",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S082"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "document shown whole with push-in; caption identifies the figure, no single printed line is highlighted",
+    "caption": {
+     "text": "HI CARPENTER TWIN \u2014 CLOSED, 1970",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.973
+    },
+    "docAspect": 1.4204,
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "camera_move": "push-in"
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Original Hi Carpenter Bridge (Silver Bridge's eyebar twin, St. Marys) in 1970 after closure, temporary ferry with cars in foreground. J.B. Lenhart postcard, Mar 1970"
+  },
+  {
+   "shot_id": "E03_083",
+   "start": 454.486,
+   "end": 459.384,
+   "duration_s": 4.898,
+   "asset": {
+    "file": "10-hi-carpenter-twin-closed-1970-c.jpg"
+   },
+   "asset_id": "10-hi-carpenter-twin-closed-1970-c.jpg",
+   "credit": "J.B. Lenhart / Public domain",
+   "line": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
+   "narration": {
+    "text": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
+    "word_count": 15,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S083"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "HI CARPENTER TWIN \u2014 CLOSED, 1970",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.348
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Original Hi Carpenter Bridge (Silver Bridge's eyebar twin, St. Marys) in 1970 after closure, temporary ferry with cars in foreground. J.B. Lenhart postcard, Mar 1970"
+  },
+  {
+   "shot_id": "E03_084",
+   "start": 459.384,
+   "end": 464.972,
+   "duration_s": 5.588,
+   "asset": {
+    "file": "14-tu-endie-wei-ohio-kanawha-nara-1973-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "14-tu-endie-wei-ohio-kanawha-nara-1973-b.jpg",
+   "credit": "NARA",
+   "line": "The location of the flaw, quote, was inaccessible to visual inspection. And it could not have",
+   "narration": {
+    "text": "The location of the flaw, quote, was inaccessible to visual inspection. And it could not have",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S084"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "quote": {
+     "text": "was inaccessible to visual inspection",
+     "attribution": "NTSB-HAR-71-1 contributing cause",
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 5.038,
+     "zone": "lower"
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "View from Tu-Endie-Wei Park, Point Pleasant, Aug 1973, Silver Memorial Bridge in distance. Harry Schaefer, NARA 551166"
+  },
+  {
+   "shot_id": "E03_085",
+   "start": 464.972,
+   "end": 470.281,
+   "duration_s": 5.309,
+   "asset": {
+    "file": "15-gallipolis-downtown-2018-b.jpg"
+   },
+   "asset_id": "15-gallipolis-downtown-2018-b.jpg",
+   "credit": "Kurt Tarvis / CC BY 4.0",
+   "line": "been detected by any inspection method then known, quote, without disassembly of the eyebar joint.",
+   "narration": {
+    "text": "been detected by any inspection method then known, quote, without disassembly of the eyebar joint.",
+    "word_count": 15,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S085"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "DOWNTOWN GALLIPOLIS \u2014 2018",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.759
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Gallipolis, Ohio storefronts, 2018, Kurt Tarvis"
+  },
+  {
+   "shot_id": "E03_086",
+   "start": 470.281,
+   "end": 477.029,
+   "duration_s": 6.748,
+   "asset": {
+    "file": "17-point-pleasant-rail-bridge-2012-b.jpg"
+   },
+   "asset_id": "17-point-pleasant-rail-bridge-2012-b.jpg",
+   "credit": "Nyttend / Public domain",
+   "line": "Read that again. The summer inspections, the thirty thousand dollars of repairs, the engineer's visit nine",
+   "narration": {
+    "text": "Read that again. The summer inspections, the thirty thousand dollars of repairs, the engineer's visit nine",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S086"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "POINT PLEASANT RAIL BRIDGE \u2014 2012",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.198
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 6.198
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge approach/southern side, built 1919, photographed 2012, Nyttend"
+  },
+  {
+   "shot_id": "E03_087",
+   "start": 477.029,
+   "end": 481.197,
+   "duration_s": 4.168,
+   "asset": {
+    "file": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-b.jpg"
+   },
+   "asset_id": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.12",
+   "line": "days before: none of it could have found the crack, because finding it meant taking the",
+   "narration": {
+    "text": "days before: none of it could have found the crack, because finding it meant taking the",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S087"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "CLEAVAGE FRACTURE \u2014 HANGER U17-C17N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.618
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.12 (p.41): cleavage fracture in hanger U17\u2013C17N, normal and oblique (torsion) views, NBS photos. Secondary damage, not origin"
+  },
+  {
+   "shot_id": "E03_088",
+   "start": 481.197,
+   "end": 487.739,
+   "duration_s": 6.542,
+   "asset": {
+    "file": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-b.jpg"
+   },
+   "asset_id": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.13",
+   "line": "chain apart, pin by pin, and nobody, anywhere, inspected bridges that way. The system did not",
+   "narration": {
+    "text": "chain apart, pin by pin, and nobody, anywhere, inspected bridges that way. The system did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S088"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CLEAVAGE FRACTURE \u2014 CHORD L12-L13N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.992
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.13 (p.43): cleavage fracture in chord L12\u2013L13N, crack origin at rivet hole, NBS photos. Secondary"
+  },
+  {
+   "shot_id": "E03_089",
+   "start": 487.739,
+   "end": 492.374,
+   "duration_s": 4.635,
+   "asset": {
+    "file": "31-ntsb-fig14-rivet-fractures-hanger-u13n-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "31-ntsb-fig14-rivet-fractures-hanger-u13n-b.jpg",
+   "credit": "NTSB HAR-71-1 Fig.14",
+   "line": "miss the flaw. The flaw lived where the system could not look. That is why the",
+   "narration": {
+    "text": "miss the flaw. The flaw lived where the system could not look. That is why the",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S089"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "WHERE THE SYSTEM COULD NOT LOOK",
+     "headline": true,
+     "groups": [
+      {
+       "text": "WHERE",
+       "at": 0.3
+      },
+      {
+       "text": "THE",
+       "at": 0.48
+      },
+      {
+       "text": "SYSTEM",
+       "at": 0.66
+      },
+      {
+       "text": "COULD",
+       "at": 0.84
+      },
+      {
+       "text": "NOT",
+       "at": 1.02
+      },
+      {
+       "text": "LOOK",
+       "at": 1.2
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.085,
+     "zone": "center"
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.14 (p.44): rivet fractures in hanger connection at U13N, NBS photo"
+  },
+  {
+   "shot_id": "E03_090",
+   "start": 492.374,
+   "end": 498.449,
+   "duration_s": 6.075,
+   "asset": {
+    "file": "17-point-pleasant-rail-bridge-2012-c.jpg"
+   },
+   "asset_id": "17-point-pleasant-rail-bridge-2012-c.jpg",
+   "credit": "Nyttend / Public domain",
+   "line": "twin bridge upstream at St. Marys, same design, was closed immediately. Nobody had found anything wrong",
+   "narration": {
+    "text": "twin bridge upstream at St. Marys, same design, was closed immediately. Nobody had found anything wrong",
+    "word_count": 16,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "E03_S090"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "POINT PLEASANT RAIL BRIDGE \u2014 2012",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.525
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.525
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge approach/southern side, built 1919, photographed 2012, Nyttend"
+  },
+  {
+   "shot_id": "E03_091",
+   "start": 498.449,
+   "end": 503.496,
+   "duration_s": 5.047,
+   "asset": {
+    "file": "06-point-pleasant-rail-bridge-from-riverfront-2010-c.jpg"
+   },
+   "asset_id": "06-point-pleasant-rail-bridge-from-riverfront-2010-c.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "line": "with it. That was precisely the problem: every eyebar joint on it was an unanswered question.",
+   "narration": {
+    "text": "with it. That was precisely the problem: every eyebar joint on it was an unanswered question.",
+    "word_count": 16,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "E03_S091"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "POINT PLEASANT RAIL BRIDGE \u2014 2010",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.497
+    }
+   },
+   "chapter": "8-paradox",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Point Pleasant Rail Bridge (Ohio River truss spans) from Point Pleasant riverfront, 2010, Richie Diesterheft. Not a coal barge photo"
+  },
+  {
+   "shot_id": "E03_092",
+   "start": 503.496,
+   "end": 510.024,
+   "duration_s": 6.528,
+   "asset": {
+    "file": "08-silver-memorial-bridge-2008-c.jpg"
+   },
+   "asset_id": "08-silver-memorial-bridge-2008-c.jpg",
+   "credit": "Scott Stewart / CC BY 2.0",
+   "line": "So the ledger reads like this. A cheaper alternate design traded thousands of cable wires for",
+   "narration": {
+    "text": "So the ledger reads like this. A cheaper alternate design traded thousands of cable wires for",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S092"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "SILVER MEMORIAL BRIDGE \u2014 2008",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.978
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.978
+    }
+   },
+   "chapter": "9-ledger",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Silver Memorial Bridge (cantilever, opened 1969) Gallipolis\u2013Henderson, 2008, Scott Stewart"
+  },
+  {
+   "shot_id": "E03_093",
+   "start": 510.024,
+   "end": 515.557,
+   "duration_s": 5.533,
+   "asset": {
+    "file": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-c.jpg"
+   },
+   "asset_id": "36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.29",
+   "line": "two bars per link. Stronger steel made the arithmetic pass and quietly removed the backup.",
+   "narration": {
+    "text": "two bars per link. Stronger steel made the arithmetic pass and quietly removed the backup.",
+    "word_count": 15,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S093"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "MODEL EYEBAR \u2014 BRITTLE FRACTURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.983
+    }
+   },
+   "chapter": "9-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.29a/b (p.75): model eyebar Test A at instant of brittle fracture in lower limb, and final separation ~1.021s later, FHWA photos"
+  },
+  {
+   "shot_id": "E03_094",
+   "start": 515.557,
+   "end": 520.099,
+   "duration_s": 4.542,
+   "asset": {
+    "file": "14-tu-endie-wei-ohio-kanawha-nara-1973-c.jpg"
+   },
+   "asset_id": "14-tu-endie-wei-ohio-kanawha-nara-1973-c.jpg",
+   "credit": "NARA",
+   "line": "A crack grew for forty years in the one spot no inspection could reach.",
+   "narration": {
+    "text": "A crack grew for forty years in the one spot no inspection could reach.",
+    "word_count": 14,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S094"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TU-ENDIE-WEI PARK \u2014 1973",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.992
+    }
+   },
+   "chapter": "9-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "View from Tu-Endie-Wei Park, Point Pleasant, Aug 1973, Silver Memorial Bridge in distance. Harry Schaefer, NARA 551166"
+  },
+  {
+   "shot_id": "E03_095",
+   "start": 520.099,
+   "end": 525.258,
+   "duration_s": 5.159,
+   "asset": {
+    "file": "15-gallipolis-downtown-2018-c.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "15-gallipolis-downtown-2018-c.jpg",
+   "credit": "Kurt Tarvis / CC BY 4.0",
+   "line": "And forty-six people paid for a flaw that was, by the official finding, undetectable until it",
+   "narration": {
+    "text": "And forty-six people paid for a flaw that was, by the official finding, undetectable until it",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S095"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "value": {
+     "text": "46",
+     "unit": "PEOPLE",
+     "count": true,
+     "reveal": [
+      0.273,
+      1.473
+     ],
+     "out": 4.609,
+     "claim": "C02",
+     "sync": {
+      "word": "forty-six",
+      "cue": "E03_S095",
+      "onset_s": 0.273
+     }
+    },
+    "title": {
+     "text": "PEOPLE KILLED",
+     "reveal": [
+      0.3,
+      0.7
+     ],
+     "out": 4.609
+    },
+    "label": {
+     "text": "PEOPLE KILLED",
+     "reveal": [
+      0.666,
+      1.166
+     ],
+     "out": 4.609
+    }
+   },
+   "chapter": "9-ledger",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "Downtown Gallipolis, Ohio storefronts, 2018, Kurt Tarvis"
+  },
+  {
+   "shot_id": "E03_096",
+   "start": 525.258,
+   "end": 531.202,
+   "duration_s": 5.944,
+   "asset": {
+    "file": "28-ntsb-fig9-10-burr-eyebar-33-c.jpg"
+   },
+   "asset_id": "28-ntsb-fig9-10-burr-eyebar-33-c.jpg",
+   "credit": "NTSB HAR-71-1 Figs.9\u201310",
+   "line": "was fatal. What changed was the country. President Lyndon B. Johnson's Task Force on Bridge Safety,",
+   "narration": {
+    "text": "was fatal. What changed was the country. President Lyndon B. Johnson's Task Force on Bridge Safety,",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S096"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "BURR ON EYEBAR 33",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.394
+    }
+   },
+   "chapter": "9-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Figs.9\u201310 (p.36): location and polished/etched detail of burr on eyebar 33, NBS photos"
+  },
+  {
+   "shot_id": "E03_097",
+   "start": 531.202,
+   "end": 535.37,
+   "duration_s": 4.168,
+   "asset": {
+    "file": "41-ntsb-fig36-traffic-plan-collapse-sequence-c.jpg"
+   },
+   "asset_id": "41-ntsb-fig36-traffic-plan-collapse-sequence-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.36",
+   "line": "headed by Federal Highway Administrator Lowell K. Bridwell, went to work within weeks.",
+   "narration": {
+    "text": "headed by Federal Highway Administrator Lowell K. Bridwell, went to work within weeks.",
+    "word_count": 13,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S097"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TRAFFIC PLAN \u2014 COLLAPSE SEQUENCE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.618
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.36 (p.112), cropped to traffic plan/elevation only: vehicle positions related to collapse sequence. Survivor-name table excluded"
+  },
+  {
+   "shot_id": "E03_098",
+   "start": 535.37,
+   "end": 541.707,
+   "duration_s": 6.337,
+   "asset": {
+    "file": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-c.jpg"
+   },
+   "asset_id": "29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.12",
+   "line": "On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering national bridge inspection standards",
+   "narration": {
+    "text": "On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering national bridge inspection standards",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S098"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "CLEAVAGE FRACTURE \u2014 HANGER U17-C17N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.787
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.787
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.12 (p.41): cleavage fracture in hanger U17\u2013C17N, normal and oblique (torsion) views, NBS photos. Secondary damage, not origin"
+  },
+  {
+   "shot_id": "E03_099",
+   "start": 541.707,
+   "end": 547.538,
+   "duration_s": 5.831,
+   "asset": {
+    "file": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-c.jpg"
+   },
+   "asset_id": "30-ntsb-fig13-cleavage-fracture-chord-l12-l13n-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.13",
+   "line": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
+   "narration": {
+    "text": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S099"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "CLEAVAGE FRACTURE \u2014 CHORD L12-L13N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.281
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.13 (p.43): cleavage fracture in chord L12\u2013L13N, crack origin at rivet hole, NBS photos. Secondary"
+  },
+  {
+   "shot_id": "E03_100",
+   "start": 547.538,
+   "end": 553.127,
+   "duration_s": 5.589,
+   "asset": {
+    "file": "31-ntsb-fig14-rivet-fractures-hanger-u13n-c.jpg"
+   },
+   "asset_id": "31-ntsb-fig14-rivet-fractures-hanger-u13n-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.14",
+   "line": "every two years, with a national inventory behind it. The replacement Silver Memorial Bridge had opened",
+   "narration": {
+    "text": "every two years, with a national inventory behind it. The replacement Silver Memorial Bridge had opened",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S100"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "RIVET FRACTURES \u2014 HANGER U13N",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.039
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 5.039
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.14 (p.44): rivet fractures in hanger connection at U13N, NBS photo"
+  },
+  {
+   "shot_id": "E03_101",
+   "start": 553.127,
+   "end": 559.725,
+   "duration_s": 6.598,
+   "asset": {
+    "file": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-c.jpg"
+   },
+   "asset_id": "32-ntsb-fig15-eyebar-gage-locations-cut-lines-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.15",
+   "line": "on December fifteenth, nineteen sixty-nine, exactly two years after the collapse. The Silver Bridge did not",
+   "narration": {
+    "text": "on December fifteenth, nineteen sixty-nine, exactly two years after the collapse. The Silver Bridge did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S101"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "EYEBAR GAGE LOCATIONS + CUT LINES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.048
+    },
+    "path": {
+     "points": [
+      [
+       0.2,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.4
+     ],
+     "out": 6.048
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.15 (p.48): eyebar with strain-gage locations and initial cut lines, Battelle diagram (caption edge cropped in scan)"
+  },
+  {
+   "shot_id": "E03_102",
+   "start": 559.725,
+   "end": 563.295,
+   "duration_s": 3.57,
+   "asset": {
+    "file": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-c.jpg"
+   },
+   "asset_id": "37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype-c.jpg",
+   "credit": "NTSB HAR-71-1 Fig.30",
+   "line": "fall because it was overloaded, and it did not fall because nobody looked.",
+   "narration": {
+    "text": "fall because it was overloaded, and it did not fall because nobody looked.",
+    "word_count": 13,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S102"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 5,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EYEBAR 330 FRAGMENT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.02
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": "NTSB Fig.30a/b (p.76): outboard fragment of eyebar 330 \u2014 Test A model (top, FHWA) vs prototype/original (bottom, NBS)"
+  },
+  {
+   "shot_id": "E03_103",
+   "start": 563.295,
+   "end": 568.024,
+   "duration_s": 4.729,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "It fell at forty-one percent of its design traffic load, nine days after an engineer stood",
+   "narration": {
+    "text": "It fell at forty-one percent of its design traffic load, nine days after an engineer stood",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S103"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -3,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "OF EVERY 100 UNITS OF DESIGN LIVE LOAD",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.429
+    },
+    "source": "NTSB-HAR-71-1",
+    "chart": {
+     "highlighted": 41,
+     "total": 100,
+     "countText": "41 OF 100",
+     "reveal": [
+      0.386,
+      1.186
+     ],
+     "out": 4.429,
+     "sync": {
+      "word": "forty-one",
+      "cue": "E03_S103",
+      "onset_s": 0.386
+     }
+    },
+    "caption": {
+     "text": "TRAFFIC LOAD AT COLLAPSE",
+     "reveal": [
+      0.3,
+      0.8
+     ],
+     "out": 4.429
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_104",
+   "start": 568.024,
+   "end": 573.239,
+   "duration_s": 5.215,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "on it, because one hidden crack met a chain with no backup. Every bridge inspection you",
+   "narration": {
+    "text": "on it, because one hidden crack met a chain with no backup. Every bridge inspection you",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S104"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.16,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "ULTIMATE VS WORKING STRESS",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.915
+    },
+    "source": "Design figures via fact-check",
+    "chart": {
+     "before": {
+      "label": "ULTIMATE",
+      "value": 105000,
+      "valueText": "105,000",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "MAX WORKING",
+      "value": 50000,
+      "valueText": "50,000",
+      "claim": "C11"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.915
+    },
+    "caption": {
+     "text": "POUNDS PER SQUARE INCH",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 4.915
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_105",
+   "start": 573.239,
+   "end": 578.436,
+   "duration_s": 5.197,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "have ever driven past, the trucks, the platforms, the men under the deck, exists because of",
+   "narration": {
+    "text": "have ever driven past, the trucks, the platforms, the men under the deck, exists because of",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S105"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 5,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "CENTER SPAN VS SIDE SPAN",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.897
+    },
+    "source": "WVDOT bridge history",
+    "chart": {
+     "before": {
+      "label": "CENTER SPAN FT",
+      "value": 700,
+      "valueText": "700",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "SIDE SPAN FT",
+      "value": 380,
+      "valueText": "380",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.897
+    },
+    "caption": {
+     "text": "1,460 FEET OF SUSPENDED BRIDGE",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 4.897
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_106",
+   "start": 578.436,
+   "end": 583.372,
+   "duration_s": 4.936,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "that arithmetic: two bars, one crack, zero margin.",
+   "narration": {
+    "text": "that arithmetic: two bars, one crack, zero margin.",
+    "word_count": 8,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S106"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "title": {
+     "text": "BARS IN EVERY LINK",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.636
+    },
+    "source": "Structure Magazine via fact-check",
+    "chart": {
+     "before": {
+      "label": "PITTSBURGH",
+      "value": 9,
+      "valueText": "9",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "POINT PLEASANT",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.636
+    },
+    "caption": {
+     "text": "PITTSBURGH NESTED 8 OR 9 PER LINK",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 4.636
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E03_END",
+   "start": 583.372,
+   "end": 588.058,
+   "duration_s": 4.686,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.12,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT INVESTIGATION",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.386
+    }
+   },
+   "chapter": "10-changed",
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "BLOCKER: E4 queue-head topic/card_title not supplied; generic title only, do not render until catalogue queue head is set and this title equals it"
+  }
+ ]
+}

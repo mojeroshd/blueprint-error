@@ -1,0 +1,40 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "inspected nine days before",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "passed inspection nine days",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "40% of its design load",
+   "negated_by": []
+  },
+  {
+   "id": "B04",
+   "match": "forty percent of",
+   "negated_by": []
+  },
+  {
+   "id": "B05",
+   "match": "32 vehicles fell",
+   "negated_by": []
+  },
+  {
+   "id": "B06",
+   "match": "Mothman caused",
+   "negated_by": []
+  },
+  {
+   "id": "B07",
+   "match": "weld identified as cause",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

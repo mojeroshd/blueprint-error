@@ -1,0 +1,18 @@
+claim_id,claim,status,source,claim_value
+C01,Collapse about 5 p.m. 15 Dec 1967 U.S. 35 Point Pleasant WV to Kanauga OH,confirmed,NTSB-HAR-71-1 summary,1967;35
+C02,46 died 9 injured 37 vehicles on bridge 31 fell 24 river 7 Ohio shore 6 did not fall,confirmed,NTSB-HAR-71-1 summary,46;9;37;31;24;7;6
+C03,Initial failure cleavage fracture lower limb eye eyebar 330 joint C13N north chain Ohio side span,confirmed,NTSB-HAR-71-1 cause,330
+C04,Sister eyebar 33 slipped off C13N pin; collapse about one minute,confirmed,NTSB-HAR-71-1 summary,33;1
+C05,At collapse 41 percent of design live traffic load; heavier loads carried before,confirmed,NTSB figure via fact-check,41
+C06,Crack about one eighth inch deep semicircular inside pin hole with smaller beside,confirmed,NBS via NTSB Fig.7,
+C07,Cause flaw over 40-year life joint action stress corrosion and corrosion fatigue,confirmed,NTSB-HAR-71-1 cause,40
+C08,Flaw inaccessible to visual inspection; undetectable without disassembly of eyebar joint,confirmed,NTSB contributing causes,
+C09,Opened Memorial Day 30 May 1928; aluminum paint silver name; Greiner design; American Bridge eyebar alternate lower price,confirmed,WVDOT history,1928
+C10,Two eyebars per link 2 by 12 inches 45 to 55 feet 11 inch pins; 700 ft center 380 ft side spans 1460 ft suspended,confirmed,WVDOT,2;12;45;55;11;700;380;1460
+C11,Heat-treated steel ultimate 105000 psi max working stress 50000 psi,confirmed,design sources via fact-check,105000;50000
+C12,Pittsburgh Three Sisters 8 or 9 eyebars per link versus 2 at Point Pleasant,confirmed,Structure Magazine via fact-check,8;9;2
+C13,Inspections 1959 1963 1964; 1965 repairs about 30000 dollars; summer 1967 twice; Dec 6 1967 maintenance engineer visit,confirmed,WVDOT,1959;1963;1964;1965;30000;1967;6
+C14,Twin Hi Carpenter St Marys closed immediately,confirmed,WVDOT,
+C15,Federal-Aid Highway Act 23 Aug 1968; NBIS standards 27 Apr 1971 inspection at least every 2 years,confirmed,FHWA,1968;1971;2
+C16,Silver Memorial Bridge opened 15 Dec 1969 exactly two years after collapse,confirmed,Ohio History Connection,1969;2
+C17,Task Force on Bridge Safety headed Lowell K Bridwell; NTSB began operations April 1967,confirmed,FHWA,1967

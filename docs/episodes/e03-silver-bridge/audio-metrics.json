@@ -1,0 +1,21 @@
+{
+ "film_s": 588.058,
+ "narration_stem_s": 584.058,
+ "last_word_end_s": 582.372,
+ "seam_s": 279.852,
+ "bridge_s": 1.6,
+ "tempo_uniform": 1.07,
+ "music_tracks": [
+  "Your-Suggestions-Unicorn-Heads.mp3",
+  "EBB-Density-and-Time.mp3"
+ ],
+ "bed_gain_db": -28.0,
+ "rel_mix_db": -20.88,
+ "rel_raw_stems_db": -24.56,
+ "small_speaker_pass": true,
+ "master_lufs_measured": -14.5,
+ "master_tp_db": -1.5,
+ "note": "master loudnorm I=-14.5 TP=-1.5 then +0.2dB limiter trim to measured -14.5; verify in report",
+ "integrated_lufs": -14.51,
+ "true_peak_dbtp": -1.5
+}

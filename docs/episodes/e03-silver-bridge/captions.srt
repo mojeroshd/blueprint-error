@@ -1,0 +1,648 @@
+1
+00:00:00,093 --> 00:00:03,813
+Nine days before the Silver Bridge fell, a state maintenance engineer visited
+
+2
+00:00:03,813 --> 00:00:07,327
+it. That summer, inspectors had checked it twice.
+
+3
+00:00:07,514 --> 00:00:10,935
+And when it collapsed at rush hour, it was carrying only forty-one
+
+4
+00:00:10,935 --> 00:00:12,710
+percent of the traffic load it was designed for.
+
+5
+00:00:13,383 --> 00:00:16,860
+So how does a bridge that was looked at, repaired, and nowhere
+
+6
+00:00:16,860 --> 00:00:20,411
+near overloaded drop into a river in about a minute?
+
+7
+00:00:20,972 --> 00:00:25,589
+The answer is one steel bar, one joint, and one crack about
+
+8
+00:00:25,589 --> 00:00:28,897
+an eighth of an inch deep, in the one place no inspector
+
+9
+00:00:28,897 --> 00:00:32,947
+on Earth could see. This is the story of eyebar three thirty,
+
+10
+00:00:32,897 --> 00:00:35,439
+and of a design with no backup.
+
+11
+00:00:35,963 --> 00:00:39,439
+Start with what this bridge actually was, because it was not built
+
+12
+00:00:39,439 --> 00:00:41,514
+the way you picture a suspension bridge.
+
+13
+00:00:42,056 --> 00:00:46,075
+Most suspension bridges hang from cables, thousands of steel wires twisted together,
+
+14
+00:00:46,598 --> 00:00:49,477
+so if one wire breaks, thousands remain.
+
+15
+00:00:49,776 --> 00:00:51,346
+The Silver Bridge, carrying U.S.
+
+16
+00:00:51,346 --> 00:00:55,159
+Route 35 over the Ohio River between Point Pleasant, West Virginia, and
+
+17
+00:00:55,159 --> 00:00:57,589
+Kanauga, Ohio, hung from chains.
+
+18
+00:00:58,187 --> 00:01:02,374
+Giant flat steel bars, each with a ring, an eye, forged into
+
+19
+00:01:02,374 --> 00:01:07,121
+both ends. Pin the eyes together, bar after bar, tower to tower,
+
+20
+00:01:07,121 --> 00:01:08,841
+and you have a suspension chain.
+
+21
+00:01:09,084 --> 00:01:11,718
+Each link was just two bars side by side.
+
+22
+00:01:11,830 --> 00:01:15,325
+Each bar was two inches thick, twelve inches wide, and forty-five to
+
+23
+00:01:15,325 --> 00:01:19,045
+fifty-five feet long, joined to the next link by a steel pin
+
+24
+00:01:19,045 --> 00:01:23,344
+eleven inches across. Two chains, one on each side of the road,
+
+25
+00:01:23,400 --> 00:01:28,204
+carried a seven-hundred-foot center span and two three-hundred-eighty-foot side spans.
+
+26
+00:01:28,522 --> 00:01:32,858
+Fourteen hundred sixty feet of suspended bridge, hanging on pairs of bars.
+
+27
+00:01:33,793 --> 00:01:36,335
+Here is the detail the whole disaster turns on.
+
+28
+00:01:36,409 --> 00:01:38,391
+A cable has thousands of wires.
+
+29
+00:01:38,596 --> 00:01:40,690
+This chain had two bars per link.
+
+30
+00:01:40,839 --> 00:01:45,064
+If one failed, the other held everything, alone, on the same pin.
+
+31
+00:01:45,381 --> 00:01:48,316
+No third bar. No alternate path for the load.
+
+32
+00:01:48,690 --> 00:01:53,344
+Engineers today call that fracture-critical: one part breaks, the structure falls.
+
+33
+00:01:53,736 --> 00:01:55,774
+In nineteen twenty-eight, they called it efficient.
+
+34
+00:01:56,503 --> 00:01:59,213
+Because that is how the Silver Bridge got its chains.
+
+35
+00:01:59,550 --> 00:02:03,007
+The J.E. Greiner Company designed it with conventional wire cables.
+
+36
+00:02:03,007 --> 00:02:05,736
+But when the Gallia County Ohio River Bridge Company put the job
+
+37
+00:02:05,736 --> 00:02:10,148
+out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated
+
+38
+00:02:10,148 --> 00:02:14,073
+eyebars instead of cable. It came in at a lower price, and
+
+39
+00:02:14,073 --> 00:02:19,188
+it won. The bridge opened on Memorial Day, May thirtieth, nineteen twenty-eight,
+
+40
+00:02:19,176 --> 00:02:21,940
+painted with aluminum paint that gave it its silver name.
+
+41
+00:02:22,408 --> 00:02:27,809
+The steel was the selling point: heat-treated carbon steel, ultimate strength one
+
+42
+00:02:26,370 --> 00:02:31,080
+hundred five thousand pounds per square inch, maximum working stress fifty thousand.
+
+43
+00:02:31,847 --> 00:02:34,632
+Stronger steel meant fewer bars could carry the load.
+
+44
+00:02:33,959 --> 00:02:38,856
+In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight or
+
+45
+00:02:38,856 --> 00:02:40,594
+nine bars into every link.
+
+46
+00:02:40,912 --> 00:02:44,426
+At Point Pleasant, stronger steel justified just two.
+
+47
+00:02:44,875 --> 00:02:49,062
+Strength was traded for redundancy, and on paper, the arithmetic worked.
+
+48
+00:02:49,622 --> 00:02:52,108
+For almost forty years, it worked in fact.
+
+49
+00:02:52,202 --> 00:02:54,557
+The state of West Virginia took the bridge over from its private
+
+50
+00:02:54,557 --> 00:02:57,622
+owners, and the State Road Commission inspected it on the standards of
+
+51
+00:02:57,622 --> 00:03:01,411
+the day: nineteen fifty-nine, nineteen sixty-three, nineteen sixty-four.
+
+52
+00:03:02,333 --> 00:03:06,015
+After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended
+
+53
+00:03:06,015 --> 00:03:10,351
+repairs were completed. In the summer of nineteen sixty-seven, inspectors came twice
+
+54
+00:03:10,351 --> 00:03:15,211
+more. And on December sixth, nineteen sixty-seven, the Commission's area maintenance engineer
+
+55
+00:03:15,211 --> 00:03:18,800
+made a final visit. Nine days later, the bridge was in the
+
+56
+00:03:18,800 --> 00:03:21,847
+river. Hold on to that, because it is the real mystery.
+
+57
+00:03:22,464 --> 00:03:23,996
+This was not a bridge nobody looked at.
+
+58
+00:03:24,613 --> 00:03:27,772
+Either the safety system failed, or it was never capable of seeing
+
+59
+00:03:27,772 --> 00:03:29,565
+the thing that killed forty-six people.
+
+60
+00:03:30,350 --> 00:03:33,191
+The federal investigation would say it was the second one, and that
+
+61
+00:03:33,191 --> 00:03:38,555
+answer is more frightening. December fifteenth, nineteen sixty-seven, about five in the
+
+62
+00:03:38,555 --> 00:03:43,004
+evening. Ten days before Christmas, rush hour, two lanes of cars and
+
+63
+00:03:43,004 --> 00:03:45,079
+trucks over the Ohio River in the December dark.
+
+64
+00:03:45,079 --> 00:03:47,490
+Thirty-seven vehicles were on the bridge.
+
+65
+00:03:47,490 --> 00:03:52,836
+Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their
+
+66
+00:03:52,836 --> 00:03:55,247
+words, folding like a deck of cards.
+
+67
+00:03:55,247 --> 00:03:59,284
+The National Transportation Safety Board, an agency that had only begun operations
+
+68
+00:03:59,284 --> 00:04:03,378
+that April, put the full sequence at about one minute: the Ohio
+
+69
+00:04:03,378 --> 00:04:07,770
+side span first, the collapse moving eastward, the center span, the far
+
+70
+00:04:07,770 --> 00:04:09,546
+side span, and both towers gone.
+
+71
+00:04:10,593 --> 00:04:14,350
+Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the
+
+72
+00:04:14,350 --> 00:04:16,667
+river and seven onto the Ohio shore.
+
+73
+00:04:17,621 --> 00:04:20,966
+Forty-six people died. Nine were injured.
+
+74
+00:04:20,966 --> 00:04:22,536
+Two of the dead were never found.
+
+75
+00:04:23,471 --> 00:04:25,938
+You may know Point Pleasant for the Mothman reports of the year
+
+76
+00:04:25,938 --> 00:04:29,022
+before, and legend later welded the two stories together.
+
+77
+00:04:30,237 --> 00:04:34,144
+The investigators who rebuilt this bridge piece by piece on land found
+
+78
+00:04:34,144 --> 00:04:38,294
+no omen. They found steel, and a specific piece of it.
+
+79
+00:04:39,852 --> 00:04:44,731
+The Safety Board traced the first failure to a single joint: C13N,
+
+80
+00:04:45,441 --> 00:04:48,301
+the first chain joint west of the Ohio tower, in the north
+
+81
+00:04:48,301 --> 00:04:50,276
+chain, on the Ohio side span.
+
+82
+00:04:51,310 --> 00:04:53,366
+Two bars met there on one pin.
+
+83
+00:04:53,591 --> 00:04:55,161
+The southern bar was eyebar thirty-three.
+
+84
+00:04:56,077 --> 00:04:58,058
+The northern bar was eyebar three thirty.
+
+85
+00:04:59,086 --> 00:05:00,974
+And eyebar three thirty broke first.
+
+86
+00:05:01,983 --> 00:05:04,413
+Here is the sequence, exactly as the Board found it.
+
+87
+00:05:05,273 --> 00:05:08,955
+The lower half of eyebar three thirty's eye split in a cleavage
+
+88
+00:05:08,955 --> 00:05:13,479
+fracture, a brittle snap, the way glass breaks, not the way steel
+
+89
+00:05:13,479 --> 00:05:14,862
+is supposed to bend and tear.
+
+90
+00:05:15,983 --> 00:05:17,067
+Then the upper half tore.
+
+91
+00:05:16,843 --> 00:05:19,067
+The bar came free of the pin.
+
+92
+00:05:18,843 --> 00:05:23,946
+And its partner, eyebar thirty-three, now alone on that pin with the
+
+93
+00:05:23,946 --> 00:05:27,086
+whole load of the north chain slamming into it from one side,
+
+94
+00:05:26,731 --> 00:05:28,787
+slipped off the end of the pin.
+
+95
+00:05:28,619 --> 00:05:31,366
+The north chain was cut in two.
+
+96
+00:05:32,413 --> 00:05:36,002
+From that instant, the Board concluded, total collapse was inevitable.
+
+97
+00:05:37,086 --> 00:05:40,488
+The towers even stood on rocker bearings, designed to sway with shifting
+
+98
+00:05:40,488 --> 00:05:44,488
+loads. With one chain severed, there was nothing left to hold the
+
+99
+00:05:44,488 --> 00:05:49,740
+geometry together. But why did eyebar three thirty snap, that evening, under
+
+100
+00:05:49,740 --> 00:05:53,105
+ordinary traffic? Remember the number from the opening.
+
+101
+00:05:53,366 --> 00:05:56,979
+The bridge was carrying forty-one percent of its design live load, the
+
+102
+00:05:56,979 --> 00:06:00,231
+traffic load it was built for, and it had carried far heavier
+
+103
+00:06:00,231 --> 00:06:03,671
+traffic before. The cars were almost beside the point.
+
+104
+00:06:04,680 --> 00:06:07,596
+Most of the force in those bars, every hour of every day
+
+105
+00:06:07,596 --> 00:06:10,269
+for forty years, was the bridge's own weight.
+
+106
+00:06:11,259 --> 00:06:13,502
+Eyebar three thirty did not need an overload.
+
+107
+00:06:13,988 --> 00:06:18,100
+It needed only time. Inside the eye of that bar, on the
+
+108
+00:06:18,100 --> 00:06:21,278
+inner surface of the hole, where the eleven-inch pin pressed against the
+
+109
+00:06:21,278 --> 00:06:25,185
+steel, a flaw had been growing for the life of the bridge.
+
+110
+00:06:25,502 --> 00:06:29,259
+The National Bureau of Standards found the origin on the fracture face:
+
+111
+00:06:29,409 --> 00:06:32,680
+a semicircular crack about an eighth of an inch deep, with a
+
+112
+00:06:32,680 --> 00:06:37,446
+smaller one beside it. The pin hole was the worst possible address.
+
+113
+00:06:37,745 --> 00:06:42,138
+A hole concentrates stress at its edge, rainwater could creep into the
+
+114
+00:06:42,138 --> 00:06:46,007
+gap between pin and steel and sit there, and hard heat-treated steel
+
+115
+00:06:46,007 --> 00:06:48,979
+has little tolerance for a crack once one starts.
+
+116
+00:06:49,409 --> 00:06:52,960
+The Board's cause, in its own words, was a cleavage fracture in
+
+117
+00:06:52,960 --> 00:06:55,932
+the lower limb of the eye of eyebar three thirty at joint
+
+118
+00:06:55,932 --> 00:07:01,297
+C13N, from a critical-size flaw that developed, quote, over the forty-year life
+
+119
+00:07:01,297 --> 00:07:04,699
+of the structure, through the joint action of stress corrosion and corrosion
+
+120
+00:07:04,699 --> 00:07:11,166
+fatigue. Stress corrosion: steel under constant tension, in a wet, contaminated crevice,
+
+121
+00:07:11,166 --> 00:07:13,059
+cracking slowly from the inside.
+
+122
+00:07:14,012 --> 00:07:18,442
+Corrosion fatigue: every passing truck flexing that crack a fraction further.
+
+123
+00:07:19,339 --> 00:07:22,517
+Forty years of both, in the dark, inside a joint.
+
+124
+00:07:23,582 --> 00:07:27,713
+And now the inspection paradox resolves, in the worst way.
+
+125
+00:07:28,592 --> 00:07:30,760
+The Board listed its contributing causes plainly.
+
+126
+00:07:31,526 --> 00:07:35,265
+In nineteen twenty-seven, when the bridge was designed, stress corrosion and corrosion
+
+127
+00:07:35,265 --> 00:07:39,134
+fatigue were not known to occur in these materials under rural conditions.
+
+128
+00:07:39,526 --> 00:07:43,919
+The location of the flaw, quote, was inaccessible to visual inspection.
+
+129
+00:07:43,919 --> 00:07:46,554
+And it could not have been detected by any inspection method then
+
+130
+00:07:46,554 --> 00:07:50,031
+known, quote, without disassembly of the eyebar joint.
+
+131
+00:07:51,022 --> 00:07:55,676
+Read that again. The summer inspections, the thirty thousand dollars of repairs,
+
+132
+00:07:55,676 --> 00:07:59,227
+the engineer's visit nine days before: none of it could have found
+
+133
+00:07:59,227 --> 00:08:02,367
+the crack, because finding it meant taking the chain apart, pin by
+
+134
+00:08:02,367 --> 00:08:05,937
+pin, and nobody, anywhere, inspected bridges that way.
+
+135
+00:08:06,779 --> 00:08:08,461
+The system did not miss the flaw.
+
+136
+00:08:08,835 --> 00:08:11,451
+The flaw lived where the system could not look.
+
+137
+00:08:11,470 --> 00:08:13,657
+That is why the twin bridge upstream at St.
+
+138
+00:08:13,657 --> 00:08:16,124
+Marys, same design, was closed immediately.
+
+139
+00:08:16,965 --> 00:08:18,479
+Nobody had found anything wrong with it.
+
+140
+00:08:18,928 --> 00:08:22,498
+That was precisely the problem: every eyebar joint on it was an
+
+141
+00:08:22,498 --> 00:08:26,180
+unanswered question. So the ledger reads like this.
+
+142
+00:08:26,592 --> 00:08:30,354
+A cheaper alternate design traded thousands of cable wires for two bars
+
+143
+00:08:30,354 --> 00:08:34,615
+per link. Stronger steel made the arithmetic pass and quietly removed the
+
+144
+00:08:34,615 --> 00:08:38,485
+backup. A crack grew for forty years in the one spot no
+
+145
+00:08:38,485 --> 00:08:42,690
+inspection could reach. And forty-six people paid for a flaw that was,
+
+146
+00:08:42,690 --> 00:08:45,382
+by the official finding, undetectable until it was fatal.
+
+147
+00:08:46,372 --> 00:08:47,793
+What changed was the country.
+
+148
+00:08:47,999 --> 00:08:51,513
+President Lyndon B. Johnson's Task Force on Bridge Safety, headed by Federal
+
+149
+00:08:51,513 --> 00:08:55,120
+Highway Administrator Lowell K. Bridwell, went to work within weeks.
+
+150
+00:08:55,326 --> 00:08:59,999
+On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering
+
+151
+00:08:59,999 --> 00:09:02,298
+national bridge inspection standards for the first time.
+
+152
+00:09:03,027 --> 00:09:07,288
+On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least
+
+153
+00:09:07,288 --> 00:09:09,868
+every two years, with a national inventory behind it.
+
+154
+00:09:10,672 --> 00:09:15,282
+The replacement Silver Memorial Bridge had opened on December fifteenth, nineteen sixty-nine,
+
+155
+00:09:15,232 --> 00:09:16,989
+exactly two years after the collapse.
+
+156
+00:09:18,559 --> 00:09:21,326
+The Silver Bridge did not fall because it was overloaded, and it
+
+157
+00:09:21,326 --> 00:09:23,045
+did not fall because nobody looked.
+
+158
+00:09:23,288 --> 00:09:26,597
+It fell at forty-one percent of its design traffic load, nine days
+
+159
+00:09:26,597 --> 00:09:29,980
+after an engineer stood on it, because one hidden crack met a
+
+160
+00:09:29,980 --> 00:09:34,372
+chain with no backup. Every bridge inspection you have ever driven past,
+
+161
+00:09:34,335 --> 00:09:38,186
+the trucks, the platforms, the men under the deck, exists because of
+
+162
+00:09:38,186 --> 00:09:42,372
+that arithmetic: two bars, one crack, zero margin.
+
