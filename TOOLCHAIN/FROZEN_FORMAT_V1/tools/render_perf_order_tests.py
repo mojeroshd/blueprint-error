@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Ordering + identity tests for the render driver's perf pass
-(2026-12-24): the parallel paths must produce exactly what the
-serial paths produced — same bytes, same order, same first
-refusal.
+"""Ordering + identity tests for the render driver's parallel
+paths (perf pass 2026-12-24, re-based on the Phase 2A port of
+kit-builder PR #20, 2026-12-26): the parallel paths must
+produce exactly what the serial paths produced — same bytes,
+same order, same first refusal.
 
-  * _map_ordered: results in input order whatever the finish
-    order; a failure is returned in its slot, never raised
-    early.
-  * enforce_encode_floor: one worker (the serial order) vs the
-    default pool over two sub-floor segments — byte-identical
-    chunks and evidence, identical phases (bar their seconds)
-    and identical printed lines; an unmeasurable chunk fails
-    closed with the serial message.
   * band-off references: the reference index lists the shots
-    in plan order, every reference render ran under a one-CPU
-    mask, and the variant's public/ is a link to the project's
-    (never written through).
+    in plan order; every reference render ran under a one-CPU
+    mask (the encode determinism pin, now taken by each pool
+    worker for itself) and the CALLING thread's mask is never
+    narrowed (Phase 2A: the single-core leak is gone).
   * determinism_check.extract_frames: byte-identical to the
     pre-pass serial select extraction (no -frames:v, batches in
     sequence) on an open-GOP fixture, across several batches.
+  * test_extraction_parity: the single-pass rawvideo decode
+    (decode_wanted_frames) delivers pixel-hash-identical
+    frames to the select path on the open-GOP fixture,
+    including the frames presented before a keyframe.
+  (The encode-floor identity moved to v212_item6r_negative_
+  tests with the segment-weighted-average floor.)
 
 Exit 0 when every check passes.
 """
@@ -74,115 +74,6 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def test_map_ordered():
-    def slow(x):
-        time.sleep(random.uniform(0, 0.05))
-        if x in (3, 7):
-            raise SystemExit(f"boom {x}")
-        return x * x
-
-    res = rc._map_ordered(slow, range(10), workers=8)
-    check("_map_ordered keeps input order",
-          [v for ok, v in res if ok]
-          == [x * x for x in range(10) if x not in (3, 7)])
-    first = next(v for ok, v in res if not ok)
-    check("_map_ordered: first failure in INPUT order is "
-          "the one a serial loop hits first",
-          isinstance(first, SystemExit) and str(first) == "boom 3",
-          repr(first))
-    check("_map_ordered of nothing is empty",
-          rc._map_ordered(slow, []) == [])
-
-
-def _floor_run(base, workers):
-    seg_dims = {"SEGA": (320, 180), "SEGB": (320, 180)}
-    plan = []
-    for seg, spans in (("SEGA", ((0, 29), (30, 59), (60, 69))),
-                       ("SEGB", ((0, 44), (45, 89)))):
-        for s, e in spans:
-            plan.append({"segment": seg, "start": s, "end": e,
-                         "frames": e - s + 1})
-    dests = {}
-    for it in plan:
-        dests[(it["segment"], it["start"])] = \
-            base / f"{it['segment']}-{it['start']:06d}.mp4"
-
-    def dest_for(it):
-        return dests[(it["segment"], it["start"])]
-
-    saved = rc._parallel_workers
-    if workers == 1:
-        rc._parallel_workers = lambda n: 1
-    buf = io.StringIO()
-    try:
-        with contextlib.redirect_stdout(buf):
-            phases = rc.enforce_encode_floor(
-                plan, dest_for, floor_kbps=8000.0, fps=30,
-                seg_dims=seg_dims)
-    finally:
-        rc._parallel_workers = saved
-    files = {p.name: sha(p) for p in sorted(base.iterdir())}
-    for ph in phases:
-        ph.pop("seconds", None)
-    return phases, buf.getvalue(), files
-
-
-def test_floor_identity(td):
-    src = td / "floor-src"
-    src.mkdir()
-    for seg, spans in (("SEGA", ((0, 29), (30, 59), (60, 69))),
-                       ("SEGB", ((0, 44), (45, 89)))):
-        for s, e in spans:
-            black_chunk(src / f"{seg}-{s:06d}.mp4", e - s + 1)
-    serial = td / "floor-serial"
-    par = td / "floor-parallel"
-    shutil.copytree(src, serial)
-    shutil.copytree(src, par)
-    p1, out1, f1 = _floor_run(serial, 1)
-    p2, out2, f2 = _floor_run(par, None)
-    check("encode floor: both segments floored",
-          [p["name"] for p in p1]
-          == ["encode-floor:SEGA", "encode-floor:SEGB"], str(p1))
-    check("encode floor: parallel phases == serial phases",
-          p1 == p2, f"{p1} vs {p2}")
-    check("encode floor: parallel prints == serial prints "
-          "(same lines, same order)",
-          out1 == out2 and out1.count("encode floor:") == 2,
-          f"{out1!r} vs {out2!r}")
-    check("encode floor: chunks + evidence byte-identical "
-          "(serial vs parallel)",
-          f1 == f2 and len(f1) >= 10,
-          json.dumps({k: (f1.get(k), f2.get(k))
-                      for k in set(f1) | set(f2)
-                      if f1.get(k) != f2.get(k)})[:400])
-    check("encode floor: no .floor.mp4 temp left behind",
-          not any(n.endswith(".floor.mp4") for n in f2))
-
-    # Fail closed in serial order: SEGB's second chunk is
-    # missing — the measurement refuses with the serial
-    # message, naming that chunk.
-    gone = td / "floor-missing"
-    shutil.copytree(src, gone)
-    (gone / "SEGB-000045.mp4").unlink()
-    plan = [{"segment": "SEGB", "start": 0, "end": 44,
-             "frames": 45},
-            {"segment": "SEGB", "start": 45, "end": 89,
-             "frames": 45}]
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            rc.enforce_encode_floor(
-                plan, lambda it: gone / f"SEGB-{it['start']:06d}.mp4",
-                floor_kbps=8000.0, fps=30,
-                seg_dims={"SEGB": (320, 180)})
-        msg = None
-    except SystemExit as exc:
-        msg = str(exc)
-    check("encode floor: an unmeasurable chunk fails closed "
-          "with the serial message",
-          msg is not None and "SEGB-000045.mp4 cannot be "
-          "measured" in msg, str(msg))
-
-
 FAKE_REMOTION = """#!/bin/sh
 exit 0
 """
@@ -221,6 +112,8 @@ def test_band_off_order(td):
     saved_plan = rc.band_off_plan
     rc.band_off_plan = lambda manifest, data: plan
     rc.run = fake_run
+    caller_before = (os.sched_getaffinity(0)
+                     if hasattr(os, "sched_getaffinity") else None)
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             segfile = rc.produce_band_off_references(
@@ -228,6 +121,11 @@ def test_band_off_order(td):
     finally:
         rc.run = real_run
         rc.band_off_plan = saved_plan
+    caller_after = (os.sched_getaffinity(0)
+                    if hasattr(os, "sched_getaffinity") else None)
+    check("band-off: the calling thread's CPU mask is unchanged "
+          "(no single-core leak)", caller_before == caller_after,
+          f"{caller_before} -> {caller_after}")
     doc = json.loads(Path(segfile).read_text())
     check("band-off: reference index in PLAN order",
           [s["shots"][0]["shot_id"] for s in doc["segments"]]
@@ -323,14 +221,43 @@ def test_extract_identity(td):
           dc.extract_frames(v, [5, 10000], td / "ext-x") == {})
 
 
+def test_extraction_parity(td):
+    """Pixel-hash parity: decode_wanted_frames (one rawvideo
+    decode) vs extract_frames (the select path) on the
+    open-GOP fixture test_extract_identity built."""
+    v = td / "opengop.mp4"
+    frames = [0, 1, 57, 58, 59, 60, 61, 99, 100, 101, 119, 120,
+              199, 200, 329]
+    pdir = td / "parity-sel"
+    pdir.mkdir()
+    sel = dc.extract_frames(v, frames, pdir)
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError as exc:  # gate deps are required in CI
+        check("parity: numpy/Pillow available", False, str(exc))
+        return
+    sel_h = {n: hashlib.sha256(np.asarray(Image.open(p)
+             .convert("RGB")).tobytes()).hexdigest()
+             for n, p in sel.items()}
+    raw_h = {}
+    ok = dc.decode_wanted_frames(
+        v, frames, lambda n, a: raw_h.__setitem__(
+            n, hashlib.sha256(a.tobytes()).hexdigest()))
+    check("test_extraction_parity: single-pass decode is "
+          "pixel-hash identical to the select path (open GOP)",
+          ok and len(sel_h) == len(frames) and sel_h == raw_h,
+          f"ok={ok} diff="
+          f"{[n for n in frames if sel_h.get(n) != raw_h.get(n)]}")
+
+
 def main():
     random.seed(20261224)
-    test_map_ordered()
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        test_floor_identity(td)
         test_band_off_order(td)
         test_extract_identity(td)
+        test_extraction_parity(td)
     print()
     if FAILURES:
         print(f"render_perf_order_tests: {len(FAILURES)} FAILURES")

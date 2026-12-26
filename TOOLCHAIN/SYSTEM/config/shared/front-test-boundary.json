@@ -10539,6 +10539,22 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
+   "id": "test_rules_docs.RulesDocumentation.test_render_inputs_come_only_from_the_release",
+   "path": "tests/test_rules_docs.py",
+   "status": "active",
+   "reason": "Phase 2A: render inputs come only from the GitHub prerelease (no INPUTS_TAG=parts side channel, unconditional cleanup)",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2A owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_rules_docs.RulesDocumentation.test_render_cap_rule_documented",
+   "path": "tests/test_rules_docs.py",
+   "status": "active",
+   "reason": "Phase 2A: the render cap (max 2 renders per episode, stop for owner approval, new commit per dispatch) is documented in STAGE_RULES and PRODUCTION-LINE",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2A owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
    "id": "test_owner_audio_v30_2.OwnerAudio.test_k26_excludes_only_words_starting_after_audio_and_records_them",
    "path": "tests/test_owner_audio_v30_2.py",
    "status": "active",

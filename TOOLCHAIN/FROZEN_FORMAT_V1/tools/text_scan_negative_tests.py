@@ -123,6 +123,30 @@ def main() -> int:
                r.returncode == 1 and "SCAN EMPTY" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
 
+        # Phase 2: identical still bytes are OCR'd once —
+        # the memoised result is the scan's own, and a
+        # distinct still is still scanned in full.
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location(
+            "uts_memo", Path(__file__).resolve().parent
+            / "unexpected_text_scan.py")
+        uts = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(uts)
+        calls = []
+        _real = uts.scan_still
+        uts.scan_still = lambda p: calls.append(p) or _real(p)
+        twin = td / "twin.png"
+        twin.write_bytes(doc.read_bytes())
+        first = uts._scan_still_once(doc)
+        again = uts._scan_still_once(twin)
+        other = td / "other.png"
+        make_still(other, ["TICKETS"])
+        third = uts._scan_still_once(other)
+        expect("scan memo: byte-identical stills are OCR'd once, "
+               "with the scan's own result",
+               len(calls) == 2 and first == again
+               and first == _real(doc) and third != first,
+               f"calls={len(calls)}")
     print("TEXT SCAN NEGATIVE TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

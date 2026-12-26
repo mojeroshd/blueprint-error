@@ -245,15 +245,69 @@ def main() -> int:
             floor_kbps=8000.0, fps=30,
             seg_dims={"RICH": (320, 180)})
         if rich_avg is not None and rich_avg >= 8000:
-            expect("above-floor segment is byte-untouched",
-                   phases2 == []
+            # Phase 2: the decision is recorded even when it
+            # is a no-op ("held"), and the bytes stay the
+            # renderer's own.
+            expect("above-floor segment is byte-untouched and "
+                   "its 'held' decision is recorded",
+                   len(phases2) == 1
+                   and phases2[0]["decision"] == "held"
+                   and phases2[0]["segment_avg_kbps"] >= 8000
                    and hashlib.sha256(
                        rich.read_bytes()).hexdigest() == rich_hash,
-                   f"avg={rich_avg}")
+                   f"avg={rich_avg} phases={phases2}")
         else:
             expect("noise fixture measures above the floor "
                    "(fixture sanity)", False,
                    f"avg={rich_avg}")
+
+        # Phase 2 item 1: the floor is judged on the
+        # SEGMENT-weighted average (final_gates' own
+        # measurement at segment scope). A segment whose
+        # rich chunk carries a short black chunk above the
+        # floor is held — the black chunk alone is under
+        # the floor, the joined segment is not — and its
+        # bytes are untouched; the same black chunk with a
+        # rich chunk too short to carry it is re-encoded.
+        mix_dir = td / "floormix"
+        mix_dir.mkdir()
+        rich_long = mix_dir / "MIX-0-59.mp4"
+        rich_long.write_bytes(rich.read_bytes())
+        black_short = mix_dir / "MIX-60-62.mp4"
+        make_video(black_short, [("black", 3)])
+        mix_items = [{"segment": "MIX", "start": 0, "end": 59,
+                      "frames": 60},
+                     {"segment": "MIX", "start": 60, "end": 62,
+                      "frames": 3}]
+        mix_dest = {0: rich_long, 60: black_short}
+        _bm = rc.measure_video_bytes_seconds(black_short)
+        _rm = rc.measure_video_bytes_seconds(rich_long)
+        _seg = rc.segment_weighted_kbps([_rm, _bm], 63, 30)
+        expect("mixed segment fixture: black chunk under the "
+               "floor, segment-weighted average above it",
+               _bm is not None and _bm[0] * 8 / _bm[1] / 1000 < 8000
+               and _seg is not None and _seg >= 8000,
+               f"black={_bm} seg={_seg}")
+        _hashes = {k: hashlib.sha256(v.read_bytes()).hexdigest()
+                   for k, v in mix_dest.items()}
+        ph_mix = rc.enforce_encode_floor(
+            mix_items, lambda it: mix_dest[it["start"]],
+            floor_kbps=8000.0, fps=30,
+            seg_dims={"MIX": (320, 180)})
+        expect("segment-weighted average above the floor: "
+               "held, no re-encode, every byte untouched",
+               len(ph_mix) == 1 and ph_mix[0]["decision"] == "held"
+               and ph_mix[0]["min_chunk_kbps"] < 8000
+               and all(hashlib.sha256(v.read_bytes()).hexdigest()
+                       == _hashes[k] for k, v in mix_dest.items()),
+               str(ph_mix))
+        # The plan-duration term keeps the estimate honest:
+        # a segment the plan says is long cannot be carried
+        # by a short rich chunk's bytes.
+        expect("segment-weighted average errs low: the plan "
+               "duration bounds the denominator",
+               rc.segment_weighted_kbps([_rm, _bm], 6300, 30)
+               < 8000)
 
         # ---------- check_render: doc_zoom_centre scoping ----------
         a_dir = td / "zoom"

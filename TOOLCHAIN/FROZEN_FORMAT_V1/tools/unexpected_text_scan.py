@@ -262,6 +262,28 @@ def scan_still(path):
     return found
 
 
+_SCAN_MEMO = {}
+
+
+def _scan_still_once(path):
+    """scan_still, run once per distinct still CONTENT
+    (Phase 2, 2026-12-26 — trims the redundant OCR passes):
+    a still listed twice for a shot, or byte-identical
+    stills under several shots (a held frame, a repeated
+    card), used to pay the full eleven tesseract passes
+    each time. tesseract is deterministic on identical
+    input bytes, so the memoised {word: conf} is exactly
+    what a re-scan would return; every pass still runs on
+    every distinct still, and an OCR failure is never
+    memoised (it raises as before)."""
+    key = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    hit = _SCAN_MEMO.get(key)
+    if hit is None:
+        hit = scan_still(path)
+        _SCAN_MEMO[key] = hit
+    return dict(hit)
+
+
 def _levenshtein(a, b):
     if abs(len(a) - len(b)) > 1:
         return 2
@@ -410,7 +432,7 @@ def main() -> int:
         found = {}
         try:
             for p in paths:
-                for w, c in scan_still(p).items():
+                for w, c in _scan_still_once(p).items():
                     found[w] = max(c, found.get(w, -1))
         except OcrUnavailable as exc:
             # v2.11 (Class M1, F-44): this shot's scan did

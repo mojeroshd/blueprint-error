@@ -65,17 +65,19 @@ can be resolved — or the record carries no probes — the
 check did not run: exit 2 (INCOMPLETE), never a pass.
 
 EXTRACTION — frame NUMBER, never timestamp seeking (the E8
-lesson, unchanged): ffmpeg select filter over decoded frames
-in presentation order, `-vsync 0`; frame N is the Nth
-PRESENTED frame, matching segments.json start_frame
-arithmetic. Perf pass (2026-12-24): each select batch stops
-decoding once its last wanted frame is out (`-frames:v` =
-the batch size — the select is unchanged, so the frames are
-the same frames, byte for byte), and the batches of one
-segment run concurrently. Input seeking (-ss before -i) was
-measured and REJECTED again: on an open-GOP fixture it
-returned the keyframe for the three frames presented before
-it (57-59 -> 60), so it is not frame-accurate in general.
+lesson, unchanged): frame N is the Nth PRESENTED frame,
+matching segments.json start_frame arithmetic. Phase 2
+(2026-12-26): each segment is decoded ONCE, to EOF, as an
+rgb24 rawvideo pipe under `-vsync 0` (decode_wanted_frames);
+the wanted frame numbers are kept in Python and every probe
+is judged as soon as its whole window has streamed past,
+so no frame is held longer than a window needs. The old
+batched select='eq(n,…)' path (extract_frames — one full
+decode per 100-frame batch) is kept as the reference the
+pixel-parity test compares against: both paths deliver the
+same rgb24 pixels for every frame number. Segments are
+judged concurrently; every line is printed, and every
+failure listed, in the original segment and probe order.
 
 PROBE FRAME — the nominal key frame keeps the post-E8 rule:
 when the bound frame is the shot's last frame, the nominal
@@ -197,6 +199,169 @@ def extract_frames(video: Path, frame_numbers, out_dir: Path):
             return {}
         out.update(res)
     return out
+
+
+def video_dims(video: Path):
+    """(width, height) of the first video stream, or None."""
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "json",
+         str(video)], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    try:
+        st = json.loads(r.stdout)["streams"][0]
+        return int(st["width"]), int(st["height"])
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None
+
+
+def decode_wanted_frames(video: Path, frame_numbers, on_frame):
+    """Decode `video` ONCE (to EOF) as an rgb24 rawvideo pipe
+    under -vsync 0 and call on_frame(n, array) for every
+    wanted 0-based presented frame number n, in ascending
+    order (the array is the frame's own HxWx3 uint8 pixels
+    — the same rgb24 conversion the select path's PNG
+    encoder receives). Returns True only when ffmpeg exited
+    0 AND every wanted frame was delivered — the select
+    path's all-or-nothing contract: any failure means no
+    frame of this video is trustworthy."""
+    wanted = sorted(set(frame_numbers))
+    if not wanted:
+        return True
+    dims = video_dims(video)
+    if dims is None:
+        return False
+    w, h = dims
+    size = w * h * 3
+    want = set(wanted)
+    last = wanted[-1]
+    seen = 0
+    proc = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-i", str(video),
+         "-map", "0:v:0", "-vsync", "0",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    n = 0
+    try:
+        while True:
+            buf = proc.stdout.read(size)
+            if not buf:
+                break
+            if len(buf) != size:
+                proc.stdout.close()
+                proc.wait()
+                return False
+            if n in want:
+                on_frame(n, np.frombuffer(buf, dtype=np.uint8)
+                         .reshape(h, w, 3))
+                seen += 1
+            n += 1
+            if n > last:
+                # Drain to EOF without keeping anything: the
+                # exit status still judges the whole decode,
+                # exactly as the select path's did.
+                while proc.stdout.read(1 << 20):
+                    pass
+                break
+    finally:
+        proc.stdout.close()
+        rc = proc.wait()
+    return rc == 0 and seen == len(want)
+
+
+def array_frame(arr, size):
+    """load_frame's result for an in-memory rgb24 frame: the
+    PNG path decodes to exactly these pixels (lossless
+    rgb24), then resizes to the still's size when it
+    differs."""
+    im = Image.fromarray(arr, "RGB")
+    if im.size != size:
+        im = im.resize(size, Image.LANCZOS)
+    return np.asarray(im)
+
+
+def judge_video(video, wanted, jobs, det):
+    """Judge every probe whose window lies in `video`.
+
+    `wanted` is {abs_frame: [(sid, key_abs, still), ...]}.
+    Returns (records, extract_failed) where records lists,
+    in the old per_probe order (sids by their first window
+    frame), (sid, ok, line, reason, video) — or, when the
+    single decode failed, extract_failed is the job_of sid
+    order every probe must fail in (the select path
+    returned no frame at all on any failure)."""
+    job_of = {j[0]: j for j in jobs if j[1] == video}
+    sid_order = []
+    frames_of = {}
+    for abs_frame in sorted(wanted):
+        for sid, _key_abs, _still in wanted[abs_frame]:
+            if sid not in frames_of:
+                frames_of[sid] = []
+                sid_order.append(sid)
+            if not frames_of[sid] or frames_of[sid][-1] != abs_frame:
+                frames_of[sid].append(abs_frame)
+    closes_at = {}
+    refs = {}
+    for sid, fl in frames_of.items():
+        closes_at.setdefault(fl[-1], []).append(sid)
+        for f in fl:
+            refs[f] = refs.get(f, 0) + 1
+    held = {}
+    results = {}
+
+    def judge_sid(sid):
+        _, _, key_abs, _, still = job_of[sid]
+        still_im = Image.open(still).convert("RGB")
+        still_arr = np.asarray(still_im)
+        raws = {}
+        arrays = {}
+        for f in frames_of[sid]:
+            arr = array_frame(held[f], still_im.size)
+            arrays[f] = arr
+            raws[f] = changed_pct(arr, still_arr,
+                                  det["channel_delta"])
+        best_raw = min(raws.values())
+        band = [f for f, r in raws.items()
+                if r <= best_raw + det["band_epsilon_pct"]]
+        scored = []
+        for f in band:
+            ok, metrics, reason = judge(arrays[f], still_arr, det)
+            scored.append((metrics["blk_bad"], metrics["blk_mean"],
+                           raws[f], f, ok, metrics, reason))
+        scored.sort(key=lambda t: (t[0], t[1], t[2]))
+        _, _, _, f_best, ok, metrics, reason = scored[0]
+        off = f_best - key_abs
+        line = (f"match offset {off:+d}, raw "
+                f"{metrics['raw']:.2f}%, blk "
+                f"{metrics['blk_mean']:.2f}/"
+                f"{metrics['blk_bad']:.2f}%, thumb "
+                f"{metrics['thumb_mean']:.2f}/"
+                f"{metrics['thumb_bad']:.2f}%, edge "
+                f"{metrics['edge']:.2f}%, shift "
+                f"{metrics['shift']}")
+        return ok, line, reason
+
+    def on_frame(n, arr):
+        held[n] = arr.copy()
+        for sid in closes_at.get(n, ()):
+            results[sid] = judge_sid(sid)
+            for f in frames_of[sid]:
+                refs[f] -= 1
+                if refs[f] == 0:
+                    held.pop(f, None)
+
+    ok_decode = decode_wanted_frames(video, wanted.keys(), on_frame)
+    held.clear()
+    if not ok_decode:
+        return [], list(job_of)
+    # A probe of this video with no window frame at all was
+    # failed first by the select path (job_of order).
+    records = [(sid, None, None, None, video) for sid in job_of
+               if sid not in frames_of]
+    records += [(sid,) + results[sid] + (video,)
+                for sid in sid_order]
+    return records, None
 
 
 def load_frame(path: Path, size):
@@ -516,76 +681,45 @@ def main() -> int:
 
     checked = 0
     matched = 0
-    with tempfile.TemporaryDirectory() as td:
-        for video, wanted in by_video.items():
-            out_dir = Path(td) / video.stem
-            out_dir.mkdir()
-            extracted = extract_frames(video, wanted.keys(),
-                                       out_dir)
-            per_probe = {}
-            for abs_frame in sorted(wanted):
-                frame_png = extracted.get(abs_frame)
-                if frame_png is None:
-                    continue
-                for sid, key_abs, still in wanted[abs_frame]:
-                    per_probe.setdefault(sid, {})[abs_frame] = \
-                        frame_png
-            job_of = {j[0]: j for j in jobs
-                      if j[1] == video}
-            for sid in job_of:
-                if sid not in per_probe:
-                    fails.append(
-                        f"{sid}: could not extract any window "
-                        f"frame from {video}")
-            for sid, frames_map in per_probe.items():
-                _, _, key_abs, _, still = job_of[sid]
-                still_im = Image.open(still).convert("RGB")
-                still_arr = np.asarray(still_im)
-                raws = {}
-                arrays = {}
-                for f, png in frames_map.items():
-                    arr = load_frame(png, still_im.size)
-                    arrays[f] = arr
-                    raws[f] = changed_pct(
-                        arr, still_arr, det["channel_delta"])
-                if not raws:
-                    fails.append(
-                        f"{sid}: could not extract any window "
-                        f"frame from {video}")
-                    continue
-                best_raw = min(raws.values())
-                band = [f for f, r in raws.items()
-                        if r <= best_raw + det["band_epsilon_pct"]]
-                scored = []
-                for f in band:
-                    ok, metrics, reason = judge(
-                        arrays[f], still_arr, det)
-                    scored.append((metrics["blk_bad"],
-                                   metrics["blk_mean"], raws[f],
-                                   f, ok, metrics, reason))
-                scored.sort(key=lambda t: (t[0], t[1], t[2]))
-                _, _, _, f_best, ok, metrics, reason = scored[0]
-                checked += 1
-                off = f_best - key_abs
-                line = (f"match offset {off:+d}, raw "
-                        f"{metrics['raw']:.2f}%, blk "
-                        f"{metrics['blk_mean']:.2f}/"
-                        f"{metrics['blk_bad']:.2f}%, thumb "
-                        f"{metrics['thumb_mean']:.2f}/"
-                        f"{metrics['thumb_bad']:.2f}%, edge "
-                        f"{metrics['edge']:.2f}%, shift "
-                        f"{metrics['shift']}")
-                if ok:
-                    matched += 1
-                    print(f"OK {sid}: {line}")
-                else:
-                    fails.append(
-                        f"{sid}: no frame in the search window "
-                        f"reproduces the preflight still "
-                        f"(best: {line}) — {reason}; treat as "
-                        f"an infrastructure bug (font load, "
-                        f"library sync, or asset drift), not a "
-                        f"creative difference")
+    # Phase 2: one decode per segment, segments judged
+    # concurrently, results applied in by_video order.
+    videos = list(by_video)
+    if len(videos) > 1:
+        import os
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=max(1, min(
+                len(videos), os.cpu_count() or 1))) as ex:
+            futs = [ex.submit(judge_video, v, by_video[v], jobs, det)
+                    for v in videos]
+            outcomes = [f.result() for f in futs]
+    else:
+        outcomes = [judge_video(v, by_video[v], jobs, det)
+                    for v in videos]
+    for video, (records, extract_failed) in zip(videos, outcomes):
+        if extract_failed is not None:
+            for sid in extract_failed:
+                fails.append(
+                    f"{sid}: could not extract any window "
+                    f"frame from {video}")
+            continue
+        for sid, ok, line, reason, _v in records:
+            if ok is None:
+                fails.append(
+                    f"{sid}: could not extract any window "
+                    f"frame from {video}")
+                continue
+            checked += 1
+            if ok:
+                matched += 1
+                print(f"OK {sid}: {line}")
+            else:
+                fails.append(
+                    f"{sid}: no frame in the search window "
+                    f"reproduces the preflight still "
+                    f"(best: {line}) — {reason}; treat as "
+                    f"an infrastructure bug (font load, "
+                    f"library sync, or asset drift), not a "
+                    f"creative difference")
     for line in incomplete:
         print("INCOMPLETE:", line)
     print(f"determinism summary: compared={checked} "

@@ -73,6 +73,9 @@ def canonical_bytes(record):
                       allow_nan=False).encode("utf-8")
 
 
+_UNSIGNED_WARNED = False
+
+
 def sign_record(record):
     """Sign `record` in place. Returns True when signed.
 
@@ -84,10 +87,21 @@ def sign_record(record):
     key = load_key()
     if key is None:
         record.pop(FIELD, None)
-        print("seal_key: WARNING — no seal HMAC key at "
-              + str(key_path()) + "; writing the run record "
-              "UNSIGNED. It cannot seal until it is re-written "
-              "on a keyed box.", file=sys.stderr)
+        # Phase 2 item 7 (2026-12-26): one warning line per
+        # process — the driver re-signs the record on every
+        # phase write, and the repeated line buried the
+        # gate output. The record is still written unsigned
+        # every time, and the seal still refuses it.
+        global _UNSIGNED_WARNED
+        if not _UNSIGNED_WARNED:
+            _UNSIGNED_WARNED = True
+            print("seal_key: WARNING — no seal HMAC key at "
+                  + str(key_path()) + "; writing the run "
+                  "record UNSIGNED (this warning prints once "
+                  "per process; every later write in this "
+                  "process is unsigned too). It cannot seal "
+                  "until it is re-written on a keyed box.",
+                  file=sys.stderr)
         return False
     record[FIELD] = hmac.new(key, canonical_bytes(record),
                              hashlib.sha256).hexdigest()

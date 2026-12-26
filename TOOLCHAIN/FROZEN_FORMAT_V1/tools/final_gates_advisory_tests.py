@@ -531,6 +531,163 @@ class ReceiptTests(unittest.TestCase):
                 json.loads(dest.read_text()), receipt)
 
 
+class Phase2JoinTests(unittest.TestCase):
+    """Phase 2 (2026-12-26): silence on the narration stem
+    with the film fallback, eye-framing scope + -vsync 0
+    grab parity, explicit TIMEOUT labels, the streamed
+    snapshot, and the concurrency cap."""
+
+    def _film(self, tmp, audio_filter):
+        """A 12 s 1080p-free film: gray video + the given
+        lavfi audio, and the matching receipt-free run."""
+        film = tmp / "film.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+             "color=c=gray:s=320x180:d=12:r=30", "-f", "lavfi",
+             "-i", audio_filter, "-shortest", "-c:v", "libx264",
+             "-pix_fmt", "yuv420p", "-c:a", "aac", str(film)],
+            check=True)
+        return film
+
+    def _gate(self, film, extra=()):
+        return subprocess.run(
+            [sys.executable, "-B", str(HERE / "final_gates.py"),
+             str(film), "--plan-frames", "360", *extra],
+            capture_output=True, text=True)
+
+    def test_silence_judges_narration_stem_with_film_fallback(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            # The mixed film never goes silent (a bed tone
+            # runs throughout) ...
+            film = self._film(
+                tmp, "sine=f=220:d=12:sample_rate=48000")
+            # ... but the narration stem carries a 7 s gap.
+            gap = tmp / "narr-gap.wav"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                 "sine=f=440:d=12:sample_rate=48000,"
+                 "volume=enable='between(t,3,10)':volume=0",
+                 str(gap)], check=True)
+            clean = tmp / "narr-clean.wav"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                 "sine=f=440:d=12:sample_rate=48000",
+                 str(clean)], check=True)
+            no_stem = self._gate(film)
+            self.assertIn("silence=PASS", no_stem.stdout)
+            self.assertIn("silence_source=film", no_stem.stdout)
+            with_gap = self._gate(film, ["--narration-stem", str(gap)])
+            self.assertIn("silence=FAIL", with_gap.stdout)
+            self.assertIn("in the narration stem", with_gap.stdout)
+            self.assertIn("silence_source=narration-stem",
+                          with_gap.stdout)
+            with_clean = self._gate(
+                film, ["--narration-stem", str(clean)])
+            self.assertIn("silence=PASS", with_clean.stdout)
+            # loudnorm still measures the FILM either way
+            lufs = lambda o: o.split("LUFS=")[1].split()[0]
+            self.assertEqual(lufs(no_stem.stdout),
+                             lufs(with_clean.stdout))
+            # an unreadable stem fails silence CLOSED
+            bad = tmp / "bad.wav"
+            bad.write_bytes(b"not audio")
+            r = self._gate(film, ["--narration-stem", str(bad)])
+            self.assertIn("silence=FAIL", r.stdout)
+            self.assertIn("failing closed", r.stdout)
+
+    def test_eye_framing_scope_and_vsync_grab_parity(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            film = tmp / "film.mp4"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                 "testsrc2=s=320x180:d=6:r=30", "-c:v", "libx264",
+                 "-bf", "3", str(film)], check=True)
+            shots = [
+                # no photo: skipped
+                {"shot_id": "K1", "template": "KineticStatement",
+                 "start": 0.0, "end": 2.0},
+                # chart over a photo: judged (template is not
+                # the test)
+                {"shot_id": "T1", "template": "TimelineChart2",
+                 "asset_id": "p", "start": 2.0, "end": 4.0},
+                {"shot_id": "P1", "template": "PhotoCard",
+                 "asset_id": "p", "start": 4.0, "end": 6.0}]
+            (tmp / "sl.json").write_text(json.dumps({"shots": shots}))
+            (tmp / "pool.json").write_text(json.dumps(
+                {"p": {"file": "p.jpg"}}))
+            seen = []
+            fails, detail = fg.eye_framing_check(
+                film, tmp / "sl.json", tmp / "pool.json",
+                detector=lambda fr: seen.append(Path(fr).name) or [])
+            self.assertEqual(fails, [])
+            self.assertIn("judged 6", detail)
+            self.assertEqual(sorted(seen), sorted(
+                f"{s}_{l}.png" for s in ("T1", "P1")
+                for l in ("start", "mid", "end")))
+            # clipped faces still fail, reported in shot order
+            det = lambda fr: [{"x": 10, "y": -20, "w": 50, "h": 60,
+                               "landmarks": [(20, 2), (40, 2)]}]
+            fails, _ = fg.eye_framing_check(
+                film, tmp / "sl.json", tmp / "pool.json",
+                detector=det)
+            self.assertEqual(
+                [f.split()[1] + ":" + f.split()[2].rstrip(":") for f in fails],
+                ["T1:start", "T1:mid", "T1:end",
+                 "P1:start", "P1:mid", "P1:end"])
+            # -vsync 0 grabs the very frame the plain grab does
+            for t in (0.2, 3.0, 5.8):
+                a = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-ss", str(t), "-i",
+                     str(film), "-frames:v", "1", "-f", "image2pipe",
+                     "-vcodec", "png", "-"], capture_output=True)
+                b = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-ss", str(t), "-i",
+                     str(film), "-frames:v", "1", "-vsync", "0",
+                     "-f", "image2pipe", "-vcodec", "png", "-"],
+                    capture_output=True)
+                self.assertEqual(a.stdout, b.stdout, t)
+                self.assertTrue(a.stdout)
+
+    def test_timeouts_are_labelled_timeout(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = _scan_inputs(Path(td), n_stills=2)
+            to = lambda cmd, timeout=None: (
+                fg.ADVISORY_TIMEOUT_RC,
+                "TIMEOUT after 900s (advisory bound "
+                "ADVISORY_TIMEOUT_S): boom")
+            res = fg.run_advisory_checks(args, "spec.json", runner=to)
+            scan = [r for r in res
+                    if r["id"] == "unexpected_text_scan"][0]
+            self.assertEqual(scan["verdict"], "INCOMPLETE")
+            self.assertIn("TIMEOUT", scan["detail"])
+            self.assertNotIn("exited -1", scan["detail"])
+            fails, detail = fg.run_counter_film_check(
+                "film.mp4", "sl.json", None, runner=to)
+            self.assertTrue(fails)  # still a blocking failure
+            self.assertIn("TIMEOUT", fails[0])
+            self.assertIn("TIMEOUT", detail)
+            # a real timeout through _advisory_run
+            rc, out = fg._advisory_run(
+                [sys.executable, "-c", "import time; time.sleep(5)"],
+                timeout=0.5)
+            self.assertEqual(rc, fg.ADVISORY_TIMEOUT_RC)
+            self.assertTrue(out.startswith("TIMEOUT"))
+
+    def test_concurrency_cap_and_streamed_snapshot(self):
+        import os
+        self.assertEqual(fg._PROC_SLOTS._initial_value,
+                         max(1, os.cpu_count() or 1))
+        with tempfile.TemporaryDirectory() as td:
+            film = self._film(Path(td),
+                              "sine=f=220:d=12:sample_rate=48000")
+            r = self._gate(film)
+            want = hashlib.sha256(film.read_bytes()).hexdigest()
+            self.assertIn(f"file_sha256={want}", r.stdout)
+            self.assertIn("frames=360/360", r.stdout)
+
+
 class CodeRabbitRound3Tests(unittest.TestCase):
     """Round 3 #6/#8/#16/#17/#18 (eye #7 above):
     blocking-class advisory blocks, core face/s6

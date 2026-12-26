@@ -92,6 +92,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 # v2.12 hardening fix 9: this suite drives the driver
@@ -257,6 +258,32 @@ def main() -> int:
                r.returncode == 0 and out.exists()
                and "sha256: " in r.stdout,
                r.stdout + r.stderr)
+
+        # Phase 2 item 7: --plan-frames is validated against
+        # data.json's segment total at packaging (the fixture
+        # has one 20-frame segment); SEG=auto derives it.
+        import zipfile as _zf
+        r = run([str(PACKAGER), "--project", str(good), "--out",
+                 str(td / "pf-bad.zip"), "--plan-frames", "SegA=5790"])
+        expect("packager refuses --plan-frames that is not "
+               "data.json's segment total",
+               r.returncode != 0 and "does not equal" in
+               (r.stdout + r.stderr)
+               and not (td / "pf-bad.zip").exists(),
+               r.stdout + r.stderr)
+        _pf = {}
+        for _v in ("20", "auto"):
+            _z = td / f"pf-{_v}.zip"
+            r = run([str(PACKAGER), "--project", str(good), "--out",
+                     str(_z), "--plan-frames", f"SegA={_v}"])
+            _pf[_v] = (json.loads(_zf.ZipFile(_z).read("plan.json"))
+                       .get("final_gates") if r.returncode == 0
+                       and _z.exists() else r.stdout + r.stderr)
+        expect("packager accepts the true total and derives it "
+               "from SEG=auto",
+               _pf["20"] == _pf["auto"]
+               == {"segment": "SegA", "plan_frames": 20},
+               str(_pf))
 
         banked = make_project(td / "banked")
         (banked / "public" / "img" / "quote-bg-04-low-thinline.jpg") \
@@ -593,6 +620,27 @@ exit 0
                r.returncode != 0
                and "invalid int" in (r.stdout + r.stderr)
                and not (zc_out / ".clean-build").exists(),
+               r.stdout + r.stderr)
+
+        # Phase 2 item 7: an assembly invocation whose
+        # --plan-frames is not data.json's segment total
+        # refuses at driver START (seconds), before any
+        # carry, join or assembly — the 40-minute burn of
+        # run 51768518197 — and renders nothing.
+        _pf_out = td / "out-planframes"
+        _t0 = time.monotonic()
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(_pf_out), "--carry-only",
+                 "--audio-master", str(td / "no-master.m4a"),
+                 "--plan-frames", "5790"],
+                env=carry_env(zc_log))
+        expect("a --plan-frames that is not data.json's total "
+               "refuses at driver start, nothing produced",
+               r.returncode != 0
+               and "refusing at driver start" in (r.stdout + r.stderr)
+               and "::error::" in r.stdout
+               and not _pf_out.exists()
+               and time.monotonic() - _t0 < 60,
                r.stdout + r.stderr)
 
         # v2.12 item 3 hardening (red-team A1): plan
@@ -1094,6 +1142,34 @@ exit 0
                and len(gov_pass) == 1
                and gov_pass[0].get("probes_compared") == 1,
                r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        # Phase 2 item 4: check_render no longer waits on
+        # determinism, but the record still reads in the
+        # serial order — determinism's entries and phase
+        # before check_render's — and item 7: every gate's
+        # full output lands in out/logs/<gate>.log.
+        _gates = [e.get("gate") for e in outcomes]
+        _phases = [p.get("name") for p in json.loads(
+            (outdir / "run-record.json").read_text()).get(
+                "phases", [])]
+        expect("join order: determinism recorded before "
+               "check_render (gate_outcomes and phases), full "
+               "gate logs written",
+               "determinism_check" in _gates
+               and "check_render" in _gates
+               and max(i for i, g in enumerate(_gates)
+                       if g == "determinism_check")
+               < min(i for i, g in enumerate(_gates)
+                     if g == "check_render")
+               and _phases.index("gates:determinism_check")
+               < _phases.index("gates:check_render")
+               and (outdir / "logs" / "determinism_check.log")
+               .is_file()
+               and (outdir / "logs" / "check_render.log").is_file()
+               and "determinism summary" in (
+                   outdir / "logs" / "determinism_check.log")
+               .read_text(),
+               f"gates={_gates} phases={_phases}")
 
         r, outdir, outcomes = det_join("govfail", bad_stills,
                                        det_rec_gov)

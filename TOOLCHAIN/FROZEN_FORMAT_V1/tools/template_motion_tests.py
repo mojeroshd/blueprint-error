@@ -25,6 +25,13 @@ cap while leaving closed episodes (<=E20) untouched. The
 same suite carries the deliberate-violation proofs for the
 painted-text law (64px margin, phone floors), the counter
 law (no fake intermediates) and the empty-opening law.
+
+Phase 2A half (2026-12-26, hard from Episode 3; E01-E02 sealed,
+never re-judged): check_template_diversity blocks a photo share
+over 70%, KineticStatement or TimelineChart2 over 8 uses,
+back-to-back KineticStatement, and fewer than 4 distinct animated
+templates; the animated set is registered in src/templates.tsx.
+Every finding rides a CORE check id, so the run exits 1.
 """
 import copy
 import json
@@ -558,6 +565,124 @@ check("identity: packet path declares the episode",
       vs._packet_episode(
           "docs/ledger/task/e21-petrodollar/shotlist.json") == 21
       and vs._packet_episode("/tmp/lab/shotlist.json") is None)
+
+# --- Phase 2A: template-diversity HARD gate (from E03) ---
+# Deliberate violations, one rule each; the compliant list
+# passes; sealed episodes (E01-E02) are never re-judged; every
+# finding rides a CORE check id, so the run exits 1 (hard).
+import inspect  # noqa: E402
+import lean_contract as _lc  # noqa: E402
+
+_DIV_EP = vs.TEMPLATE_DIVERSITY_FROM_EPISODE
+
+
+def _dseq(tpls, start=0.0, dur=5.0):
+    out, t = [], start
+    for i, tpl in enumerate(tpls):
+        out.append({"shot_id": f"E03_{i + 1:02d}", "template": tpl,
+                    "start": round(t, 3), "end": round(t + dur, 3),
+                    "duration_s": dur, "props": {},
+                    "narration": ({"cue_ids": []} if tpl == "EndCard"
+                                  else {"cue_id": f"E03_C{i + 1}"})})
+        t += dur
+    return out
+
+
+def _div(shots, ep=_DIV_EP):
+    v = vs.Violations()
+    vs.check_template_diversity(v, shots, ep)
+    return v
+
+
+def _texts(v):
+    return [f["text"] for f in v.findings]
+
+
+_P, _K, _T = "PhotoCard", "KineticStatement", "TimelineChart2"
+_div_good = _dseq([_P, _K, "PhotoFull", "NumberCard2", _P, "MapShot",
+                   _P, _T, _P, "DocPage", _K, "MoneyFlow2", _P,
+                   "QuoteCard", "ShareDonut2", _P, "EndCard"])
+check("diversity: compliant E03 list passes",
+      not _div(_div_good).findings, str(_texts(_div(_div_good))))
+check("diversity: era constant is episode 3 (E01-E02 sealed)",
+      _DIV_EP == 3)
+check("diversity: owner thresholds (70%, 8 uses, 4 distinct)",
+      vs.PHOTO_SHARE_CAP_PCT == 70.0
+      and vs.MOTION_TEMPLATE_MAX_USES == 8
+      and vs.MIN_DISTINCT_ANIMATED == 4
+      and tuple(vs.CAPPED_TEMPLATES) == (_K, _T))
+
+_four = ["NumberCard2", "MapShot", "DocPage", "MoneyFlow2"]
+# 1. photo share > 70%.
+_v = _div(_dseq([_P] * 11 + _four + ["EndCard"]))
+check("diversity: PhotoCard/PhotoFull over 70% blocks",
+      len(_v.findings) == 1 and "over the 70% cap" in _texts(_v)[0]
+      and "11 of 15" in _texts(_v)[0], str(_texts(_v)))
+_v = _div(_dseq([_P] * 7 + _four))
+check("diversity: photo share 7 of 11 (63.6%) passes",
+      not _v.findings, str(_texts(_v)))
+
+# 2. KineticStatement / TimelineChart2 over 8 uses.
+for _tpl in (_K, _T):
+    _seq = []
+    for i in range(9):
+        _seq += [_tpl, _four[i % 4]]
+    _v = _div(_dseq(_seq))
+    check(f"diversity: {_tpl} used 9 times blocks (8-use cap)",
+          len(_v.findings) == 1
+          and f"{_tpl} is used 9 times" in _texts(_v)[0],
+          str(_texts(_v)))
+    _v = _div(_dseq(_seq[:-2]))
+    check(f"diversity: {_tpl} used 8 times passes",
+          not _v.findings, str(_texts(_v)))
+_v = _div(_dseq((["MapShot", "NumberCard2"] * 6) + _four))
+check("diversity: other animated templates are not use-capped",
+      not _v.findings, str(_texts(_v)))
+
+# 3. back-to-back KineticStatement.
+_v = _div(_dseq([_K, _K] + _four))
+check("diversity: back-to-back KineticStatement blocks",
+      len(_v.findings) == 1
+      and "back-to-back KineticStatement shots E03_01 -> E03_02"
+      in _texts(_v)[0], str(_texts(_v)))
+_v = _div(_dseq([_K, "MapShot", _K, "DocPage", "MoneyFlow2",
+                 "NumberCard2"]))
+check("diversity: separated KineticStatements pass",
+      not _v.findings, str(_texts(_v)))
+
+# 4. fewer than 4 distinct animated templates.
+_v = _div(_dseq([_P, "NumberCard2", _P, "MapShot", _P, "DocPage",
+                 _K, _T, "EndCard"]))
+check("diversity: 3 distinct animated templates blocks "
+      "(KineticStatement/TimelineChart2 do not count)",
+      len(_v.findings) == 1 and "uses 3 distinct" in _texts(_v)[0],
+      str(_texts(_v)))
+
+# 5. sealed episodes never re-judged; every finding is core.
+_bad_all = _dseq([_P] * 12 + [_K, _K] + ["NumberCard2"] * 3)
+check("diversity: sealed E01/E02 / no identity not re-judged",
+      not _div(_bad_all, ep=1).findings
+      and not _div(_bad_all, ep=2).findings
+      and not _div(_bad_all, ep=None).findings)
+_v = _div(_bad_all)
+check("diversity: violations ride a CORE check id (hard fail)",
+      _v.findings and all(
+          f["check_id"] == "validator.template_contracts"
+          and f["check_id"] in _lc.CORE_IDS for f in _v.findings),
+      str(_v.findings))
+
+# 6. the animated set is the real registry (templates.tsx).
+check("diversity: animated set is registered in templates.tsx",
+      vs.ANIMATED_TEMPLATES <= tsx_names,
+      str(sorted(vs.ANIMATED_TEMPLATES - tsx_names)))
+check("diversity: photo/EndCard/capped templates never count",
+      not vs.ANIMATED_TEMPLATES & (vs.PHOTO_TEMPLATES
+                                   | {"EndCard", _K, _T}))
+
+# Wiring: the gate runs inside the validator's main path.
+_src = inspect.getsource(vs._main_inner)
+check("wiring: _main_inner runs the diversity gate",
+      "check_template_diversity(" in _src)
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "
