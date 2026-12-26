@@ -1,9 +1,9 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-26T16:47:06.469268+00:00",
+ "created": "2026-12-26T17:17:47.236744+00:00",
  "episode": 3,
  "shotlist_sha256": "097d2b76a0964d93a2b783bb8a7c444cc2eba25c030e4cfe7fce01a25858c50d",
- "data_sha256": "863d14b4cab4f65ebe09fc46d491babe2fa2ba1ac1b94e2e771a217d64b9b6e1",
+ "data_sha256": "673c471d8b7ef8d33f0477a7d7816da4bb223389e60436512afc3ebdf500070c",
  "pool_sha256": "01945d9e5475c39a848c677b16c2cc339d06c0976e4e660e8ebc483e3e11a917",
  "cues_sha256": "e97922ae61c87fcb2dc7fabf148f510487881c810c2f1d0104d1c182a3f8ee2a",
  "manifest_sha256": "1e4b0c7b9da71cbad209e4305a67a2445887241ecbae5eec5b3207c5116be71a",
@@ -1832,7 +1832,7 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "/home/hatch/workspace/blueprint-error-work/blueprint-error/docs/series-catalogue.json",
+  "catalogue": "stage2/series-catalogue-e03.json",
   "catalogue_sha256": "2aa4d33132b279e6305b21ac0ca194a2be1bedf2687a4f9e2de91d988753dcc0"
  },
  "chart_plate_margin": {
@@ -12133,7 +12133,7 @@
   ]
  },
  "receipt": {
-  "run_id": "fc63113deb227f55",
+  "run_id": "c97b82f4752d2e27",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -12157,7 +12157,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "1bd6b4ce75fc54fd6dfa463107e7d5760a03e4d1",
+   "commit": "5bc30de4d796679b2e89eee392242894bffd407e",
    "dirty": false
   },
   "exit_status": "complete"
@@ -12167,7 +12167,7 @@
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "391f3ff2021c7e24c50413710a0c2fe4969a84e294a4ac4ef6f5bc01284a8132",
- "tool_commit": "1bd6b4ce75fc54fd6dfa463107e7d5760a03e4d1",
+ "tool_commit": "5bc30de4d796679b2e89eee392242894bffd407e",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -12234,5 +12234,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "ce9f38abfaac7aed25c4f9da6c70fc9131894563d7e7ff4fd0d21f7410eda17c"
+ "record_sha256": "2d29bb022699806586e92ba66a78d5fbbfcfd20968aeb71bfd8b1785f600fc4e"
 }
