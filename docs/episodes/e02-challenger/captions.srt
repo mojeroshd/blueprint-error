@@ -1,0 +1,600 @@
+1
+00:00:00,300 --> 00:00:04,120
+In the 8:45 p.m. call, the engineers had won.
+
+2
+00:00:04,440 --> 00:00:09,280
+Morton Thiokol, the company that built Challenger's solid rocket boosters, was telling
+
+3
+00:00:09,280 --> 00:00:11,500
+NASA not to launch in the cold.
+
+4
+00:00:12,080 --> 00:00:16,180
+By about 11 p.m., Thiokol was telling NASA the opposite.
+
+5
+00:00:16,660 --> 00:00:19,820
+What changed in between? Not the data.
+
+6
+00:00:20,060 --> 00:00:23,220
+The question the engineers were being asked to answer.
+
+7
+00:00:23,600 --> 00:00:28,120
+So who flipped a no into a go, inside one muted phone
+
+8
+00:00:28,120 --> 00:00:32,520
+call, and why did nobody above them ever hear the first answer?
+
+9
+00:00:32,940 --> 00:00:35,180
+The alarm had started that afternoon in Utah.
+
+10
+00:00:36,080 --> 00:00:39,880
+Robert Ebeling was Thiokol's manager for ignition systems and final assembly.
+
+11
+00:00:40,780 --> 00:00:44,180
+When he learned how cold Florida was forecast to get, he raised
+
+12
+00:00:44,180 --> 00:00:46,860
+the field-joint concern inside Thiokol.
+
+13
+00:00:47,300 --> 00:00:49,320
+He called Allan McDonald at Kennedy.
+
+14
+00:00:49,640 --> 00:00:54,260
+McDonald told him engineering needed charts, a recommended launch temperature, and the
+
+15
+00:00:54,260 --> 00:00:56,980
+data behind it, faxed to Kennedy and Marshall.
+
+16
+00:00:58,000 --> 00:01:00,600
+In other words, the warning did not begin as a rumor.
+
+17
+00:01:01,320 --> 00:01:04,320
+It began as a named engineer asking for the evidence to be
+
+18
+00:01:04,320 --> 00:01:07,120
+put on paper before anyone said go.
+
+19
+00:01:07,720 --> 00:01:11,553
+The second phase of that call began at about 8:45 Eastern, linking
+
+20
+00:01:11,553 --> 00:01:15,673
+Thiokol in Utah with NASA's Marshall Space Flight Center in Alabama and
+
+21
+00:01:15,673 --> 00:01:18,173
+the Kennedy Space Center in Florida.
+
+22
+00:01:18,173 --> 00:01:21,153
+Thiokol's charts had just arrived by fax.
+
+23
+00:01:21,153 --> 00:01:25,793
+Roger Boisjoly, a Thiokol seal engineer, walked through the damage hot gas
+
+24
+00:01:25,793 --> 00:01:29,193
+had already done to booster O-rings on earlier flights.
+
+25
+00:01:29,193 --> 00:01:31,313
+His warning was about timing.
+
+26
+00:01:31,313 --> 00:01:34,673
+In cold weather, he said, the rubber would be harder, the grease
+
+27
+00:01:34,673 --> 00:01:38,173
+thicker, and the primary seal slower to move into place.
+
+28
+00:01:38,273 --> 00:01:43,533
+Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.
+
+29
+00:01:43,533 --> 00:01:48,273
+Do not launch unless the O-rings were at least 53 degrees Fahrenheit.
+
+30
+00:01:48,273 --> 00:01:50,613
+That was not a magic safe number.
+
+31
+00:01:50,613 --> 00:01:54,713
+It was the coldest O-ring temperature in Thiokol's flight experience, from a
+
+32
+00:01:54,713 --> 00:01:59,033
+launch a year earlier that had already shown serious blow-by.
+
+33
+00:01:59,033 --> 00:02:03,293
+Below 53 degrees, Lund was saying, we are outside our data.
+
+34
+00:02:03,853 --> 00:02:06,713
+To see how a rubber ring could stop a launch, look inside
+
+35
+00:02:06,713 --> 00:02:08,773
+the joint Boisjoly was fighting to protect.
+
+36
+00:02:09,533 --> 00:02:11,133
+Each booster was built in segments.
+
+37
+00:02:11,133 --> 00:02:15,333
+Where two segments met, a metal tongue, the tang, fitted into a
+
+38
+00:02:15,333 --> 00:02:20,373
+groove, the clevis. Two rubber O-rings sat in that joint, with heat-resistant
+
+39
+00:02:20,373 --> 00:02:24,753
+putty ahead of them. At ignition, pressure flexed the joint open slightly.
+
+40
+00:02:24,753 --> 00:02:29,006
+The primary O-ring had to spring across that opening gap fast enough
+
+41
+00:02:29,006 --> 00:02:31,146
+to seal in burning gas.
+
+42
+00:02:31,146 --> 00:02:36,006
+Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late,
+
+43
+00:02:36,006 --> 00:02:38,406
+like trying to shove a brick into a crack instead of a
+
+44
+00:02:38,406 --> 00:02:42,626
+sponge. If gas got past the first ring, the backup ring might
+
+45
+00:02:42,626 --> 00:02:46,986
+not pressurize in time. That fear was not invented that night.
+
+46
+00:02:46,986 --> 00:02:51,486
+Six months earlier, on July 31, 1985, Boisjoly had warned Lund in
+
+47
+00:02:51,486 --> 00:02:56,026
+writing that O-ring erosion could produce, in his words, a catastrophe of
+
+48
+00:02:56,026 --> 00:02:58,046
+the highest order, loss of human life.
+
+49
+00:02:58,846 --> 00:03:02,266
+He asked for a dedicated team to solve the field-joint problem.
+
+50
+00:03:02,366 --> 00:03:05,066
+The warning existed. The fix had not arrived.
+
+51
+00:03:05,406 --> 00:03:09,346
+Now the forecast was forcing the question in hours, not months.
+
+52
+00:03:10,306 --> 00:03:13,446
+Back on the call, NASA's booster managers pushed back.
+
+53
+00:03:13,766 --> 00:03:18,626
+Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data
+
+54
+00:03:18,626 --> 00:03:21,326
+really proved that temperature was the discriminator.
+
+55
+00:03:22,126 --> 00:03:26,006
+George Hardy, Marshall's deputy director of science and engineering, said he was
+
+56
+00:03:26,006 --> 00:03:30,466
+appalled by Thiokol's recommendation. Yet Hardy also said he would not recommend
+
+57
+00:03:30,466 --> 00:03:33,786
+launching over Thiokol's objection. That mattered.
+
+58
+00:03:33,746 --> 00:03:35,926
+The contractor's no was still standing.
+
+59
+00:03:36,126 --> 00:03:40,046
+On the Florida end of the line, Allan McDonald, Thiokol's solid rocket
+
+60
+00:03:40,046 --> 00:03:43,546
+motor project director at Kennedy, heard the same challenge.
+
+61
+00:03:43,926 --> 00:03:47,959
+The evidence on the call was charts, typed and handwritten, tracing erosion
+
+62
+00:03:47,959 --> 00:03:50,299
+and blow-by flight by flight.
+
+63
+00:03:50,299 --> 00:03:53,099
+Nobody on that call produced new test data showing the seal would
+
+64
+00:03:53,099 --> 00:03:57,259
+work colder. The argument was about whether the existing data were conclusive
+
+65
+00:03:57,259 --> 00:04:01,079
+enough to create a new launch limit on the eve of flight.
+
+66
+00:04:01,079 --> 00:04:03,259
+That is the hinge of the night.
+
+67
+00:04:03,259 --> 00:04:06,559
+Normally, Thiokol had to prove the booster was ready to fly.
+
+68
+00:04:06,559 --> 00:04:09,559
+Now NASA was demanding they prove it would fail.
+
+69
+00:04:09,559 --> 00:04:11,559
+Nobody announced the rules had changed.
+
+70
+00:04:11,559 --> 00:04:15,239
+The trap was built into the wording of the questions.
+
+71
+00:04:15,239 --> 00:04:19,799
+At about 10:30 p.m., Thiokol asked for a five-minute off-net caucus.
+
+72
+00:04:19,799 --> 00:04:21,739
+The NASA side was put on mute.
+
+73
+00:04:21,739 --> 00:04:23,959
+In Utah, the caucus lasted about thirty minutes.
+
+74
+00:04:24,599 --> 00:04:26,959
+This is the half hour in the title, and it is where
+
+75
+00:04:26,959 --> 00:04:32,219
+the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly
+
+76
+00:04:32,219 --> 00:04:36,839
+argued against launch again. Thompson got up, walked to the management end
+
+77
+00:04:36,839 --> 00:04:39,859
+of the table, and sketched the joint on a pad, trying once
+
+78
+00:04:39,859 --> 00:04:42,399
+more to show how the seal could be left behind as the
+
+79
+00:04:42,399 --> 00:04:46,479
+joint opened. When he saw he was not getting through, he stopped.
+
+80
+00:04:46,719 --> 00:04:50,799
+Boisjoly grabbed photographs of earlier seal damage and argued that temperature really
+
+81
+00:04:50,799 --> 00:04:55,659
+was a discriminator. He pointed to the cold January 1985 flight, with
+
+82
+00:04:55,659 --> 00:04:59,659
+a 110-degree arc of black grease between the O-rings, against a warmer
+
+83
+00:04:59,659 --> 00:05:02,999
+flight with far less. Then he stopped too.
+
+84
+00:05:05,199 --> 00:05:09,738
+No engineer in that room, Boisjoly later testified, made a positive statement
+
+85
+00:05:09,738 --> 00:05:13,699
+in favor of launching. But the decision was no longer being taken
+
+86
+00:05:13,699 --> 00:05:18,641
+as an engineering vote. Jerald Mason, Thiokol's senior vice president for Wasatch
+
+87
+00:05:18,641 --> 00:05:21,834
+operations, said a management decision was necessary.
+
+88
+00:05:22,988 --> 00:05:26,199
+Then Mason turned to Robert Lund, the man who had presented the
+
+89
+00:05:26,199 --> 00:05:30,872
+no-launch recommendation, and asked him to take off his engineering hat and
+
+90
+00:05:30,872 --> 00:05:32,295
+put on his management hat.
+
+91
+00:05:33,257 --> 00:05:36,814
+Hold on that sentence, because it is the whole reversal in one
+
+92
+00:05:36,814 --> 00:05:39,891
+instruction. Lund was not given a new chart.
+
+93
+00:05:39,891 --> 00:05:41,026
+He was given a new role.
+
+94
+00:05:41,834 --> 00:05:45,103
+As engineering vice president, his job was to defend the limit of
+
+95
+00:05:45,103 --> 00:05:48,199
+the data. As a manager, he was being asked to weigh the
+
+96
+00:05:48,199 --> 00:05:52,218
+customer, the schedule, and the embarrassment of a new rule invented the
+
+97
+00:05:52,218 --> 00:05:55,545
+night before launch. The data had not moved.
+
+98
+00:05:55,641 --> 00:05:59,680
+The hat had. Lund later explained the trap to the Rogers Commission
+
+99
+00:05:59,411 --> 00:06:03,466
+with unusual honesty. We had to prove to them that we weren't
+
+100
+00:06:03,466 --> 00:06:06,563
+ready, he said, and we were unable to do that.
+
+101
+00:06:06,620 --> 00:06:09,697
+We couldn't prove absolutely that that motor wouldn't work.
+
+102
+00:06:10,216 --> 00:06:11,832
+Then he named the switch himself.
+
+103
+00:06:12,197 --> 00:06:13,524
+The roles kind of switched.
+
+104
+00:06:14,524 --> 00:06:18,409
+That was the trap. An inconclusive chart was being treated as permission.
+
+105
+00:06:19,274 --> 00:06:22,697
+Boisjoly could show damage at 53 degrees and a mechanism that got
+
+106
+00:06:22,697 --> 00:06:26,582
+worse in the cold. He could not run a full-scale booster at
+
+107
+00:06:26,582 --> 00:06:29,505
+the forecast temperature that night and film it failing.
+
+108
+00:06:30,082 --> 00:06:33,639
+Under the old question, that uncertainty was the reason to wait.
+
+109
+00:06:34,082 --> 00:06:37,793
+Under the new question, that same uncertainty became the reason to go.
+
+110
+00:06:38,428 --> 00:06:44,447
+Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and
+
+111
+00:06:44,447 --> 00:06:48,909
+Calvin Wiggins. Boisjoly said he was never asked or polled on the
+
+112
+00:06:48,909 --> 00:06:53,947
+final decision. At about 11 p.m., the line reopened.
+
+113
+00:06:53,947 --> 00:06:56,543
+Kilminster read Thiokol's new rationale.
+
+114
+00:06:57,024 --> 00:07:01,101
+Temperature effects were a concern, but the data were inconclusive.
+
+115
+00:07:01,101 --> 00:07:06,389
+Thiokol now recommended launch. Hardy asked for it in writing, and at
+
+116
+00:07:06,389 --> 00:07:12,080
+about 11:45 p.m. Eastern, Kilminster's signed fax reached Kennedy and Marshall.
+
+117
+00:07:12,080 --> 00:07:15,330
+The same company that had said do not fly below 53 degrees
+
+118
+00:07:15,291 --> 00:07:18,522
+was now, on paper, a go.
+
+119
+00:07:18,522 --> 00:07:22,099
+And the people with final launch authority never got the full story.
+
+120
+00:07:23,041 --> 00:07:27,022
+The Rogers Commission found that the decision-makers were never told about Thiokol's
+
+121
+00:07:27,022 --> 00:07:30,811
+initial written recommendation against launching below 53 degrees.
+
+122
+00:07:30,811 --> 00:07:36,061
+Nor did they know Thiokol's engineers were still opposed after management reversed
+
+123
+00:07:36,061 --> 00:07:40,311
+itself. If they had known all the facts, the Commission said, it
+
+124
+00:07:40,311 --> 00:07:42,984
+is highly unlikely they would have decided to launch.
+
+125
+00:07:44,311 --> 00:07:47,464
+The next morning, Challenger lifted off at 11:38 a.m.
+
+126
+00:07:47,464 --> 00:07:53,388
+Eastern. The air at ground level was 36 degrees Fahrenheit, 15 degrees
+
+127
+00:07:53,388 --> 00:07:56,214
+colder than any previous launch.
+
+128
+00:07:56,214 --> 00:07:57,772
+The engineers' limit had been 53.
+
+129
+00:07:58,811 --> 00:08:01,753
+The morning was not close.
+
+130
+00:08:01,753 --> 00:08:06,330
+At 0.678 seconds into flight, photographic data show a strong puff of
+
+131
+00:08:06,138 --> 00:08:09,888
+gray smoke spurting from the vicinity of the aft field joint on
+
+132
+00:08:09,888 --> 00:08:11,695
+the right solid rocket booster.
+
+133
+00:08:12,445 --> 00:08:14,636
+That is less than one second after liftoff.
+
+134
+00:08:15,789 --> 00:08:19,386
+The seal Boisjoly and Thompson had argued about in Utah was already
+
+135
+00:08:19,386 --> 00:08:24,097
+leaking. Eight more puffs of increasingly black smoke followed in the next
+
+136
+00:08:24,097 --> 00:08:27,789
+two seconds. For a while, the leak appeared to plug itself.
+
+137
+00:08:28,943 --> 00:08:32,732
+Then, near a minute into flight, flame from that joint breached the
+
+138
+00:08:32,732 --> 00:08:36,674
+external tank, and at 73 seconds Challenger broke apart.
+
+139
+00:08:36,789 --> 00:08:40,828
+So the mystery from 8:45 is solved, and it is worse than
+
+140
+00:08:40,828 --> 00:08:43,636
+a missing chart. The chart was there.
+
+141
+00:08:43,636 --> 00:08:47,539
+The memo was there. The engineers were in the room, then on
+
+142
+00:08:47,539 --> 00:08:48,693
+the muted side of the decision.
+
+143
+00:08:49,693 --> 00:08:53,751
+What changed was who had to prove what, and which hat Robert
+
+144
+00:08:53,751 --> 00:08:55,424
+Lund was wearing when he answered.
+
+145
+00:08:55,886 --> 00:09:00,251
+The ledger is short. Thiokol management reversed its engineers to accommodate NASA
+
+146
+00:09:00,251 --> 00:09:04,366
+Marshall, the Commission found, and Marshall's challenge helped flip the burden of
+
+147
+00:09:04,366 --> 00:09:08,059
+proof. The checks above them never carried the warning upward.
+
+148
+00:09:08,751 --> 00:09:11,924
+Seven astronauts paid for a decision made in thirty muted minutes.
+
+149
+00:09:12,828 --> 00:09:16,924
+Next, the Silver Bridge: when the crack is inside the steel, who
+
+150
+00:09:16,924 --> 00:09:18,982
+gets to say the bridge is still safe?
+

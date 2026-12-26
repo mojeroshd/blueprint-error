@@ -1,17 +1,16 @@
 {
- "in_production": {
-  "n": 1,
-  "topic": "Deepwater Horizon (BOP Miswiring)",
-  "card_title": "DEEPWATER HORIZON"
- },
- "maintenance": "Blueprint Error catalogue, reset 2026-12-23. Single writer on main. Queue order: E1 Deepwater Horizon (BOP Miswiring, in production), E2 Challenger (\"Take Off Your Engineering Hat\"), E3 Silver Bridge (1967). An episode is CLOSED when owner-approved and scheduled on YouTube; 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed. The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title. From E2 onward, a 10-line Topic Proof Card and owner approval are required before research or scripting.",
- "published": [],
- "queue": [
+ "in_production": null,
+ "maintenance": "Blueprint Error catalogue. E1 published 2026-12-24 (lr4J8vqgxd4). E2 Challenger owner-approved, scheduled 2026-12-26 19:00 America/New_York (SBu4PkQ3jHs) — closed. E3 Silver Bridge is queue head; do NOT start until owner says so (Hark Phase 2 pipeline PR first). From E2 onward, 10-line Topic Proof Card + owner approval before research/scripting.",
+ "published": [
   {
-   "n": 2,
-   "card_title": "CHALLENGER",
-   "topic": "Challenger (\"Take Off Your Engineering Hat\")"
-  },
+   "n": 1,
+   "card_title": "DEEPWATER HORIZON",
+   "topic": "Deepwater Horizon (BOP Miswiring)",
+   "video_id": "lr4J8vqgxd4",
+   "published": "2026-12-24"
+  }
+ ],
+ "queue": [
   {
    "n": 3,
    "card_title": "SILVER BRIDGE",
@@ -20,7 +19,16 @@
  ],
  "record": "series-catalogue",
  "recorded_defects": [],
- "scheduled": [],
- "updated": "2026-12-23",
+ "scheduled": [
+  {
+   "n": 2,
+   "card_title": "CHALLENGER",
+   "topic": "Challenger (\"Take Off Your Engineering Hat\")",
+   "video_id": "SBu4PkQ3jHs",
+   "title": "The 30-Minute Call That Overruled NASA's Engineers",
+   "scheduled_for": "2026-12-26T19:00:00-05:00"
+  }
+ ],
+ "updated": "2026-12-26",
  "version": 1
 }

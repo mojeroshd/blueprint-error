@@ -1,0 +1,1044 @@
+{
+ "spans": [
+  {
+   "id": "S001",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "In the 8:45 p.m. call, the engineers had won. Morton Thiokol, the company that built",
+   "span_start": 0.0,
+   "span_end": 6.47,
+   "cue_start": 0.0,
+   "cue_end": 6.47
+  },
+  {
+   "id": "S002",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "Challenger's solid rocket boosters, was telling NASA not to launch in the cold.",
+   "span_start": 6.47,
+   "span_end": 11.93,
+   "cue_start": 6.47,
+   "cue_end": 11.93
+  },
+  {
+   "id": "S003",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "By about 11 p.m., Thiokol was telling NASA the opposite. What changed in between?",
+   "span_start": 11.93,
+   "span_end": 18.63,
+   "cue_start": 11.93,
+   "cue_end": 18.63
+  },
+  {
+   "id": "S004",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "Not the data. The question the engineers were being asked to answer.",
+   "span_start": 18.63,
+   "span_end": 23.45,
+   "cue_start": 18.63,
+   "cue_end": 23.45
+  },
+  {
+   "id": "S005",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "So who flipped a no into a go, inside one muted phone call, and why did",
+   "span_start": 23.45,
+   "span_end": 29.59,
+   "cue_start": 23.45,
+   "cue_end": 29.59
+  },
+  {
+   "id": "S006",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "nobody above them ever hear the first answer? The alarm had started that afternoon in Utah.",
+   "span_start": 29.59,
+   "span_end": 35.93,
+   "cue_start": 29.59,
+   "cue_end": 35.93
+  },
+  {
+   "id": "S007",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "Robert Ebeling was Thiokol's manager for ignition systems and final assembly.",
+   "span_start": 35.93,
+   "span_end": 40.63,
+   "cue_start": 35.93,
+   "cue_end": 40.63
+  },
+  {
+   "id": "S008",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "When he learned how cold Florida was forecast to get, he raised the field-joint concern inside",
+   "span_start": 40.63,
+   "span_end": 45.85,
+   "cue_start": 40.63,
+   "cue_end": 45.85
+  },
+  {
+   "id": "S009",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "Thiokol. He called Allan McDonald at Kennedy. McDonald told him engineering needed charts, a recommended launch",
+   "span_start": 45.85,
+   "span_end": 52.99,
+   "cue_start": 45.85,
+   "cue_end": 52.99
+  },
+  {
+   "id": "S010",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "temperature, and the data behind it, faxed to Kennedy and Marshall.",
+   "span_start": 52.99,
+   "span_end": 57.85,
+   "cue_start": 52.99,
+   "cue_end": 57.85
+  },
+  {
+   "id": "S011",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "In other words, the warning did not begin as a rumor.",
+   "span_start": 57.85,
+   "span_end": 61.17,
+   "cue_start": 57.85,
+   "cue_end": 61.17
+  },
+  {
+   "id": "S012",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "It began as a named engineer asking for the evidence to be put on paper before",
+   "span_start": 61.17,
+   "span_end": 65.47,
+   "cue_start": 61.17,
+   "cue_end": 65.47
+  },
+  {
+   "id": "S013",
+   "para": "1",
+   "beat": "2-alarm",
+   "text": "anyone said go. The second phase of that call began at about 8:45 Eastern, linking Thiokol",
+   "span_start": 65.47,
+   "span_end": 71.823,
+   "cue_start": 65.47,
+   "cue_end": 71.823
+  },
+  {
+   "id": "S014",
+   "para": "1",
+   "beat": "3-call",
+   "text": "in Utah with NASA's Marshall Space Flight Center in Alabama and the Kennedy Space Center in",
+   "span_start": 71.823,
+   "span_end": 76.683,
+   "cue_start": 71.823,
+   "cue_end": 76.683
+  },
+  {
+   "id": "S015",
+   "para": "1",
+   "beat": "3-call",
+   "text": "Florida. Thiokol's charts had just arrived by fax. Roger Boisjoly, a Thiokol seal engineer, walked through",
+   "span_start": 76.683,
+   "span_end": 84.443,
+   "cue_start": 76.683,
+   "cue_end": 84.443
+  },
+  {
+   "id": "S016",
+   "para": "1",
+   "beat": "3-call",
+   "text": "the damage hot gas had already done to booster O-rings on earlier flights.",
+   "span_start": 84.443,
+   "span_end": 89.043,
+   "cue_start": 84.443,
+   "cue_end": 89.043
+  },
+  {
+   "id": "S017",
+   "para": "1",
+   "beat": "3-call",
+   "text": "His warning was about timing. In cold weather, he said, the rubber would be harder, the",
+   "span_start": 89.043,
+   "span_end": 94.283,
+   "cue_start": 89.043,
+   "cue_end": 94.283
+  },
+  {
+   "id": "S018",
+   "para": "1",
+   "beat": "3-call",
+   "text": "grease thicker, and the primary seal slower to move into place.",
+   "span_start": 94.283,
+   "span_end": 98.123,
+   "cue_start": 94.283,
+   "cue_end": 98.123
+  },
+  {
+   "id": "S019",
+   "para": "1",
+   "beat": "3-call",
+   "text": "Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.",
+   "span_start": 98.123,
+   "span_end": 103.383,
+   "cue_start": 98.123,
+   "cue_end": 103.383
+  },
+  {
+   "id": "S020",
+   "para": "1",
+   "beat": "3-call",
+   "text": "Do not launch unless the O-rings were at least 53 degrees Fahrenheit.",
+   "span_start": 103.383,
+   "span_end": 108.123,
+   "cue_start": 103.383,
+   "cue_end": 108.123
+  },
+  {
+   "id": "S021",
+   "para": "1",
+   "beat": "3-call",
+   "text": "That was not a magic safe number. It was the coldest O-ring temperature in Thiokol's flight",
+   "span_start": 108.123,
+   "span_end": 113.283,
+   "cue_start": 108.123,
+   "cue_end": 113.283
+  },
+  {
+   "id": "S022",
+   "para": "1",
+   "beat": "3-call",
+   "text": "experience, from a launch a year earlier that had already shown serious blow-by.",
+   "span_start": 113.283,
+   "span_end": 118.883,
+   "cue_start": 113.283,
+   "cue_end": 118.883
+  },
+  {
+   "id": "S023",
+   "para": "1",
+   "beat": "3-call",
+   "text": "Below 53 degrees, Lund was saying, we are outside our data.",
+   "span_start": 118.883,
+   "span_end": 123.703,
+   "cue_start": 118.883,
+   "cue_end": 123.703
+  },
+  {
+   "id": "S024",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "To see how a rubber ring could stop a launch, look inside the joint Boisjoly was",
+   "span_start": 123.703,
+   "span_end": 127.743,
+   "cue_start": 123.703,
+   "cue_end": 127.743
+  },
+  {
+   "id": "S025",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "fighting to protect. Each booster was built in segments. Where two segments met, a metal tongue,",
+   "span_start": 127.743,
+   "span_end": 133.503,
+   "cue_start": 127.743,
+   "cue_end": 133.503
+  },
+  {
+   "id": "S026",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "the tang, fitted into a groove, the clevis. Two rubber O-rings sat in that joint, with",
+   "span_start": 133.503,
+   "span_end": 139.543,
+   "cue_start": 133.503,
+   "cue_end": 139.543
+  },
+  {
+   "id": "S027",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "heat-resistant putty ahead of them. At ignition, pressure flexed the joint open slightly.",
+   "span_start": 139.543,
+   "span_end": 144.603,
+   "cue_start": 139.543,
+   "cue_end": 144.603
+  },
+  {
+   "id": "S028",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "The primary O-ring had to spring across that opening gap fast enough to seal in burning",
+   "span_start": 144.603,
+   "span_end": 149.796,
+   "cue_start": 144.603,
+   "cue_end": 149.796
+  },
+  {
+   "id": "S029",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "gas. Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late, like trying to",
+   "span_start": 149.796,
+   "span_end": 156.496,
+   "cue_start": 149.796,
+   "cue_end": 156.496
+  },
+  {
+   "id": "S030",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "shove a brick into a crack instead of a sponge. If gas got past the first",
+   "span_start": 156.496,
+   "span_end": 160.836,
+   "cue_start": 156.496,
+   "cue_end": 160.836
+  },
+  {
+   "id": "S031",
+   "para": "1",
+   "beat": "4-joint",
+   "text": "ring, the backup ring might not pressurize in time. That fear was not invented that night.",
+   "span_start": 160.836,
+   "span_end": 166.836,
+   "cue_start": 160.836,
+   "cue_end": 166.836
+  },
+  {
+   "id": "S032",
+   "para": "1",
+   "beat": "5-memo",
+   "text": "Six months earlier, on July 31, 1985, Boisjoly had warned Lund in writing that O-ring erosion",
+   "span_start": 166.836,
+   "span_end": 172.816,
+   "cue_start": 166.836,
+   "cue_end": 172.816
+  },
+  {
+   "id": "S033",
+   "para": "1",
+   "beat": "5-memo",
+   "text": "could produce, in his words, a catastrophe of the highest order, loss of human life.",
+   "span_start": 172.816,
+   "span_end": 178.696,
+   "cue_start": 172.816,
+   "cue_end": 178.696
+  },
+  {
+   "id": "S034",
+   "para": "1",
+   "beat": "5-memo",
+   "text": "He asked for a dedicated team to solve the field-joint problem.",
+   "span_start": 178.696,
+   "span_end": 182.216,
+   "cue_start": 178.696,
+   "cue_end": 182.216
+  },
+  {
+   "id": "S035",
+   "para": "1",
+   "beat": "5-memo",
+   "text": "The warning existed. The fix had not arrived. Now the forecast was forcing the question in",
+   "span_start": 182.216,
+   "span_end": 187.476,
+   "cue_start": 182.216,
+   "cue_end": 187.476
+  },
+  {
+   "id": "S036",
+   "para": "1",
+   "beat": "5-memo",
+   "text": "hours, not months. Back on the call, NASA's booster managers pushed back.",
+   "span_start": 187.476,
+   "span_end": 193.616,
+   "cue_start": 187.476,
+   "cue_end": 193.616
+  },
+  {
+   "id": "S037",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data really proved that temperature",
+   "span_start": 193.616,
+   "span_end": 200.056,
+   "cue_start": 193.616,
+   "cue_end": 200.056
+  },
+  {
+   "id": "S038",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "was the discriminator. George Hardy, Marshall's deputy director of science and engineering, said he was appalled",
+   "span_start": 200.056,
+   "span_end": 206.336,
+   "cue_start": 200.056,
+   "cue_end": 206.336
+  },
+  {
+   "id": "S039",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "by Thiokol's recommendation. Yet Hardy also said he would not recommend launching over Thiokol's objection.",
+   "span_start": 206.336,
+   "span_end": 212.676,
+   "cue_start": 206.336,
+   "cue_end": 212.676
+  },
+  {
+   "id": "S040",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "That mattered. The contractor's no was still standing. On the Florida end of the line, Allan",
+   "span_start": 212.676,
+   "span_end": 217.836,
+   "cue_start": 212.676,
+   "cue_end": 217.836
+  },
+  {
+   "id": "S041",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "McDonald, Thiokol's solid rocket motor project director at Kennedy, heard the same challenge.",
+   "span_start": 217.836,
+   "span_end": 223.776,
+   "cue_start": 217.836,
+   "cue_end": 223.776
+  },
+  {
+   "id": "S042",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "The evidence on the call was charts, typed and handwritten, tracing erosion and blow-by flight by",
+   "span_start": 223.776,
+   "span_end": 229.049,
+   "cue_start": 223.776,
+   "cue_end": 229.049
+  },
+  {
+   "id": "S043",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "flight. Nobody on that call produced new test data showing the seal would work colder.",
+   "span_start": 229.049,
+   "span_end": 234.129,
+   "cue_start": 229.049,
+   "cue_end": 234.129
+  },
+  {
+   "id": "S044",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "The argument was about whether the existing data were conclusive enough to create a new launch",
+   "span_start": 234.129,
+   "span_end": 238.509,
+   "cue_start": 234.129,
+   "cue_end": 238.509
+  },
+  {
+   "id": "S045",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "limit on the eve of flight. That is the hinge of the night.",
+   "span_start": 238.509,
+   "span_end": 243.109,
+   "cue_start": 238.509,
+   "cue_end": 243.109
+  },
+  {
+   "id": "S046",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "Normally, Thiokol had to prove the booster was ready to fly.",
+   "span_start": 243.109,
+   "span_end": 246.409,
+   "cue_start": 243.109,
+   "cue_end": 246.409
+  },
+  {
+   "id": "S047",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "Now NASA was demanding they prove it would fail. Nobody announced the rules had changed.",
+   "span_start": 246.409,
+   "span_end": 251.409,
+   "cue_start": 246.409,
+   "cue_end": 251.409
+  },
+  {
+   "id": "S048",
+   "para": "1",
+   "beat": "6-pushback",
+   "text": "The trap was built into the wording of the questions. At about 10:30 p.m., Thiokol asked",
+   "span_start": 251.409,
+   "span_end": 257.189,
+   "cue_start": 251.409,
+   "cue_end": 257.189
+  },
+  {
+   "id": "S049",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "for a five-minute off-net caucus. The NASA side was put on mute.",
+   "span_start": 257.189,
+   "span_end": 261.589,
+   "cue_start": 257.189,
+   "cue_end": 261.589
+  },
+  {
+   "id": "S050",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "In Utah, the caucus lasted about thirty minutes. This is the half hour in the title,",
+   "span_start": 261.589,
+   "span_end": 265.949,
+   "cue_start": 261.589,
+   "cue_end": 265.949
+  },
+  {
+   "id": "S051",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "and it is where the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly",
+   "span_start": 265.949,
+   "span_end": 272.069,
+   "cue_start": 265.949,
+   "cue_end": 272.069
+  },
+  {
+   "id": "S052",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "argued against launch again. Thompson got up, walked to the management end of the table, and",
+   "span_start": 272.069,
+   "span_end": 277.589,
+   "cue_start": 272.069,
+   "cue_end": 277.589
+  },
+  {
+   "id": "S053",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "sketched the joint on a pad, trying once more to show how the seal could be",
+   "span_start": 277.589,
+   "span_end": 281.069,
+   "cue_start": 277.589,
+   "cue_end": 281.069
+  },
+  {
+   "id": "S054",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "left behind as the joint opened. When he saw he was not getting through, he stopped.",
+   "span_start": 281.069,
+   "span_end": 286.569,
+   "cue_start": 281.069,
+   "cue_end": 286.569
+  },
+  {
+   "id": "S055",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "Boisjoly grabbed photographs of earlier seal damage and argued that temperature really was a discriminator.",
+   "span_start": 286.569,
+   "span_end": 292.409,
+   "cue_start": 286.569,
+   "cue_end": 292.409
+  },
+  {
+   "id": "S056",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "He pointed to the cold January 1985 flight, with a 110-degree arc of black grease between",
+   "span_start": 292.409,
+   "span_end": 298.049,
+   "cue_start": 292.409,
+   "cue_end": 298.049
+  },
+  {
+   "id": "S057",
+   "para": "1",
+   "beat": "7-caucus",
+   "text": "the O-rings, against a warmer flight with far less. Then he stopped too.",
+   "span_start": 298.049,
+   "span_end": 302.51,
+   "cue_start": 298.049,
+   "cue_end": 302.51
+  },
+  {
+   "id": "S058",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "",
+   "span_start": 302.51,
+   "span_end": 305.049,
+   "cue_start": 302.51,
+   "cue_end": 305.049
+  },
+  {
+   "id": "S059",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "No engineer in that room, Boisjoly later testified, made a positive statement in favor of launching.",
+   "span_start": 305.049,
+   "span_end": 311.799,
+   "cue_start": 305.049,
+   "cue_end": 311.799
+  },
+  {
+   "id": "S060",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "But the decision was no longer being taken as an engineering vote.",
+   "span_start": 311.799,
+   "span_end": 315.568,
+   "cue_start": 311.799,
+   "cue_end": 315.568
+  },
+  {
+   "id": "S061",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Jerald Mason, Thiokol's senior vice president for Wasatch operations, said a management decision was necessary.",
+   "span_start": 315.568,
+   "span_end": 322.838,
+   "cue_start": 315.568,
+   "cue_end": 322.838
+  },
+  {
+   "id": "S062",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Then Mason turned to Robert Lund, the man who had presented the no-launch recommendation, and asked",
+   "span_start": 322.838,
+   "span_end": 328.164,
+   "cue_start": 322.838,
+   "cue_end": 328.164
+  },
+  {
+   "id": "S063",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "him to take off his engineering hat and put on his management hat.",
+   "span_start": 328.164,
+   "span_end": 333.107,
+   "cue_start": 328.164,
+   "cue_end": 333.107
+  },
+  {
+   "id": "S064",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Hold on that sentence, because it is the whole reversal in one instruction.",
+   "span_start": 333.107,
+   "span_end": 337.857,
+   "cue_start": 333.107,
+   "cue_end": 337.857
+  },
+  {
+   "id": "S065",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Lund was not given a new chart. He was given a new role.",
+   "span_start": 337.857,
+   "span_end": 341.684,
+   "cue_start": 337.857,
+   "cue_end": 341.684
+  },
+  {
+   "id": "S066",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "As engineering vice president, his job was to defend the limit of the data.",
+   "span_start": 341.684,
+   "span_end": 346.03,
+   "cue_start": 341.684,
+   "cue_end": 346.03
+  },
+  {
+   "id": "S067",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "As a manager, he was being asked to weigh the customer, the schedule, and the embarrassment",
+   "span_start": 346.03,
+   "span_end": 350.53,
+   "cue_start": 346.03,
+   "cue_end": 350.53
+  },
+  {
+   "id": "S068",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "of a new rule invented the night before launch. The data had not moved.",
+   "span_start": 350.53,
+   "span_end": 355.491,
+   "cue_start": 350.53,
+   "cue_end": 355.491
+  },
+  {
+   "id": "S069",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "The hat had. Lund later explained the trap to the Rogers Commission with unusual honesty.",
+   "span_start": 355.491,
+   "span_end": 361.818,
+   "cue_start": 355.491,
+   "cue_end": 361.818
+  },
+  {
+   "id": "S070",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "We had to prove to them that we weren't ready, he said, and we were unable",
+   "span_start": 361.818,
+   "span_end": 365.393,
+   "cue_start": 361.818,
+   "cue_end": 365.393
+  },
+  {
+   "id": "S071",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "to do that. We couldn't prove absolutely that that motor wouldn't work.",
+   "span_start": 365.393,
+   "span_end": 370.066,
+   "cue_start": 365.393,
+   "cue_end": 370.066
+  },
+  {
+   "id": "S072",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Then he named the switch himself. The roles kind of switched.",
+   "span_start": 370.066,
+   "span_end": 374.374,
+   "cue_start": 370.066,
+   "cue_end": 374.374
+  },
+  {
+   "id": "S073",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "That was the trap. An inconclusive chart was being treated as permission.",
+   "span_start": 374.374,
+   "span_end": 379.124,
+   "cue_start": 374.374,
+   "cue_end": 379.124
+  },
+  {
+   "id": "S074",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Boisjoly could show damage at 53 degrees and a mechanism that got worse in the cold.",
+   "span_start": 379.124,
+   "span_end": 384.086,
+   "cue_start": 379.124,
+   "cue_end": 384.086
+  },
+  {
+   "id": "S075",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "He could not run a full-scale booster at the forecast temperature that night and film it",
+   "span_start": 384.086,
+   "span_end": 388.489,
+   "cue_start": 384.086,
+   "cue_end": 388.489
+  },
+  {
+   "id": "S076",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "failing. Under the old question, that uncertainty was the reason to wait.",
+   "span_start": 388.489,
+   "span_end": 393.932,
+   "cue_start": 388.489,
+   "cue_end": 393.932
+  },
+  {
+   "id": "S077",
+   "para": "1",
+   "beat": "8-hat",
+   "text": "Under the new question, that same uncertainty became the reason to go.",
+   "span_start": 393.932,
+   "span_end": 398.278,
+   "cue_start": 393.932,
+   "cue_end": 398.278
+  },
+  {
+   "id": "S078",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and Calvin Wiggins.",
+   "span_start": 398.278,
+   "span_end": 406.182,
+   "cue_start": 398.278,
+   "cue_end": 406.182
+  },
+  {
+   "id": "S079",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "Boisjoly said he was never asked or polled on the final decision.",
+   "span_start": 406.182,
+   "span_end": 410.913,
+   "cue_start": 406.182,
+   "cue_end": 410.913
+  },
+  {
+   "id": "S080",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "At about 11 p.m., the line reopened. Kilminster read Thiokol's new rationale.",
+   "span_start": 410.913,
+   "span_end": 416.874,
+   "cue_start": 410.913,
+   "cue_end": 416.874
+  },
+  {
+   "id": "S081",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "Temperature effects were a concern, but the data were inconclusive. Thiokol now recommended launch.",
+   "span_start": 416.874,
+   "span_end": 424.22,
+   "cue_start": 416.874,
+   "cue_end": 424.22
+  },
+  {
+   "id": "S082",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "Hardy asked for it in writing, and at about 11:45 p.m.",
+   "span_start": 424.22,
+   "span_end": 427.526,
+   "cue_start": 424.22,
+   "cue_end": 427.526
+  },
+  {
+   "id": "S083",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "Eastern, Kilminster's signed fax reached Kennedy and Marshall. The same company that had said do not",
+   "span_start": 427.526,
+   "span_end": 433.776,
+   "cue_start": 427.526,
+   "cue_end": 433.776
+  },
+  {
+   "id": "S084",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "fly below 53 degrees was now, on paper, a go. And the people with final launch",
+   "span_start": 433.776,
+   "span_end": 440.314,
+   "cue_start": 433.776,
+   "cue_end": 440.314
+  },
+  {
+   "id": "S085",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "authority never got the full story. The Rogers Commission found that the decision-makers were never told",
+   "span_start": 440.314,
+   "span_end": 445.988,
+   "cue_start": 440.314,
+   "cue_end": 445.988
+  },
+  {
+   "id": "S086",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "about Thiokol's initial written recommendation against launching below 53 degrees. Nor did they know Thiokol's engineers",
+   "span_start": 445.988,
+   "span_end": 453.488,
+   "cue_start": 445.988,
+   "cue_end": 453.488
+  },
+  {
+   "id": "S087",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "were still opposed after management reversed itself. If they had known all the facts, the Commission",
+   "span_start": 453.488,
+   "span_end": 459.372,
+   "cue_start": 453.488,
+   "cue_end": 459.372
+  },
+  {
+   "id": "S088",
+   "para": "1",
+   "beat": "9-fax",
+   "text": "said, it is highly unlikely they would have decided to launch.",
+   "span_start": 459.372,
+   "span_end": 464.161,
+   "cue_start": 459.372,
+   "cue_end": 464.161
+  },
+  {
+   "id": "S089",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "The next morning, Challenger lifted off at 11:38 a.m. Eastern. The air at ground level was",
+   "span_start": 464.161,
+   "span_end": 469.834,
+   "cue_start": 464.161,
+   "cue_end": 469.834
+  },
+  {
+   "id": "S090",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "36 degrees Fahrenheit, 15 degrees colder than any previous launch. The engineers' limit had been 53.",
+   "span_start": 469.834,
+   "span_end": 478.661,
+   "cue_start": 469.834,
+   "cue_end": 478.661
+  },
+  {
+   "id": "S091",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "The morning was not close. At 0.678 seconds into flight, photographic data show a strong puff",
+   "span_start": 478.661,
+   "span_end": 485.988,
+   "cue_start": 478.661,
+   "cue_end": 485.988
+  },
+  {
+   "id": "S092",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "of gray smoke spurting from the vicinity of the aft field joint on the right solid",
+   "span_start": 485.988,
+   "span_end": 490.488,
+   "cue_start": 485.988,
+   "cue_end": 490.488
+  },
+  {
+   "id": "S093",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "rocket booster. That is less than one second after liftoff. The seal Boisjoly and Thompson had",
+   "span_start": 490.488,
+   "span_end": 497.351,
+   "cue_start": 490.488,
+   "cue_end": 497.351
+  },
+  {
+   "id": "S094",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "argued about in Utah was already leaking. Eight more puffs of increasingly black smoke followed in",
+   "span_start": 497.351,
+   "span_end": 503.659,
+   "cue_start": 497.351,
+   "cue_end": 503.659
+  },
+  {
+   "id": "S095",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "the next two seconds. For a while, the leak appeared to plug itself.",
+   "span_start": 503.659,
+   "span_end": 508.793,
+   "cue_start": 503.659,
+   "cue_end": 508.793
+  },
+  {
+   "id": "S096",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "Then, near a minute into flight, flame from that joint breached the external tank, and at",
+   "span_start": 508.793,
+   "span_end": 513.966,
+   "cue_start": 508.793,
+   "cue_end": 513.966
+  },
+  {
+   "id": "S097",
+   "para": "1",
+   "beat": "10-launch",
+   "text": "73 seconds Challenger broke apart. So the mystery from 8:45 is solved, and it is worse",
+   "span_start": 513.966,
+   "span_end": 520.389,
+   "cue_start": 513.966,
+   "cue_end": 520.389
+  },
+  {
+   "id": "S098",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "than a missing chart. The chart was there. The memo was there.",
+   "span_start": 520.389,
+   "span_end": 524.832,
+   "cue_start": 520.389,
+   "cue_end": 524.832
+  },
+  {
+   "id": "S099",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "The engineers were in the room, then on the muted side of the decision.",
+   "span_start": 524.832,
+   "span_end": 529.543,
+   "cue_start": 524.832,
+   "cue_end": 529.543
+  },
+  {
+   "id": "S100",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "What changed was who had to prove what, and which hat Robert Lund was wearing when",
+   "span_start": 529.543,
+   "span_end": 534.351,
+   "cue_start": 529.543,
+   "cue_end": 534.351
+  },
+  {
+   "id": "S101",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "he answered. The ledger is short. Thiokol management reversed its engineers to accommodate NASA Marshall, the",
+   "span_start": 534.351,
+   "span_end": 540.793,
+   "cue_start": 534.351,
+   "cue_end": 540.793
+  },
+  {
+   "id": "S102",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "Commission found, and Marshall's challenge helped flip the burden of proof.",
+   "span_start": 540.793,
+   "span_end": 545.274,
+   "cue_start": 540.793,
+   "cue_end": 545.274
+  },
+  {
+   "id": "S103",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "The checks above them never carried the warning upward. Seven astronauts paid for a decision made",
+   "span_start": 545.274,
+   "span_end": 550.601,
+   "cue_start": 545.274,
+   "cue_end": 550.601
+  },
+  {
+   "id": "S104",
+   "para": "1",
+   "beat": "11-ledger",
+   "text": "in thirty muted minutes. Next, the Silver Bridge: when the crack is inside the steel, who gets to say the bridge is still safe?",
+   "span_start": 550.601,
+   "span_end": 560.233,
+   "cue_start": 550.601,
+   "cue_end": 560.233
+  }
+ ]
+}

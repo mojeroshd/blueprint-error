@@ -1,0 +1,75 @@
+{
+ "fix": "E2 audio/TTS only; script locked 1495w; captions exact locked spelling",
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Charon",
+ "takes": {
+  "part1": "take1",
+  "part2": "take4 (takes 1-3 rejected: Thiokol/Boisjoly ASR variants, F0 drift)"
+ },
+ "delivery_phonetics": {
+  "Thiokol": "THIGH-uh-kawl",
+  "Boisjoly": "bwah-zhoh-LEE",
+  "Wasatch": "WAH-satch",
+  "Mulloy": "muh-LOY",
+  "Kilminster": "KIL-min-ster"
+ },
+ "duration_s": 560.23,
+ "seam_first_word_s": 305.2,
+ "bridge_s": 2.2,
+ "tail_s": 2.0,
+ "part2_tempo": 1.04,
+ "part2_pitch": 1.0,
+ "part2_eq": "6kHz shelf -1.2dB",
+ "part2_gain_db": 0.1,
+ "part_lufs_pre_join": {
+  "p1": -18.9,
+  "p2": -19.0
+ },
+ "pace_wps": {
+  "p1": 2.732,
+  "p2_raw": 2.531,
+  "p2_after_tempo": 2.632
+ },
+ "f0_median_hz": {
+  "p1_all": 101.7,
+  "p1_tail45": 100.8,
+  "p2_all": 101.3,
+  "p2_head45": 105.7
+ },
+ "music": "EBB-Density-and-Time.mp3 (cleared bank filtered)",
+ "bed_gain_db": -18.2,
+ "narration_gain_db": 7.21,
+ "master_trim_db": 0.4,
+ "rel_db_measured": -20.72,
+ "master_lufs": -15.07,
+ "master_tp_dbtp": -1.59,
+ "master_lra": 3.3,
+ "narration_lufs": -15.0,
+ "bed_lufs": -35.72,
+ "words": 1495,
+ "cues": 150,
+ "sha256": {
+  "audio-master.wav": "de244a40d8e6901d386c1392272638c9993777386fe11ac67763d825a1ff6fd5",
+  "narration-stem.wav": "8e682fb211e99efe00ad05cb3ed25467824d6a66fcf21ae2a1c3b888c57d8331",
+  "bed-stem.wav": "06d4f90983127b3f093eaa6d64e9508e471fa2463aba6587be964f77cacee67e",
+  "captions.srt": "ee4f20c68e1f2c8db1b08fa9bd8d5399089f224e302ddc20c037c291bc1fa2ad",
+  "words.json": "6c1e4cb93fbf0260965567988ca50aad2c0c2555d8688489843876562635e35d"
+ },
+ "narration_tp_dbtp": -0.6,
+ "final_trim_db": 0.14,
+ "asr_final": {
+  "coverage": 0.9869,
+  "thiokol_exact": "21/21",
+  "boisjoly": "Boisjoli x7, Wajeli/Wajali/Bajali x3 (all -lee, no -lay)",
+  "wasatch": "exact @317.9s",
+  "mulloy": "Malloy (muh-LOY)",
+  "kilminster": "3/3",
+  "data": "10/10",
+  "beta": 0,
+  "prompt_leak": "none in final (trimmed 15-word leak from both takes)"
+ },
+ "fix3": "eye E02_067/E02_089 + mono loudness: narration +0.5dB limiter0.76, bed -0.25dB, master dual-mono full + bed limiter0.76",
+ "master_lufs_stereo": -12.05,
+ "master_lufs_mono_final": -15.07,
+ "master_mono_tp_dbtp": -1.6
+}
