@@ -6,7 +6,7 @@ Read this file first if you are starting fresh on **Blueprint Error** (`@Bluepri
 - **Niche:** Investigative engineering, industrial, aviation, and space failure documentaries (English, US audience, YouTube category: Science & Technology). Completely isolated from Time And Ledger; never commit or push to `mojeroshd/kit-builder`.
 - **Palette:** Deep architectural blueprint navy `#0B192C`, crisp ivory white `#F8FAFC`, signal amber-orange accent `#F59E0B`.
 - **Visuals:** ~60% real public-domain/CC archival photos and official federal investigation documents (USCSB, NASA, NTSB, NIST, Wikimedia CC) + ~40% animated technical diagrams, timelines, and number comparisons.
-- **Queue:** E1 Deepwater Horizon (BOP Miswiring, approved and closed; branch archived as tag `archive/branch-episode-e01-deepwater-horizon-2026-12-24`), E2 Challenger ("Take Off Your Engineering Hat"), E3 Silver Bridge (1967). See `docs/series-catalogue.json`.
+- **Queue:** E1 Deepwater Horizon (BOP Miswiring, approved and closed; branch archived as tag `archive/branch-episode-e01-deepwater-horizon-2026-12-24`), E2 Challenger (owner-approved, scheduled 2026-12-26 19:00 ET, SBu4PkQ3jHs, closed), E3 Silver Bridge (1967) — DO NOT START until owner approval after Hark Phase 2 pipeline PR. See `docs/series-catalogue.json`.
 - **Toolchain:** `TOOLCHAIN/` and `scripts/` are kept intact; do not refactor toolchain code. Internal schema IDs inherited from the template are retained for compatibility.
 
 ## 1. First 60 Seconds (Find Where We Left Off)

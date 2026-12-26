@@ -138,13 +138,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: |
-          mkdir -p dl
-          if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
-          else
-            gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-          fi
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -285,13 +279,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: |
-          mkdir -p dl
-          if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
-          else
-            gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-          fi
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -455,13 +443,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: |
-          mkdir -p dl
-          if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
-          else
-            gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-          fi
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -926,5 +908,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
         run: |
-          [ "$INPUTS_TAG" = "parts" ] || gh release delete "$INPUTS_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes \
+          gh release delete "$INPUTS_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes \
             || echo "inputs prerelease $INPUTS_TAG already gone"
