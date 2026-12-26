@@ -11635,6 +11635,38 @@
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
   {
+   "id": "test_pronounceability_lint.LintPreDispatch.test_seven_digit_figure_is_high_severity",
+   "path": "tests/test_pronounceability_lint.py",
+   "status": "active",
+   "reason": "Phase 2 section 5: high-severity pronounceability classes block a TTS dispatch (--pre-dispatch)",
+   "profile": "extended_active",
+   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+  },
+  {
+   "id": "test_pronounceability_lint.LintPreDispatch.test_key_figure_never_blocks",
+   "path": "tests/test_pronounceability_lint.py",
+   "status": "active",
+   "reason": "Phase 2 section 5: high-severity pronounceability classes block a TTS dispatch (--pre-dispatch)",
+   "profile": "extended_active",
+   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+  },
+  {
+   "id": "test_pronounceability_lint.LintPreDispatch.test_low_and_medium_findings_never_block",
+   "path": "tests/test_pronounceability_lint.py",
+   "status": "active",
+   "reason": "Phase 2 section 5: high-severity pronounceability classes block a TTS dispatch (--pre-dispatch)",
+   "profile": "extended_active",
+   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+  },
+  {
+   "id": "test_pronounceability_lint.LintPreDispatch.test_cli_pre_dispatch_exit_codes",
+   "path": "tests/test_pronounceability_lint.py",
+   "status": "active",
+   "reason": "Phase 2 section 5: high-severity pronounceability classes block a TTS dispatch (--pre-dispatch)",
+   "profile": "extended_active",
+   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+  },
+  {
    "id": "test_voice_dispositions.Adjudicate.test_defective_writes_gate_shaped_row",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
@@ -12269,6 +12301,270 @@
    "path": "tests/test_runlog_v30_2.py",
    "status": "legacy_quarantined",
    "reason": "legacy whole-kit runtime recipe route"
+  },
+  {
+   "id": "test_tts_delivery.DeliveryText.test_numbers_and_aliases_spoken_quotes_and_pauses_kept",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DeliveryText.test_blueprint_error_domain_aliases_are_spoken",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json incl. Blueprint Error domain aliases) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2B owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DeliveryText.test_unknown_form_is_reported_never_read",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DeliveryText.test_project_alias_overrides_channel",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_provider_receives_spoken_form_locked_text_kept",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_season_year_phrase_blocks_before_journal",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_seven_digit_string_blocks",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_decimal_tail_blocks",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_dry_run_applies_the_same_door",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_declared_key_figure_passes_and_is_spoken_in_words",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_manifest_file_in_work_dir_is_read",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.DispatchDoor.test_unresolved_form_refuses_until_aliased",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.WorkflowDoor.test_workflow_delivery_text_normalizes_and_blocks",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.LintBlockingClasses.test_high_severity_classes_block_others_advise",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.CleanKeepsPauseTags.test_pause_tags_survive_other_tags_stripped",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.CleanKeepsPauseTags.test_exact_digits_and_spelling_kept_in_locked_text",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Phase 2B: TTS delivery normalization (audioflow.spoken + AUDIO_ALIASES.json, locked digits kept, quotes and pause tags survive) and the blocking pronounceability pre-dispatch door",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.LeadingLeak.test_clean_take_is_untouched",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.LeadingLeak.test_leaked_style_line_is_trimmed_before_first_word",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.LeadingLeak.test_trim_never_cuts_into_the_leak_tail",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.LeadingLeak.test_digit_and_word_forms_anchor_alike",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.LeadingLeak.test_no_anchor_trims_nothing",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.TrailingBurst.test_dc_burst_in_final_half_second_is_stripped",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.TrailingBurst.test_clipping_burst_is_stripped",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.TrailingBurst.test_small_offset_under_threshold_is_kept",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.RateParity.test_matching_rates_pass",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.RateParity.test_ten_percent_drift_is_advisory_fail_never_blocking",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.RateParity.test_digit_forms_count_as_spoken_tokens",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.RateParity.test_cli_parity_exits_zero_on_advisory_fail",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.RateParity.test_cli_clean_writes_new_file_and_record",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.NarrationStemSilence.test_continuous_read_passes",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene (leading leak trim, trailing DC/clip burst, narration-stem silencedetect dropout refusal) and advisory Part 1/Part 2 WPM parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2B owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.NarrationStemSilence.test_internal_dropout_refuses_with_exit_one",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene (leading leak trim, trailing DC/clip burst, narration-stem silencedetect dropout refusal) and advisory Part 1/Part 2 WPM parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2B owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.NarrationStemSilence.test_short_pause_and_edge_silence_pass",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene (leading leak trim, trailing DC/clip burst, narration-stem silencedetect dropout refusal) and advisory Part 1/Part 2 WPM parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2B owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.NarrationStemSilence.test_missing_or_undecodable_stem_cannot_run",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Phase 2B: post-TTS hygiene (leading leak trim, trailing DC/clip burst, narration-stem silencedetect dropout refusal) and advisory Part 1/Part 2 WPM parity",
+   "profile": "default_acceptance",
+   "profile_reason": "Phase 2B owner order 2026-12-26; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
   }
  ],
  "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

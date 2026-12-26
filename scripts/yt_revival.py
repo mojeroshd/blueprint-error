@@ -656,6 +656,78 @@ def evaluate_checkpoint(checkpoint_day: int, m: dict) -> list[dict]:
     return out
 
 
+# CTR -> packaging guidance (Phase 2 packaging order,
+# 2026-12-25). The 48h CTR verdict feeds the NEXT episode's
+# packaging (docs/PRODUCTION-LINE.md station 1 `packaging`:
+# packaging.md carries a `CTR verdict:` line equal to the
+# previous_distribution row's action), not only topic choice.
+# Thresholds: the growth plan's CTR target (4%) and the
+# 2026-12-10 baseline (2.3%), docs/growth-30day-plan-2026-12-10.md.
+PACKAGING_RECOMMENDATION_SCHEMA = "timeledger.packaging-recommendation.v1"
+CTR_TARGET_PCT = 4.0
+PACKAGING_ACTIONS = ("repackage", "tighten", "keep", "measure_first")
+
+
+def packaging_recommendation(checkpoint_day: int, m: dict) -> dict | None:
+    """Pure: CTR verdict -> packaging action + guidance for the
+    next episode's title/thumbnail. Day 2 reads the 48h `ctr`,
+    day 30 the 28-day `ctr_28d_pct`; days 7/14 carry no CTR
+    target, so None. A missing CTR is `measure_first`, never a
+    guessed verdict. CTR values are percents (2.3 = 2.3%)."""
+    key = {2: "ctr", 30: "ctr_28d_pct"}.get(checkpoint_day)
+    if key is None:
+        return None
+    ctr = m.get(key)
+    base = float(GROWTH_BASELINE["ctr_pct"])
+    rec = {"schema": PACKAGING_RECOMMENDATION_SCHEMA,
+           "checkpoint_day": checkpoint_day,
+           "ctr_metric": key, "ctr_pct": ctr,
+           "target_pct": CTR_TARGET_PCT, "baseline_pct": base,
+           "applies_to": "the next episode's packaging.md "
+                         "(docs/PRODUCTION-LINE.md station 1 "
+                         "`packaging`, `CTR verdict:` line)"}
+    if ctr is None or isinstance(ctr, bool) \
+            or not isinstance(ctr, (int, float)):
+        rec.update(verdict="not_evaluable", action="measure_first",
+                   guidance=["CTR is Studio-only: read it (Reach > "
+                             "Impressions click-through rate) and "
+                             "re-run the checkpoint with --studio-json "
+                             "before deciding packaging"])
+        return rec
+    story = ("story-first title: a recognizable anchor/name in the "
+             "first ~40 chars plus a twist, <= 60 chars, never "
+             "'Explained' / 'What Was' (docs/STAGE_RULES.md P4)")
+    mobile = ("thumbnail built for the phone: 1 focal subject, a "
+              "large face/object, hard light/dark separation, an "
+              "empty dark zone for <= 3 words of text, no tiny "
+              "props/signage; judge the 320x180 and 160x90 previews "
+              "(channel-taste skill)")
+    if ctr < base:
+        rec.update(verdict="below_baseline", action="repackage",
+                   guidance=[
+                       f"CTR {ctr}% is under the {base}% baseline: "
+                       "change the packaging pattern for the next "
+                       "episode, not only the topic",
+                       story, mobile,
+                       "thumbnail text must add a fact the title "
+                       "does not say (< 50% shared words)"])
+    elif ctr < CTR_TARGET_PCT:
+        rec.update(verdict="below_target", action="tighten",
+                   guidance=[
+                       f"CTR {ctr}% is between the {base}% baseline "
+                       f"and the {CTR_TARGET_PCT}% target: keep the "
+                       "pattern, sharpen the anchor and the twist",
+                       story, mobile])
+    else:
+        rec.update(verdict="meets_target", action="keep",
+                   guidance=[
+                       f"CTR {ctr}% meets the {CTR_TARGET_PCT}% "
+                       "target: reuse this title/thumbnail pattern "
+                       "for the next episode",
+                       story])
+    return rec
+
+
 def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
                     token_file: Path = TOKEN_FILE, client_file: Path = CLIENT_FILE,
                     studio: dict | None = None, end_date: str | None = None,
@@ -921,6 +993,9 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
 
     flat = {name: m.get("value") for name, m in metrics.items()}
     doc["evaluation"] = evaluate_checkpoint(checkpoint_day, flat)
+    recommendation = packaging_recommendation(checkpoint_day, flat)
+    if recommendation is not None:
+        doc["packaging_recommendation"] = recommendation
     if "status" not in doc:
         blocked = [n for n, m in metrics.items() if m["status"] == "blocked"]
         doc["status"] = "partial" if blocked else "ok"

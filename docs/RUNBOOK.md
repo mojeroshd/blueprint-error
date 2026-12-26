@@ -158,7 +158,8 @@ Deliver your entire answer, including the Persian summary, inside one single pla
 ## Daily Shorts — two per day (distribution station)
 
 Cut from the exact film bytes, hook in the first two
-seconds, 25-40s vertical full-screen, no CTA ending:
+seconds (at most 10 words, faded out after ~3.5 s),
+25-40s vertical full-screen, no CTA ending:
 
 ```sh
 python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --duration 35 --hook "HOOK TEXT" --cues PACKET/cues.json
@@ -168,12 +169,18 @@ python3 -B scripts/youtube_upload.py shorts --batch-dir DIR --tags TAGS.json --r
 The hybrid producer (in-repo home of the runtime hybrid,
 owner-approved 2026-12-12) keeps the film frame whole at full
 width on the 1080x1920 canvas — never a centre-crop — with
-the hook from t=0 and large narration text from the episode
-cues; a cut window with no narration cues refuses. The ONE
+the hook from t=0 (faded out by 4 s) and large narration
+text from the episode cues in 2-4 word beats, in the brand
+fonts (Playfair Display hook, EB Garamond captions; DejaVu
+fallback when fontTools cannot load them), captions clear of
+the right-side action rail, no channel-handle overlay; a cue
+straddling --start keeps only the words spoken after the
+cut; a cut window with no narration cues refuses. The ONE
 probe (`short_probe.probe_short`, shared by producer and
 uploader) judges the produced file's pixels — 1080x1920,
 25-40s, audio, sharp band seamed at y=300/908 against the
-blurred fill, hook ink above the band, caption ink below —
+blurred fill, hook ink above the band inside the hook
+window, caption ink below —
 and a centre-cropped or textless file refuses before upload.
 Upload/schedule in the C16 cadence slots
 (docs/RULES.md C16; manifest `slot` 1/2); the upload registers
@@ -184,7 +191,16 @@ registry; `scripts/shorts_registry.py validate` checks the
 real file in CI. Pre-writer legacy entries (registered
 2026-12-12, through 2026-12-23) carry absent slot/hook keys
 where nothing was recorded — never null, never an invented
-slot 1; new entries always record slot, episode and hook.
+slot 1; new entries always record slot, episode, episode_id
+(the full episode's video id — "Full episode: <url>" is line
+1 of every Short description) and hook. Related video and the
+48h views / viewed-vs-swiped start "pending" at upload, valid
+only through upload date + 2 days; then record them:
+`python3 -B scripts/shorts_registry.py record --video-id ID
+--related-video-set --views-48h N --viewed-vs-swiped-pct-48h P
+--as-of YYYY-MM-DD`. The 14 pre-2026-12-26 entries carry an
+"unrecorded" status for what was never captured, never an
+invented value.
 
 ## Friction quick reference
 
@@ -199,9 +215,10 @@ diagnosing a new cause.
 ## Tool wiring (workstream 11, owner order 2026-12-10)
 
 - **Image stage:** search Arkivism (arkivism.com) as discovery front-end before archive-by-archive hunting; every pool entry records `arkivism_searched: Y/N`; licence still binds from the original source page, never Arkivism's label.
-- **Producers (restoration wiring, 2026-12-14):** publication package `scripts/publication_package.py --spec SPEC.json --out publication-package.md` (round-trips through the upload parser; one title, three only at >=3,000 expected impressions); listening record `scripts/listening_record.py --narration NARRATION --alignment ALIGNMENT --listener WHO --join-note TEXT --out listening-record.json` (measured facts + join listen-through; bound in `checks.listening_record` from E2); music bed `TOOLCHAIN/FROZEN_FORMAT_V1/tools/music_bed.py --episode E2 --build-bed bed.wav --duration FILM_S --out bed-record.json` (rotation tracks until the whole film is covered, produced file probed, silent tail refuses; feed as `--bed-stem`); thumbnail proof `TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py proof --image IMG --prompt "YouTube Thumbnail, ..." --title TITLE --out thumbnail-proof.json` (bound with the image from E22); 48h distribution row `scripts/distribution_record.py --analytics analytics-day2-*.json ...` (built from the checkpoint pull, never hand-typed; impressions/CTR are Studio-only via the checkpoint's `--studio-json`). Planted-defect suite `scripts/test_planted_defects.py` runs in CI.
+- **Producers (restoration wiring, 2026-12-14):** publication package `scripts/publication_package.py --spec SPEC.json --out publication-package.md` (round-trips through the upload parser; one title, three only at >=3,000 expected impressions); listening record `scripts/listening_record.py --narration NARRATION --alignment ALIGNMENT --listener WHO --join-note TEXT --out listening-record.json` (measured facts + join listen-through; bound in `checks.listening_record` from E2); music bed `TOOLCHAIN/FROZEN_FORMAT_V1/tools/music_bed.py --episode E2 --build-bed bed.wav --duration FILM_S --out bed-record.json` (rotation tracks until the whole film is covered, produced file probed, silent tail refuses; feed as `--bed-stem`); thumbnail proof `TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py proof --image IMG --prompt "YouTube Thumbnail, ..." --title TITLE --thumbnail-text "WORDS" --out thumbnail-proof.json` (bound with the image from E22; refuses a title over 60 chars or with "Explained"/"What Was", and thumbnail text over 3 words or >=50% shared with the title; writes the real 320x180/160x90 previews beside the proof — open them); 48h distribution row `scripts/distribution_record.py --analytics analytics-day2-*.json ...` (built from the checkpoint pull, never hand-typed; impressions/CTR are Studio-only via the checkpoint's `--studio-json`; the row carries the CTR verdict's `packaging_recommendation`, which the next episode's packaging.md answers with a `CTR verdict:` line). Planted-defect suite `scripts/test_planted_defects.py` runs in CI.
 - **Image enforcement (every episode from E2):** every pool asset records `identity_as_read` + `audit_verdict: PASS`, `narration_line`, `subject` (the named person/place/document/object, named in the identity read or the line — decorative/atmosphere subjects refuse), `depicted_period` + `line_year`, and `license_provenance` from the ORIGINAL source page (Arkivism provenance refuses). A line year more than 10 years from the depicted period (RULES S06) refuses regardless of any `period_justification` free text — the justification waiver is deleted (audit 2026-12-15); typed `present_day_line` stands only on a present-day line (line_year 2020+ within tolerance, or no line_year with a present-era depicted period). Source-page year binding (tenth audit): `source_year` + verbatim `source_date_text` carrying it, depicted_period must contain source_year (relabelled period refuses); filler text refuses (period_justification field present, identity read under six distinct content words, placeholder source date). Diagram nodes and NumberCard labels reveal on their own spoken content word; a >=6-word verbatim run is a transcript (E21 legit max 5); depiction face exemption is matte/diagram only and quote zone='lower' is validated against the recorded face box. Enforced by the scene seal (`episode_state` images_licences).
 - **Design authoring:** run `design_precheck.py --shotlist --pool --cues` before scene seal; findings triaged in the scene record.
+- **Audio hygiene (Phase 2B, from E03):** the music bed (`music_bed.py --build-bed`) fades in over 14 frames, crossfades 0.75 s (equal power) between rotation tracks and fades out over 2.75 s; the bed record carries `fade_windows` and `bed_body_rms_db` (level measured outside the fades, before the fade-out) — pass the record to `small_speaker_check.py --bed-record` so the REL −21.0 dB ± 1.0 balance (owner order 2026-12-24) is judged on the body (without it the head/tail fade lengths are excluded). Voice: `voice_dispatch.py` sends TTS the spoken form of the locked part (`audioflow/spoken.py` + `AUDIO_ALIASES.json`; locked digits, quotation marks and pause tags kept) and refuses before journaling on an unresolved spoken form or a high-severity pronounceability finding (season-year-phrase, 7+ digit figure, decimal tail; a declared key figure in `spoken-figures.json` is exempt; `pronounceability_lint.py --pre-dispatch` is the same check). After ASR, `voice_hygiene.py clean --wav --words --script --out` trims a leading prompt leak (heard words before the part's first scripted tokens) and strips a trailing DC/clipping burst (|mean| > 0.05 in the final 0.5 s) into a new file with a hash-bound record; `voice_hygiene.py parity --part1-words --part2-words` reports Part 1 vs Part 2 speaking rate (±10% of Part 1's WPM) — advisory (C03), never blocking.
 - **Episode close:** an episode is CLOSED when the owner approved it and it is scheduled on YouTube (owner, restated 2026-12-14) — publication day does not keep its file open. Mechanical, not a remembered step (wired 2026-12-10, verifier item 7): recording `final_package` for a packet under `docs/ledger/task/` first rebuilds `docs/ledger/yield-ledger.md` via `build_yield_ledger.py` (records: `docs/ledger/task` + the packet; confirmations: `docs/ledger/yield-confirmations.json`; historical catches included; closed-through counts scheduled episodes as closed) and a failed rebuild BLOCKS the record — the close cannot skip it. Sunset executed 2026-12-14 at Episode 20 close (docs/RULES.md C03); after it, no deletion/demotion without five real exposures + recorded minutes.
 - **final_gates advisory additions (shadow first, lean contract; wired 2026-12-10, verifier item 2):** `final_gates.py` invokes `small_speaker_check.py` (inputs `--narration-stem`/`--bed-stem`, forwarded by `render_chunks.py --narration-stem/--bed-stem`) and `unexpected_text_scan.py` (inputs `--text-scan-manifest/-shotlist/-pool/-stills-dir`, forwarded by `render_chunks.py --pool` with its `--shotlist/--manifest/--stills-dir`) and records both verdicts on `advisory:`/`advisory_detail:` output lines (also carried into the join's recorded final_gates detail). On the render path (`--require-film-checks`, always passed by render_chunks on a full join) NOT_RUN/INCOMPLETE advisory verdicts BLOCK (correction round 2), and since audit 2026-12-15 unexpected-text flags BLOCK unless every flag is classified `period-signage` in `text-triage.json` beside the shotlist, bound to the film sha256 (`undeclared-overlay`/untriaged/stale/wrong-hash block; the record must cover exactly the sampled flag set). Same audit: final_gates' eye leg also judges face OCCLUSION on sampled final frames (manifest occluders vs eye/mouth landmarks, `--eye-manifest` forwarded by render_chunks; required on the render path); counter_film_check proves pre-onset plate ink (bare 0 fails on ink, OCR or not; early/at-start onsets sampled); check_render section K synthesizes the mech pixel proof for diagram nodes from manifest frames/bbox (static node FAILs, frame-0 onset INCOMPLETE). Standing suite: `audit_mech_negative_tests.py` in CI. OCR bound: at most 12 stills by default (`--text-scan-max-stills`), evenly sampled across the stills dir — OCR cost measured 2026-12-10: tesseract --psm 11 took 26 s on one contact sheet, and each still takes several passes, so the scan is sampled, never whole-pack, on the render path.
 - **Backup-route renders:** when the box/backup route renders, `film_parity_check.py` compares against the main-route film before publication; viewer-visible identity required, byte identity not.

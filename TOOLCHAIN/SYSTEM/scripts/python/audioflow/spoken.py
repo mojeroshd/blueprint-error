@@ -230,3 +230,36 @@ def load_aliases(*docs):
                 raise ValueError('AUDIO_ALIASES entries must map nonempty text to nonempty spoken text')
             merged[k] = v
     return merged
+
+# Phase 2 section 5: the TTS delivery text. The locked script
+# keeps its exact digits and spelling (it is the hash-bound
+# record the claims, captions and word-sync read); only the
+# text SENT to the TTS provider is converted, by the same
+# deterministic rules and the same AUDIO_ALIASES.json the
+# comparison side uses. Passthrough text is untouched, so
+# quotation marks (inflection cues) and the allowlisted pause
+# tags (<short pause>, <medium pause>, <long pause>) reach the
+# provider exactly as written. A form no fixed rule or alias
+# can read is returned in `unknown`; callers refuse to send
+# it (never silently read) until AUDIO_ALIASES.json resolves
+# it once.
+DELIVERY_VERSION = VERSION + '+tts-delivery@1'
+
+def tts_delivery(text, aliases=None):
+    """{'text', 'readings', 'unknown', 'version'} for one
+    locked text: `text` is what the TTS provider receives."""
+    if not isinstance(text, str):
+        raise TypeError('TTS delivery text must be a string')
+    result = convert(text, aliases)
+    return {'text': result['spoken'], 'readings': result['readings'],
+            'unknown': result['unknown'], 'version': DELIVERY_VERSION}
+
+def channel_aliases(*extra_docs):
+    """The channel AUDIO_ALIASES.json (kit config) merged
+    with any later documents (a project's own aliases win)."""
+    import json
+    from pathlib import Path
+    path = (Path(__file__).resolve().parents[3] / 'config' / 'shared'
+            / 'AUDIO_ALIASES.json')
+    docs = [json.loads(path.read_text(encoding='utf-8'))] if path.is_file() else []
+    return load_aliases(*docs, *extra_docs)

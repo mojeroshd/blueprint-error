@@ -176,6 +176,64 @@ class AnalyticsCheckpoint(unittest.TestCase):
         self.assertEqual(doc["evaluation"], [])
         self.assertEqual(R.evaluate_checkpoint(2, {}), [])
 
+    def test_day2_ctr_verdict_feeds_packaging(self):
+        # Phase 2 (2026-12-25): the 48h CTR verdict emits a
+        # packaging recommendation for the NEXT episode's
+        # packaging.md, carried into the distribution row.
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = run_entry(tmp, day=2,
+                            studio={"impressions": 1000, "ctr": 1.9})
+            rec = doc["packaging_recommendation"]
+            self.assertEqual(rec["schema"],
+                             "timeledger.packaging-recommendation.v1")
+            self.assertEqual(rec["ctr_pct"], 1.9)
+            self.assertEqual(rec["verdict"], "below_baseline")
+            self.assertEqual(rec["action"], "repackage")
+            self.assertTrue(any("60 chars" in g for g in rec["guidance"]))
+            # The producer signature covers the recommendation.
+            import hashlib
+            body = {k: v for k, v in doc.items()
+                    if k != "producer_record"}
+            self.assertEqual(
+                doc["producer_record"]["payload_sha256"],
+                hashlib.sha256(json.dumps(
+                    body, sort_keys=True).encode()).hexdigest())
+            # distribution_record carries it into the 48h row.
+            import distribution_record as DR
+            out = Path(tmp) / "out"
+            ana = next(out.glob("analytics-day2-*.json"))
+            row = DR.build_distribution(
+                ana, 19, "2026-12-19",
+                ["https://www.youtube.com/shorts/NoShortE19x"],
+                ["https://www.reddit.com/r/x/comments/abc/y/"])
+            self.assertEqual(row["packaging_recommendation"], rec)
+            # A tampered recommendation in the analytics file is
+            # refused, never copied blind.
+            tampered = json.loads(ana.read_text())
+            tampered["packaging_recommendation"]["action"] = "keep"
+            ana.write_text(json.dumps(tampered))
+            with self.assertRaises(DR.DistributionError):
+                DR.build_distribution(
+                    ana, 19, "2026-12-19",
+                    ["https://www.youtube.com/shorts/NoShortE19x"],
+                    ["https://www.reddit.com/r/x/comments/abc/y/"])
+
+    def test_packaging_recommendation_thresholds(self):
+        act = lambda ctr: R.packaging_recommendation(
+            2, {"ctr": ctr})["action"]
+        self.assertEqual(act(None), "measure_first")
+        self.assertEqual(act(2.0), "repackage")
+        self.assertEqual(act(2.3), "tighten")
+        self.assertEqual(act(3.9), "tighten")
+        self.assertEqual(act(4.0), "keep")
+        self.assertEqual(R.packaging_recommendation(
+            30, {"ctr_28d_pct": 4.2})["action"], "keep")
+        self.assertIsNone(R.packaging_recommendation(7, {"ctr": 1.0}))
+        self.assertIsNone(R.packaging_recommendation(14, {}))
+        for action in ("repackage", "tighten", "keep",
+                       "measure_first"):
+            self.assertIn(action, R.PACKAGING_ACTIONS)
+
     def test_studio_only_without_studio_is_not_evaluable(self):
         with tempfile.TemporaryDirectory() as tmp:
             doc = run_entry(tmp, day=14)

@@ -8,9 +8,17 @@ import csv_io
 from front_common import *
 from front_quantities import WORDS,MONTH,candidates,validate_claims
 HUMAN=('strongest_supported_hook','payoff_promise','loop_payoffs','causal_logic','who_paid_profited_cost','claim_wording_limits','factual_mapping','no_false_certainty','retention_and_ending','style_and_visual_intent')
+from production.parse import PAUSE_TAG_NAMES
+_PAUSES='|'.join(re.escape(n) for n in sorted(PAUSE_TAG_NAMES,key=len,reverse=True))
 def clean(text):
  require(isinstance(text,str) and text.strip(),'Nonempty sentence required')
- text=re.sub(r'<[^<>]*>|\[(?:pause|short pause|long pause|sigh|laugh|breath)[^\]]*\]','',text,flags=re.I)
+ # Pause tags survive (Phase 2 section 5): the allowlisted
+ # <short pause>/<medium pause>/<long pause> (production/parse.py
+ # PAUSE_TAG_NAMES) are pacing the TTS reads and the pacing
+ # counter times; only other inline tags are stripped. A bracket
+ # form naming a pause tag is kept in its canonical angle form.
+ text=re.sub(r'[\[<]('+_PAUSES+r')[\]>]',lambda m:'<'+m.group(1).lower()+'>',text,flags=re.I)
+ text=re.sub(r'<(?!(?:'+_PAUSES+r')>)[^<>]*>|\[(?:pause|sigh|laugh|breath)[^\]]*\]','',text,flags=re.I)
  text=text.translate(str.maketrans('','','"“”„«»'))
  text=re.sub(r"(?<!\w)['‘]([^'’\n]+)['’](?!\w)",r'\1',text)
  return ' '.join(text.split())

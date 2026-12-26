@@ -37,6 +37,12 @@ PASS criteria (ALL must hold):
     file> it is measured on the delivered mix instead (the loudness
     stage is part of the mix and shifts the pooled ratio — see the
     ratio section in the code), which is the binding form.
+    The bed's fade windows (head fade-in, rotation crossfades,
+    tail fade-out; music_bed.build_bed records them as
+    fade_windows, passed with --bed-record) are excluded from
+    both pooled terms; without a record the head/tail fade
+    lengths from music_bed are excluded. The approved
+    constant is unchanged.
   * recovery: in >= 90% of gaps >= 0.7 s the bed reaches within 3 dB
     of its gap level <= 300 ms after speech offset (trivially true
     for a constant-gain bed; still binding if a follower returns)
@@ -102,7 +108,56 @@ def win_rms_db(x: np.ndarray) -> np.ndarray:
     return np.where(r > 0, 20 * np.log10(np.maximum(r, 1e-12)), -240.0)
 
 
+def fade_keep_mask(n_windows: int, windows_s) -> np.ndarray:
+    """True for every 50 ms measurement window that lies
+    wholly outside the bed's fade windows ([start_s, end_s]
+    pairs: head fade-in, crossfades, tail fade-out). The
+    approved ratio is a BODY relationship; a fade window
+    would pull the pooled bed term down by construction."""
+    keep = np.ones(n_windows, dtype=bool)
+    step = WIN / SR
+    for a, b in windows_s:
+        lo = max(0, int(np.floor(float(a) / step)))
+        hi = min(n_windows, int(np.ceil(float(b) / step)))
+        if hi > lo:
+            keep[lo:hi] = False
+    return keep
+
+
+def fade_windows_for(args, duration_s: float) -> list:
+    """The bed's fade windows: the bed record's own list
+    when --bed-record names it (music_bed.build_bed records
+    `fade_windows`), else the head fade-in and tail fade-out
+    lengths (defaults: music_bed's FADE_IN_S / FADE_OUT_S;
+    0 disables an edge)."""
+    if args.bed_record:
+        record = json.loads(Path(args.bed_record).read_text(
+            encoding="utf-8"))
+        wins = record.get("fade_windows")
+        if not isinstance(wins, list):
+            raise ValueError("bed record carries no fade_windows")
+        return [[float(a), float(b)] for a, b in wins]
+    wins = []
+    if args.exclude_head_s > 0:
+        wins.append([0.0, float(args.exclude_head_s)])
+    if args.exclude_tail_s > 0:
+        wins.append([max(0.0, duration_s - float(args.exclude_tail_s)),
+                     duration_s])
+    return wins
+
+
+def _edge_defaults():
+    """music_bed's fade lengths (one home for the edges)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import music_bed
+        return float(music_bed.FADE_IN_S), float(music_bed.FADE_OUT_S)
+    except Exception:  # pragma: no cover - sibling always present
+        return 0.0, 0.0
+
+
 def main() -> int:
+    head_default, tail_default = _edge_defaults()
     ap = argparse.ArgumentParser()
     ap.add_argument("--narration", required=True)
     ap.add_argument("--bed", required=True)
@@ -116,6 +171,18 @@ def main() -> int:
         help="deliverable spec carrying the music pair "
              "(default: the sibling spec, as the rest of "
              "the check family)")
+    ap.add_argument("--bed-record", help="music_bed build record "
+                    "(JSON with fade_windows); its fade-in, "
+                    "crossfade and fade-out windows are excluded "
+                    "from the approved-ratio measurement")
+    ap.add_argument("--exclude-head-s", type=float, default=head_default,
+                    help="without --bed-record: head fade-in length "
+                         "excluded from the ratio (default: music_bed "
+                         "FADE_IN_S; 0 disables)")
+    ap.add_argument("--exclude-tail-s", type=float, default=tail_default,
+                    help="without --bed-record: tail fade-out length "
+                         "excluded from the ratio (default: music_bed "
+                         "FADE_OUT_S; 0 disables)")
     args = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as td:
@@ -204,9 +271,27 @@ def main() -> int:
     narr_w_raw = win_rms_db(narr_mono)
     bed_w_raw = win_rms_db(bed_mono)
     act_raw = narr_w_raw >= -50.0
+    # Phase 2 section 5: the bed's fade windows (head fade-in,
+    # rotation crossfades, tail fade-out) are excluded from
+    # BOTH pooled terms, so the approved constant above is
+    # judged on the bed's body exactly as it was approved
+    # (music test v3 had no fades). The constant itself is
+    # unchanged.
+    try:
+        fades = fade_windows_for(args, len(bed_mono) / SR)
+    except Exception as e:
+        print(f"SMALL-SPEAKER CHECK [{args.label}]: FAIL "
+              f"— bed record unreadable ({e}); failing closed")
+        return 1
+    keep = fade_keep_mask(min(len(narr_w_raw), len(bed_w_raw)), fades)
+    k0 = len(keep)
+    act_raw = act_raw[:k0]
+    narr_w_raw, bed_w_raw = narr_w_raw[:k0], bed_w_raw[:k0]
     pooled = lambda w, m: float(10 * np.log10(np.mean(10 ** (w[m] / 10.0))))
-    if act_raw.any() and (~act_raw).any():
-        rel_raw = pooled(bed_w_raw, ~act_raw) - pooled(narr_w_raw, act_raw)
+    inact_raw = (~act_raw) & keep
+    act_kept = act_raw & keep
+    if act_kept.any() and inact_raw.any():
+        rel_raw = pooled(bed_w_raw, inact_raw) - pooled(narr_w_raw, act_kept)
     else:
         rel_raw = float("nan")
     # The ratio is a property of the DELIVERED mix: the loudness
@@ -222,8 +307,8 @@ def main() -> int:
         mix_mono = mix_arr.mean(axis=1)
         mix_w_raw = win_rms_db(mix_mono)
         k = min(len(mix_w_raw), len(narr_w_raw))
-        if act_raw[:k].any() and (~act_raw[:k]).any():
-            rel_mix = pooled(mix_w_raw[:k], ~act_raw[:k]) - pooled(mix_w_raw[:k], act_raw[:k])
+        if act_kept[:k].any() and inact_raw[:k].any():
+            rel_mix = pooled(mix_w_raw[:k], inact_raw[:k]) - pooled(mix_w_raw[:k], act_kept[:k])
     rel_binding = rel_mix if rel_mix is not None else rel_raw
     ratio_ok = bool(rel_binding == rel_binding and abs(rel_binding - approved_rel) <= ratio_tol)
 
@@ -256,6 +341,7 @@ def main() -> int:
               "narration_level_db_sim": round(narr_level, 2),
               "approved_ratio_rel_db_raw": round(rel_raw, 2),
               "approved_ratio_rel_db_mix": None if rel_mix is None else round(rel_mix, 2),
+              "ratio_excluded_fade_windows_s": fades,
               "gap_median_bed_db_rel": round(float(np.median(rels)), 2) if rels else None,
               "gaps": gap_stats}
     print(json.dumps(report, indent=1))

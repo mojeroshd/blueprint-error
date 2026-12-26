@@ -111,6 +111,10 @@ E02 are sealed and never re-judged):
     and TimelineChart2 at most 8 uses each; no back-to-back
     KineticStatement; at least 4 distinct animated templates
     (ANIMATED_TEMPLATES, from src/templates.tsx)
+  * SILENT ENDCARD (check_silent_endcard, Phase 2B): the last
+    shot is an EndCard, no EndCard carries cue_ids, and it
+    starts at least 0.8 s after the last spoken word (sealed
+    alignment; unmeasurable = INCOMPLETE)
 
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
@@ -2053,6 +2057,90 @@ def check_template_diversity(v, shots, ep_num,
               f"{sorted(ANIMATED_TEMPLATES)} are required "
               f"(map each figure to its data template: "
               f"docs/STAGE_RULES.md)", check_id=cid)
+
+
+# Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
+# 2026-12-26; docs/RULES.md S24). v2.7 Group F made a silent
+# EndCard representable but optional; measured on the sealed
+# shotlists of the predecessor kit (E27/E28) the card covered
+# the final word, and Blueprint Error E01's closing caption
+# 'That is Challenger.' runs about 6 s into its EndCard. From
+# TEMPLATE_DIVERSITY_FROM_EPISODE (Episode 3; E01-E02 sealed): the last shot
+# MUST be an EndCard, NO EndCard may carry cue_ids, and the
+# EndCard starts at least ENDCARD_SILENCE_GAP_S after the last
+# spoken word ends, read from the sealed narration alignment
+# (token 'end', the ASR atoms' 'end'). Unmeasurable (no usable
+# alignment, or its final token untimed) is INCOMPLETE, never a
+# pass. check_id validator.narration_coverage_tiling (core,
+# word_sync) — the coverage loop's silent-EndCard home.
+SILENT_ENDCARD_FROM_EPISODE = TEMPLATE_DIVERSITY_FROM_EPISODE
+ENDCARD_SILENCE_GAP_S = 0.8
+
+
+def _last_word_end(alignment):
+    """(end seconds of the last spoken word, None) from the
+    narration alignment, or (None, why) when it cannot be
+    measured."""
+    toks = _alignment_tokens(alignment)
+    if not toks:
+        return None, "no usable narration alignment (tokens)"
+
+    def _num(x):
+        return x if isinstance(x, (int, float)) \
+            and not isinstance(x, bool) else None
+
+    last = toks[-1]
+    if _num(last.get("end")) is None:
+        return None, (f"the alignment's final token "
+                      f"{last.get('token')!r} is untimed, so the "
+                      f"last word's end is not measured")
+    ends = [_num(t.get("end")) for t in toks]
+    atoms = alignment.get("atoms") if isinstance(alignment, dict) \
+        else None
+    if isinstance(atoms, list):
+        ends += [_num(a.get("end")) for a in atoms
+                 if isinstance(a, dict)]
+    return max(e for e in ends if e is not None), None
+
+
+def check_silent_endcard(v, shots, ep_num, alignment=None):
+    if ep_num is None or ep_num < SILENT_ENDCARD_FROM_EPISODE:
+        return
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    if not seq:
+        return
+    cid = 'validator.narration_coverage_tiling'
+    era = (f"silent EndCard (Phase 2, from episode "
+           f"{SILENT_ENDCARD_FROM_EPISODE})")
+    for s in seq:
+        if s.get("template") == "EndCard" and _shot_cue_ids(s):
+            v.add(f"{s.get('shot_id')}: {era}: the EndCard carries "
+                  f"cue_ids {_shot_cue_ids(s)} — the card is "
+                  f"silent; end the final cue on the last "
+                  f"narrated shot", check_id=cid)
+    last = seq[-1]
+    if last.get("template") != "EndCard":
+        v.add(f"{era}: the last shot {last.get('shot_id')} is "
+              f"{last.get('template')}, not a silent EndCard — "
+              f"every episode ends on one", check_id=cid)
+        return
+    end, why = _last_word_end(alignment)
+    if end is None:
+        v.add_incomplete(
+            f"{last.get('shot_id')}: {era}: the EndCard's "
+            f"{ENDCARD_SILENCE_GAP_S}s silence after the last word "
+            f"cannot be verified — {why}", check_id=cid)
+        return
+    start = last.get("start")
+    if not isinstance(start, (int, float)) or \
+            start < end + ENDCARD_SILENCE_GAP_S - 1e-6:
+        v.add(f"{last.get('shot_id')}: {era}: the EndCard starts at "
+              f"{start} s but the last spoken word ends at "
+              f"{end:.3f} s — it must start at least "
+              f"{ENDCARD_SILENCE_GAP_S} s later (>= "
+              f"{end + ENDCARD_SILENCE_GAP_S:.3f} s): pad the "
+              f"final cue's span with the trailing silence",
+              check_id=cid)
 
 
 # Owner-viewing root gates (correction round 2, 2026-12-15).
@@ -7559,6 +7647,12 @@ def _main_inner(v: Violations) -> int:
         if not tiles:
             v.add(f"narration coverage broken: cue {cue_id} segments {segs} do not tile "
                   f"[{cue['span_start']}, {cue['span_end']}) exactly", check_id='validator.narration_coverage_tiling')
+
+    # Phase 2B: from episode 3 (E01-E02 sealed) the silent
+    # EndCard is MANDATORY — last shot, no cue_ids on any
+    # EndCard, starting >= 0.8 s after the last spoken word of
+    # the sealed alignment (check_silent_endcard).
+    check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----

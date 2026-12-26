@@ -140,6 +140,62 @@ it unblocks.
 - D15 — Keep text-page flat backing at or under 40% of runtime: a pool text page (document) used as backing under any template other than DocPage counts as flat backing, a DocPage subject treatment does not, and the mix is read from the `asset_mix` section of the preflight record bound into the stage record the same way as D6 (a missing binding or mix is BLOCKED); the only exception is a row of the exceptions register waiving D15 for this episode's scene_sample stage. D15 is advisory at the seal for every open entry, not stage-blocking (era deletion family 5) — the mix still measures and reports through the gating producer. [machine] Source: owner ruling, 2026-11-24 (asset-mix gate); docs/DECISIONS.md, 2026-11-24 (asset-mix gate D15).
 - D16 — Run the fresh-eyes factual viewer pass on the DELIVERED FILM (six-gate item 20; core for every open episode, no advisory era): an agent that did not build the episode reads the finished film against the intent records (locked text, claim ledger, series catalogue, production queue) and verifies every on-screen date, figure and name and the EndCard promise; the scene_sample entry carries `factual_review` {`file_sha256` equal to the delivered film's SHA-256 — never samples.mp4 or the scene_sample artifact — `routes`, `triage_ref`} with the triage-resolution hash-binding mechanism (the triage_ref must resolve to the real structured triage file; entries sealed by the current tooling also store `triage_sha256`). Seal order: (1) seal scene_sample before the render — D16 is INCOMPLETE/advisory there, a sample-bound pass satisfies nothing; (2) render the film; (3) re-record scene_sample with the factual review bound to the delivered film hash; (4) seal full_render, then final_package — D16 is core at both. After a re-render, refresh the dependent seals as a consistent set in the same stage order (scene_sample with D16 re-bound to the new film, then full_render, then final_package); verification refuses the mixed intermediate state until the set is refreshed. Applies to every open entry (closed packets hash-only). [machine] Source: the cold-review skill (fresh-eyes factual viewer pass, 2026-12-04); six-gate item 20 (2026-12-19); seal-refresh order CodeRabbit 6430690138 (2026-12-20).
 
+### Shot-list hard gates from Episode 3 (template diversity, silent EndCard)
+
+Operational copy of docs/RULES.md [S24] (Phase 2A/2B owner orders,
+2026-12-26; docs/DECISIONS.md). These are pre-render checks in
+`TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py`
+(`check_template_diversity`, `check_silent_endcard`); they run
+wherever the validator runs (the scene station's preflight
+included), report on the core check ids
+`validator.template_contracts` and
+`validator.narration_coverage_tiling`, and block (exit 1).
+Episodes 1-2 are sealed and never re-judged; the gates bind every
+shotlist from Episode 3. They add to, and never replace or weaken,
+the mandatory four-account review (pre-render and post-render;
+docs/RULES.md [A15] is its one statement), and they do not touch
+the music balance (REL −21.0 dB ±1.0).
+
+- Template diversity — over the non-EndCard shots:
+  PhotoCard/PhotoFull at most 70%; KineticStatement and
+  TimelineChart2 at most 8 uses each per episode; never two
+  KineticStatement shots back to back; at least 4 distinct
+  animated templates from src/templates.tsx: BarChart, LineChart,
+  DualLineChart2, AnimatedLineChart, WaterfallChart2, SlopeChart2,
+  AreaCompare, ShareDonut2, UnitGrid2, TimeBreakdown2, MoneyFlow2,
+  MapShot, DocPage, QuoteCard, NumberCard2. BarChart's own ban
+  still applies wherever it binds.
+- Silent EndCard — every episode ends on a silent EndCard: the last
+  shot is an EndCard, no EndCard carries cue_ids, and the EndCard
+  starts at least 0.8 s after the last spoken word ends in the
+  sealed narration alignment (`narration-alignment.json`, token and
+  atom `end`). Pad the final cue's span with that silence so the
+  last narrated shot ends there. An alignment that cannot measure
+  the last word (absent, or its final token untimed) is INCOMPLETE,
+  never a pass.
+
+Data-to-template map — which data goes to which template:
+
+| Data the line carries | Template |
+|---|---|
+| one series over time | AnimatedLineChart (drawn on its spoken beats) or LineChart |
+| two series diverging or converging | DualLineChart2 |
+| before and after per named item | SlopeChart2 |
+| shares of one whole | ShareDonut2 |
+| an x-of-100 proportion in units | UnitGrid2 |
+| money moving between named parties | MoneyFlow2 |
+| a total built up or drawn down step by step | WaterfallChart2 |
+| how a period or total splits over time | TimeBreakdown2 |
+| two magnitudes compared as areas | AreaCompare |
+| dated events in sequence | TimelineChart2 |
+| one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
+| a document is the evidence | DocPage |
+| verbatim words are the evidence | QuoteCard |
+| geography, a route or a region | MapShot |
+| a claim with no number, place or document (only with a qualifying event) | KineticStatement |
+| the named person, place or object | PhotoCard or PhotoFull (70% cap) |
+| the next episode's question | EndCard (silent, last) |
+
 ## Full render (state stage: full_render)
 
 - F1 — Run the full render only after the scene station's checks pass, with the recorded scene sample verified against the episode state (boundary: docs/RULES.md C17, its single home). [machine] Source: docs/RULES.md [C17]; docs/RULES.md [S29]. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
@@ -159,7 +215,7 @@ RENDER CAP (owner order 2026-12-26, hard operational rule): maximum 2 renders pe
 - P1 — Upload as private, then schedule in the next free cadence slot (docs/RULES.md C16, one home); never upload directly as public. [machine] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P2 — Verify with `channels.list` that the upload token sees the Blueprint Error channel (`@BlueprintError`, channel ID `UCnws7pyKBB_3JG5Dzx0PxBA`) before any upload; never upload with a token bound to another channel. [machine] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [machine] Source: docs/RUNBOOK.md (captions delivered as separate captions.srt, verified by read-back); docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
-- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one query-first title, one Flow prompt x4, best image picked, typeset exactly 1280×720; validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md.
+- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one story-first title (K24; HANDOFF.md packaging) — a recognizable anchor/name inside the first ~40 characters plus a twist, at most 60 characters, never a dry textbook frame ("Explained", "What Was ..."); the query's subject words are the anchor, its question frame is never required (Phase 2B packaging order, 2026-12-26, replacing the former query-led title wording). One Flow prompt x4 composed for the phone (docs/skills/channel-taste/SKILL.md), best image picked, typeset exactly 1280×720 with at most 3 words of thumbnail text sharing under 50% of the title's words; the thumbnail proof (`thumbnail_contract.py proof`) refuses a title over 60 characters or with a banned frame and writes real 320×180 and 160×90 previews beside the proof, which the reviewer inspects; the uploader reports an over-cap title as an advisory (docs/RULES.md [C03]). Validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md.
 - P5 — Before publication the final film stands on its final checks and the independent cold pass over the exact delivered file (F6/F7), inside the six-category release decision (docs/RULES.md [C03]); the reviewer set is the four-account review (docs/RULES.md [A15]), every route actually run recorded by name in `routes`. Audit finding 5a (owner order, 2026-12-10): the final_package seal stands only with the same typed F7 evidence — its entry carries `cold_review` {`file_sha256` equal to the full_render film hash it packages, `routes` (any independent route actually run), `triage_ref`, `triage_sha256`} — and the triage hash is mandatory in the typed artifact at both stages; earlier final_package entries are never re-judged. The former Gemini API machine-QC mandate and its upload accounting block are deleted entirely, legacy route included (scatter-audit Batch B, 2026-12-10; verification round-2 Batch 1, 2026-12-11); waiver rows W6/W8 are deleted as dead (E12/E13 are closed, hash-only packets). [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/DECISIONS.md, 2026-12-10 (THE FLIP; scatter-audit Batch B); docs/RUNBOOK.md (Video review).
 - P6 — Publish verified handoffs as versioned GitHub releases under K09 (repo public only while the Actions quota requires it, private again when it resets; the K09 never-list never enters a public release); never replace an existing release. Evidence/design packs live in GitHub, never as chat attachments: every pack for external agents is committed into the repo (docs/packs/<pack-name>/), the prompt names the repo path and commit and tells the agents to fetch the files themselves, and pack files or zips are never attached to the owner. [advisory] Source: docs/RULES.md [K09]; docs/DECISIONS.md, 2026-12-10 (visibility ruling). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - P7 — Set the video language and the title/description language to English in the upload metadata. [machine] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.

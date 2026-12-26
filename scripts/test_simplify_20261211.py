@@ -21,6 +21,20 @@ def png(width=1920, height=1080):
             + chunk(b'IDAT', zlib.compress(raw))
             + chunk(b'IEND', b''))
 
+def _previews(raw):
+    """Real previews when the image decodes; an undecodable
+    image (the refusal under test is its contract) gets
+    well-formed records so the proof shape is not the refusal."""
+    import tempfile
+    import thumbnail_contract as _tc
+    try:
+        return _tc.write_mobile_previews(raw, tempfile.mkdtemp(), 't')
+    except (OSError, ValueError):
+        return {k: {'file': 't-preview-%s.png' % k, 'sha256': '0' * 64}
+                for k in ('320x180', '160x90')}
+
+
+
 def proof_for(raw, name='t.png'):
     # Blueprint Error (2026-12-24): the thumbnail proof
     # record binds every episode from E1.
@@ -32,7 +46,10 @@ def proof_for(raw, name='t.png'):
         'image_sha256': hashlib.sha256(raw).hexdigest(),
         'width': 1920, 'height': 1080, 'bytes': len(raw),
         'prompt': 'YouTube Thumbnail, gold coins falling',
-        'title': 'What Were Greenbacks?'}).encode()
+        'title': 'Challenger: The Call That Overruled the Engineers',
+        'thumbnail_text': '73 SECONDS',
+        # Phase 2B: the real 320x180/160x90 previews are recorded.
+        'mobile_previews': _previews(raw)}).encode()
 
 class Simplify(unittest.TestCase):
     def test_single_thumbnail_1920_decodable_passes(self):

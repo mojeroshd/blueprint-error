@@ -193,12 +193,32 @@ def parse_publication_package(text, title_number=None):
 
     if len(title) > 100 or any(c in title for c in "<>"):
         raise UploadError("title violates YouTube limits (max 100 chars, no < or >)")
+    advisories = title_advisories(title)
+    for line in advisories:
+        print("advisory: " + line, file=sys.stderr)
     if len(description.encode("utf-8")) > 5000:
         raise UploadError("description exceeds YouTube's 5000-byte limit")
     tag_cost = sum(len(t) + (2 if " " in t else 0) for t in tags) + len(tags) - 1
     if tag_cost > 500:
         raise UploadError("tags exceed YouTube's 500-character limit")
-    return {"title": title, "description": description, "tags": tags, "titles": titles}
+    return {"title": title, "description": description, "tags": tags,
+            "titles": titles, "title_advisories": advisories}
+
+
+def title_advisories(title):
+    """Story-first title rule (RULES K24; docs/STAGE_RULES.md
+    P4): over 60 chars or a banned textbook frame ("Explained",
+    "What Was"). Advisory at upload (RULES C03: only the six
+    gates' core evidence blocks a consumer); the packaging
+    stage's thumbnail proof refuses the same title. One home
+    of the rule: thumbnail_contract.story_title_problems."""
+    try:
+        import thumbnail_contract as _tc
+    except ImportError:  # loaded by file path, dir not on sys.path
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import thumbnail_contract as _tc
+    return [p + " — advisory at upload, not blocking (RULES C03)"
+            for p in _tc.story_title_problems(title)]
 
 
 _PUBLISH_AT_SHAPE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
@@ -2753,12 +2773,14 @@ def short_metadata(item, tags_by_episode):
         raise UploadError(
             "no tags recorded for episode "
             f"{item['episode_id']} ({item['file']})")
+    # "Full episode: <url>" is line 1 (Phase 2 Shorts order,
+    # 2026-12-25): the line YouTube shows above the fold.
     return {
         "title": item["title"],
         "description": (
-            f"{item['hook']}\n\nFull episode: "
+            f"Full episode: "
             f"https://www.youtube.com/watch?v={item['episode_id']}"
-            f"\n\n{item['hashtags']}"),
+            f"\n\n{item['hook']}\n\n{item['hashtags']}"),
         "tags": tags_by_episode[item["episode_id"]],
     }
 
@@ -2884,11 +2906,19 @@ def cmd_shorts(args):
         if registry:
             import shorts_registry as _sr
             try:
+                # Related video (Studio-only) and the 48h
+                # metrics do not exist at upload: both start
+                # "pending", which the registry accepts only
+                # until the 48h mark; record them with
+                # scripts/shorts_registry.py record.
                 _sr.add_entry(registry, {
                     "video_id": video_id, "date": item["date"],
                     "slot": int(item.get("slot", 1)),
                     "episode": item["episode"],
-                    "hook": item["hook"]})
+                    "episode_id": item["episode_id"],
+                    "hook": item["hook"],
+                    "related_video_status": "pending",
+                    "metrics_48h_status": "pending"})
             except _sr.RegistryError as exc:
                 raise UploadError(
                     f"uploaded {video_id} but registry write "

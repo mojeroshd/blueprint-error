@@ -154,9 +154,17 @@ docs/PRODUCTION-LINE.md (station 1).
   `evaluation` verdicts. Studio values fill only
   missing/blocked/studio-only metrics; an API value is never
   overwritten. Do not report Analytics API numbers that were
-  never pulled. Offline proof:
-  `scripts/test_analytics_checkpoint.py` (fixture responses,
-  403-per-metric, Studio merge, target verdicts).
+  never pulled. CTR -> packaging (2026-12-25): the day-2 (48h)
+  and day-30 outputs carry `packaging_recommendation`
+  (`timeledger.packaging-recommendation.v1`: CTR vs the 2.3%
+  baseline and the 4% target -> action repackage / tighten /
+  keep, or measure_first when CTR was not read), signed with
+  the rest of the output; `scripts/distribution_record.py`
+  carries it into the 48h row and the next episode's
+  packaging.md answers it (docs/PRODUCTION-LINE.md station 1).
+  Offline proof: `scripts/test_analytics_checkpoint.py`
+  (fixture responses, 403-per-metric, Studio merge, target
+  verdicts, packaging recommendation).
 
 ## Production
 
@@ -263,8 +271,10 @@ docs/PRODUCTION-LINE.md (station 1).
 - **Route:** `scripts/youtube_upload.py shorts --batch-dir DIR
   --tags TAGS.json [--dry-run]` — manifest items carry file, date,
   episode, episode_id, title, hook, hashtags; tags are copied from
-  the source episode; category 27; description carries the
-  full-episode link. Folded into the gated youtube_upload binding
+  the source episode; category 27; description line 1 is
+  "Full episode: <url>". Each upload is registered with its
+  episode_id and related video / 48h metrics "pending"
+  (`scripts/shorts_registry.py record` fills them). Folded into the gated youtube_upload binding
   2026-12-10 (the runtime driver it replaces called the gated upload
   calls directly, which the WS4 gate proof refuses).
 - **Proven:** batch 1 uploaded and scheduled 2026-12-11→17

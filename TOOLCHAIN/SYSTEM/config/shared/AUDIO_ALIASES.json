@@ -1,6 +1,6 @@
 {
   "schema": "ledger.audio-aliases.v1",
-  "_usage": "Channel-level spoken readings reused across episodes. Key = text as written in the locked script (matched case-insensitively as a whole phrase); value = exactly how the narrator says it. Project AUDIO_ALIASES.json entries override these.",
+  "_usage": "Channel-level spoken readings reused across episodes. Key = text as written in the locked script (matched case-insensitively as a whole phrase); value = exactly how the narrator says it. Project AUDIO_ALIASES.json entries override these. Blueprint Error domain aliases (investigating agencies and engineering units) added 2026-12-26.",
   "aliases": {
     "401(k)": "four oh one k",
     "S&P 500": "S and P five hundred",
@@ -11,6 +11,25 @@
     "etc.": "et cetera",
     "e.g.": "for example",
     "i.e.": "that is",
-    "approx.": "approximately"
+    "approx.": "approximately",
+    "NTSB": "N T S B",
+    "NASA": "Nasa",
+    "FAA": "F A A",
+    "CSB": "C S B",
+    "USCSB": "U S C S B",
+    "NIST": "Nist",
+    "BOP": "B O P",
+    "SRB": "S R B",
+    "SRBs": "S R Bs",
+    "psi": "P S I",
+    "O-ring": "O ring",
+    "O-rings": "O rings",
+    "OSHA": "Osha",
+    "NOAA": "Noah",
+    "MMS": "M M S",
+    "BSEE": "B S E E",
+    "FEMA": "Feema",
+    "DOT": "D O T",
+    "°F": "degrees Fahrenheit"
   }
 }

@@ -48,6 +48,84 @@ def _ffmpeg(args):
 
 
 class ShortsDefects(unittest.TestCase):
+    def test_straddling_cue_drops_words_before_start(self):
+        # Phase 2 bug: a cue straddling --start was spread over
+        # its visible remainder, so words spoken BEFORE the cut
+        # were captioned inside it. Words ending at/before the
+        # start are dropped; the rest keep their own time.
+        cues = [{"start": 8.0, "end": 12.0,
+                 "text": "spoken before cut kept1 kept2 kept3"},
+                {"start": 12.0, "end": 15.0,
+                 "text": "alpha beta gamma delta epsilon"}]
+        pages = MS.caption_pages(cues, 10.0, 30.0)
+        text = " ".join(t for _a, _b, t in pages)
+        for word in ("spoken", "before", "cut"):
+            self.assertNotIn(word, text)
+        self.assertTrue(text.startswith("kept1 kept2 kept3"))
+        self.assertAlmostEqual(pages[0][0], 0.0)
+        # The next cue starts at film 12.0 = Short-local 2.0.
+        self.assertAlmostEqual(pages[1][0], 2.0)
+
+    def test_caption_beats_are_two_to_four_words(self):
+        cues = [{"start": 0.0, "end": 26.0,
+                 "text": " ".join("w%d" % i for i in range(41))}]
+        pages = MS.caption_pages(cues, 0.0, 26.0)
+        sizes = [len(t.split()) for _a, _b, t in pages]
+        self.assertEqual(sum(sizes), 41)
+        self.assertTrue(all(2 <= n <= 4 for n in sizes), sizes)
+        self.assertEqual(MS._beat_sizes(5), [3, 2])
+        self.assertEqual(MS._beat_sizes(4), [4])
+
+    def test_hook_capped_at_ten_words(self):
+        with tempfile.TemporaryDirectory() as td:
+            film = Path(td) / "f.mp4"
+            film.write_bytes(b"x")
+            cues = Path(td) / "c.json"
+            cues.write_text(json.dumps([{"start": 0, "end": 30,
+                                         "text": "a b c d"}]))
+            with self.assertRaisesRegex(ValueError, "over 10"):
+                MS.make_short(film, Path(td) / "o.mp4", 0, 30,
+                              "one two three four five six seven "
+                              "eight nine ten eleven", cues)
+
+    def test_ass_no_handle_margin_fade_brand_fonts(self):
+        pages = [(0.0, 2.0, "gold left")]
+        ass = MS.build_ass("A hook that stands alone", pages, 30.0,
+                           {"hook": "Playfair Display",
+                            "caption": "EB Garamond"})
+        self.assertNotIn("Chan", ass)
+        self.assertNotIn("@TimeAndLedger", ass)
+        self.assertNotIn("@BlueprintError", ass)  # no handle overlay
+        # Blueprint Error amber #F59E0B (ASS BGR), never the
+        # predecessor's gold &H0042C5F5.
+        self.assertNotIn("&H0042C5F5", ass)
+        self.assertIn("&H000B9EF5", next(
+            l for l in ass.splitlines() if l.startswith("Style: Hook,")))
+        cap = next(l for l in ass.splitlines()
+                   if l.startswith("Style: Cap,"))
+        self.assertTrue(cap.startswith("Style: Cap,EB Garamond,"))
+        self.assertEqual(cap.split(",")[-3], "170")  # MarginR
+        hook_style = next(l for l in ass.splitlines()
+                          if l.startswith("Style: Hook,"))
+        self.assertIn("Playfair Display", hook_style)
+        hook = next(l for l in ass.splitlines()
+                    if ",Hook,," in l)
+        self.assertIn("0:00:04.00", hook)          # gone by ~4 s
+        self.assertIn("\\fad(0,500)", hook)       # fades out
+        # Documented fallback when the brand fonts cannot load:
+        # every role falls back to DejaVu (CI installs it).
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch.object(MS, "FONT_DIR", Path(td) / "none"):
+            fonts, fontsdir, note = MS.prepare_fonts(Path(td) / "f")
+        self.assertIsNone(fontsdir)
+        self.assertEqual(fonts, {"hook": "DejaVu Serif",
+                                 "caption": "DejaVu Sans"})
+        self.assertIn("fallback", note)
+        cmd = " ".join(MS.build_command("f.mp4", "o.mp4", 0, 35,
+                                        "x.ass", "fdir"))
+        self.assertIn("ass=x.ass:fontsdir=fdir", cmd)
+
     def test_textless_window_refuses(self):
         cues = [{"start": 100.0, "end": 110.0,
                  "text": "words far from the cut"}]
@@ -280,9 +358,95 @@ class ShortsDefects(unittest.TestCase):
 
 
 class RegistryDefects(unittest.TestCase):
+    # Complete Phase 2 entry (episode_id, related video, 48h
+    # pair). The 48h window is judged against a fixed clock.
     ENTRY = {"video_id": "AbCdEfGhIjK", "date": "2026-12-24",
              "slot": 2, "episode": 21,
-             "hook": "A hook that stands alone"}
+             "hook": "A hook that stands alone",
+             "episode_id": "IN2_XTxwQGc",
+             "related_video_set": True, "views_48h": 120,
+             "viewed_vs_swiped_pct_48h": 61.5,
+             "metrics_48h_as_of": "2026-12-26"}
+
+    def setUp(self):
+        from datetime import date
+        from unittest import mock
+        patcher = mock.patch.object(SR, "_today",
+                                    return_value=date(2026, 12, 27))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _pending(self, **over):
+        entry = {k: v for k, v in self.ENTRY.items()
+                 if k not in ("related_video_set", "views_48h",
+                              "viewed_vs_swiped_pct_48h",
+                              "metrics_48h_as_of")}
+        entry.update(related_video_status="pending",
+                     metrics_48h_status="pending")
+        entry.update(over)
+        return entry
+
+    def test_phase2_fields_required_with_pending_window(self):
+        from datetime import date
+        self.assertEqual(SR.validate_entry(dict(self.ENTRY))
+                         ["episode_id"], "IN2_XTxwQGc")
+        # Pending is honest through upload date + 2 days only.
+        SR.validate_entry(self._pending(date="2026-12-25"))
+        with self.assertRaisesRegex(SR.RegistryError,
+                                    "past the 48h window"):
+            SR.validate_entry(self._pending(date="2026-12-24"))
+        for drop, pattern in (("episode_id", "episode_id is missing"),
+                              ("related_video_set",
+                               "related_video_set is missing"),
+                              ("views_48h", "partially")):
+            entry = {k: v for k, v in self.ENTRY.items() if k != drop}
+            with self.assertRaisesRegex(SR.RegistryError, pattern):
+                SR.validate_entry(entry)
+        for over, pattern in (
+                ({"related_video_set": False}, "must be true"),
+                ({"viewed_vs_swiped_pct_48h": 140}, "percent"),
+                ({"metrics_48h_as_of": "2026-12-25"}, "before upload"),
+                ({"metrics_48h_as_of": "2026-12-28"}, "future"),
+                ({"episode_id": "E21"}, "11-char"),
+                ({"related_video_status": "pending"}, "stale")):
+            with self.assertRaisesRegex(SR.RegistryError, pattern):
+                SR.validate_entry(dict(self.ENTRY, **over))
+        # An "unrecorded" legacy status is honest only before
+        # RULE_FROM, never for a new entry through the writer.
+        unrec = self._pending(
+            date="2026-12-20",
+            related_video_status="unrecorded -- legacy",
+            metrics_48h_status="unrecorded -- legacy")
+        SR.validate_entry(unrec, legacy_ok=True)
+        with self.assertRaises(SR.RegistryError):
+            SR.validate_entry(unrec)
+        with self.assertRaises(SR.RegistryError):
+            SR.validate_entry(dict(unrec, date="2026-12-27"),
+                              legacy_ok=True)
+        self.assertEqual(SR.RULE_FROM, date(2026, 12, 26))
+
+    def test_record_fills_pending_fields(self):
+        with tempfile.TemporaryDirectory() as td:
+            reg = Path(td) / "shorts-registry.json"
+            SR.add_entry(reg, self._pending(date="2026-12-26"))
+            with self.assertRaisesRegex(SR.RegistryError, "together"):
+                SR.record_entry(reg, "AbCdEfGhIjK", views_48h=10)
+            SR.record_entry(reg, "AbCdEfGhIjK",
+                            related_video_set=True)
+            from datetime import date
+            from unittest import mock
+            with mock.patch.object(SR, "_today",
+                                   return_value=date(2026, 12, 28)):
+                entry = SR.record_entry(
+                    reg, "AbCdEfGhIjK", views_48h=88,
+                    viewed_vs_swiped_pct_48h=57.0,
+                    metrics_48h_as_of="2026-12-28")
+                doc = json.loads(reg.read_text())
+                self.assertEqual(SR.validate_registry(doc), [])
+            self.assertTrue(entry["related_video_set"])
+            self.assertEqual(entry["views_48h"], 88)
+            self.assertNotIn("metrics_48h_status", entry)
+            self.assertNotIn("related_video_status", entry)
 
     def test_duplicate_and_slot_collision_refuse(self):
         with tempfile.TemporaryDirectory() as td:
@@ -303,6 +467,13 @@ class RegistryDefects(unittest.TestCase):
         doc = json.loads(
             (ROOT / "docs" / "shorts-registry.json").read_text())
         self.assertEqual(SR.validate_registry(doc), [])
+        # Phase 2B reset (2026-12-26): Blueprint Error Shorts only
+        # -- the predecessor channel's 22 claimed ids / 14 entries
+        # (all dated before E1's 2026-12-24 publication) are gone.
+        for vid in ("AbHwYCpq5rM", "gsDdvYzTe9w", "FPxjoH2hwAU"):
+            self.assertNotIn(vid, doc["shorts"])
+        for entry in doc["entries"]:
+            self.assertGreaterEqual(entry["date"], "2026-12-24")
         for entry in doc["entries"]:
             self.assertNotIn(None, entry.values())
             if "slot" not in entry:
@@ -311,21 +482,63 @@ class RegistryDefects(unittest.TestCase):
                 self.assertIn("hook_status", entry)
             if "episode" not in entry:
                 self.assertLess(entry["date"], "2026-12-14")
+            # Phase 2: each field recorded or honestly explained.
+            self.assertTrue("episode_id" in entry
+                            or "episode_id_status" in entry)
+            self.assertTrue(entry.get("related_video_set") is True
+                            or "related_video_status" in entry)
+            self.assertTrue("views_48h" in entry
+                            or "metrics_48h_status" in entry)
+        # episode_id is the catalogue's id for the episode.
+        cat = json.loads((ROOT / "docs" / "series-catalogue.json")
+                         .read_text())
+        ids = {r["n"]: r["video_id"] for k in ("published", "scheduled")
+               for r in cat[k]}
+        for entry in doc["entries"]:
+            if "episode_id" in entry:
+                self.assertEqual(entry["episode_id"],
+                                 ids[entry["episode"]])
+
+    # A synthetic legacy registry (Phase 2B: the live registry
+    # holds Blueprint Error Shorts only, so the legacy-absence
+    # behaviour is exercised on fixture entries, never on the
+    # predecessor channel's real ids).
+    LEGACY = [{"video_id": "LegacyE19aa", "date": "2026-12-20",
+               "episode": 19,
+               "hook_status": "unrecorded -- legacy fixture",
+               "episode_id_status": "unrecorded -- legacy fixture",
+               "related_video_status": "unrecorded -- legacy fixture",
+               "metrics_48h_status": "unrecorded -- legacy fixture"},
+              {"video_id": "LegacyE18bb", "date": "2026-12-18",
+               "episode": 18, "hook": "A legacy fixture hook",
+               "episode_id_status": "unrecorded -- legacy fixture",
+               "related_video_status": "unrecorded -- legacy fixture",
+               "metrics_48h_status": "unrecorded -- legacy fixture"}]
+
+    def _legacy_registry(self, td):
+        reg = Path(td) / "shorts-registry.json"
+        reg.write_text(json.dumps({
+            "shorts": [e["video_id"] for e in self.LEGACY]
+            + ["LegacyClaim"],
+            "entries": [dict(e) for e in self.LEGACY]}))
+        self.assertEqual(SR.validate_registry(
+            json.loads(reg.read_text())), [])
+        return reg
 
     def test_writer_on_copy_of_live_registry(self):
         with tempfile.TemporaryDirectory() as td:
-            reg = Path(td) / "shorts-registry.json"
-            reg.write_text((ROOT / "docs" / "shorts-registry.json")
-                           .read_text())
+            reg = self._legacy_registry(td)
             SR.add_entry(reg, dict(self.ENTRY))
             doc = json.loads(reg.read_text())
             self.assertEqual(SR.validate_registry(doc), [])
-            self.assertEqual(len(doc["entries"]), 15)
+            self.assertEqual(len(doc["entries"]), 3)
             legacy = [e for e in doc["entries"]
                       if e["date"] <= "2026-12-23"]
             # The writer invents no slot for legacy entries.
             self.assertTrue(all("slot" not in e for e in legacy))
             self.assertIn(self.ENTRY["video_id"], doc["shorts"])
+            # Legacy claimed ids without entries are preserved.
+            self.assertIn("LegacyClaim", doc["shorts"])
 
     def test_new_entry_violations_refuse(self):
         for over, pattern in [
@@ -387,9 +600,7 @@ class RegistryDefects(unittest.TestCase):
 
     def test_writer_refuses_beside_slotless_legacy(self):
         with tempfile.TemporaryDirectory() as td:
-            reg = Path(td) / "shorts-registry.json"
-            reg.write_text((ROOT / "docs" / "shorts-registry.json")
-                           .read_text())
+            reg = self._legacy_registry(td)
             # 2026-12-20 holds a slotless legacy entry: no
             # free slot can be proven beside it, either slot.
             for slot in (1, 2):
@@ -734,8 +945,16 @@ class MusicDefects(unittest.TestCase):
                                   fetch=False)
             self.assertGreaterEqual(record["bed_duration_s"], 6.75)
             self.assertGreaterEqual(len(record["segments"]), 3)
-            self.assertEqual(
-                sum(s["take_s"] for s in record["segments"]), 7.0)
+            # Phase 2 section 5: consecutive rotation tracks
+            # overlap by the crossfade, so coverage is the last
+            # segment's end, not the sum of takes.
+            last = record["segments"][-1]
+            self.assertAlmostEqual(
+                last["start_s"] + last["take_s"], 7.0, places=5)
+            self.assertAlmostEqual(
+                sum(s["take_s"] for s in record["segments"])
+                - MB.CROSSFADE_S * (len(record["segments"]) - 1),
+                7.0, places=5)
 
     def test_tampered_track_refuses(self):
         with tempfile.TemporaryDirectory() as td:

@@ -128,7 +128,8 @@ class AudioFlow(AudioFlowFixture):
   self.assertFalse((pr['workspace']/'latest.json').exists());self.assertFalse((pr['workspace']/'run.lock').exists())
  def test_tts_request_verbatim(self):
   pr,env,calls,send,plan,a=self.cloud(True);w.run(pr,a,env,plan['consent_sha256'],send)
-  body=json.loads(calls[0][2]);self.assertEqual(body['input'][0]['content'][0]['text'],self.rows[0]['narration']);self.assertEqual(body['input'][0]['content'][0]['annotations'][0]['style'],'Calm');self.assertEqual(len(calls),1)
+  # Phase 2 section 5: the request carries the SPOKEN form of the locked text (audioflow.spoken); the locked row keeps its digits.
+  body=json.loads(calls[0][2]);self.assertEqual(self.rows[0]['narration'],'Plants need 1.5 liters.');self.assertEqual(body['input'][0]['content'][0]['text'],'Plants need one point five liters.');self.assertEqual(body['input'][0]['content'][0]['annotations'][0]['style'],'Calm');self.assertEqual(len(calls),1)
  def test_tts_cache_no_repeat_charge(self):
   pr,env,calls,send,plan,a=self.cloud(True);w.run(pr,a,env,plan['consent_sha256'],send);w.run(pr,a,env,plan['consent_sha256'],send);self.assertEqual(len(calls),1);self.assertEqual(p.local_words.call_count,1)
  def test_tts_default_coherent_turn(self):
