@@ -115,12 +115,23 @@ must bind.
       the packet).
 - [ ] `packaging` — packaging decided at the topic
       station, BEFORE research: one
-      query-first title, the thumbnail prompt, and the
-      opening hook (evidence: `packaging.md` with
+      story-first title (docs/STAGE_RULES.md P4: anchor/name
+      in the first ~40 chars plus a twist, <= 60 chars, no
+      "Explained" / "What Was"), the thumbnail prompt, and
+      the opening hook (evidence: `packaging.md` with
       `Title:` / `Thumbnail:` / `Hook:` lines; the
       Thumbnail line carries the prompt containing
-      "YouTube Thumbnail"). The comparison station's
-      title/thumbnail ticks bind the produced files.
+      "YouTube Thumbnail"; the Title carries the Query's
+      subject words, never its question frame). When the
+      previous episode's 48h row carries a
+      `packaging_recommendation` (its CTR verdict, from
+      `scripts/analytics_checkpoint.py` via
+      `scripts/distribution_record.py`), packaging.md answers
+      it with a `CTR verdict: <action>` line naming that
+      action (repackage / tighten / keep / measure_first) —
+      the seal refuses a missing or different answer. The
+      comparison station's title/thumbnail ticks bind the
+      produced files.
 - [ ] `previous_distribution` — the previous episode's
       distribution recorded before this topic seals:
       its 48h metrics row (impressions/CTR/views/subs
@@ -154,8 +165,9 @@ must bind.
       and a `Hook:` line identical to packaging.md's
       Hook (packaging is the hook single home, from
       E21; present-day stakes first; evidence: that file).
-- [ ] `title` — 1 query-first title (evidence: the titles
-      file itself, 1 distinct numbered quoted title).
+- [ ] `title` — 1 story-first title, <= 60 chars
+      (docs/STAGE_RULES.md P4; evidence: the titles file
+      itself, 1 distinct numbered quoted title).
 - [ ] `thumbnail` — 1 thumbnail made by the agent in
       Google Flow (Nano Banana 2.1, 16:9, x4; prompt
       contains "YouTube Thumbnail"; 1 prompt = 4 images;
@@ -166,7 +178,10 @@ must bind.
       image file, >=1280×720 decodable PNG/JPEG; from
       Episode 22 plus its thumbnail proof record —
       `thumbnail_contract.py proof` binding image hash,
-      prompt and title).
+      prompt, title (<= 60 chars) and thumbnail text (<= 3
+      words, < 50% shared with the title), with the real
+      320×180 / 160×90 previews written beside the proof and
+      verified by the seal).
 
 
 ### 3. Research verified → text lock (`text_lock`)
@@ -335,7 +350,7 @@ before any visibility change.
       binding the exact film, private, captions hash bound
       from the read-back). The scheduled slot itself is
       enforced by `set-visibility` (cadence slot per
-      docs/RULES.md C16, single query-first title unless
+      docs/RULES.md C16, single story-first title unless
       Test & Compare clears the K24 threshold); never
       upload directly as
       public.
@@ -359,7 +374,12 @@ Advisory notes: `seeding_shorts_plan` and `distribution_loop`
 — two Shorts daily in the C16 cadence slots (docs/RULES.md C16), Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
-choice. Recorded after publication; it never blocks this
+choice and, through its CTR verdict
+(`packaging_recommendation`), the next episode's packaging
+(station 1 `packaging`). Each Short's registry entry
+carries its full-episode id, related video set and the 48h
+views / viewed-vs-swiped pair (`scripts/shorts_registry.py
+record`; "pending" only inside the 48h window). Recorded after publication; it never blocks this
 episode's release, and the next topic seal
 refuses without it (`previous_distribution`, station 1).
 

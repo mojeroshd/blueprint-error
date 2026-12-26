@@ -36,8 +36,10 @@ produced pixels, never the request:
 * hook ink above the band and caption ink below it: the fill
   is darkened by 0.35, so fill pixels stay below grey 180 by
   construction and bright pixels (>=180) in the hook zone
-  (y<300) and the caption zone (908<=y<1700, above the
-  channel tag) are burned text. A textless crop of a bright
+  (y<300) and the caption zone (908<=y<1700) are burned
+  text (the bottom channel-handle tag is deleted, Phase 2
+  Shorts order 2026-12-25: redundant beside the channel name
+  the Shorts player already shows). A textless crop of a bright
   scene can carry bright pixels too -- it still fails the
   seam; a flat textless file fails the ink.
 
@@ -45,7 +47,9 @@ Frames are sampled at five points across the file. No metric
 takes its best sample (a hybrid first half concatenated with
 a centre-crop second half passed on best-of-three): seams
 and caption ink must hold in at least 4 of 5 frames, hook
-ink in all 5 (the hook is on screen from t=0), and the fill
+ink in every frame sampled inside the hook window (t=0.5 and
+t=2.0 s: the hook is on screen from t=0 and fades out by
+HOOK_END_S, Phase 2 Shorts order 2026-12-25), and the fill
 zones must stay blurred-fill-like in at least 4 of 5 --
 bright-pixel fraction and horizontal high-frequency energy
 capped, because the darkened blurred fill cannot carry a
@@ -64,6 +68,13 @@ MIN_S, MAX_S = 25.0, 40.0
 BAND_TOP = 300
 BAND_HEIGHT = 608
 BAND_BOTTOM = BAND_TOP + BAND_HEIGHT  # 908
+# Hook timing: the one home. On screen from t=0, fade-out
+# starts at HOOK_FADE_START_S and is gone by HOOK_END_S
+# (owner order: hook fades out after ~3-4 s). The probe
+# requires hook ink at HOOK_PROBE_TIMES, all inside it.
+HOOK_FADE_START_S = 3.5
+HOOK_END_S = 4.0
+HOOK_PROBE_TIMES = (0.5, 2.0)
 
 _SEAM_MIN = 8.0  # blue-film hybrid seam measures ~10       # mean |grey step| across a band edge
 _SEAM_RATIO = 2.5      # seam vs neighbouring row steps
@@ -71,6 +82,12 @@ _FILL_BRIGHT_MAX = 0.15  # bright fraction of a fill zone
 _FILL_HF_MAX = 5.0     # mean |horizontal neighbour diff|, fill
 _INK_GREY = 180        # above the darkened fill's ceiling
 _HOOK_INK_MIN = 800    # bright px in y<300 (hook, 56pt bold)
+# Hook ink level (Phase 2B, 2026-12-26): the hook is set in the
+# Blueprint Error amber #F59E0B, whose grey is ~167 — under the
+# white-caption level 180 but above the darkened fill's ceiling
+# (eq=brightness=-0.35 caps the fill's grey at ~151 by
+# construction), so the hook zone counts pixels >= 160.
+_HOOK_INK_GREY = 160
 _CAPTION_INK_MIN = 3000  # bright px in 908<=y<1700 (72pt pages)
 _CAPTION_ZONE_BOTTOM = 1700
 
@@ -141,9 +158,13 @@ _INK_TABLE = bytes(1 if v >= _INK_GREY else 0
                    for v in range(256))
 
 
-def _ink(frame, y0, y1):
+_HOOK_INK_TABLE = bytes(1 if v >= _HOOK_INK_GREY else 0
+                        for v in range(256))
+
+
+def _ink(frame, y0, y1, table=None):
     return sum(frame[y0 * WIDTH:y1 * WIDTH]
-               .translate(_INK_TABLE))
+               .translate(table or _INK_TABLE))
 
 
 def _neighbour_step(frame, y0, y1):
@@ -173,7 +194,8 @@ def _fill_hf(frame, y0, y1):
 def probe_short(path):
     """None if path is a real hybrid Short (25-40s, 1080x1920,
     audio, sharp band seamed at y=300/908 in >=4 of 5 sampled
-    frames, hook ink in all 5, caption ink in >=4 of 5, fill
+    frames, hook ink in every hook-window frame, caption ink
+    in >=4 of 5, fill
     zones blurred/darkened in >=4 of 5); else the refusal
     reason. Judges the produced file, never the request."""
     dur, err = _metadata_refusal(path)
@@ -196,10 +218,15 @@ def probe_short(path):
                     f"steps must show in 4 of 5, no near-black "
                     f"exemption) -- a centre-crop or other "
                     f"non-hybrid picture, refused")
-    hook_inks = [_ink(f, 0, BAND_TOP) for f in frames]
+    hook_frames = [_grey_frame(path, t) for t in HOOK_PROBE_TIMES]
+    if any(f is None for f in hook_frames):
+        return "ffmpeg cannot extract a hook-window frame"
+    hook_inks = [_ink(f, 0, BAND_TOP, _HOOK_INK_TABLE)
+                 for f in hook_frames]
     if min(hook_inks) < _HOOK_INK_MIN:
         return (f"no hook ink above the band (bright px per "
-                f"sampled frame {hook_inks}, each must be >= "
+                f"hook-window frame at {HOOK_PROBE_TIMES}s "
+                f"{hook_inks}, each must be >= "
                 f"{_HOOK_INK_MIN}) -- hook missing or "
                 f"unreadable, refused")
     caption_inks = [_ink(f, BAND_BOTTOM, _CAPTION_ZONE_BOTTOM)

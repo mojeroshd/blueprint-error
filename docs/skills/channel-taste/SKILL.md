@@ -192,12 +192,37 @@ owner's-own-creation-first rule is superseded — do not apply it.)
       aspect **16:9**, outputs **x4** (change the x2 default)?
 - [ ] Does every prompt contain the phrase **"YouTube Thumbnail"** (at its
       start or within its text)?
-- [ ] Per episode: **1 prompt × x4 = 4 images** in one project (one title +
-      one thumbnail, docs/RULES.md K24), Download Project zip, best image
-      picked — and if none of the four fit, the prompt re-rolled or
-      revised (generation is free), never a defective image silently accepted?
+- [ ] Per episode: **1 prompt × x4 = 4 images** in one project (one
+      title + one thumbnail by default, docs/RULES.md K24; three concepts
+      only past the K24 Test & Compare threshold), Download Project zip,
+      best image picked — and if none of the four fit, the prompt re-rolled
+      or revised (generation is free), never a defective image silently
+      accepted?
+- [ ] Was the prompt built from the **Flow prompt template** below, with
+      every mobile-composition clause kept?
 - [ ] Has the chosen image been **typeset by the agent to exactly 1280×720**,
-      with crisp text?
+      with crisp text — **at most 3 words**, sharing under 50% of the title's
+      words (the thumbnail adds to the story-first title, never restates it)?
+- [ ] Were the **real 320×180 and 160×90 previews** written by
+      `thumbnail_contract.py proof` (beside the proof) opened and judged:
+      subject, face/object and text still read at phone size, nothing
+      clipped?
+
+### Flow prompt template (mobile composition)
+
+Fill the brackets; keep every clause. Most viewers meet the thumbnail at
+phone size, so the composition is built for 320×180 first:
+
+```text
+YouTube Thumbnail, 16:9, dramatic cinematic scene: [the one story moment,
+period-accurate]. Exactly ONE focal subject: [the person / object]. The
+face or object is LARGE, filling roughly a third to half of the frame,
+readable at phone size. Hard light/dark separation: the subject brightly
+lit against a deep dark background, strong contrast, no midtone mush.
+Leave one EMPTY DARK ZONE on the [left/right] third for up to 3 words of
+text added later; no text, letters or logos in the image. No tiny props,
+no signage, no small background details, no crowds.
+```
 
 ## Sound — judged with every visual delivery
 

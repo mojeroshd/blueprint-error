@@ -679,10 +679,78 @@ check("diversity: photo/EndCard/capped templates never count",
       not vs.ANIMATED_TEMPLATES & (vs.PHOTO_TEMPLATES
                                    | {"EndCard", _K, _T}))
 
-# Wiring: the gate runs inside the validator's main path.
+# --- Phase 2B: silent EndCard HARD gate (from E03; E01-E02 sealed) ---
+def _ec(shots, ep=_DIV_EP, alignment=None):
+    v = vs.Violations()
+    vs.check_silent_endcard(v, shots, ep, alignment)
+    return v
+
+
+def _align(last_end, tail_untimed=False):
+    toks = [{"token": "the", "onset": last_end - 1.0,
+             "end": last_end - 0.6},
+            {"token": "camp", "onset": last_end - 0.5,
+             "end": last_end}]
+    if tail_untimed:
+        toks.append({"token": "owed", "onset": None, "end": None})
+    return {"tokens": toks,
+            "atoms": [{"start": last_end - 0.5, "end": last_end}]}
+
+
+_ec_shots = _dseq([_P, "MapShot", "EndCard"])  # EndCard at 10.0
+check("endcard: silent EndCard 0.8 s after the last word passes",
+      not _ec(_ec_shots, alignment=_align(9.2)).findings
+      and not _ec(_ec_shots, alignment=_align(9.2)
+                  ).incomplete_findings)
+_v = _ec(_ec_shots, alignment=_align(9.6))
+check("endcard: EndCard starting < last word end + 0.8 s blocks",
+      len(_v.findings) == 1 and "starts at 10.0 s" in _texts(_v)[0]
+      and "9.600" in _texts(_v)[0], str(_texts(_v)))
+_v = _ec(_ec_shots, alignment=_align(10.38))
+check("endcard: EndCard over the last word (E28 shape) blocks",
+      len(_v.findings) == 1, str(_texts(_v)))
+_cued = copy.deepcopy(_ec_shots)
+_cued[-1]["narration"] = {"cue_ids": ["E03_C3"]}
+_v = _ec(_cued, alignment=_align(9.0))
+check("endcard: cue_ids on the EndCard block",
+      len(_v.findings) == 1 and "carries cue_ids" in _texts(_v)[0],
+      str(_texts(_v)))
+_v = _ec(_dseq([_P, "MapShot"]), alignment=_align(5.0))
+check("endcard: no closing EndCard blocks (silent EndCard mandatory)",
+      len(_v.findings) == 1 and "not a silent EndCard"
+      in _texts(_v)[0], str(_texts(_v)))
+_mid = _dseq([_P, "EndCard", "MapShot"])
+_mid[1]["narration"] = {"cue_id": "E03_C2"}
+_v = _ec(_mid, alignment=_align(5.0))
+check("endcard: a cued EndCard anywhere blocks, and so does no "
+      "closing card",
+      len(_v.findings) == 2, str(_texts(_v)))
+_v = _ec(_ec_shots, alignment=_align(9.0, tail_untimed=True))
+check("endcard: untimed final token is INCOMPLETE, never a pass",
+      not _v.findings and _v.incomplete_findings
+      and "untimed" in _v.incomplete_findings[0]["text"],
+      str(_v.incomplete_findings))
+_v = _ec(_ec_shots, alignment=None)
+check("endcard: no alignment is INCOMPLETE, never a pass",
+      not _v.findings and len(_v.incomplete_findings) == 1)
+_v = _ec(_cued, alignment=_align(10.38))
+check("endcard: violations ride a CORE check id (hard fail)",
+      _v.findings and all(
+          f["check_id"] == "validator.narration_coverage_tiling"
+          and f["check_id"] in _lc.CORE_IDS for f in _v.findings),
+      str(_v.findings))
+check("endcard: sealed E01 / E02 / no identity not re-judged",
+      not _ec(_cued, ep=1, alignment=_align(10.38)).findings
+      and not _ec(_cued, ep=2, alignment=_align(10.38)).findings
+      and not _ec(_cued, ep=None, alignment=None
+                  ).incomplete_findings)
+
+# Wiring: both gates run inside the validator's main path.
 _src = inspect.getsource(vs._main_inner)
-check("wiring: _main_inner runs the diversity gate",
-      "check_template_diversity(" in _src)
+check("wiring: _main_inner runs the diversity and EndCard gates",
+      "check_template_diversity(" in _src
+      and "check_silent_endcard(v, shots, _ep_num, "
+          "alignment=_alignment)" in _src)
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "

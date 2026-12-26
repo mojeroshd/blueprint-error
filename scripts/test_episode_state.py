@@ -111,21 +111,17 @@ def fixture_catalogue(prev_episode, day='2026-12-10'):
             'scheduled': []}
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shorts_registry_fixture as _SRF  # noqa: E402
+_SRF.install(E)
+
+
 def _registry_short(prev_episode):
-    """A real Shorts URL of `prev_episode` from
-    docs/shorts-registry.json, or None when it has none."""
-    try:
-        reg = json.loads((ROOT / 'docs/shorts-registry.json')
-                         .read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return None
-    for row in reg.get('entries') or []:
-        if isinstance(row, dict) and \
-                row.get('episode') == prev_episode and \
-                row.get('video_id'):
-            return ('https://www.youtube.com/shorts/'
-                    + row['video_id'])
-    return None
+    """A Shorts URL of `prev_episode` from the fixture registry
+    episode_state resolves against (scripts/shorts_registry_
+    fixture.py; Phase 2B: the live registry holds Blueprint
+    Error Shorts only)."""
+    return _SRF.short_url(prev_episode)
 
 
 def typed_line_checklist(packet, stage, entry,

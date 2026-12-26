@@ -184,10 +184,17 @@ with tempfile.TemporaryDirectory() as td:
            "superseded" not in out.lower(), out[-300:])
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow2", episode="e14-x"), td)
+    # The one-shot fixture is not a whole episode: the Phase 2
+    # whole-episode gates (template diversity, silent EndCard,
+    # from E03) name it too; only a superseded-template finding
+    # would make this admission fail.
+    _rest = "\n".join(l for l in out.splitlines()
+                       if "EndCard" not in l
+                       and "template diversity" not in l)
     expect("MoneyFlow2 bound shot is admitted at Episode 14",
            "superseded" not in out.lower()
-           and "T-Flow" not in out,
-           out[-300:])
+           and "T-Flow" not in _rest,
+           _rest[-300:])
 with tempfile.TemporaryDirectory() as td:
     bad = flow_shot("MoneyFlow2", episode="e1-x")
     bad["shots"][0]["props"]["flow"]["sources"][0]["value"] = 58.63

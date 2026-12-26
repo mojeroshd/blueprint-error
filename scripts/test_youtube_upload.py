@@ -90,6 +90,40 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(up.UploadError, "no title"):
             up.parse_publication_package("## 3. Video description\n\ntext\n")
 
+    def test_title_over_60_chars_is_advisory_not_blocking(self):
+        # Story-first cap (STAGE_RULES P4, RULES K24): a 61+
+        # char title warns at upload (RULES C03 — only core
+        # evidence blocks a consumer); the thumbnail proof is
+        # the packaging-stage refusal.
+        import contextlib
+        import io
+        long_title = "Fort Knox " + "x" * 60
+        package = PACKAGE.replace(
+            "The Only Time America Paid Off Its Entire National Debt",
+            long_title)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            meta = up.parse_publication_package(package)
+        self.assertEqual(meta["title"], long_title)
+        self.assertTrue(any("60-char" in a
+                            for a in meta["title_advisories"]))
+        self.assertIn("advisory:", err.getvalue())
+        self.assertIn("60-char", err.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()):
+            short = up.parse_publication_package(PACKAGE)
+        self.assertEqual(short["title_advisories"], [])
+
+    def test_banned_title_frame_is_advisory(self):
+        import contextlib
+        import io
+        package = PACKAGE.replace(
+            "The Only Time America Paid Off Its Entire National Debt",
+            "The Panic of 1837 Explained")
+        with contextlib.redirect_stderr(io.StringIO()):
+            meta = up.parse_publication_package(package)
+        self.assertTrue(any("banned" in a
+                            for a in meta["title_advisories"]))
+
 
 class PrivacyGuardTests(unittest.TestCase):
     def setUp(self):
@@ -2676,6 +2710,59 @@ class ShortsRouteTests(unittest.TestCase):
         self.assertEqual("27", body["snippet"]["categoryId"])
         self.assertEqual("private", body["status"]["privacyStatus"])
         self.assertNotIn("publishAt", body["status"])
+
+    def test_full_episode_link_is_description_line_one(self):
+        meta = up.short_metadata(self.ITEM, {"C-9568b9wqU": ["gold"]})
+        lines = meta["description"].splitlines()
+        self.assertEqual(
+            lines[0],
+            "Full episode: https://www.youtube.com/watch?v=C-9568b9wqU")
+        self.assertIn(self.ITEM["hook"], lines)
+
+    def test_cmd_shorts_registers_episode_id_and_pending(self):
+        # The uploader registers each Short with its full
+        # episode id; related video (Studio-only) and the 48h
+        # metrics start "pending" — the registry refuses that
+        # once the 48h window has passed.
+        import types
+        sys.path.insert(0, str(Path(up.__file__).resolve().parent))
+        import shorts_registry as sr
+        item = dict(self.ITEM, file="s1.mp4", date="2026-12-27",
+                    slot=1)
+        with tempfile.TemporaryDirectory() as td:
+            batch = Path(td)
+            (batch / "s1.mp4").write_bytes(b"x")
+            (batch / "manifest.json").write_text(json.dumps([item]))
+            tags = batch / "tags.json"
+            tags.write_text(json.dumps({"C-9568b9wqU": ["gold"]}))
+            reg = batch / "registry.json"
+            args = types.SimpleNamespace(
+                batch_dir=str(batch), tags=str(tags), dry_run=False,
+                client="c", token="t", registry=str(reg))
+            import datetime as _dt
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(up, "verify_channel"), \
+                    mock.patch.object(up, "_probe_short_file",
+                                      return_value=None), \
+                    mock.patch.object(up, "_scheduled_publish_ats",
+                                      return_value=[]), \
+                    mock.patch.object(up, "resumable_upload",
+                                      return_value="AbCdEfGhIjK"), \
+                    mock.patch.object(up, "update_video_status",
+                                      return_value={}), \
+                    mock.patch.object(up, "http_request",
+                                      return_value=(200, {}, b"{}")), \
+                    mock.patch.object(up, "_api_get",
+                                      return_value={"items": []}), \
+                    mock.patch.object(sr, "_today",
+                                      return_value=_dt.date(2026, 12, 27)):
+                up.cmd_shorts(args)
+            entry = json.loads(reg.read_text())["entries"][0]
+        self.assertEqual(entry["episode_id"], "C-9568b9wqU")
+        self.assertEqual(entry["related_video_status"], "pending")
+        self.assertEqual(entry["metrics_48h_status"], "pending")
 
     def test_metadata_refuses_missing_tags(self):
         with self.assertRaisesRegex(up.UploadError, "no tags recorded"):

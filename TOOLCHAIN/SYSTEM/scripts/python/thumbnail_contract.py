@@ -14,6 +14,16 @@ validates a thumbnails directory against the recorded contract:
 - one thumbnail ships by default (owner 2026-12-11);
   three only for Test & Compare at >=3,000 expected impressions.
 
+The proof producer (`proof`) also binds the packaging rules
+of docs/STAGE_RULES.md P4 (RULES K24 story-first, Phase 2
+packaging order 2026-12-25): the title is at most 60 chars
+and carries no dry textbook frame ("Explained", "What
+Was"); the thumbnail text is at most 3 words and shares
+under 50% of its words with the title; and real downscaled
+320x180 and 160x90 mobile previews are written beside the
+proof and bound by SHA-256 (the former literal
+"mobile_preview": "320x180" string proved nothing).
+
 "No artificial enlargement" cannot be proven from pixels (the
 same limit publication_step.validate_owner_image records); this
 checker verifies the measurable contract and says so.
@@ -110,13 +120,157 @@ def validate_thumbnail_bytes(name, raw):
 
 PROOF_SCHEMA = "timeledger.thumbnail-proof.v1"
 
+# Packaging rules (docs/STAGE_RULES.md P4; RULES K24
+# story-first). One home for the numbers: youtube_upload
+# imports story_title_problems from here.
+TITLE_MAX_CHARS = 60
+BANNED_TITLE_FRAMES = ("explained", "what was")
+THUMB_TEXT_MAX_WORDS = 3
+THUMB_TITLE_OVERLAP_MAX = 0.5   # refused at >= 50%
+MOBILE_PREVIEW_SIZES = ((320, 180), (160, 90))
 
-def build_proof(image_path, prompt, title):
+
+def _words(text):
+    import re
+    return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)?",
+                      str(text or "").casefold())
+
+
+def story_title_problems(title):
+    """Story-first title rule (RULES K24; STAGE_RULES P4):
+    problems list, empty when the title fits. The recognizable
+    anchor in the first ~40 chars plus a twist is editorial
+    and stays with the reviewer; the length cap and the banned
+    textbook frames are measurable and checked here."""
+    problems = []
+    title = str(title or "").strip()
+    if len(title) > TITLE_MAX_CHARS:
+        problems.append(
+            f"title is {len(title)} chars, over the "
+            f"{TITLE_MAX_CHARS}-char story-first cap "
+            f"(docs/STAGE_RULES.md P4; RULES K24)")
+    low = " ".join(_words(title))
+    for frame in BANNED_TITLE_FRAMES:
+        if f" {frame} " in f" {low} ":
+            problems.append(
+                f'title uses the banned textbook frame '
+                f'"{frame.title()}" (RULES K24 story-first)')
+    return problems
+
+
+def thumbnail_text_problems(thumbnail_text, title):
+    """<=3 words of thumbnail text and <50% of those words
+    repeated from the title (overlap = shared distinct words /
+    distinct thumbnail-text words). Empty text is allowed —
+    it means the image carries no text."""
+    if not isinstance(thumbnail_text, str):
+        return ["thumbnail text must be a string "
+                "(empty means no text)"]
+    words = _words(thumbnail_text)
+    problems = []
+    if len(words) > THUMB_TEXT_MAX_WORDS:
+        problems.append(
+            f"thumbnail text has {len(words)} words, over "
+            f"{THUMB_TEXT_MAX_WORDS} (docs/STAGE_RULES.md P4)")
+    distinct = set(words)
+    if distinct:
+        shared = distinct & set(_words(title))
+        ratio = len(shared) / len(distinct)
+        if ratio >= THUMB_TITLE_OVERLAP_MAX:
+            problems.append(
+                f"thumbnail text repeats {len(shared)} of "
+                f"{len(distinct)} word(s) from the title "
+                f"({ratio:.0%}, must be under "
+                f"{THUMB_TITLE_OVERLAP_MAX:.0%}) — the "
+                "thumbnail complements the title, never "
+                "restates it")
+    return problems
+
+
+def write_mobile_previews(raw, directory, stem):
+    """Real downscaled previews (Pillow LANCZOS) saved as PNG
+    in `directory`; returns {"320x180": {file, sha256}, ...}.
+    These are the files a reviewer inspects for legibility at
+    phone size (docs/thumbnail-policy.md)."""
+    import io
+    from PIL import Image
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    out = {}
+    with Image.open(io.BytesIO(raw)) as image:
+        image = image.convert("RGB")
+        for width, height in MOBILE_PREVIEW_SIZES:
+            name = f"{stem}-preview-{width}x{height}.png"
+            buf = io.BytesIO()
+            image.resize((width, height),
+                         Image.LANCZOS).save(buf, format="PNG")
+            data = buf.getvalue()
+            (directory / name).write_bytes(data)
+            out[f"{width}x{height}"] = {
+                "file": name,
+                "sha256": hashlib.sha256(data).hexdigest()}
+    return out
+
+
+def mobile_preview_problems(previews, directory=None):
+    """Problems for the recorded previews; with `directory`,
+    each file must exist there, hash to its record and decode
+    at exactly its size."""
+    import re
+    problems = []
+    if not isinstance(previews, dict):
+        return ["mobile_previews missing — real 320x180 and "
+                "160x90 preview files are required, not a "
+                "size string"]
+    for width, height in MOBILE_PREVIEW_SIZES:
+        key = f"{width}x{height}"
+        rec = previews.get(key)
+        if not isinstance(rec, dict) \
+                or not isinstance(rec.get("file"), str) \
+                or not re.fullmatch(r"[0-9a-f]{64}",
+                                    str(rec.get("sha256"))):
+            problems.append(f"mobile preview {key} not recorded "
+                            "as {file, sha256}")
+            continue
+        if directory is None:
+            continue
+        path = Path(directory) / Path(rec["file"]).name
+        if not path.is_file():
+            problems.append(f"mobile preview {key} file "
+                            f"{path.name} is missing")
+            continue
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            problems.append(f"mobile preview {key} bytes do "
+                            "not match the recorded sha256")
+        try:
+            import io
+            from PIL import Image
+            with Image.open(io.BytesIO(data)) as image:
+                size = image.size
+        except Exception:
+            problems.append(f"mobile preview {key} is not a "
+                            "decodable image")
+            continue
+        if size != (width, height):
+            problems.append(f"mobile preview {key} is "
+                            f"{size[0]}x{size[1]}")
+    return problems
+
+
+def build_proof(image_path, prompt, title, thumbnail_text="",
+                preview_dir=None):
     """Thumbnail proof producer: binds the produced image
-    bytes to the Flow prompt and the title it complements.
-    Refuses a prompt without "YouTube Thumbnail" (owner rule
-    2026-11-30), a shell title, or an image outside the
-    contract above. Provenance/CTR stay unclaimed."""
+    bytes to the Flow prompt, the title it complements and
+    the thumbnail text typeset on it, and writes the real
+    320x180 / 160x90 mobile previews into `preview_dir`
+    (default: beside the image; the CLI writes them beside
+    the proof). Refuses a prompt without "YouTube Thumbnail"
+    (owner rule 2026-11-30), a shell title, a title over the
+    60-char story-first cap or with a banned textbook frame,
+    thumbnail text over 3 words or >=50% repeated from the
+    title, or an image outside the contract above.
+    Provenance/CTR stay unclaimed."""
     import json as _json
     image_path = Path(image_path)
     if not image_path.is_file():
@@ -129,10 +283,17 @@ def build_proof(image_path, prompt, title):
     if not isinstance(title, str) or not title.strip() \
             or len(title) > 100:
         raise ValueError("title is missing or over 100 chars")
+    packaging = story_title_problems(title) \
+        + thumbnail_text_problems(thumbnail_text, title)
+    if packaging:
+        raise ValueError("; ".join(packaging))
     raw = image_path.read_bytes()
     errors = validate_thumbnail_bytes(image_path.name, raw)
     if errors:
         raise ValueError("; ".join(errors))
+    previews = write_mobile_previews(
+        raw, preview_dir if preview_dir is not None
+        else image_path.parent, image_path.stem)
     from PIL import Image
     import io
     with Image.open(io.BytesIO(raw)) as image:
@@ -146,14 +307,18 @@ def build_proof(image_path, prompt, title):
         "bytes": len(raw),
         "prompt": prompt.strip(),
         "title": title.strip(),
-        "mobile_preview": "320x180",
+        "thumbnail_text": thumbnail_text.strip(),
+        "mobile_previews": previews,
     }
 
 
-def validate_proof(doc, image_raw=None):
+def validate_proof(doc, image_raw=None, preview_dir=None):
     """Problems list for a thumbnail proof (empty = valid).
     When image_raw is given, the proof must bind those bytes
-    and they must pass the image contract."""
+    and they must pass the image contract. The packaging
+    rules (title cap/frames, thumbnail-text words/overlap)
+    and the recorded mobile previews are re-checked; with
+    `preview_dir` the preview files themselves are verified."""
     if not isinstance(doc, dict) or doc.get("schema") != PROOF_SCHEMA:
         return ["not a " + PROOF_SCHEMA + " record"]
     problems = []
@@ -162,6 +327,11 @@ def validate_proof(doc, image_raw=None):
         problems.append('prompt lacks "YouTube Thumbnail"')
     if not str(doc.get("title") or "").strip():
         problems.append("no title bound")
+    problems.extend(story_title_problems(doc.get("title")))
+    problems.extend(thumbnail_text_problems(
+        doc.get("thumbnail_text"), doc.get("title")))
+    problems.extend(mobile_preview_problems(
+        doc.get("mobile_previews"), preview_dir))
     width, height = doc.get("width"), doc.get("height")
     if not isinstance(width, int) or not isinstance(height, int) \
             or width < MIN_WIDTH or height < MIN_HEIGHT \
@@ -190,10 +360,15 @@ def main(argv=None):
         ap.add_argument("--image", required=True)
         ap.add_argument("--prompt", required=True)
         ap.add_argument("--title", required=True)
+        ap.add_argument("--thumbnail-text", required=True,
+                        help='the words typeset on the image '
+                             '(<=3; "" when none)')
         ap.add_argument("--out", required=True)
         a = ap.parse_args(argv)
         try:
-            proof = build_proof(a.image, a.prompt, a.title)
+            proof = build_proof(a.image, a.prompt, a.title,
+                                a.thumbnail_text,
+                                preview_dir=Path(a.out).parent)
         except ValueError as exc:
             print(f"thumbnail proof refused: {exc}",
                   file=sys.stderr)
@@ -202,11 +377,15 @@ def main(argv=None):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(proof, indent=1) + "\n",
                        encoding="utf-8")
-        print(f"thumbnail proof -> {out}")
+        print(f"thumbnail proof -> {out} (mobile previews: "
+              + ", ".join(v["file"] for v in
+                          proof["mobile_previews"].values())
+              + ")")
         return 0
     if len(argv) != 1:
         print("usage: thumbnail_contract.py THUMBNAILS_DIR | "
-              "proof --image IMG --prompt P --title T --out F",
+              "proof --image IMG --prompt P --title T "
+              "--thumbnail-text W --out F",
               file=sys.stderr)
         return 2
     errors = validate_thumbnails(argv[0])

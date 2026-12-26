@@ -1,8 +1,10 @@
 """Programme item (d): the pronounceability lint —
 advisory pre-lock findings over narration text, grounded
 in E14's measured garble loci, with E12 as the word-form
-control. The lint never fails a text: exit 0 means it
-ran; the findings are the recorded rewrites."""
+control. Pre-lock the lint never fails a text: exit 0
+means it ran; the findings are the recorded rewrites.
+Pre-dispatch (Phase 2 section 5) the high-severity
+classes block: --pre-dispatch exits 1 on them."""
 import json, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -158,6 +160,42 @@ class LintCli(unittest.TestCase):
             self.assertEqual(
                 L.main(['--narration', str(p),
                         '--figures', str(bad)]), 2)
+
+
+class LintPreDispatch(unittest.TestCase):
+    """Phase 2 section 5: season-year-phrase, 7+ digit
+    strings and decimal tails are the high-severity
+    classes, and they block a TTS dispatch."""
+
+    def test_seven_digit_figure_is_high_severity(self):
+        r = L.lint_text('## Exhibit\n\nIt owed $8,304,234.')
+        sev = {f['rule']: f['severity'] for f in r['findings']}
+        self.assertEqual(sev['long-digit-string'], 'high')
+        self.assertEqual(len(L.blocking_findings(r)), 1)
+
+    def test_key_figure_never_blocks(self):
+        _r, blocking = L.pre_dispatch_check(
+            'The syndicate took $62,315,400 of bonds.', MANIFEST)
+        self.assertEqual(blocking, [])
+
+    def test_low_and_medium_findings_never_block(self):
+        r = L.lint_text('## Ledger\n\nIt paid 1.5 and 2.5 and '
+                        '3.5 in one go.')
+        self.assertIn('figure-cluster',
+                      [f['rule'] for f in r['findings']])
+        self.assertEqual(L.blocking_findings(r), [])
+
+    def test_cli_pre_dispatch_exit_codes(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'n.md'
+            p.write_text('## Break\n\nIn the summer of 1893 it fell.')
+            self.assertEqual(L.main(['--narration', str(p)]), 0)
+            self.assertEqual(
+                L.main(['--narration', str(p), '--pre-dispatch']), 1)
+            p.write_text('## Break\n\nIn the summer of eighteen '
+                         'ninety-three it fell.')
+            self.assertEqual(
+                L.main(['--narration', str(p), '--pre-dispatch']), 0)
 
 
 class E14Proof(unittest.TestCase):

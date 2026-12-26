@@ -23,6 +23,13 @@ past halfway; E19 blind test, owner ear):
   (the checker's attempt discipline is the same rule read
   from the other side).
 
+Pre-dispatch text door (Phase 2 section 5, delivery_for_tts):
+the pronounceability lint's high-severity classes block, and
+the locked `delivery` is converted to its spoken form
+(audioflow.spoken + AUDIO_ALIASES.json) only for the request
+— the locked text, the spec hash and the journal keep the
+exact digits; the DISPATCH row records both hashes.
+
 One attempt per invocation; no automatic retries, ever. A
 provider refusal (429) is logged as a FAIL row — an attempt,
 not a synthesis — and is a hard stop (CLI exit 42).
@@ -136,6 +143,86 @@ def refusal(spec, rows, take, part=None):
     return None
 
 
+def _spoken_figures(work, spec):
+    """The episode's spoken-figures manifest (the key/non-key
+    rounding distinction): spec['spoken_figures'] inline or as
+    a path relative to the work dir, else
+    work/spoken-figures.json when present, else None."""
+    import pronounceability_lint as lint
+    declared = spec.get('spoken_figures')
+    if isinstance(declared, dict):
+        return declared
+    path = (Path(work) / declared) if isinstance(declared, str) \
+        else Path(work) / 'spoken-figures.json'
+    if path.is_file():
+        try:
+            return lint.load_manifest(path)
+        except ValueError as exc:
+            raise DispatchRefused(
+                'spoken-figures manifest unreadable: ' + str(exc))
+    if isinstance(declared, str):
+        raise DispatchRefused(
+            'the spec names a spoken-figures manifest that does '
+            'not exist: ' + declared)
+    return None
+
+
+def delivery_for_tts(work, spec, p):
+    """(text sent to the provider, record) for one planned
+    part — the Phase 2 section 5 pre-dispatch door.
+
+    The part's `delivery` is the LOCKED text: it keeps its
+    exact digits and spelling and is what spec_sha256 binds.
+    Before anything is journaled or sent:
+      1. the pronounceability lint's high-severity classes
+         (season-year-phrase, long-digit-string 7+ digits,
+         decimal-tail) BLOCK the dispatch — a declared key
+         figure in the spoken-figures manifest is exempt;
+      2. the locked text is converted to its spoken form by
+         audioflow.spoken (channel AUDIO_ALIASES.json, then
+         the work dir's own AUDIO_ALIASES.json, then
+         spec['aliases']); quotation marks and pause tags
+         pass through untouched; a form no rule or alias can
+         read refuses (never silently read)."""
+    import pronounceability_lint as lint
+    from audioflow import spoken
+    locked = p['delivery']
+    _report, blocking = lint.pre_dispatch_check(
+        locked, _spoken_figures(work, spec))
+    if blocking:
+        raise DispatchRefused(
+            'pronounceability pre-dispatch check blocks part ' +
+            str(p.get('part')) + ': ' +
+            lint.describe_blocking(blocking) +
+            ' — rewrite the figure in rounded word form / '
+            're-anchor the year before lock, or declare the '
+            'story key figure in the spoken-figures manifest')
+    docs = []
+    own = Path(work) / 'AUDIO_ALIASES.json'
+    if own.is_file():
+        docs.append(json.loads(own.read_text(encoding='utf-8')))
+    if isinstance(spec.get('aliases'), dict):
+        docs.append({'aliases': spec['aliases']})
+    try:
+        aliases = spoken.channel_aliases(*docs)
+    except ValueError as exc:
+        raise DispatchRefused('AUDIO_ALIASES unreadable: ' + str(exc))
+    out = spoken.tts_delivery(locked, aliases)
+    if out['unknown']:
+        raise DispatchRefused(
+            'unresolved spoken forms in part ' + str(p.get('part')) +
+            ' (never silently read; resolve once in '
+            'AUDIO_ALIASES.json): ' + ', '.join(
+                repr(u['original']) + ' -> suggested ' +
+                repr(u['suggested_reading'])
+                for u in out['unknown'][:5]))
+    return out['text'], {
+        'locked_delivery_sha256': sha(locked.encode('utf-8')),
+        'delivery_sha256': sha(out['text'].encode('utf-8')),
+        'normalization': out['version'],
+        'spoken_readings': len(out['readings'])}
+
+
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
     """Dispatch one take of one part of the narration plan.
@@ -157,9 +244,10 @@ def dispatch(work, spec, part, take, key_label='unknown',
     if p is None:
         raise DispatchRefused(
             'the plan holds no part ' + str(part))
+    text, delivery = delivery_for_tts(work, spec, p)
     if dry_run:
         return {'status': 'DRY_RUN', 'part': part, 'take': take,
-                'chars': p.get('chars')}
+                'chars': p.get('chars'), **delivery}
     environ = os.environ if environ is None else environ
     cfg = {'provider': 'gemini_interactions_tts',
            'model': spec['model'], 'voice': spec['voice'],
@@ -178,9 +266,9 @@ def dispatch(work, spec, part, take, key_label='unknown',
                 'status': 'DISPATCH', 'spec_sha256': spec_sha,
                 'chars': p['chars'], 'words': p['words'],
                 'model': spec['model'], 'voice': spec['voice'],
-                'style': p['style']})
+                'style': p['style'], **delivery})
     try:
-        data = send(p['delivery'], cfg, key)
+        data = send(text, cfg, key)
     except Exception as exc:  # one attempt; no retry
         msg = type(exc).__name__ + ': ' + str(exc)[:600]
         _log(work, {'part': part, 'take': take, 'key': key_label,

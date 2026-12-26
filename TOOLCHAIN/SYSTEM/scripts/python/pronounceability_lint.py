@@ -17,14 +17,25 @@ text-side and lands BEFORE the first dispatch:
     python3 pronounceability_lint.py --narration FILE
         [--figures spoken-figures.json] [--report FILE]
 
-The lint is ADVISORY. It runs at the Gate 2 -> Gate 3
-boundary, before the text lock seals, and its findings are
-recorded (the --report JSON is the episode's artifact);
-it never fails a lock and never blocks a dispatch — exit 0
-means the lint ran, exit 2 means the lint itself could
-not run (missing/malformed input). A finding is a named
-locus with the rewrite it calls for; the author applies
-the rewrite to the DRAFT and locks the speakable text.
+At the Gate 2 -> Gate 3 boundary, before the text lock
+seals, the lint ADVISES: its findings are recorded (the
+--report JSON is the episode's artifact), exit 0 means the
+lint ran, exit 2 means the lint itself could not run
+(missing/malformed input). A finding is a named locus with
+the rewrite it calls for; the author applies the rewrite to
+the DRAFT and locks the speakable text.
+
+PRE-DISPATCH IT BLOCKS (Phase 2 section 5): the three
+high-severity text shapes E14 proved — season-year-phrase,
+long-digit-string (a digit-form figure of 7+ digits) and
+decimal-tail — are BLOCKING_RULES. voice_dispatch.py and
+the AudioFlow synthesize() path run pre_dispatch_check() on
+the text about to be sent and refuse the dispatch (nothing
+journaled, no provider call) while any stands; the CLI's
+--pre-dispatch flag exits 1 on them. A declared KEY figure
+(spoken-figures manifest, key: true) is the deliberate
+full-read locus and does not raise a long-digit-string /
+decimal-tail finding, so it never blocks.
 
 The rounding distinction (owner's spoken-figure rule,
 synthesis §4 Option 1): the story's KEY figure is read in
@@ -237,7 +248,9 @@ def lint_text(text, manifest=None):
         if digit_form(fig['text']):
             findings.append(_finding(
                 'long-digit-string',
-                'high' if fig['digits'] >= 9 else 'medium',
+                # 7+ digits is the high-severity class
+                # (Phase 2 section 5: blocking pre-dispatch)
+                'high',
                 fig['text'], fig['section'], fig['sentence'],
                 'a digit-form figure of ' + str(fig['digits']) +
                 ' digits is a measured TTS garble locus (E14); '
@@ -377,10 +390,40 @@ def lint_text(text, manifest=None):
         'by_rule': by_rule}
 
 
+# The high-severity classes that block a TTS dispatch
+# (Phase 2 section 5). Every other finding stays advice.
+BLOCKING_RULES = ('season-year-phrase', 'long-digit-string',
+                  'decimal-tail')
+
+
+def blocking_findings(report):
+    """The report's findings that block a dispatch: a
+    BLOCKING_RULES class at high severity."""
+    return [f for f in report['findings']
+            if f['rule'] in BLOCKING_RULES
+            and f['severity'] == 'high']
+
+
+def pre_dispatch_check(text, manifest=None):
+    """Lint the exact text about to be dispatched to TTS.
+    Returns (report, blocking): an empty `blocking` list
+    means the dispatch may proceed."""
+    report = lint_text(text, manifest)
+    return report, blocking_findings(report)
+
+
+def describe_blocking(blocking):
+    return '; '.join(
+        f"{f['rule']}: {f['figure']!r}" for f in blocking[:5]) + (
+        f' (+{len(blocking) - 5} more)' if len(blocking) > 5
+        else '')
+
+
 def render_report(report):
     lines = ['pronounceability lint (' + report['schema'] +
-             ') — ADVISORY: findings are rewrites to make '
-             'before lock, not failures',
+             ') — findings are rewrites to make before lock; '
+             'high-severity ' + '/'.join(BLOCKING_RULES) +
+             ' findings block a TTS dispatch',
              'figures found: ' + str(report['figures_found']) +
              '; marking: ' + report['marking']]
     if not report['findings']:
@@ -417,10 +460,11 @@ def load_manifest(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog='pronounceability_lint',
-        description='Advisory pre-lock pronounceability '
-                    'lint for narration text (programme '
-                    'item (d)). Exit 0 = the lint ran; '
-                    'findings are advice, never a failure.')
+        description='Pronounceability lint for narration '
+                    'text (programme item (d)). Exit 0 = the '
+                    'lint ran; pre-lock findings are advice. '
+                    'With --pre-dispatch, high-severity '
+                    'blocking findings exit 1.')
     ap.add_argument('--narration', required=True,
                     help='the narration text (narration.md '
                          'or a plain delivery text)')
@@ -431,6 +475,12 @@ def main(argv=None):
     ap.add_argument('--report',
                     help='write the findings report JSON '
                          'here (the recorded artifact)')
+    ap.add_argument('--pre-dispatch', action='store_true',
+                    help='the TTS pre-dispatch form: exit 1 '
+                         'when a blocking high-severity '
+                         'finding (season-year-phrase, '
+                         'long-digit-string, decimal-tail) '
+                         'stands')
     a = ap.parse_args(argv)
     try:
         text = Path(a.narration).read_text(encoding='utf-8')
@@ -445,6 +495,13 @@ def main(argv=None):
             json.dumps(report, indent=1, ensure_ascii=False) +
             '\n', encoding='utf-8')
     print(render_report(report))
+    if a.pre_dispatch:
+        blocking = blocking_findings(report)
+        if blocking:
+            print('PRE-DISPATCH BLOCKED: ' +
+                  describe_blocking(blocking))
+            return 1
+        print('PRE-DISPATCH CLEAR: no blocking finding')
     return 0
 
 

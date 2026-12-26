@@ -325,6 +325,27 @@ def reconcile_request(project, attempt_file, expected_sha256, decision, evidence
         return {'status':'ONE_RETRY_AUTHORIZED','attempt_file':attempt_file,'publish_ready':False}
     finally:lock.unlink(missing_ok=True)
 
+def tts_delivery_text(project,text):
+    """The text sent to the TTS provider for one locked turn
+    (Phase 2 section 5). The locked text keeps its exact
+    digits/spelling and stays the cache/journal identity;
+    only the request text is converted, through
+    audioflow.spoken with the channel AUDIO_ALIASES.json plus
+    the project's own (project wins). Quotation marks and
+    pause tags pass through. Refuses before any request on a
+    blocking pronounceability finding or an unresolved
+    spoken form."""
+    import pronounceability_lint as lint
+    from . import spoken
+    _report,blocking=lint.pre_dispatch_check(text)
+    if blocking:raise Blocked('Pronounceability pre-dispatch check blocks synthesis; rewrite before lock or declare the key figure: '+lint.describe_blocking(blocking))
+    docs=[]
+    own=Path(project['root'])/'AUDIO_ALIASES.json'
+    if own.is_file():docs.append(read_json(own))
+    delivery=spoken.tts_delivery(text,spoken.channel_aliases(*docs))
+    if delivery['unknown']:raise Blocked('Unresolved spoken forms for TTS; resolve once in AUDIO_ALIASES.json: '+', '.join(repr(u['original']) for u in delivery['unknown'][:5]))
+    return delivery['text']
+
 def synthesize(project,secrets,send,max_requests=None):
     # v2.12 item 6 (Decision 4): the ceiling parameter, as in
     # make_plan — default two (the standing consent model);
@@ -372,6 +393,13 @@ def synthesize(project,secrets,send,max_requests=None):
             row=read_json(meta);expected=fingerprint({'id':turn['turn_id'],'text':turn['text'],'tts':cfg})
             if row.get('binding')!=expected or row.get('audio_sha256')!=file_sha(wav):raise Blocked('TTS cache identity mismatch')
         else:missing = missing or i not in cached
+    # Pre-dispatch text checks for every turn that needs a new
+    # request, before the first request (no partial dispatch).
+    # shortcut: the TTS cache identity binds the locked text, not the spoken delivery text, so an AUDIO_ALIASES edit does not re-synthesize an already-cached turn, upgrade trigger: an alias change that must alter audio already in a project's tts-cache
+    deliveries={}
+    for i,turn in enumerate(tts_turns(project)):
+        if not local(folder,f'{i:06d}.wav').exists() and i not in cached:
+            deliveries[i]=tts_delivery_text(project,turn['text'])
     if missing and project['config']['alignment']['provider']=='faster_whisper_local':
         providers.local_readiness(project['config']['alignment'],project['root'])
     folder.mkdir(parents=True,exist_ok=True);blobs=[]
@@ -387,7 +415,7 @@ def synthesize(project,secrets,send,max_requests=None):
             raw=cached[i].read_bytes()
         else:
             transport,commit=guarded_transport(work,expected,'synthesis',send,logical_identity=identities[i],scope_context=scope_context)
-            raw=providers.gemini_tts(s['text'],cfg,secrets[cfg['api_key_env']],transport)
+            raw=providers.gemini_tts(deliveries[i],cfg,secrets[cfg['api_key_env']],transport)
             pcm_wav_info(raw)
             atomic_bytes(wav,raw,replace=False);atomic_json(meta,{'binding':expected,'audio_sha256':sha(raw),'logical_identity':identities[i],'render_identity':render_identity},replace=False)
             commit()

@@ -24,6 +24,13 @@ from pathlib import Path
 
 METRICS = ("impressions", "ctr", "views", "subs")
 
+# Append, never insert at 0: scripts/ holds CLI wrappers named like
+# the TOOLCHAIN modules (listening_record, episode_state), and a
+# front-of-path insert here shadowed them for later importers.
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parent))
+from yt_revival import packaging_recommendation  # noqa: E402
+
 
 class DistributionError(ValueError):
     pass
@@ -87,6 +94,18 @@ def build_distribution(analytics_path, previous_episode,
                 isinstance(u, str)
                 and re.match(r"https?://[^\s]+", u) for u in urls):
             raise DistributionError(f"{label} must be non-empty URLs")
+    # CTR -> packaging (Phase 2, 2026-12-25): the 48h CTR
+    # verdict travels with the row so the next topic station's
+    # packaging.md answers it (`CTR verdict:` line). Recomputed
+    # from the bound CTR; a checkpoint output that carries a
+    # different recommendation is refused, never copied blind.
+    recommendation = packaging_recommendation(2, {"ctr": metrics["ctr"]})
+    carried = doc.get("packaging_recommendation")
+    if carried is not None and carried != recommendation:
+        raise DistributionError(
+            "analytics packaging_recommendation disagrees with "
+            "the one recomputed from its own CTR — re-run "
+            "scripts/analytics_checkpoint.py")
     return {
         "schema": "timeledger.distribution-48h.v1",
         "previous_episode": int(previous_episode),
@@ -97,6 +116,7 @@ def build_distribution(analytics_path, previous_episode,
         "analytics_video_id": doc.get("video_id"),
         "shorts": list(shorts),
         "seeding": list(seeding),
+        "packaging_recommendation": recommendation,
     }
 
 
@@ -125,7 +145,9 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(row, indent=1) + "\n", encoding="utf-8")
     print(f"distribution-48h -> {out} "
-          f"(E{row['previous_episode']}, measured {row['measured_at']})")
+          f"(E{row['previous_episode']}, measured {row['measured_at']}; "
+          f"CTR verdict for the next packaging.md: "
+          f"{row['packaging_recommendation']['action']})")
     return 0
 
 
