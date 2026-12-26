@@ -885,6 +885,36 @@ class RulesDocumentation(unittest.TestCase):
             self.assertEqual([], personal.findall(
                 (ROOT / name).read_text(encoding='utf-8')), name)
 
+    def test_render_inputs_come_only_from_the_release(self):
+        # Phase 2A (owner 2026-12-26): no side-channel inputs.
+        # The INPUTS_TAG=parts stream-append workaround, its
+        # third-party URLs and the cleanup bypass never return:
+        # every job downloads the prerelease asset, and the
+        # cleanup job deletes that prerelease unconditionally.
+        render = (ROOT / '.github/workflows/render.yml').read_text(
+            encoding='utf-8')
+        for banned in ('muse.ai', '"parts"', "'parts'",
+                       '>> dl/render-inputs', 'part2-a'):
+            self.assertNotIn(banned, render)
+        self.assertEqual(3, render.count(
+            "gh release download \"$INPUTS_TAG\" --pattern "
+            "'render-inputs*.zip' --dir dl"))
+        self.assertIn('gh release delete "$INPUTS_TAG" --repo '
+                      '"$GITHUB_REPOSITORY" --cleanup-tag --yes',
+                      render)
+        self.assertNotIn('|| gh release delete', render)
+
+    def test_render_cap_rule_documented(self):
+        # Phase 2A (owner 2026-12-26): at most 2 renders per
+        # episode; stop after the first GREEN render or after
+        # render #2; never dispatch render.yml without a new
+        # commit. The rule lives in both operational docs.
+        for name in ('docs/STAGE_RULES.md', 'docs/PRODUCTION-LINE.md'):
+            text = (ROOT / name).read_text(encoding='utf-8')
+            self.assertIn('RENDER CAP', text, name)
+            self.assertIn('maximum 2 renders per episode', text, name)
+            self.assertIn('new git commit', text, name)
+
     def test_superseded_phrases_absent_from_active_prose(self):
         documents = {name: (ROOT / name).read_text(encoding='utf-8')
                      for name in ACTIVE_PROSE_DOCS}

@@ -306,6 +306,8 @@ voice stage seals.
       the cold-review triage whose hash the entry's review
       record binds).
 
+RENDER CAP (owner order 2026-12-26, hard operational rule): maximum 2 renders per episode. After the first GREEN render, or after render #2 whatever its outcome, the agent STOPS automatically and dispatches no further `render.yml` run until the owner explicitly approves it in writing. Never dispatch `render.yml` without a new git commit carrying the fix the next render is meant to prove (re-running the same commit is not a fix round). A render dispatched against these limits is a process violation, whatever its verdict.
+
 ### 7. Owner viewing → publish (`final_package`)
 Order at this station (Batch 3): private viewing upload
 first (captions attached and read back; the caption hash

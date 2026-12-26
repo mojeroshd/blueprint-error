@@ -135,10 +135,30 @@ jobs:
       # (a toolcache lookup, seconds) so the three-job Node
       # pin and its standing check stay exactly as they are.
       - name: Download render inputs
+        # Phase 2A (2026-12-26): inputs come ONLY from this
+        # repo's GitHub prerelease (no side channel, no
+        # stream-append parts). The dispatcher can start the
+        # run while the asset upload is still landing, so the
+        # job polls the release's asset list (up to 3 min)
+        # before the download, and fails loudly if it never
+        # appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -220,6 +240,38 @@ jobs:
           print("plan.json schema validated")
           # PLAN-VALIDATOR-END
           PYEOF
+      - name: Bundle smoke test (npm ci + @remotion/layout-utils)
+        # Phase 2A (2026-12-26): run 51809638887 failed in EVERY
+        # render chunk because the packaged project's npm ci
+        # did not install the vendored @remotion/layout-utils
+        # that src/templates.tsx imports. The plan job now
+        # installs the packaged lock once and bundles the
+        # project, so a package that cannot bundle fails here,
+        # in about a minute, before any matrix job starts. The
+        # plan output itself is untouched by this step.
+        working-directory: inputs/project
+        run: |
+          npm ci --no-audit --no-fund
+          if [ ! -x node_modules/.bin/remotion ]; then
+            echo "::error::npm ci finished but node_modules/.bin/remotion is missing — the project cannot render"
+            exit 1
+          fi
+          if ! node -e "require.resolve('@remotion/layout-utils')" >/dev/null 2>&1; then
+            echo "::error::@remotion/layout-utils does not resolve after npm ci — src/templates.tsx imports it; declare it in the packaged package.json/lock"
+            exit 1
+          fi
+          ENTRY=""
+          for c in src/index.ts src/index.tsx; do [ -f "$c" ] && ENTRY="$c" && break; done
+          if [ -z "$ENTRY" ]; then
+            echo "::error::no src/index.ts(x) entry point in the packaged project"
+            exit 1
+          fi
+          if ! node_modules/.bin/remotion bundle "$ENTRY" --out-dir "$RUNNER_TEMP/smoke-bundle" > "$RUNNER_TEMP/smoke-bundle.log" 2>&1; then
+            cat "$RUNNER_TEMP/smoke-bundle.log"
+            echo "::error::remotion bundle smoke test failed — every render chunk would fail the same way"
+            exit 1
+          fi
+          echo "bundle smoke test OK ($ENTRY)"
       - name: Compute the chunk matrix
         id: plan
         env:
@@ -248,10 +300,17 @@ jobs:
         with:
           python-version: "3.13.9"
       - name: Cache pinned ffmpeg packages
+        id: ffmpeg-cache
         uses: actions/cache@v4
         with:
           path: ~/.apt-ffmpeg-archives
           key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
+          # Phase 2A: a new branch falls back to main's (or
+          # any earlier) archive set instead of a cold apt
+          # download (run 51811658639: one chunk sat 23 min
+          # in apt after a cache miss).
+          restore-keys: |
+            apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-
       - name: Install ffmpeg
         # Parity round (2026-12-07): the version is PINNED.
         # The driver's input fingerprint binds the resolved
@@ -269,17 +328,61 @@ jobs:
         # no-fallback rule are unchanged: apt still resolves
         # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
         # archive index, and fails loudly if it is gone.
+        # Phase 2A (2026-12-26): when cached .debs are present
+        # (exact hit or restore-keys fallback) they are
+        # installed directly with dpkg -i — no live apt-get
+        # update — and the result must be exactly the pin
+        # (dpkg-query version check) with a working ffmpeg;
+        # anything else falls back to the pinned apt path
+        # (unchanged, no unpinned fallback). A hard step
+        # timeout stops a stalled mirror from holding the
+        # whole matrix.
+        timeout-minutes: 20
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          INSTALLED=""
+          if ls "$HOME"/.apt-ffmpeg-archives/*.deb >/dev/null 2>&1; then
+            if sudo dpkg -i "$HOME"/.apt-ffmpeg-archives/*.deb > /tmp/ffmpeg-dpkg.log 2>&1 \
+                && [ "$(dpkg-query -W -f='${Version}' ffmpeg 2>/dev/null)" = "7:6.1.1-3ubuntu5" ] \
+                && ffmpeg -version > /dev/null 2>&1; then
+              INSTALLED=cache
+              echo "ffmpeg 7:6.1.1-3ubuntu5 installed from the cached .debs (dpkg -i, no apt-get update)"
+            else
+              cat /tmp/ffmpeg-dpkg.log
+              echo "::warning::the cached ffmpeg .debs did not install the pin cleanly — falling back to the pinned apt path"
+            fi
+          fi
+          if [ -z "$INSTALLED" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          fi
           sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
+        # Phase 2A (2026-12-26): inputs come ONLY from this
+        # repo's GitHub prerelease (no side channel, no
+        # stream-append parts). The dispatcher can start the
+        # run while the asset upload is still landing, so the
+        # job polls the release's asset list (up to 3 min)
+        # before the download, and fails loudly if it never
+        # appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -368,7 +471,16 @@ jobs:
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
         working-directory: inputs/project
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          if [ ! -x node_modules/.bin/remotion ]; then
+            echo "::error::npm ci finished but node_modules/.bin/remotion is missing — the project cannot render"
+            exit 1
+          fi
+          if ! node -e "require.resolve('@remotion/layout-utils')" >/dev/null 2>&1; then
+            echo "::error::@remotion/layout-utils does not resolve after npm ci — src/templates.tsx imports it, so the bundle would fail (run 51809638887); declare it in the packaged package.json/lock"
+            exit 1
+          fi
       - name: Render this chunk
         env:
           SEGMENT: ${{ matrix.segment }}
@@ -412,10 +524,17 @@ jobs:
         with:
           python-version: "3.13.9"
       - name: Cache pinned ffmpeg packages
+        id: ffmpeg-cache
         uses: actions/cache@v4
         with:
           path: ~/.apt-ffmpeg-archives
           key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
+          # Phase 2A: a new branch falls back to main's (or
+          # any earlier) archive set instead of a cold apt
+          # download (run 51811658639: one chunk sat 23 min
+          # in apt after a cache miss).
+          restore-keys: |
+            apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-
       - name: Install ffmpeg
         # Parity round (2026-12-07): the version is PINNED.
         # The driver's input fingerprint binds the resolved
@@ -433,17 +552,61 @@ jobs:
         # no-fallback rule are unchanged: apt still resolves
         # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
         # archive index, and fails loudly if it is gone.
+        # Phase 2A (2026-12-26): when cached .debs are present
+        # (exact hit or restore-keys fallback) they are
+        # installed directly with dpkg -i — no live apt-get
+        # update — and the result must be exactly the pin
+        # (dpkg-query version check) with a working ffmpeg;
+        # anything else falls back to the pinned apt path
+        # (unchanged, no unpinned fallback). A hard step
+        # timeout stops a stalled mirror from holding the
+        # whole matrix.
+        timeout-minutes: 20
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          INSTALLED=""
+          if ls "$HOME"/.apt-ffmpeg-archives/*.deb >/dev/null 2>&1; then
+            if sudo dpkg -i "$HOME"/.apt-ffmpeg-archives/*.deb > /tmp/ffmpeg-dpkg.log 2>&1 \
+                && [ "$(dpkg-query -W -f='${Version}' ffmpeg 2>/dev/null)" = "7:6.1.1-3ubuntu5" ] \
+                && ffmpeg -version > /dev/null 2>&1; then
+              INSTALLED=cache
+              echo "ffmpeg 7:6.1.1-3ubuntu5 installed from the cached .debs (dpkg -i, no apt-get update)"
+            else
+              cat /tmp/ffmpeg-dpkg.log
+              echo "::warning::the cached ffmpeg .debs did not install the pin cleanly — falling back to the pinned apt path"
+            fi
+          fi
+          if [ -z "$INSTALLED" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          fi
           sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
+        # Phase 2A (2026-12-26): inputs come ONLY from this
+        # repo's GitHub prerelease (no side channel, no
+        # stream-append parts). The dispatcher can start the
+        # run while the asset upload is still landing, so the
+        # job polls the release's asset list (up to 3 min)
+        # before the download, and fails loudly if it never
+        # appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -536,7 +699,16 @@ jobs:
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
         working-directory: inputs/project
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          if [ ! -x node_modules/.bin/remotion ]; then
+            echo "::error::npm ci finished but node_modules/.bin/remotion is missing — the project cannot render"
+            exit 1
+          fi
+          if ! node -e "require.resolve('@remotion/layout-utils')" >/dev/null 2>&1; then
+            echo "::error::@remotion/layout-utils does not resolve after npm ci — src/templates.tsx imports it, so the bundle would fail (run 51809638887); declare it in the packaged package.json/lock"
+            exit 1
+          fi
       - name: Install gate dependencies
         # Round 2: final_gates' blocking counter_film_check
         # and unexpected_text_scan OCR via the tesseract
@@ -545,7 +717,19 @@ jobs:
         # exactly as ci.yml does.
         run: |
           sudo apt-get install -y -qq tesseract-ocr
-          pip install --quiet numpy pillow opencv-python-headless
+          # Phase 2A: the OCR engine is pinned by version
+          # assertion (the ubuntu-24.04 archive's 5.3 line):
+          # a different tesseract would judge the text scan
+          # with a different model.
+          if ! tesseract --version 2>&1 | head -1 | grep -q '^tesseract 5\.3\.'; then
+            tesseract --version 2>&1 | head -1
+            echo "::error::tesseract is not the pinned 5.3.x line — refusing to judge OCR with another engine"
+            exit 1
+          fi
+          # Phase 2A: pinned (the face detector and the OCR
+          # pre-processing run on these; an unpinned install
+          # let two joins judge with different libraries).
+          pip install --quiet numpy==2.5.5 pillow==13.0.0 opencv-python-headless==5.1.0.95
       - name: Download all chunks
         uses: actions/download-artifact@v4
         with:
@@ -680,6 +864,20 @@ jobs:
             exit 1
           fi
           echo "negative probe OK: zero-chunk carry-only join refused (exit $rc), no segment produced"
+      - name: Restore the check_render outcomes cache
+        # Phase 2A (port of kit-builder PR #20): check_render's
+        # per-shot outcome cache (--outcomes-cache-in/-out,
+        # keyed by each shot's chunk-byte digest and a header
+        # binding the checker and its inputs; a header
+        # mismatch or a changed digest re-measures) carries
+        # across fix rounds. A stale or foreign cache can only
+        # cost a re-measure, never a verdict.
+        uses: actions/cache/restore@v4
+        with:
+          path: out/check_render-outcomes-cache.json
+          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            check-render-outcomes-${{ github.ref_name }}-
       - name: Join, verify and gate
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
@@ -727,6 +925,12 @@ jobs:
           fi
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             "${ARGS[@]}"
+      - name: Save the check_render outcomes cache
+        if: always() && hashFiles('out/check_render-outcomes-cache.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: out/check_render-outcomes-cache.json
+          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify the join rendered nothing
         # v2.12 item 3: the run record is the proof — every
         # render phase must be a carry (carried, 0 seconds).
@@ -735,8 +939,18 @@ jobs:
         if: always()
         run: |
           python3 - <<'EOF'
-          import json, sys
-          rec = json.load(open("out/run-record.json"))
+          import json, os, sys
+          if not os.path.exists("out/run-record.json"):
+              print("::error::out/run-record.json does not exist — the "
+                    "join wrote no run record (it refused or crashed "
+                    "before its first phase), so nothing proves the "
+                    "join rendered zero chunks; see the join step's log")
+              sys.exit(1)
+          try:
+              rec = json.load(open("out/run-record.json"))
+          except ValueError as exc:
+              print(f"::error::out/run-record.json is not readable JSON ({exc})")
+              sys.exit(1)
           renders = [p for p in rec.get("phases", [])
                      if str(p.get("name", "")).startswith("render:")]
           if not renders:
@@ -795,6 +1009,7 @@ jobs:
           EOF
           cat out/timings.md >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the final film's gate verdict
+        if: always()
         # v2.11 Batch 15 (item A; Hark C1): the publish path
         # consumes the deliverable gate's verdict. When the
         # join assembled out/final.mp4, the run record must
@@ -827,15 +1042,30 @@ jobs:
                   sys.exit(1)
               print("no final.mp4 in this run — nothing to verdict")
               sys.exit(0)
-          sha = hashlib.sha256(open(film, "rb").read()).hexdigest()
-          rec = json.load(open("out/run-record.json"))
+          # Phase 2A: streamed 4 MB hash (no whole-film read)
+          _h = hashlib.sha256()
+          with open(film, "rb") as _fh:
+              for _b in iter(lambda: _fh.read(4 << 20), b""):
+                  _h.update(_b)
+          sha = _h.hexdigest()
+          if not os.path.exists("out/run-record.json"):
+              print(f"::error::out/final.mp4 exists ({sha}) but "
+                    "out/run-record.json does not — no final_gates "
+                    "verdict can be read; failing the verdict")
+              sys.exit(1)
+          try:
+              rec = json.load(open("out/run-record.json"))
+          except ValueError as exc:
+              print(f"::error::out/run-record.json is not readable "
+                    f"JSON ({exc}); failing the verdict")
+              sys.exit(1)
           verdicts = [e for e in rec.get("gate_outcomes", [])
                       if e.get("check_id") == "final_gates:final"]
           ok = any(e.get("outcome") == "PASS"
                    and sha in (e.get("detail") or "")
                    for e in verdicts)
           if not ok:
-              print(f"final_gates verdict for final.mp4 ({sha}) "
+              print(f"::error::final_gates verdict for final.mp4 ({sha}) "
                     f"is missing or not PASS: {verdicts}")
               sys.exit(1)
           print(f"final_gates:final PASS bound to {sha}")
@@ -866,6 +1096,8 @@ jobs:
             out/run-record.json
             out/run-record.timings.json
             out/timings.md
+            out/final-gates-receipt.json
+            out/logs/**
           retention-days: 1
       - name: Upload final film
         # Parity round (2026-12-07) — supersedes the Batch

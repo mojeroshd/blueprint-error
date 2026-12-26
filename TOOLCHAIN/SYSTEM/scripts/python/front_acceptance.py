@@ -2,7 +2,7 @@
 ACCEPTED = {
     'tests/test_v31_gate_receipts.py': (62, '4d05c8c8556a5be387abeab02f89a0dd18958cad4c71c3831cc4b709e556c86f'),
     'tests/test_handoff_v31.py': (9, 'b6a454d8cd480bd7269d262f242eb37bfebc0e507e5418e00bf4a7f45e1c2080'),
-    'tests/test_rules_docs.py': (17, '8e76dd6f1ca0fb1ffa4361b023045cf6315e5acfd26cfe06d95b4798e34592ba'),
+    'tests/test_rules_docs.py': (19, 'ba9cbf0a5349cc246239777a4b1bfa0eed3d709bf7bb920768324582c234869b'),
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),
     'tests/test_evidence_tools.py': (39, '344eb63ff2069989d802a86dc9b89ef773f066c36c5bc497f6ab50b06805fd06'),

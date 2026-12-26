@@ -334,6 +334,126 @@ def test_extraction_parity(td):
            "250,251,400,599)", not bad, str(bad))
 
 
+def _parameter_sets_reference(data):
+    """The pre-Phase-2 byte-by-byte NAL walk, verbatim — the
+    reference render_chunks._parameter_set_digests must
+    reproduce exactly."""
+    out = set()
+    i = 0
+    n = len(data)
+    while i < n:
+        if data[i:i + 4] == b"\x00\x00\x00\x01":
+            start, hdr = i + 4, 4
+        elif data[i:i + 3] == b"\x00\x00\x01":
+            start, hdr = i + 3, 3
+        else:
+            i += 1
+            continue
+        j = start
+        while j < n and not (
+                data[j:j + 4] == b"\x00\x00\x00\x01"
+                or data[j:j + 3] == b"\x00\x00\x01"):
+            j += 1
+        nal = data[start:j]
+        if nal and (nal[0] & 0x1F) in (7, 8):
+            out.add(hashlib.sha256(nal).hexdigest())
+        i = j if j > i else i + hdr
+    return out
+
+
+def test_parameter_sets_parity(td):
+    """Phase 2 item 2: parameter_sets' bytes.find scan returns
+    exactly the old per-byte loop's digest set — on a real
+    Annex-B dump (two encodes with different SPS) and on
+    adversarial byte strings built from start-code
+    fragments (runs of zeros, 3- and 4-byte codes back to
+    back, codes at both ends, truncated codes)."""
+    import random
+    video = td / "ps.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+         "testsrc2=duration=2:size=320x240:rate=30",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-g", "15",
+         "-x264-params", "repeat-headers=1", str(video)],
+        check=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(video), "-map", "0:v",
+         "-c", "copy", "-bsf:v", "h264_mp4toannexb", "-f", "h264",
+         "-"], capture_output=True, check=True)
+    real = r.stdout
+    got = rc._parameter_set_digests(real)
+    expect("parameter_sets: bytes.find scan == old loop on a real "
+           "Annex-B dump (and finds SPS+PPS)",
+           got == _parameter_sets_reference(real) and len(got) >= 2,
+           f"{len(got)} sets")
+    expect("parameter_sets: the file-level wrapper agrees",
+           rc.parameter_sets(video) == got)
+    rng = random.Random(20261226)
+    frags = [b"\x00", b"\x00\x00", b"\x00\x00\x01",
+             b"\x00\x00\x00\x01", b"\x67", b"\x68", b"\x65",
+             b"\x01", b"\xff", b"\x27", b"\x28", b"\x07\x08"]
+    bad = 0
+    for _ in range(3000):
+        blob = b"".join(rng.choice(frags)
+                        for _ in range(rng.randint(0, 40)))
+        if rc._parameter_set_digests(blob) \
+                != _parameter_sets_reference(blob):
+            bad += 1
+    for blob in (b"", b"\x00\x00\x01", b"\x00\x00\x00\x01",
+                 b"\x00\x00\x01\x67", b"\x00\x00\x00\x00\x01\x68",
+                 b"\x67\x00\x00\x01\x68\x00\x00",
+                 real[:4096], real[-4096:]):
+        if rc._parameter_set_digests(blob) \
+                != _parameter_sets_reference(blob):
+            bad += 1
+    expect("parameter_sets: bytes.find scan == old loop on 3000 "
+           "adversarial start-code strings + edge cases",
+           bad == 0, f"{bad} mismatches")
+
+
+def test_join_probe_parity(td):
+    """Phase 2 item 6: the join proof's ONE packet probe per
+    file (packet=pts,size,flags,duration) yields exactly the
+    pts order, layout and timeline the three separate
+    ffprobe calls it replaced produced (reproduced here
+    independently), on a B-frame encode where storage and
+    presentation order differ."""
+    video = td / "jp.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+         "testsrc2=duration=3:size=160x120:rate=30",
+         "-c:v", "libx264", "-bf", "3", "-g", "30",
+         "-pix_fmt", "yuv420p", "-video_track_timescale", "90000",
+         str(video)], check=True, stdin=subprocess.DEVNULL)
+
+    def probe(entries):
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", f"packet={entries}", "-of", "json",
+             str(video)], capture_output=True, text=True, check=True)
+        return json.loads(r.stdout)["packets"]
+    old_pts = [int(p["pts"]) for p in probe("pts")]
+    lay = sorted(probe("pts,size,flags"), key=lambda p: int(p["pts"]))
+    old_layout = [(int(p["size"]), "K" in (p.get("flags") or ""))
+                  for p in lay]
+    old_tl = sorted((int(p["pts"]), int(p.get("duration") or 0))
+                    for p in probe("pts,duration"))
+    table = rc.packet_table(video)
+    expect("join probe: one packet table reproduces the three "
+           "separate probes (pts order, layout, timeline)",
+           rc._pts_order(video, table) == old_pts
+           and rc.packet_layout(video, table) == old_layout
+           and rc.packet_timeline(video, table) == old_tl
+           and old_pts != sorted(old_pts),
+           f"{len(old_pts)} packets")
+    expect("join probe: a failed table (None) fails every view "
+           "closed, never re-probes into a pass",
+           rc._pts_order(video, None) is None
+           and rc.packet_layout(video, None) is None
+           and rc.packet_timeline(video, None) is None
+           and rc.packet_hashes(video, None) is None)
+
+
 def _renderer(script):
     return [sys.executable, "-c", script]
 
@@ -482,11 +602,13 @@ def test_outcome_cache(td):
 def main() -> int:
     with tempfile.TemporaryDirectory() as td_s:
         td = Path(td_s)
-        for sub in ("scope", "ext", "watch", "cache"):
+        for sub in ("scope", "ext", "watch", "cache", "ps", "jp"):
             (td / sub).mkdir()
         test_chunk_scoping(td / "scope")
         test_registries()
         test_extraction_parity(td / "ext")
+        test_parameter_sets_parity(td / "ps")
+        test_join_probe_parity(td / "jp")
         test_watchdog(td / "watch")
         test_outcome_cache(td / "cache")
     print("ALL PASS" if not FAILURES

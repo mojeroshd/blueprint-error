@@ -176,6 +176,57 @@ def main() -> int:
                all(abs(px[i] - want[i]) <= 8 for i in range(3)),
                f"pixel {px} vs computed {want}")
 
+        # Phase 2 PARITY: the single-pass rawvideo decode
+        # (decode_wanted_frames) delivers pixel-identical
+        # frames to the batched select path it replaced
+        # (extract_frames, kept as the reference), on this
+        # edit-list fixture AND on a B-frame noise fixture
+        # with a scattered frame set crossing the old
+        # 100-frame batch boundary.
+        import hashlib as _hl
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location("dc_parity", DETERMINISM)
+        dc = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(dc)
+        noise = td / "noise.mp4"
+        r = run(["ffmpeg", "-loglevel", "error", "-y", "-f",
+                 "lavfi", "-i",
+                 "testsrc2=s=192x108:r=30:d=8,noise=alls=40:allf=t",
+                 "-c:v", "libx264", "-bf", "3", "-g", "48",
+                 "-pix_fmt", "yuv420p", str(noise)])
+        expect("parity noise fixture builds", r.returncode == 0,
+               r.stderr[-300:])
+        for name, vid, frames in (
+                ("edit-list fixture", video,
+                 [0, 1, 46, 47, 48, 59, 60, 61, 118, 119]),
+                ("B-frame noise fixture", noise,
+                 [0, 3, 47, 99, 100, 101, 150, 199, 200, 238,
+                  239])):
+            pdir = td / f"parity-{vid.stem}"
+            pdir.mkdir()
+            old = dc.extract_frames(vid, frames, pdir)
+            old_h = {n: _hl.sha256(np.asarray(Image.open(p)
+                     .convert("RGB")).tobytes()).hexdigest()
+                     for n, p in old.items()}
+            new_h = {}
+            ok = dc.decode_wanted_frames(
+                vid, frames,
+                lambda n, a: new_h.__setitem__(
+                    n, _hl.sha256(a.tobytes()).hexdigest()))
+            expect(f"PARITY {name}: single-pass rawvideo frames "
+                   f"are pixel-identical to the select path",
+                   ok and len(old_h) == len(frames)
+                   and old_h == new_h,
+                   f"ok={ok} old={len(old_h)} new={len(new_h)} "
+                   f"diff={[n for n in frames if old_h.get(n) != new_h.get(n)]}")
+        (td / "parity-eof").mkdir()
+        bad = dc.decode_wanted_frames(noise, [0, 10_000],
+                                      lambda n, a: None)
+        expect("PARITY: a frame past EOF fails the whole decode "
+               "(the select path's all-or-nothing contract)",
+               bad is False and dc.extract_frames(
+                   noise, [0, 10_000], td / "parity-eof") == {})
+
         # LEGACY: the shipped method false-fails this
         # identical content (the E8 defect, reproduced).
         for shot, sid in enumerate(["T-A", "T-B"]):

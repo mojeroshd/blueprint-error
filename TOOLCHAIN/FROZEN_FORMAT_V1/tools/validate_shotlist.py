@@ -104,6 +104,14 @@ synthesis decisions 5 and 8):
     BOUND to its identity-audit record — an unverified face_none
     fails like a missing one
 
+Phase 2A addition (2026-12-26; hard from Episode 3 — E01 and
+E02 are sealed and never re-judged):
+  * TEMPLATE DIVERSITY (check_template_diversity): PhotoCard/
+    PhotoFull at most 70% of non-EndCard shots; KineticStatement
+    and TimelineChart2 at most 8 uses each; no back-to-back
+    KineticStatement; at least 4 distinct animated templates
+    (ANIMATED_TEMPLATES, from src/templates.tsx)
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -1872,6 +1880,180 @@ def check_motion_mix(v, shots, ep_num):
               f"over the {SLIDESHOW_CAP_PCT:.0f}% cap — "
               f"words need a real backing or a diagram",
               check_id='validator.template_contracts')
+
+# Template-diversity HARD gate (Phase 2 section 2, 2026-12-26;
+# docs/RULES.md S24, operational copy and the data-to-template
+# map in docs/STAGE_RULES.md, scene station). Demonstrated
+# defect, measured on the sealed shotlists at the archive tags
+# archive/e23-sealed .. archive/e28-sealed: KineticStatement was
+# used 17-33 times per film (E25: 33 of 46 non-photo shots, E27:
+# 26 of 30), NumberCard2 27 times in E24, TimelineChart2 17 times
+# in E28, back-to-back KineticStatement pairs 2-11 per film, and
+# E27 told a figure-heavy money story with only 2 animated
+# templates (KineticStatement, NumberCard2). The slideshow cap
+# (check_motion_mix) counts slideshow, not sameness, so one
+# template repeated all film long passed it. Era key: Episode 29
+# is the first episode opened after these rules; E1-E28 are
+# closed (archive/eNN-sealed tags; catalogue scheduled/published)
+# and closed packets are hash-only, never re-judged — the same
+# era pattern as MOTION_MIX_FROM_EPISODE. check_id
+# validator.template_contracts (core, design_framing) — the
+# motion mix's home, so a violation blocks (exit 1) under the
+# six-gate rule.
+# Blueprint Error era key (Phase 2A, owner order 2026-12-26):
+# the rule is ported from kit-builder PR #20 (where its era is
+# that channel's episode 29) and binds here from Episode 3 —
+# E01 and E02 are sealed and never re-judged.
+TEMPLATE_DIVERSITY_FROM_EPISODE = 3
+#: Still-photo templates: a photo with a camera move, no
+#: animated data or text event of its own.
+PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull"})
+PHOTO_SHARE_CAP_PCT = 70.0
+#: The animated Remotion templates of src/templates.tsx
+#: TEMPLATES that a new episode may use (verified against the
+#: registry by template_diversity_tests.py): every kept or
+#: successor template except the two photo templates and the
+#: EndCard. BarChart is registered but banned from E13
+#: (validator.barchart_ban_superseded) and the eight
+#: superseded originals are refused from E14, so none of them
+#: can count toward diversity. AnimatedLineChart is the
+#: animated single-series line; DualLineChart2 the two-series
+#: line (the Phase 2 brief's "AnimatedLineChart/
+#: DualLineChart2"). LineChart, AreaCompare and TimeBreakdown2
+#: are kept animated chart templates in the same registry and
+#: count too.
+ANIMATED_TEMPLATES = frozenset({
+    "BarChart", "LineChart", "DualLineChart2", "AnimatedLineChart",
+    "WaterfallChart2", "SlopeChart2", "AreaCompare", "ShareDonut2",
+    "UnitGrid2", "TimeBreakdown2", "MoneyFlow2", "MapShot",
+    "DocPage", "QuoteCard", "NumberCard2"})
+#: Repetition caps (owner Phase 2A brief): at most 8 uses per
+#: episode for each of these two templates.
+CAPPED_TEMPLATES = ("KineticStatement", "TimelineChart2")
+MOTION_TEMPLATE_MAX_USES = 8
+MIN_DISTINCT_ANIMATED = 4
+
+#: Narration that states a figure: money, a percentage, or a
+#: scale word (million/billion/trillion) — read on the RAW cue
+#: text, where spelled-out TTS numbers keep their scale words
+#: ('sixty-three million'), and dollar/cent amounts read on the
+#: digit-normalised text (_numbers_to_digits: 'forty dollars'
+#: -> '40 dollars'). Bare years and counts alone are not
+#: financial/statistical claims here.
+_NUMERIC_NARRATION_RAW = re.compile(
+    r"\$\s?\d|\d\s?%|\bper\s?cent\b|\bpercent(?:age)?\b"
+    r"|\b(?:millions?|billions?|trillions?)\b", re.I)
+_NUMERIC_NARRATION_DIGITS = re.compile(
+    r"\b\d[\d,.]*\s+(?:dollars|cents)\b", re.I)
+
+
+def numeric_claim_evidence(shots, cues=None, designated=None,
+                           limit=6):
+    """Why an episode counts as carrying numeric / financial /
+    statistical claims, as short evidence strings ([] when it
+    carries none). Read from the data the validator already
+    holds, never from a declaration the author could omit:
+      * a shot on a number or chart template (the NumberCard
+        family, any CHART_TEMPLATES name);
+      * a shot whose props DISPLAY a figure (_figure_elements —
+        the claim-coverage walk: values, value texts, slope
+        pairs, $/count labels and card titles) or carry a claim
+        binding (_claim_bound_elements);
+      * a claim-ledger row that designates a binding value
+        (the claim_value column or the designations sidecar);
+      * a narration cue that speaks money, a percentage or a
+        million/billion/trillion scale.
+    At most `limit` strings are returned (the first found)."""
+    out = []
+
+    def note(text):
+        if len(out) < limit:
+            out.append(text)
+
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id") or "shot"
+        tpl = s.get("template")
+        if tpl in NUMBERCARD_TEMPLATES or tpl in CHART_TEMPLATES:
+            note(f"{sid}: {tpl} is a number/chart template")
+            continue
+        props = s.get("props")
+        if isinstance(props, dict) and _figure_elements(props):
+            note(f"{sid}: {tpl} displays a figure")
+        elif _claim_bound_elements(s):
+            note(f"{sid}: {tpl} binds a claim id")
+    for cid, vals in sorted((designated or {}).items()):
+        if vals:
+            note(f"claim ledger {cid} designates a value")
+    for cid, span in (cues or {}).items():
+        text = (span.get("text") if isinstance(span, dict)
+                else None) or ""
+        low = text.lower()
+        if _NUMERIC_NARRATION_RAW.search(low) or \
+                _NUMERIC_NARRATION_DIGITS.search(
+                    _numbers_to_digits(low)):
+            note(f"cue {cid} speaks a figure")
+    return out
+
+
+def check_template_diversity(v, shots, ep_num,
+                             numeric_evidence=None):
+    """Phase 2A: template diversity is a HARD FAIL from
+    TEMPLATE_DIVERSITY_FROM_EPISODE (E01-E02 sealed, never
+    re-judged). Over the non-EndCard shots:
+      1. PhotoCard/PhotoFull shots are at most 70%;
+      2. KineticStatement and TimelineChart2 are used at most
+         8 times each;
+      3. no two KineticStatement shots stand back to back;
+      4. at least 4 distinct ANIMATED_TEMPLATES are used.
+    numeric_evidence is accepted for call compatibility and
+    does not change the verdict (the 4-template floor binds
+    every episode from E03)."""
+    if ep_num is None or ep_num < TEMPLATE_DIVERSITY_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    body = [s for s in seq if s.get("template") != "EndCard"]
+    n = len(body)
+    if not n:
+        return
+    era = (f"template diversity (Phase 2A, from episode "
+           f"{TEMPLATE_DIVERSITY_FROM_EPISODE})")
+    photo = sum(1 for s in body
+                if s.get("template") in PHOTO_TEMPLATES)
+    photo_pct = 100.0 * photo / n
+    if photo_pct > PHOTO_SHARE_CAP_PCT + 1e-9:
+        v.add(f"{era}: PhotoCard/PhotoFull shots are {photo} of "
+              f"{n} non-EndCard shots ({photo_pct:.1f}%), over the "
+              f"{PHOTO_SHARE_CAP_PCT:.0f}% cap — rebuild lines that "
+              f"carry a number, a document, a place, a sequence or "
+              f"a quotation on their animated template",
+              check_id=cid)
+    for tpl in CAPPED_TEMPLATES:
+        c = sum(1 for s in body if s.get("template") == tpl)
+        if c > MOTION_TEMPLATE_MAX_USES:
+            v.add(f"{era}: {tpl} is used {c} times, over the "
+                  f"{MOTION_TEMPLATE_MAX_USES}-use cap per episode",
+                  check_id=cid)
+    for a, b in zip(seq, seq[1:]):
+        if a.get("template") == "KineticStatement" \
+                and b.get("template") == "KineticStatement":
+            v.add(f"{era}: back-to-back KineticStatement shots "
+                  f"{a.get('shot_id')} -> {b.get('shot_id')} — "
+                  f"two statement cards in a row read as one "
+                  f"slide; put a photo, document, map or chart "
+                  f"event between them", check_id=cid)
+    distinct = sorted({s.get("template") for s in body
+                       if s.get("template") in ANIMATED_TEMPLATES})
+    if len(distinct) < MIN_DISTINCT_ANIMATED:
+        v.add(f"{era}: the shotlist uses {len(distinct)} distinct "
+              f"animated template(s) {distinct} — at least "
+              f"{MIN_DISTINCT_ANIMATED} of "
+              f"{sorted(ANIMATED_TEMPLATES)} are required "
+              f"(map each figure to its data template: "
+              f"docs/STAGE_RULES.md)", check_id=cid)
+
 
 # Owner-viewing root gates (correction round 2, 2026-12-15).
 # The statement cap's ONE home is word_sync_audit
@@ -7026,6 +7208,12 @@ def _main_inner(v: Violations) -> int:
         check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
     with v.check('validator.template_contracts'):
         check_motion_mix(v, shots, _ep_num)
+        # Phase 2A: template diversity, hard from episode 3
+        # (E01-E02 sealed, never re-judged).
+        check_template_diversity(
+            v, shots, _ep_num,
+            numeric_evidence=numeric_claim_evidence(
+                shots, cues, _claims_designated))
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:

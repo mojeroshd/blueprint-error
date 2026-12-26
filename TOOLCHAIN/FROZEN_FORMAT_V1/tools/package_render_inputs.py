@@ -738,7 +738,7 @@ def main() -> int:
     ap.add_argument("--package-json")
     ap.add_argument("--package-lock", help="package-lock.json to include "
                     "(default: the project's own, when present)")
-    ap.add_argument("--plan-frames", help="SEG=N — legacy segment label; N is the frame count final_gates asserts (on the Batch 15 assembly path, the FINAL film's total frames)")
+    ap.add_argument("--plan-frames", help="SEG=N — legacy segment label; N is the frame count final_gates asserts (on the Batch 15 assembly path, the FINAL film's total frames); validated against data.json's segment total, or SEG=auto to derive it")
     args = ap.parse_args()
     if args.verify_inputs:
         return verify_inputs(args.verify_inputs)
@@ -915,7 +915,34 @@ def main() -> int:
                          for s in data["segments"]]}
     if args.plan_frames:
         seg_id, _, n = args.plan_frames.partition("=")
-        plan["final_gates"] = {"segment": seg_id, "plan_frames": int(n)}
+        # Phase 2 item 7 (2026-12-26): N is validated against
+        # data.json HERE, at packaging — it must equal the sum
+        # of every segment's frames (the total final_gates
+        # asserts on the assembled film). Run 51768518197
+        # packaged --plan-frames SEG=5790 against a 17229-frame
+        # data.json and burned 40 min of join before the gate
+        # refused it. N may also be given as "auto" (SEG=auto)
+        # to derive the total from data.json.
+        _total = sum(s["frames"] for s in data["segments"])
+        if n.strip().lower() == "auto":
+            n_val = _total
+        else:
+            try:
+                n_val = int(n)
+            except ValueError:
+                raise SystemExit(
+                    f"--plan-frames {args.plan_frames!r}: N must "
+                    f"be an integer or 'auto'")
+        if n_val != _total:
+            raise SystemExit(
+                f"--plan-frames {args.plan_frames}: {n_val} does "
+                f"not equal data.json's total of {_total} frames "
+                f"(sum of segment.frames over "
+                f"{len(data['segments'])} segment(s)) — "
+                f"final_gates asserts the assembled film's total "
+                f"and would refuse this plan after the whole "
+                f"join; pass SEG={_total} or SEG=auto")
+        plan["final_gates"] = {"segment": seg_id, "plan_frames": n_val}
 
     # The host entry must not carry the silent 960x540 fallback
     # (root-fix build): a packaged index.tsx that defaults a
