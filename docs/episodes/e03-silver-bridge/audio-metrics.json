@@ -14,10 +14,10 @@
  "rel_mix_db": -20.6,
  "rel_raw_stems_db": -24.36,
  "small_speaker_pass": true,
- "master_lufs_measured": -14.52,
+ "master_lufs_measured": -14.54,
  "master_tp_db": -1.49,
- "note": "dynamic loudnorm I=-13.9 TP=-1.5 measures -14.52 LUFS / -1.49 dBTP; REL -20.6 within -21.0\u00b11.0",
- "integrated_lufs": -14.52,
+ "note": "render3: mono master (join bakes mono; stereo master measured -14.52 stereo but -17.54 mono in film). Mono premaster +15dB into limiter 0.60 +1.6dB = -14.54 LUFS/-1.49 TP mono, AAC 256k actual ~252kbps. REL -20.6 unchanged (narration+bed processed together).",
+ "integrated_lufs": -14.54,
  "true_peak_dbtp": -1.49,
  "takes": "part1 r2 (gemini-2f1671f5) + part2 r3 (gemini-alt-api-gemini-txt, rotated after 429 cap)"
 }
