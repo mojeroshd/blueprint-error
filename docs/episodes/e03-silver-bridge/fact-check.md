@@ -57,7 +57,7 @@ do not print a page number on screen until seen on the scan.
 | 11 | Heat-treated carbon steel: ultimate 105,000 psi, elastic limit 75,000 psi, max working stress 50,000 psi | CONFIRMED — period/design sources via PSU + Structure Magazine |
 | 12 | Pittsburgh Three Sisters eyebar bridges used alternating 8–9 eyebars per link (redundancy contrast) | Secondary (Structure Magazine) — verify before on-screen number card |
 | 13 | Inspection history + Dec 6 visit (see above); state took over from private owner (1941 per secondary; WVDOT: private 1928–1941, then State Road Commission) | CONFIRMED — WVDOT |
-| 14 | Twin bridge at St. Marys closed immediately after collapse; later demolished 1971 | CONFIRMED — WVDOT (closure); demolition secondary |
+| 14 | Twin bridge at St. Marys closed Dec 18 1967 (three days after collapse), reopened Feb 26 1968, closed again Dec 30 1968, permanent Jun 18 1969, demolished 1971 | CORRECTED 2026-12-26 pre-review: WVDOT "temporary closure" is loose; exact dates per WV Dept of Highways history / historical marker — script must not say "immediately" |
 | 15 | Federal-Aid Highway Act signed 23 Aug 1968 by President Lyndon B. Johnson; §26 ordered national bridge inspection standards | CONFIRMED — FHWA official history |
 | 16 | NBIS regulation enacted 27 Apr 1971; inspection at least every 2 years; first National Bridge Inventory followed | CONFIRMED — FHWA |
 | 17 | FHWA Administrator Lowell K. Bridwell headed President Johnson's Task Force on Bridge Safety; NTSB + USDOT both began operations 1 Apr 1967 (months before collapse) | CONFIRMED — FHWA |

@@ -1,20 +1,20 @@
 # E3 Silver Bridge — pre-render review packet (NO render dispatched)
 
 Title: Silver Bridge Fell at 41% Load — One Hidden Crack
-Thumbnail text: NO BACKUP (local proof only; Google Flow final by parent on Pro account)
-Duration: 588.058s (9:48.058), 108 shots, avg 5.44s, photo 63.6%, Kinetic 6, Timeline 0
-Audio: Charon two-part, uniform tempo 1.07 pitch-preserved (raw 10:21 -> 9:48), seam 278.252-279.852s, last word 582.372s, silent EndCard 583.372-588.058s
-Music: Your Suggestions (Unicorn Heads) + EBB (Density & Time), REL -20.88dB, master -14.51 LUFS / TP -1.50
+Thumbnail text: NO BACKUP (Google Flow final package/thumbnail.jpg + proof)
+Duration: 573.441s (9:33.441), 108 shots, avg 5.31s, photo 65.4%, Kinetic 6, Timeline 0
+Audio: Charon two-part part1 r2 + part2 r3 (key rotated after 429 cap), uniform tempo 1.07 pitch-preserved, seam 278.645-280.245s, last word 567.415s, silent EndCard 568.415-573.441s; hygiene CLEAN both, parity PASS +2.14%
+Music: Your Suggestions (Unicorn Heads) + EBB (Density & Time), REL -20.6dB, master -14.52 LUFS / TP -1.49, small-speaker PASS
 
-Review inputs: stage2/script-locked.md, stage2/review-audio.mp3, stage2/contact-sheet.jpg (+1..4), stage2/captions.srt, package/thumbnail-local-proof.jpg + previews, package/metadata.json, package/description.txt
+Review inputs: stage2/script-locked.md, stage2/review-audio.mp3, stage2/contact-sheet.jpg (+1..4), stage2/captions.srt, package/thumbnail.jpg + previews, package/metadata.json, package/description.txt
 
 BLOCKERS before render:
 1. E4 queue-head card_title not supplied -> EndCard generic "NEXT INVESTIGATION", endcard preflight INCOMPLETE. Set catalogue queue head, retitle EndCard, rerun stills for EndCard + preflight + repackage.
-2. Validator FAIL 1: director seam derivation uses raw Part1 journal duration (299.25s incl. rejected r1) vs tempo-adjusted seam 278.252s. Needs parent/Hark ruling: accept tempo+seam, or remove tempo (film ~10:27, over 10:00 target), or toolchain seam-derivation fix.
-3. Validator INCOMPLETE 2: S6 plate-over-numeric unmeasured for E03_014 (33 specimen) and E03_095 (15 Gallipolis) NumberCard backings; measurer refused both. Package verify-inputs refuses on this. Fix by swapping those two backings to measurable images + restill/preflight/repackage, or region measurement accepted by toolchain.
+2. SEAM — ruling still needed: validator ADVISORY FAIL 1 (exit 0; preflight validator PASS, exit 0). derive_seam takes last part-1 OK journal row (now r2, 298.15s raw) ignoring tempo; truth: 298.15/1.07=278.645s = E03_SEAM start, breath 1.6s. Ruling (a) toolchain fix accepted-take+tempo, or (b) written acceptance of subordinate FAIL, before render. See stage2/pre-review-audio-fix.md resolution.
+3. S6 FIXED 2026-12-26: E03_014 backing 33 specimen (measurer REFUSED, numeric dimensions) swapped by exchange with E03_025 -> 18-hercilio-luz-eyebar-bridge-b.jpg (eyebar-chain predecessor; measurer exit 0, 296 line_boxes, source_sha bound; visually no numeric text; NOTE NumberCard has no identity label — reviewers check Hercilio Luz backing at "two bars per link", labelled at E03_024/027); E03_025 now 33 specimen PhotoCard, caption FULL-SCALE SPECIMEN — CRACK PLANE. E03_095 backing 15 Gallipolis (REFUSED) swapped by exchange with E03_023 -> 02-silver-bridge-collapsed-postcard-dpla-b.jpg (collapsed spans; measurer exit 0, 979 line_boxes, source_sha bound; postcard text has no digits); E03_023 now 15 Gallipolis PhotoCard (Gallia County line), caption DOWNTOWN GALLIPOLIS — 2018. Source-use counts preserved (max 3/source, 97 distinct files). Restilled E03_014/023/025/095 (324 stills), contact sheets regenerated, design_precheck PASS, validator S6 PASS / incomplete none, preflight exit 0 (validator PASS; only non-PASS: motion_checklist FAIL seam above + endcard INCOMPLETE blocker 1), repackaged + verify-inputs PASS (237 files).
 4. 4-account pre-render review (3 Google + 1 Qwen) not run by this subagent; human listen pending (ASR+waveform only). Listen for Kanauga/Gallia/Greiner/eyebar, voice seam at 04:38-04:40.
 5. MEMORY.md now says title 40% / "9 days after inspection" — locked script + fact-check say 41% of design live/traffic load and Dec 6 maintenance visit (not inspection). Parent to reconcile; do not revert to 40%/inspected wording without NTSB check.
 6. Image-to-line: captions/credits truthful, but some backing choices are thematic context (modern town/rail/memorial, NTSB secondary-fracture figures). Reviewers inspect contact sheet; sweep-fix weak matches. Distinct real visuals used: 34 (03/04/39 excluded: tiny/false-face resolution; 07 aerial excluded: false face; 13 capped 1 use: false face on crop c). AreaCompare repeats at close (BARS/SPANS/STRENGTH) due asset-capacity; reviewers may flag.
 7. Samples (3x20s 960x540) not built.
 
-Render inputs zip: package/render-inputs-e03.zip, 237 files extracted, sha256 in package/package.log. DO NOT dispatch until blockers 1-4 resolved and render authorised (max-r2).
+Render inputs zip: package/render-inputs-e03.zip, 238 files extracted, sha256 4651a286a00e4c428a370509e0bfe2cd2c29191920e6804bb9560854260216d8 (package/package.log; verify-inputs PASS FULL in package/verify.log). Shotlist sha256 097d2b76a0964d93a2b783bb8a7c444cc2eba25c030e4cfe7fce01a25858c50d, pool 01945d9e5475c39a848c677b16c2cc339d06c0976e4e660e8ebc483e3e11a917, preflight record_sha256 ce9f38abfaac7aed25c4f9da6c70fc9131894563d7e7ff4fd0d21f7410eda17c. DO NOT dispatch until blockers 1, 2 (ruling a/b), 4 resolved and render authorised (max-r2). No render/push in r3 rebuild.

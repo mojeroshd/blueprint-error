@@ -4,7 +4,7 @@
  "category": "Science & Technology",
  "audience": "not made for kids",
  "language": "en-US",
- "duration_seconds": 588.058,
+ "duration_seconds": 573.441,
  "tags": [
   "Silver Bridge",
   "Point Pleasant",
@@ -25,11 +25,11 @@
    "title": "Nine Days Before"
   },
   {
-   "start": "00:39",
+   "start": "00:37",
    "title": "A Bridge Made of Chain Links"
   },
   {
-   "start": "02:00",
+   "start": "01:55",
    "title": "The Cheaper Alternate"
   },
   {
@@ -37,7 +37,7 @@
    "title": "Inspected, Repaired, Visited"
   },
   {
-   "start": "03:38",
+   "start": "03:40",
    "title": "Five O'Clock, December 15"
   },
   {
@@ -45,22 +45,22 @@
    "title": "Eyebar 330"
   },
   {
-   "start": "06:18",
+   "start": "06:07",
    "title": "The Crack Nobody Could See"
   },
   {
-   "start": "07:27",
+   "start": "07:11",
    "title": "The Inspection Paradox"
   },
   {
-   "start": "08:23",
+   "start": "08:08",
    "title": "No Backup"
   },
   {
-   "start": "08:51",
+   "start": "08:36",
    "title": "What Changed"
   }
  ],
- "thumbnail_status": "LOCAL PROOF ONLY - Google Flow final by parent (Pro account); do not upload local proof as final without owner instruction",
+ "thumbnail_status": "Google Flow final package/thumbnail.jpg + thumbnail-proof.json (parent, Pro account)",
  "endcard_status": "BLOCKER: E4 queue-head card_title not supplied; EndCard title is generic NEXT INVESTIGATION"
 }

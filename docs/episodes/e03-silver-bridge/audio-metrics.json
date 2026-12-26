@@ -1,21 +1,23 @@
 {
- "film_s": 588.058,
- "narration_stem_s": 584.058,
- "last_word_end_s": 582.372,
- "seam_s": 279.852,
+ "film_s": 573.441,
+ "narration_stem_s": 569.441,
+ "last_word_end_s": 567.415,
+ "seam_s": 280.245,
  "bridge_s": 1.6,
  "tempo_uniform": 1.07,
  "music_tracks": [
   "Your-Suggestions-Unicorn-Heads.mp3",
   "EBB-Density-and-Time.mp3"
  ],
- "bed_gain_db": -28.0,
- "rel_mix_db": -20.88,
- "rel_raw_stems_db": -24.56,
+ "bed_gain_db": -29.0,
+ "stem_trim_db": -1.0,
+ "rel_mix_db": -20.6,
+ "rel_raw_stems_db": -24.36,
  "small_speaker_pass": true,
- "master_lufs_measured": -14.5,
- "master_tp_db": -1.5,
- "note": "master loudnorm I=-14.5 TP=-1.5 then +0.2dB limiter trim to measured -14.5; verify in report",
- "integrated_lufs": -14.51,
- "true_peak_dbtp": -1.5
+ "master_lufs_measured": -14.52,
+ "master_tp_db": -1.49,
+ "note": "dynamic loudnorm I=-13.9 TP=-1.5 measures -14.52 LUFS / -1.49 dBTP; REL -20.6 within -21.0\u00b11.0",
+ "integrated_lufs": -14.52,
+ "true_peak_dbtp": -1.49,
+ "takes": "part1 r2 (gemini-2f1671f5) + part2 r3 (gemini-alt-api-gemini-txt, rotated after 429 cap)"
 }
