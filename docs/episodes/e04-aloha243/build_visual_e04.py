@@ -150,7 +150,7 @@ put("November 2, 1987.", ("doc","ntsb-doc-ad-compliance","NTSB §1.6.4 — AD 87
 put("left and right.", ("chart","AreaCompare","JOINTS: BULLETIN VS ORDER","NTSB AAR-89/03",
     {"before":{"label":"JOINTS IN BULLETIN","value":12,"valueText":"12","claim":"C20"},
      "after":{"label":"JOINTS MANDATED","value":2,"valueText":"2","claim":"C20"}}))
-put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS 13–15",[0,2],"push-in"))
+put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS 13–15",[1,2],"push-in"))
 # 7 wrong clock
 put("inspect stringer four.", ("chart","UnitGrid2","INSPECTED: STRINGER 4 ONLY","NTSB AAR-89/03",
     {"highlighted":2,"total":16,"countText":"S-4L + S-4R","claim":"C20","syncword":"Aloha"}))
@@ -495,7 +495,28 @@ def build_one(n,spec,start=None,end=None,sid=None):
     shot["props"]=props
     return shot
 
+def grade_dark_assets():
+    """Render#1 gate fix: lift near-black assets above probe/centre floors.
+    Idempotent via mean thresholds; diagrams get navy base, map/NASA lifted."""
+    import numpy as np
+    specs={"diagram-b737-cross-section-missing.jpg":("navy",20),
+           "diagram-cold-bonded-lap-joint.jpg":("navy",20),
+           "map-hawaii-dark-basemap.jpg":("lift",30),
+           "nasa-hawaiian-islands.jpg":("lift",35)}
+    for fn,(kind,thr) in specs.items():
+        path=IMG/fn; im=Image.open(path).convert("RGB")
+        a=np.asarray(im).astype(float)
+        if a.mean()>=thr: continue
+        if kind=="navy":
+            out=np.clip(np.array([30.,52.,84.])+a*0.85,0,255)
+        else:
+            out=np.clip(a*1.7+22,0,255)
+        Image.fromarray(out.astype("uint8")).save(path,quality=92)
+        print("graded",fn,round(a.mean(),1),"->",round(out.mean(),1))
+
+
 def main():
+    grade_dark_assets()
     # resolve the one deliberate asset conflict: final sky uses ISS chain,
     # salt-air cue uses spreckelsville coast is taken; use kahului terminal there
     # (see printed unused/dup guard below; specs are edited until clean)

@@ -48,7 +48,7 @@
    "source_url": "https://commons.wikimedia.org/wiki/File%3ASchematic_diagram_of_B737_cross_section.svg",
    "width": 1920,
    "height": 2066,
-   "sha256": "6aedcf72c27d1db180007106a228e3e2dfb5c6adf5b1af1f98d106a3f01aa2b3",
+   "sha256": "5b3604f8c49c483ac8c27bc31ab51d7a6332c260fd980b72aea9c4d564a5f67b",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (Commons/NTSB/FAA/NASA)",
    "inspected": "contact sheets work/visuals-src/contact-commons-1.jpg, contact-commons-2.jpg, contact-ntsb.jpg 2026-12-27",
@@ -85,7 +85,7 @@
       0.5097
      ]
     ],
-    "source_sha256": "6aedcf72c27d1db180007106a228e3e2dfb5c6adf5b1af1f98d106a3f01aa2b3",
+    "source_sha256": "5b3604f8c49c483ac8c27bc31ab51d7a6332c260fd980b72aea9c4d564a5f67b",
     "region": [
      0.0,
      0.0,
@@ -3623,7 +3623,7 @@
    "source_url": "https://www.naturalearthdata.com/about/terms-of-use/",
    "width": 1920,
    "height": 1080,
-   "sha256": "69106453747cf849f988f9eae0a1ebca9b812f3894cb04bc4a0fff7d59d5e137",
+   "sha256": "310304ad81ed97d42037505446d322d4ba798bffe14d28c46f432781aad288e9",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (Commons/NTSB/FAA/NASA)",
    "inspected": "contact sheets work/visuals-src/contact-commons-1.jpg, contact-commons-2.jpg, contact-ntsb.jpg 2026-12-27",
@@ -3687,7 +3687,7 @@
    "source_url": "https://commons.wikimedia.org/wiki/File%3ASchematic_diagram_of_a_cold_bonded_lap_joint.svg",
    "width": 1920,
    "height": 2304,
-   "sha256": "9752b122bdf0789a89267799730d9f9e84ec06427e972103558834f6c2e76272",
+   "sha256": "b2ec6a557a91e50b1f5ded402cd5b6a3f0876736ff0d8ccc7149cd7fb49fcf1c",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (Commons/NTSB/FAA/NASA)",
    "inspected": "contact sheets work/visuals-src/contact-commons-1.jpg, contact-commons-2.jpg, contact-ntsb.jpg 2026-12-27",
@@ -7895,7 +7895,7 @@
    "source_url": "https://commons.wikimedia.org/wiki/File%3ANASA_Hawaiian_Islands_main_islands.png",
    "width": 948,
    "height": 512,
-   "sha256": "a5c833b7c800c07267942c58b0deb94ee5a80bdd15670080e0ecdbd1a1c58df1",
+   "sha256": "2f5c9e0625fe12adfc6c9a86629d23eb62c8d438c8646ff7876042c26e33f422",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (Commons/NTSB/FAA/NASA)",
    "inspected": "contact sheets work/visuals-src/contact-commons-1.jpg, contact-commons-2.jpg, contact-ntsb.jpg 2026-12-27",
@@ -7911,256 +7911,172 @@
     "checked_on": "2026-12-27"
    },
    "text_block": {
-    "x0": 0.6255,
-    "y0": 0.3496,
-    "x1": 0.7458,
-    "y1": 0.5059,
-    "lines": 6,
-    "line_pitch": 0.02734,
-    "line_pitch_x": 0.01477,
+    "x0": 0.847,
+    "y0": 0.6309,
+    "x1": 0.8924,
+    "y1": 0.7969,
+    "lines": 8,
+    "line_pitch": 0.00781,
+    "line_pitch_x": 0.00422,
     "line_boxes": [
      [
-      0.2932,
-      0.1055,
-      0.327,
-      0.1738
+      0.3175,
+      0.0938,
+      0.3196,
+      0.0977
      ],
      [
-      0.2911,
-      0.1074,
-      0.2943,
-      0.1133
+      0.2669,
+      0.0977,
+      0.3323,
+      0.1875
      ],
      [
-      0.2901,
-      0.1191,
-      0.2922,
-      0.123
+      0.2089,
+      0.1562,
+      0.2342,
+      0.209
      ],
      [
-      0.2838,
-      0.1309,
-      0.2901,
-      0.1543
+      0.4589,
+      0.2227,
+      0.538,
+      0.332
      ],
      [
-      0.2247,
-      0.1523,
-      0.2911,
-      0.1699
+      0.5063,
+      0.2344,
+      0.5084,
+      0.2383
      ],
      [
-      0.211,
-      0.1699,
-      0.23,
-      0.2051
+      0.5422,
+      0.3105,
+      0.5454,
+      0.3145
      ],
      [
-      0.3049,
-      0.1738,
-      0.3122,
-      0.1816
+      0.5812,
+      0.3379,
+      0.6582,
+      0.3828
      ],
      [
-      0.4937,
-      0.2363,
-      0.4958,
-      0.2402
-     ],
-     [
-      0.4641,
-      0.248,
-      0.5148,
-      0.2852
-     ],
-     [
-      0.4989,
-      0.25,
-      0.5338,
-      0.3184
-     ],
-     [
-      0.4694,
-      0.2793,
-      0.48,
-      0.3047
-     ],
-     [
-      0.4778,
-      0.2891,
-      0.5222,
-      0.3281
-     ],
-     [
-      0.5833,
-      0.3398,
-      0.6234,
-      0.3711
-     ],
-     [
-      0.6255,
-      0.3496,
+      0.653,
+      0.3379,
       0.6551,
-      0.3672
+      0.3418
      ],
      [
-      0.6698,
-      0.3945,
-      0.6814,
-      0.4297
+      0.6582,
+      0.3848,
+      0.7521,
+      0.4902
      ],
      [
-      0.6593,
+      0.6857,
+      0.3965,
+      0.6878,
+      0.4004
+     ],
+     [
+      0.6129,
       0.4062,
-      0.7036,
-      0.4316
+      0.6435,
+      0.4531
      ],
      [
-      0.6139,
-      0.4082,
-      0.6403,
-      0.4336
-     ],
-     [
-      0.6213,
-      0.4258,
-      0.635,
-      0.4473
-     ],
-     [
-      0.6888,
-      0.4258,
-      0.7162,
-      0.4785
-     ],
-     [
-      0.6825,
-      0.4336,
       0.7268,
-      0.4414
+      0.416,
+      0.731,
+      0.4219
      ],
      [
-      0.7352,
-      0.4434,
-      0.7458,
-      0.4609
-     ],
-     [
-      0.693,
-      0.4805,
-      0.6962,
-      0.4844
-     ],
-     [
-      0.6593,
-      0.4863,
-      0.6762,
-      0.5059
-     ],
-     [
-      0.7584,
-      0.5625,
-      0.8302,
-      0.6816
-     ],
-     [
-      0.7806,
-      0.5859,
-      0.7943,
-      0.6074
-     ],
-     [
-      0.7774,
-      0.5879,
-      0.7795,
-      0.5918
-     ],
-     [
-      0.808,
-      0.5996,
-      0.827,
-      0.6172
-     ],
-     [
-      0.7426,
-      0.6562,
-      0.7753,
-      0.6934
-     ],
-     [
-      0.7458,
-      0.6699,
-      0.8671,
-      0.7031
-     ],
-     [
-      0.7532,
-      0.6973,
-      0.7669,
-      0.7188
-     ],
-     [
+      0.7363,
+      0.4668,
       0.7468,
-      0.709,
-      0.75,
-      0.7129
+      0.4805
      ],
      [
-      0.75,
-      0.7148,
-      0.8671,
-      0.7285
+      0.6572,
+      0.4805,
+      0.6793,
+      0.5078
      ],
      [
-      0.7605,
-      0.7246,
-      0.7753,
-      0.7461
+      0.6835,
+      0.4883,
+      0.6857,
+      0.4922
      ],
      [
-      0.7827,
-      0.7285,
-      0.7911,
-      0.7559
+      0.7405,
+      0.5625,
+      0.903,
+      0.8809
      ],
      [
-      0.8586,
-      0.7324,
-      0.8766,
-      0.7383
+      0.8523,
+      0.6309,
+      0.8544,
+      0.6348
      ],
      [
-      0.865,
-      0.7422,
+      0.8776,
+      0.7012,
       0.8797,
-      0.7539
+      0.7051
      ],
      [
-      0.7732,
-      0.7559,
-      0.8376,
+      0.8787,
+      0.707,
+      0.8808,
+      0.7109
+     ],
+     [
+      0.8829,
+      0.7129,
+      0.885,
+      0.7168
+     ],
+     [
+      0.8903,
+      0.7656,
+      0.8924,
+      0.7695
+     ],
+     [
+      0.884,
+      0.7715,
+      0.8861,
       0.7734
      ],
      [
-      0.7964,
-      0.8164,
-      0.8165,
-      0.8418
+      0.8681,
+      0.7793,
+      0.8745,
+      0.7871
      ],
      [
-      0.7985,
-      0.8438,
-      0.8027,
-      0.8516
+      0.8534,
+      0.7832,
+      0.865,
+      0.7949
      ],
      [
-      0.7848,
+      0.847,
+      0.7891,
+      0.8671,
+      0.7969
+     ],
+     [
+      0.8059,
       0.8535,
-      0.7932,
-      0.877
+      0.808,
+      0.8574
      ]
     ],
-    "source_sha256": "a5c833b7c800c07267942c58b0deb94ee5a80bdd15670080e0ecdbd1a1c58df1",
+    "source_sha256": "2f5c9e0625fe12adfc6c9a86629d23eb62c8d438c8646ff7876042c26e33f422",
     "region": [
      0.0,
      0.0,
@@ -8168,16 +8084,7 @@
      1.0
     ],
     "tool": "measure_text_block/2.11",
-    "extent_corrected": {
-     "from": [
-      0.6255,
-      0.7036
-     ],
-     "to": [
-      0.6255,
-      0.7458
-     ]
-    },
+    "furniture_px": 144,
     "ocr_text": "no readable numeric text"
    }
   },
