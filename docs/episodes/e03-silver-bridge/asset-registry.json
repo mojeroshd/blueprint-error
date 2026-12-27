@@ -1,0 +1,533 @@
+{
+ "pp-viand-st": {
+  "credit": "Famartin / CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:2017-07-24_14_45_21_View_north_along_West_Virginia_State_Route_62_(Viand_Street)_between_6th_Street_and_8th_Street_in_Point_Pleasant,_Mason_County,_West_Virginia.jpg",
+  "identity": "Viand Street (WV Route 62) in Point Pleasant, West Virginia, looking north, 2017",
+  "content_class": "photograph"
+ },
+ "american-bridge-1911": {
+  "credit": "Steve Shook / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:American_Bridge_Company,_1911_-_Gary,_Indiana_(4218104443).jpg",
+  "identity": "American Bridge Company works at Gary, Indiana, postcard dated 1911",
+  "content_class": "photograph"
+ },
+ "american-bridge-office-1920": {
+  "credit": "Steve Shook / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:American_Bridge_Company,_1920_-_Gary,_Indiana_(4218855014).jpg",
+  "identity": "American Bridge Company office building at Gary, Indiana, postcard dated 1920",
+  "content_class": "photograph"
+ },
+ "andy-warhol-bridge": {
+  "credit": "Cbaile19 / CC0",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Andy_Warhol_Bridge,_2023-06-10,_01.jpg",
+  "identity": "Andy Warhol (Seventh Street) eyebar suspension bridge, Pittsburgh, 2023",
+  "content_class": "photograph"
+ },
+ "ponakin-eyebar-pin": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bearing_shoe,_southwest_corner,_showing_pin_through_eyebar_with_intact_nuts_-_Ponakin_Road_Bridge,_Spanning_Nashua_River_on_Ponakin_Road,_Lancaster,_Worcester_County,_MA_HAER_MASS,14-LANC.V,2-16.tif",
+  "identity": "Pin through an eyebar at a bearing shoe, Ponakin Road Bridge, Massachusetts, HAER photograph",
+  "content_class": "photograph"
+ },
+ "etna-blast-furnace": {
+  "credit": "Alfred T. Palmer / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Blast_furnace_at_Carnegie-Illinois_Steel_Corporation_mill_in_Etna,_Pennsylvania.jpg",
+  "identity": "Blast furnace at the Carnegie-Illinois Steel mill in Etna, Pennsylvania, Alfred T. Palmer photograph",
+  "content_class": "photograph"
+ },
+ "gallipolis-business-postcard": {
+  "credit": "Columbus Metropolitan Library / DPLA",
+  "license": "No restrictions",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Business_section_facing_City_Park,_Gallipolis,_Ohio_-_DPLA_-_e0a1fecf2c6510c340ce1e8d148a926d_(page_1).jpg",
+  "identity": "Colour postcard of the business section of Second Avenue facing City Park, Gallipolis, Ohio",
+  "content_class": "photograph"
+ },
+ "hominy-eyebar-attachments": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:CLOSEUP_OF_EYEBAR_ATTACHMENTS_ON_PONY_TRUSS_-_Hominy_Creek_Bridge,_Spanning_Hominy_Creek,_Hominy,_Osage_County,_OK_HAER_OKLA,57-HOM.V,1-12.tif",
+  "identity": "Eyebar attachments on the pony truss of Hominy Creek Bridge, Oklahoma, HAER photograph",
+  "content_class": "photograph"
+ },
+ "circles-motel-us35": {
+  "credit": "Nationwide Post Cards / Public domain",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Circle%27s_Motel,_State_Route_7_and_U.S._35,_Gallipolis,_Ohio._Peaceful_rest_for_weary_travelers_(85306).jpg",
+  "identity": "Circle's Motel postcard at State Route 7 and U.S. 35, Gallipolis, Ohio",
+  "content_class": "photograph"
+ },
+ "verrazano-anchorage": {
+  "credit": "Jet Lowe / Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:DETAIL_OF_CABLE_CONNECTION_TO_EYEBAR_ANCHORAGE_OF_THE_VERRAZANO-NARROWS_BRIDGE_-_Verrazano-Narrows_Bridge,_Spanning_Narrows_between_Fort_Hamilton_(Brooklyn)_and_Staten_Island,_HAER_NY,24-BROK,57-28.tif",
+  "identity": "Cable strands fanning into the eyebar anchorage of the Verrazano-Narrows Bridge, HAER photograph by Jet Lowe",
+  "content_class": "photograph"
+ },
+ "nc-eyebar-detail": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:DETAIL_VIEW_OF_EYEBAR_-_North_Carolina_Route_1852_Bridge,_Spanning_Lake_Summit,_Tuxedo,_Henderson_County,_NC_HAER_NC,45-TUX.V,1-7.tif",
+  "identity": "Eyebar along the deck of the North Carolina Route 1852 bridge at Lake Summit, HAER photograph",
+  "content_class": "photograph"
+ },
+ "pp-side-street": {
+  "credit": "Pokemonprime / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Point_Pleasant,_West_Virginia.jpg",
+  "identity": "Side street in downtown Point Pleasant, West Virginia",
+  "content_class": "photograph"
+ },
+ "pp-downtown-highsmith2": {
+  "credit": "Carol M. Highsmith / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631946.tif",
+  "identity": "Downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph, Library of Congress",
+  "content_class": "photograph"
+ },
+ "freeport-connector-plate": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:EYEBAR_CONNECTOR_PLATE._VIEW_TO_SOUTHWEST._-_Freeport_Bridge,_Spanning_Upper_Iowa_River,_Decorah,_Winneshiek_County,_IA_HAER_IOWA,96-DECOR.V,1-34.tif",
+  "identity": "Eyebar connector plate with radiating bars, Freeport Bridge, Iowa, HAER photograph",
+  "content_class": "photograph"
+ },
+ "goshen-eyebar-joint": {
+  "credit": "Chris Light / CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Eyebar_joint_5961.jpg",
+  "identity": "Stacked eyebars on a pin joint, Fort Wayne Street Bridge, Goshen, Indiana",
+  "content_class": "photograph"
+ },
+ "sewickley-eyebar-repair": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Eyebar_repair_at_panel_point_24,_west_truss._-_Sewickley_Bridge,_Spanning_Ohio_River,_Sewickley,_Allegheny_County,_PA_HAER_PA,2-SEW,1-22.tif",
+  "identity": "Eyebar repair at panel point 24 of the Sewickley Bridge over the Ohio River, Pennsylvania, HAER photograph",
+  "content_class": "photograph"
+ },
+ "freeport-forged-splice": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:FORGED_EYEBAR_SPLICE._VIEW_TO_NORTHWEST._-_Freeport_Bridge,_Spanning_Upper_Iowa_River,_Decorah,_Winneshiek_County,_IA_HAER_IOWA,96-DECOR.V,1-31.tif",
+  "identity": "Forged eyebar splice over water, Freeport Bridge, Iowa, HAER photograph",
+  "content_class": "photograph"
+ },
+ "gallipolis-downtown-2006": {
+  "credit": "Youngamerican / CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:GallipolisOhioDowntown.jpg",
+  "identity": "Downtown Gallipolis, Ohio, looking north near Ohio Route 7, 2006",
+  "content_class": "photograph"
+ },
+ "greetings-gallipolis": {
+  "credit": "Steve Shook / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Greetings_from_Gallipolis,_Ohio_-_Large_Letter_Postcard_(8502247917).jpg",
+  "identity": "Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
+  "content_class": "photograph"
+ },
+ "greetings-point-pleasant": {
+  "credit": "Steve Shook / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Greetings_from_Point_Pleasant,_West_Virginia,_%22The_Site_of_the_First_Battle_of_the_American_Revolution%22_-_Large_Letter_Postcard_(7987972706).jpg",
+  "identity": "Large-letter Greetings from Point Pleasant, West Virginia postcard, Curt Teich, 1953",
+  "content_class": "photograph"
+ },
+ "tamar-inspection-platform": {
+  "credit": "Nilfanion / CC BY-SA 3.0",
+  "license": "CC BY-SA 3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Inspection_platform_under_Tamar_Bridge.jpg",
+  "identity": "Inspection platform suspended under the roadway of the Tamar Bridge, Saltash, Cornwall",
+  "content_class": "photograph"
+ },
+ "ironworker-red-bridge": {
+  "credit": "MassDOT / Public domain",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Iron_worker_on_Red_Bridge_viaduct,_September_2019.jpg",
+  "identity": "Ironworker on the Red Bridge viaduct, Massachusetts, September 2019, MassDOT photograph",
+  "content_class": "photograph"
+ },
+ "lbj-1968": {
+  "credit": "Warren K. Leffler / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:LBJ_signing_Civil_Rights_Act_of_1968_ppmsca.03196.jpg",
+  "identity": "President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
+  "content_class": "photograph"
+ },
+ "burlington-eyebar-connection": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:MID_PANEL_EYEBAR_CONNECTION_DETAIL._VIEW_TO_NORTHEAST._-_Burlington_Bridge,_Burlington,_Des_Moines_County,_IA_HAER_IOWA,29-BURL,5-46.tif",
+  "identity": "Mid-panel eyebar connection detail, Burlington Bridge, Iowa, HAER photograph",
+  "content_class": "photograph"
+ },
+ "pp-main-st-buildings": {
+  "credit": "Pokemonprime / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Main_St_Buildings,_Point_Pleasant,_West_Virginia.jpg",
+  "identity": "Historic commercial buildings on Main Street, Point Pleasant, West Virginia",
+  "content_class": "photograph"
+ },
+ "mothman-museum": {
+  "credit": "Richie Diesterheft / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mothman_Museum.jpg",
+  "identity": "Mothman Museum storefront in Point Pleasant, West Virginia",
+  "content_class": "photograph"
+ },
+ "mothman-statue": {
+  "credit": "Csassen13 / CC0",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mothman_Statue.jpg",
+  "identity": "Mothman statue on a Point Pleasant, West Virginia street",
+  "content_class": "photograph"
+ },
+ "ninth-street-bridge-haer": {
+  "credit": "Jet Lowe / Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ninth_Street_Bridge,_looking_north_from_south_abutment._-_Three_Sisters_Bridges,_Ninth_Street_Bridge,_Spanning_Allegheny_River_at_Ninth_Street,_Pittsburgh,_Allegheny_County,_PA_HAER_PA,2-PITBU,78C-1.tif",
+  "identity": "Ninth Street Bridge, one of Pittsburgh's Three Sisters eyebar bridges, looking north, HAER photograph",
+  "content_class": "photograph"
+ },
+ "pp-old-store": {
+  "credit": "Carol M. Highsmith / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Old_store_in_downtown_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631944.tif",
+  "identity": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+  "content_class": "photograph"
+ },
+ "three-sisters-aerial": {
+  "credit": "Britt Reints / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Bridges,_Three_Sisters.jpg",
+  "identity": "Pittsburgh's Three Sisters eyebar suspension bridges over the Allegheny River",
+  "content_class": "photograph"
+ },
+ "roberto-clemente-bridge": {
+  "credit": "Cbaile19 / CC0",
+  "license": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_Bridge,_2024-06-08-1.jpg",
+  "identity": "Roberto Clemente (Sixth Street) eyebar suspension bridge, Pittsburgh, 2024",
+  "content_class": "photograph"
+ },
+ "gallipolis-second-ave-postcard": {
+  "credit": "Columbus Metropolitan Library / DPLA",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Second_Ave,_Looking_North,_Gallipolis,_O_-_DPLA_-_38b20a95f1effdb14be58aa4024734d1_(page_1).jpg",
+  "identity": "Colour postcard of Second Avenue looking north, Gallipolis, Ohio",
+  "content_class": "photograph"
+ },
+ "sixth-street-bridge-haer": {
+  "credit": "Jet Lowe / Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sixth_Street_Bridge_in_foreground,_seventh_and_ninth_in_distance._-_Three_Sisters_Bridges,_Sixth_Street_Bridge,_Spanning_Allegheny_River_at_Sixth_Street,_Pittsburgh,_Allegheny_HAER_PA,2-PITBU,78A-4.tif",
+  "identity": "Sixth Street Bridge in the foreground with the Seventh and Ninth Street bridges beyond, Pittsburgh, HAER photograph",
+  "content_class": "photograph"
+ },
+ "pp-state-theatre": {
+  "credit": "Pokemonprime / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:State_Theatre,_Point_Pleasant,_West_Virginia.jpg",
+  "identity": "Former State Theatre building in Point Pleasant, West Virginia",
+  "content_class": "photograph"
+ },
+ "inspection-underneath": {
+  "credit": "Oregon Department of Transportation / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Steel_Bridge_Inspection_-_Going_underneath_the_bridge_to_take_a_look.jpg",
+  "identity": "Under-bridge inspection platform reaching beneath a steel bridge deck, Oregon DOT photograph",
+  "content_class": "photograph"
+ },
+ "inspection-under-deck": {
+  "credit": "Oregon Department of Transportation / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Steel_Bridge_Inspection_-_Inspecting_under_the_upper_deck.jpg",
+  "identity": "Inspectors in a platform bucket under the upper deck of a steel bridge, Oregon DOT photograph",
+  "content_class": "photograph"
+ },
+ "inspection-overhead": {
+  "credit": "Oregon Department of Transportation / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Steel_Bridge_Inspection_-_Overhead_view_of_the_snooper_truck.jpg",
+  "identity": "Overhead view of a snooper inspection truck working under a steel bridge, Oregon DOT photograph",
+  "content_class": "photograph"
+ },
+ "inspection-snooper": {
+  "credit": "Oregon Department of Transportation / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Steel_Bridge_Inspection_-_Snooper_truck.jpg",
+  "identity": "Snooper inspection truck with its arm under a steel truss bridge, Oregon DOT photograph",
+  "content_class": "photograph"
+ },
+ "sixth-suspender-detail": {
+  "credit": "Jet Lowe / Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Suspender_detail,_looking_NE_with_other_two_sisters_in_background._-_Three_Sisters_Bridges,_Sixth_Street_Bridge,_Spanning_Allegheny_River_at_Sixth_Street,_Pittsburgh,_Allegheny_HAER_PA,2-PITBU,78A-5.tif",
+  "identity": "Suspender detail on Pittsburgh's Sixth Street Bridge with the other two Sisters behind, HAER photograph",
+  "content_class": "photograph"
+ },
+ "hi-carpenter-memorial": {
+  "credit": "Carol M. Highsmith / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_Hi_Carpenter_Memorial_Bridge,_a_cantilever_bridge_over_the_Ohio_River_between_St._Marys,_West_Virginiaand_Newport,_Ohio_LCCN2015632148.tif",
+  "identity": "Hi Carpenter Memorial Bridge, the cantilever replacement at St. Marys, West Virginia, Carol M. Highsmith photograph",
+  "content_class": "photograph"
+ },
+ "pp-mason-library": {
+  "credit": "Carol M. Highsmith / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_Mason_County_Library_in_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631947.tif",
+  "identity": "Mason County Library in Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+  "content_class": "photograph"
+ },
+ "silver-cities-brochure": {
+  "credit": "Columbus Metropolitan Library / DPLA",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:The_Silver_Bridge_Cities_Brochure_-_DPLA_-_a677001e33674bbb458ba8398f82ad85_(page_2).jpg",
+  "identity": "Silver Bridge Cities tourism brochure page for Gallipolis and Point Pleasant, Columbus Metropolitan Library via DPLA",
+  "content_class": "photograph"
+ },
+ "verrazano-eyebar-strands": {
+  "credit": "Jet Lowe / Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:VERRAZANO-NARROWS_BRIDGE,_DETAIL_WITH_SCALE_STICK_SHOWING_EYEBAR_CONNECTIONS_TO_CABLE_STRANDS_-_Verrazano-Narrows_Bridge,_Spanning_Narrows_between_Fort_Hamilton_(Brooklyn)_and_HAER_NY,24-BROK,57-30.tif",
+  "identity": "Eyebar connections to cable strands with a scale stick, Verrazano-Narrows Bridge, HAER photograph",
+  "content_class": "photograph"
+ },
+ "washingtonville-double-eyebar": {
+  "credit": "Library of Congress / HAER",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:VIEW_OF_SOUTH_TRUSS,_SHOWING_BRACED_POSTS,_DOUBLE_EYEBAR,_LOWER_CHORD_-_Washingtonville_Bridge,_Pennsylvania_Legislative_Route_47036,_spanning_Chillisquaque_Creek_(Derry_Township_HAER_PA,47-WASH.V,1-6.tif",
+  "identity": "South truss with double-eyebar lower chord, Washingtonville Bridge, Pennsylvania, HAER photograph",
+  "content_class": "photograph"
+ },
+ "view-from-gallipolis": {
+  "credit": "Kurttarvis / CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:View_from_Gallipolis.jpg",
+  "identity": "Ohio River and the Silver Memorial Bridge seen from a hill road in Gallipolis, Ohio",
+  "content_class": "photograph"
+ },
+ "silver-postcard": {
+  "credit": "Columbus Metropolitan Library / DPLA",
+  "license": "No restrictions",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Silver_Bridge_-_DPLA_-_9fc0bcf07698072f128124fc79edd1c7_(page_1).jpg",
+  "identity": "Intact Silver Bridge between Point Pleasant and Kanauga, colour postcard view across the Ohio River, pre-collapse",
+  "content_class": "photograph"
+ },
+ "silver-collapsed-postcard": {
+  "credit": "Columbus Metropolitan Library / DPLA",
+  "license": "No restrictions",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Silver_Bridge_which_collapsed_into_Ohio_River_-_DPLA_-_5c0036e5b9e2b4bd3af8bdee5b8a58b0_(page_1).jpg",
+  "identity": "Intact Silver Bridge in the distance on a postcard printed with a collapse title; the bridge itself is standing",
+  "content_class": "photograph"
+ },
+ "collapse-marker": {
+  "credit": "Richie Diesterheft / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Silver_Bridge_Collapse_Signage_(5070040586).jpg",
+  "identity": "West Virginia historical marker for the Silver Bridge collapse, photographed in 2010",
+  "content_class": "photograph"
+ },
+ "memorial-aerial-2019": {
+  "credit": "Antony-22 / CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Silver_and_Point_Pleasant_Bridges_aerial_2019.jpg",
+  "identity": "Aerial view in 2019 of the Silver Memorial Bridge and the Point Pleasant rail bridge over the Ohio River",
+  "content_class": "photograph"
+ },
+ "silver-memorial-2008": {
+  "credit": "Scott Stewart / CC BY 2.0",
+  "license": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Day_10-_The_Silver_Memorial_Bridge.jpg",
+  "identity": "Silver Memorial Bridge, the cantilever replacement opened in 1969, photographed in 2008",
+  "content_class": "photograph"
+ },
+ "hi-carpenter-twin-1970": {
+  "credit": "J.B. Lenhart / Public domain",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hi_Carpenter_Bridge_1970.jpg",
+  "identity": "Original Hi Carpenter Bridge, the Silver Bridge eyebar twin at St. Marys, in 1970 after closure, with a temporary ferry in the foreground",
+  "content_class": "photograph"
+ },
+ "pp-downtown-highsmith": {
+  "credit": "Carol M. Highsmith / Library of Congress",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631945.tif",
+  "identity": "Downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph, 2015",
+  "content_class": "photograph"
+ },
+ "confluence-aerial": {
+  "credit": "U.S. Army Corps of Engineers",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kanawha_Ohio_confluence.jpg",
+  "identity": "Aerial view of the Kanawha and Ohio river confluence at Point Pleasant, U.S. Army Corps of Engineers photograph",
+  "content_class": "photograph"
+ },
+ "tu-endie-wei-1973": {
+  "credit": "NARA",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:VIEW_FROM_TU-ENDIE-WEI_PARK,_AT_PT._PLEASANT,_ON_THE_POINT_FORMED_BY_THE_JUNCTION_OF_THE_OHIO_AND_KANAWHA_RIVERS._THE..._-_NARA_-_551166.jpg",
+  "identity": "View from Tu-Endie-Wei Park at Point Pleasant in August 1973, with the Silver Memorial Bridge in the distance, NARA photograph",
+  "content_class": "photograph"
+ },
+ "gallipolis-downtown-2018": {
+  "credit": "Kurt Tarvis / CC BY 4.0",
+  "license": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Gallipolis_Ohio_October_2018.jpg",
+  "identity": "Downtown Gallipolis, Ohio storefronts, 2018",
+  "content_class": "photograph"
+ },
+ "ntsb-crack-330": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Pre-existing semicircular crack in eyebar 330 marked by arrows, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 7",
+  "content_class": "photograph"
+ },
+ "ntsb-microstructure": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Microstructure of eyebar steel at the outer surface and interior, National Bureau of Standards photographs in NTSB HAR-71-1 Figure 8",
+  "content_class": "photograph"
+ },
+ "ntsb-burr-33": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Polished and etched burr detail from eyebar 33, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 10",
+  "content_class": "photograph"
+ },
+ "ntsb-cleavage-hanger": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Cleavage fracture in hanger U17-C17N, secondary damage, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 12",
+  "content_class": "photograph"
+ },
+ "ntsb-cleavage-chord": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Cleavage fracture in chord L12-L13N with crack origin at a rivet hole, secondary damage, NTSB HAR-71-1 Figure 13",
+  "content_class": "photograph"
+ },
+ "ntsb-rivet-fractures": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Rivet fractures in the hanger connection at U13N, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 14",
+  "content_class": "photograph"
+ },
+ "ntsb-fresh-crack": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Freshly opened crack surface in eyebar steel, U.S. Steel photograph in NTSB HAR-71-1 Figure 24",
+  "content_class": "photograph"
+ },
+ "ntsb-model-joint-test": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Scale-model test of an eyebar chain joint, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 28",
+  "content_class": "photograph"
+ },
+ "ntsb-model-fracture": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Model eyebar at the instant of brittle fracture in the lower limb, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 29",
+  "content_class": "photograph"
+ },
+ "ntsb-fragment-330": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Outboard fragment of the original eyebar 330, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 30",
+  "content_class": "photograph"
+ },
+ "ntsb-secondary-crack": {
+  "credit": "NTSB HAR-71-1",
+  "license": "Public domain",
+  "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+  "identity": "Secondary crack following grain boundaries in eyebar 330 steel, U.S. Steel photographs in NTSB HAR-71-1 Figure 33",
+  "content_class": "photograph"
+ },
+ "map-point-pleasant": {
+  "credit": "USGS National Map",
+  "license": "Public domain",
+  "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+  "identity": "USGS National Map topographic basemap of Point Pleasant, Kanauga and the Ohio River, dark-graded",
+  "content_class": "map",
+  "proj_center": [
+   38.842,
+   -82.14,
+   14
+  ]
+ },
+ "map-st-marys": {
+  "credit": "USGS National Map",
+  "license": "Public domain",
+  "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+  "identity": "USGS National Map topographic basemap of St. Marys, West Virginia and the Ohio River crossing, dark-graded",
+  "content_class": "map",
+  "proj_center": [
+   39.389,
+   -81.212,
+   13
+  ]
+ },
+ "map-pittsburgh-sisters": {
+  "credit": "USGS National Map",
+  "license": "Public domain",
+  "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+  "identity": "USGS National Map topographic basemap of downtown Pittsburgh and the Allegheny River bridges, dark-graded",
+  "content_class": "map",
+  "proj_center": [
+   40.446,
+   -80.002,
+   15
+  ]
+ },
+ "map-gallipolis-memorial": {
+  "credit": "USGS National Map",
+  "license": "Public domain",
+  "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+  "identity": "USGS National Map topographic basemap of Gallipolis, Henderson and the Silver Memorial Bridge crossing, dark-graded",
+  "content_class": "map",
+  "proj_center": [
+   38.828,
+   -82.17,
+   13
+  ]
+ },
+ "doc-joint-c13n": {
+  "credit": "Blueprint Error",
+  "license": "generated in-house",
+  "source_url": "in-house redraw from NTSB HAR-71-1 findings",
+  "identity": "In-house redrawn joint card naming eyebar 33, eyebar 330 and joint C13N from NTSB HAR-71-1",
+  "content_class": "document"
+ },
+ "doc-cause-finding": {
+  "credit": "Blueprint Error",
+  "license": "generated in-house",
+  "source_url": "in-house redraw from NTSB HAR-71-1 findings",
+  "identity": "In-house redrawn cause card quoting the NTSB HAR-71-1 cause finding for eyebar 330 at joint C13N",
+  "content_class": "document"
+ },
+ "doc-contributing-causes": {
+  "credit": "Blueprint Error",
+  "license": "generated in-house",
+  "source_url": "in-house redraw from NTSB HAR-71-1 findings",
+  "identity": "In-house redrawn contributing-causes card quoting NTSB HAR-71-1 on visual inspection and disassembly",
+  "content_class": "document"
+ }
+}
