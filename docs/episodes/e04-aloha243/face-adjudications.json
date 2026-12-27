@@ -170,5 +170,394 @@
   },
   "note": "viewed stills contact sheets 2026-12-27: hand and NDI probe only, no human face",
   "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_057",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.19717,
+   0.07777,
+   0.3207,
+   0.48773
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: hand holding NDI probe against structure, no human face; detector box is hand/probe",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_086",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.35316,
+   0.76564,
+   0.01493,
+   0.02722
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: Aloha Cargo 737 fuselage/windows behind Hawaiian fuselage, no human face; detector hits are windows",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_086",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.29195,
+   0.77088,
+   0.0154,
+   0.02758
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: Aloha Cargo 737 fuselage/windows behind Hawaiian fuselage, no human face; detector hits are windows",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_086",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.22803,
+   0.77434,
+   0.01739,
+   0.03053
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: Aloha Cargo 737 fuselage/windows behind Hawaiian fuselage, no human face; detector hits are windows",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_086",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.25937,
+   0.77194,
+   0.01622,
+   0.03014
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: Aloha Cargo 737 fuselage/windows behind Hawaiian fuselage, no human face; detector hits are windows",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_086",
+  "kind": "false_face",
+  "by": "muse-e04-visual-fix",
+  "face": [
+   0.32252,
+   0.7667,
+   0.01584,
+   0.02913
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "note": "viewed contact sheet 2026-12-27: Aloha Cargo 737 fuselage/windows behind Hawaiian fuselage, no human face; detector hits are windows",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_001",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_005",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_006",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_008",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_011",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_013",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_018",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_019",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_020",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_022",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_027",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_029",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_031",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_032",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_035",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_036",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_038",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_039",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_040",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_SEAM",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_042",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_045",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_046",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_050",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_056",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_058",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_061",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_065",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_068",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_070",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_072",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_074",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_076",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_078",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_079",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_081",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_082",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_083",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_088",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_090",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E04_091",
+  "kind": "no_face",
+  "by": "muse-e04-visual-fix",
+  "note": "viewed contact-sheet stills 2026-12-27: no identifiable human face in this backing",
+  "expires": "2027-01-31"
  }
 ]

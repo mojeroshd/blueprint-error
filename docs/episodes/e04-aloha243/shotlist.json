@@ -260,13 +260,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Colour view of N73711 on the ground at Kahului with forward upper fuselage torn away (FAA, 28 Apr 1988); low-resolution source 300x186, PhotoCard only",
+   "notes": "Schematic B737 fuselage cross-section marking the missing upper-lobe area on Aloha 243 (after NTSB AAR-89/03)",
    "asset": {
-    "file": "aloha243-aftermath-color-faa.jpg",
+    "file": "diagram-b737-cross-section-missing.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "aloha243-aftermath-color-faa.jpg",
-   "credit": "FAA / Public domain",
+   "asset_id": "diagram-b737-cross-section-missing.jpg",
+   "credit": "Mogumin / CC BY-SA 4.0",
    "props": {
     "camera": {
      "name": "pull-out-tilt-down",
@@ -298,7 +298,7 @@
      }
     },
     "label": {
-     "text": "CABIN SKIN LOST",
+     "text": "FEET OF CABIN SKIN LOST",
      "reveal": [
       3.836,
       4.136
@@ -306,7 +306,7 @@
      "out": 10.068
     },
     "title": {
-     "text": "CABIN SKIN LOST",
+     "text": "FEET OF CABIN SKIN LOST",
      "reveal": [
       3.836,
       4.136
@@ -345,12 +345,12 @@
    "props": {
     "camera": {
      "name": "slow-push-in",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.12,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.62,
@@ -494,46 +494,42 @@
      "zone": "center"
     },
     "diagram": {
-     "layout": "loop",
+     "layout": "chain",
      "purpose": "flow",
+     "title": "STILL FLYING",
+     "titleAt": 0.1,
      "nodes": [
       {
-       "text": "ATTENDANT"
+       "text": "ATTENDANT GONE",
+       "sub": "swept out"
       },
       {
-       "text": "GONE"
+       "text": "IMPOSSIBLY",
+       "sub": "airplane, roof open"
       },
       {
-       "text": "AIRPLANE"
+       "text": "STILL FLYING",
+       "sub": "89 strapped in"
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 0.945
+       "at": 2.2
       },
       {
        "from": 1,
        "to": 2,
-       "at": 2.2
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 0.382
+       "at": 3.727
       }
      ],
      "steps": [
-      0.382,
       0.945,
-      2.2
+      2.2,
+      3.727
      ],
      "step_anchors": [
-      {
-       "word": "attendant",
-       "onset_s": 0.382
-      },
       {
        "word": "gone",
        "onset_s": 0.945
@@ -541,6 +537,10 @@
       {
        "word": "airplane",
        "onset_s": 2.2
+      },
+      {
+       "word": "still",
+       "onset_s": 3.727
       }
      ],
      "out": 5.502
@@ -652,51 +652,56 @@
     "diagram": {
      "layout": "loop",
      "purpose": "flow",
+     "title": "HOW SO TIRED?",
+     "titleAt": 0.1,
      "nodes": [
       {
-       "text": "THE QUESTION"
+       "text": "HOW SO TIRED?",
+       "sub": "one seam"
       },
       {
-       "text": "AIRLINER"
+       "text": "ONE SHORT FLIGHT",
+       "sub": "island hops"
       },
       {
-       "text": "THAT TIRED"
+       "text": "SAID SAFE",
+       "sub": "every inspection"
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.363
+       "at": 4.472
       },
       {
        "from": 1,
        "to": 2,
-       "at": 2.763
+       "at": 6.272
       },
       {
        "from": 2,
        "to": 0,
-       "at": 0.2
+       "at": 2.763
       }
      ],
      "steps": [
-      0.2,
-      1.363,
-      2.763
+      2.763,
+      4.472,
+      6.272
      ],
      "step_anchors": [
       {
-       "word": "question",
-       "onset_s": 0.09
-      },
-      {
-       "word": "airliner",
-       "onset_s": 1.363
-      },
-      {
        "word": "tired",
        "onset_s": 2.763
+      },
+      {
+       "word": "flight",
+       "onset_s": 4.472
+      },
+      {
+       "word": "inspection",
+       "onset_s": 6.272
       }
      ],
      "out": 8.883
@@ -800,12 +805,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Departing Hilo International Airport, runway below with Mauna Kea in background, photographed 1990",
+   "notes": "Sister Aloha Boeing 737-200 N823AL at Hilo (ITO), 2006 \u2014 not N73711",
    "asset": {
-    "file": "hilo-departing-1990.jpg"
+    "file": "aloha-737-n823al-hilo-2006.jpg"
    },
-   "asset_id": "hilo-departing-1990.jpg",
-   "credit": "Polihale / CC BY-SA 3.0",
+   "asset_id": "aloha-737-n823al-hilo-2006.jpg",
+   "credit": "Aero Icarus / CC BY-SA 2.0",
    "props": {
     "camera": {
      "name": "slow-push-in",
@@ -821,8 +826,8 @@
      "y": 0.45
     },
     "card": {
-     "title": "DEPARTING HILO \u2014 1990",
-     "subline": "Runway below, Mauna Kea behind",
+     "title": "ALOHA 737-200 AT HILO \u2014 2006",
+     "subline": "Sister aircraft at the departure airport",
      "reveal": [
       0.2,
       0.5
@@ -837,7 +842,7 @@
    "start": 56.927,
    "end": 66.6,
    "duration_s": 9.673,
-   "template": "PhotoFull",
+   "template": "DocPage",
    "chapter": "2-twelve-minutes",
    "line": "In the cabin, chief flight attendant Clarabelle Lansing, fifty-eight years old and with Aloha since 1951, was working the aisle with Jane Sato-Tomita and Michelle Honda.",
    "narration": {
@@ -850,14 +855,14 @@
      "E04_S010"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Interior of Hilo Airport terminal with seating, photographed 2012 (present day)",
+   "notes": "NTSB AAR-89/03 Appendix B personnel: Flight Attendants Clarabelle Lansing, Michelle Honda and Jane Sato-Tomita",
    "asset": {
-    "file": "hilo-airport-terminal-2012.jpg"
+    "file": "ntsb-doc-personnel.jpg"
    },
-   "asset_id": "hilo-airport-terminal-2012.jpg",
-   "credit": "ArtBrom / CC BY-SA 2.0",
+   "asset_id": "ntsb-doc-personnel.jpg",
+   "credit": "NTSB",
    "props": {
     "camera": {
      "name": "push-in-drift-right",
@@ -873,14 +878,56 @@
      "y": 0.45
     },
     "caption": {
-     "text": "HILO TERMINAL \u2014 2012, PRESENT DAY",
+     "text": "NTSB PERSONNEL RECORD \u2014 APPENDIX B",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 9.573
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "docAspect": 2.1911,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      0,
+      2
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "322488a597248814e3012124b1cbcfc0ca410ef86b23513a370b67df6e0c12d9",
+     "passage": [
+      0,
+      2
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.041,
+       0.0884,
+       0.5131,
+       0.2162
+      ],
+      [
+       0.041,
+       0.2162,
+       0.9374,
+       0.2845
+      ],
+      [
+       0.0403,
+       0.2845,
+       0.8534,
+       0.3728
+      ]
+     ],
+     "rect": [
+      0.0403,
+      0.0884,
+      0.9374,
+      0.3728
+     ]
+    }
    }
   },
   {
@@ -941,7 +988,7 @@
      }
     },
     "label": {
-     "text": "LEVELLED AT ALTITUDE",
+     "text": "FEET \u2014 LEVELLED AT 1:46 PM",
      "reveal": [
       1.418,
       1.718
@@ -949,7 +996,7 @@
      "out": 7.605
     },
     "title": {
-     "text": "LEVELLED AT ALTITUDE",
+     "text": "FEET \u2014 LEVELLED AT 1:46 PM",
      "reveal": [
       1.418,
       1.718
@@ -987,12 +1034,12 @@
    "credit": "Quintin Soloviev / CC BY 4.0",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -1015,7 +1062,7 @@
    "start": 80.628,
    "end": 90.555,
    "duration_s": 9.927,
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "chapter": "2-twelve-minutes",
    "line": "Years later Schornstheimer told The Maui News it \"sounded like really heavy canvas ripping rapidly.\" He added: \"It happened almost instantaneously.\" \"There was no warning.\"",
    "narration": {
@@ -1050,16 +1097,72 @@
      "x": 0.5,
      "y": 0.45
     },
-    "card": {
-     "title": "ALOHA 737-200 \u2014 2008",
-     "subline": "Sister aircraft",
+    "caption": {
+     "text": "SISTER ALOHA 737-200 \u2014 2008",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 9.827
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "NO WARNING",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "HEAVY CANVAS",
+       "sub": "ripping, captain said"
+      },
+      {
+       "text": "RIPPING RAPIDLY",
+       "sub": "his exact words"
+      },
+      {
+       "text": "INSTANTANEOUSLY",
+       "sub": "almost, no warning"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.091
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 7.291
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.291
+      }
+     ],
+     "steps": [
+      3.236,
+      4.091,
+      7.291
+     ],
+     "step_anchors": [
+      {
+       "word": "canvas",
+       "onset_s": 3.236
+      },
+      {
+       "word": "ripping",
+       "onset_s": 4.091
+      },
+      {
+       "word": "instantaneously",
+       "onset_s": 7.291
+      }
+     ],
+     "out": 9.847
+    }
    }
   },
   {
@@ -1067,7 +1170,7 @@
    "start": 90.555,
    "end": 97.5,
    "duration_s": 6.945,
-   "template": "PhotoFull",
+   "template": "UnitGrid2",
    "chapter": "2-twelve-minutes",
    "line": "Lansing had been standing at row five. Passengers saw her swept out through the hole in the left side of the fuselage.",
    "narration": {
@@ -1080,37 +1183,40 @@
      "E04_S014"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Workers and crane beside N73711's opened forward fuselage after the accident (FAA, Apr 1988)",
-   "asset": {
-    "file": "aloha243-after-accident-faa.jpg"
-   },
-   "asset_id": "aloha243-after-accident-faa.jpg",
-   "credit": "FAA / Public domain",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
    "props": {
-    "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.45
-    },
-    "caption": {
-     "text": "N73711 \u2014 FAA, 1988",
+    "title": {
+     "text": "LANSING AT ROW FIVE",
      "reveal": [
-      0.2,
+      0.25,
+      0.65
+     ],
+     "out": 6.795
+    },
+    "source": "NTSB AAR-89/03",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "ROW 5",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
       0.5
      ],
-     "out": 6.845
-    },
-    "band_none": "shown whole; no passage highlight applies"
+     "out": 6.795,
+     "sync": {
+      "word": "Lansing",
+      "cue": "E04_S014",
+      "onset_s": 0.0
+     },
+     "claim": "C39"
+    }
    }
   },
   {
@@ -1141,8 +1247,8 @@
     "title": {
      "text": "ONE PERSON KILLED",
      "reveal": [
-      0.25,
-      0.65
+      0.05,
+      0.35
      ],
      "out": 1.996
     },
@@ -1193,7 +1299,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "SERIOUSLY INJURED",
+     "text": "SERIOUS INJURIES, PEOPLE",
      "reveal": [
       0.25,
       0.65
@@ -1218,7 +1324,7 @@
      ],
      "highlight": "PASSENGERS",
      "total": {
-      "label": "SERIOUS",
+      "label": "PEOPLE",
       "value": 8,
       "valueText": "8",
       "claim": "C05"
@@ -1251,28 +1357,28 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Aerial photograph of Haiku area, Maui, 7 Mar 2005",
+   "notes": "Boeing 737-200 in flight with gear down, 2002 \u2014 same type, other operator",
    "asset": {
-    "file": "maui-haiku-aerial-2005.jpg"
+    "file": "b737-200-inflight-2002.jpg"
    },
-   "asset_id": "maui-haiku-aerial-2005.jpg",
-   "credit": "Starr / CC BY 3.0",
+   "asset_id": "b737-200-inflight-2002.jpg",
+   "credit": "Bob Adams / CC BY-SA 2.0",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.256,
-     "y": 0.6
+     "x": 0.5,
+     "y": 0.45
     },
     "caption": {
-     "text": "HAIKU, MAUI \u2014 2005",
+     "text": "BOEING 737-200 IN FLIGHT \u2014 OTHER OPERATOR",
      "reveal": [
       0.2,
       0.5
@@ -1323,14 +1429,66 @@
      "y": 0.45
     },
     "caption": {
-     "text": "SISTER ALOHA 737-200 AT HONOLULU \u2014 2006",
+     "text": "SISTER 737-200 2006",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 4.04
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "MASKS ON",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "BOTH MASKED",
+       "sub": "both pilots"
+      },
+      {
+       "text": "MASKS ON",
+       "sub": "oxygen masks"
+      },
+      {
+       "text": "TOO LOUD",
+       "sub": "talk, noise"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.872
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.272
+      }
+     ],
+     "steps": [
+      0.2,
+      0.872,
+      2.272
+     ],
+     "step_anchors": [
+      {
+       "word": "pilots",
+       "onset_s": 0.163
+      },
+      {
+       "word": "oxygen",
+       "onset_s": 0.872
+      },
+      {
+       "word": "noise",
+       "onset_s": 2.272
+      }
+     ],
+     "out": 4.04
+    }
    }
   },
   {
@@ -1440,10 +1598,10 @@
    "credit": "FAA / CC BY-SA 4.0",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
      "scaleTo": 1.14,
-     "txFrom": -3,
+     "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
@@ -1454,7 +1612,7 @@
     },
     "card": {
      "title": "KAHULUI (OGG) DIAGRAM",
-     "subline": "Runway 02/20 layout",
+     "subline": "Landed on runway 02, twelve minutes on",
      "reveal": [
       0.2,
       0.5
@@ -1538,25 +1696,25 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Pratt & Whitney JT8D-9A turbofan engine on a stand \u2014 same engine type as N73711's, not the accident engine",
+   "notes": "Schematic of cold-bonded B737 lap joint: overlapping skins, scrim bond and three rivet rows (after NTSB AAR-89/03)",
    "asset": {
-    "file": "jt8d-9a-engine.jpg",
+    "file": "diagram-cold-bonded-lap-joint.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "jt8d-9a-engine.jpg",
-   "credit": "Alan Radecki Akradecki / CC BY-SA 4.0",
+   "asset_id": "diagram-cold-bonded-lap-joint.jpg",
+   "credit": "Mogumin / CC BY-SA 4.0",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.42,
+     "x": 0.5,
      "y": 0.45
     },
     "statement": {
@@ -1599,7 +1757,7 @@
    "start": 146.019,
    "end": 157.674,
    "duration_s": 11.655,
-   "template": "PhotoFull",
+   "template": "DocPage",
    "chapter": "3-real-clock",
    "line": "The airplane was Boeing 737-200 registration N73711, delivered to Aloha on May 10, 1969. By April 1988 it had flown thirty-five thousand four hundred and ninety-six hours.",
    "narration": {
@@ -1612,14 +1770,14 @@
      "E04_S023"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Hawaiian Airlines Boeing 717 at Hilo International Airport jetway, 2013 \u2014 present-day interisland operation, not Aloha",
+   "notes": "NTSB AAR-89/03 \u00a71.6 Airplane Information: N73711 line 152, 35,496 hours, 89,680 cycles",
    "asset": {
-    "file": "hawaiian-717-hilo-2013.jpg"
+    "file": "ntsb-doc-airplane-info.jpg"
    },
-   "asset_id": "hawaiian-717-hilo-2013.jpg",
-   "credit": "Macpro3000 / CC BY-SA 4.0",
+   "asset_id": "ntsb-doc-airplane-info.jpg",
+   "credit": "NTSB",
    "props": {
     "camera": {
      "name": "push-in-tilt-up",
@@ -1635,14 +1793,56 @@
      "y": 0.45
     },
     "caption": {
-     "text": "HAWAIIAN 717, HILO \u2014 2013",
+     "text": "NTSB \u00a71.6 \u2014 AIRPLANE INFORMATION",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 11.555
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "docAspect": 1.7489,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      14,
+      16
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "045531a2095b5b6728d2a7b81af67ae4bdcbc21367ee07db5b2482cdbc9aaaee",
+     "passage": [
+      14,
+      16
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0525,
+       0.7592,
+       0.9259,
+       0.8102
+      ],
+      [
+       0.0525,
+       0.8102,
+       0.9036,
+       0.8486
+      ],
+      [
+       0.0525,
+       0.8486,
+       0.8466,
+       0.8876
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.7592,
+      0.9259,
+      0.8876
+     ]
+    }
    }
   },
   {
@@ -1750,40 +1950,45 @@
     },
     "band_none": "shown whole; no passage highlight applies",
     "diagram": {
-     "layout": "loop",
+     "layout": "web",
      "purpose": "flow",
+     "title": "REAL CLOCK",
+     "titleAt": 0.1,
      "nodes": [
       {
-       "text": "SECOND-HIGHEST"
+       "text": "SECOND-HIGHEST",
+       "sub": "count in fleet"
       },
       {
-       "text": "CYCLE COUNT"
+       "text": "CABIN INFLATES",
+       "sub": "like a balloon"
       },
       {
-       "text": "PRESSURIZED"
+       "text": "IT RELAXES",
+       "sub": "then, landing"
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 0.891
+       "at": 7.473
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 9.036
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.836
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 0.345
+       "at": 9.036
       }
      ],
      "steps": [
       0.345,
-      0.891,
-      3.836
+      7.473,
+      9.036
      ],
      "step_anchors": [
       {
@@ -1791,12 +1996,12 @@
        "onset_s": 0.345
       },
       {
-       "word": "cycle",
-       "onset_s": 0.891
+       "word": "inflates",
+       "onset_s": 7.473
       },
       {
-       "word": "pressurized",
-       "onset_s": 3.836
+       "word": "landing",
+       "onset_s": 9.036
       }
      ],
      "out": 10.665
@@ -1891,12 +2096,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Pratt & Whitney JT8D-17A turbofan (museum/display, ex-Finnair DC-9-50) \u2014 JT8D family, different variant from N73711's -9A",
+   "notes": "Approach view along Hilo Airport runways, photographed 2013",
    "asset": {
-    "file": "jt8d-17a-engine.jpg"
+    "file": "hilo-approach-runway-2013.jpg"
    },
-   "asset_id": "jt8d-17a-engine.jpg",
-   "credit": "MKFI / Public domain",
+   "asset_id": "hilo-approach-runway-2013.jpg",
+   "credit": "Simon Allardice / CC BY-SA 2.0",
    "props": {
     "camera": {
      "name": "pull-out-tilt-down",
@@ -1912,7 +2117,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "JT8D-17A \u2014 OTHER VARIANT",
+     "text": "SHORT ROUTES: NEVER FULL PRESSURE",
      "reveal": [
       0.2,
       0.5
@@ -1948,7 +2153,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "GOAL VS ACTUAL",
+     "text": "CYCLES: GOAL VS ACTUAL",
      "reveal": [
       0.25,
       0.65
@@ -1964,7 +2169,7 @@
       "claim": "C09"
      },
      "after": {
-      "label": "N73711 CYCLES",
+      "label": "N73711",
       "value": 89680,
       "valueText": "89,680",
       "claim": "C08"
@@ -2007,7 +2212,7 @@
     "camera": {
      "name": "slow-push-in",
      "scaleFrom": 1.02,
-     "scaleTo": 1.15,
+     "scaleTo": 1.14,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -2019,7 +2224,7 @@
     },
     "card": {
      "title": "NTSB FIG. 3 \u2014 LAP SPLICE",
-     "subline": "Line 1\u2013291 vs 292+",
+     "subline": "Cold-bonded to line 291, riveted after",
      "reveal": [
       0.75,
       1.05
@@ -2038,7 +2243,7 @@
    "start": 198.292,
    "end": 204.565,
    "duration_s": 6.273,
-   "template": "PhotoCard",
+   "template": "DocPage",
    "chapter": "4-glued-seam",
    "line": "Adjacent panels overlapped by about three inches, in what engineers call a lap joint, fastened by three rows of rivets.",
    "narration": {
@@ -2051,14 +2256,14 @@
      "E04_S030"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Schematic of cold-bonded B737 lap joint: overlapping skins, scrim bond and three rivet rows (after NTSB AAR-89/03)",
+   "notes": "NTSB AAR-89/03 \u00a71.6.2 Lap Joint Design and Bonding History: overlap, rivet rows, cold bonding",
    "asset": {
-    "file": "diagram-cold-bonded-lap-joint.jpg"
+    "file": "ntsb-doc-lap-joint-design.jpg"
    },
-   "asset_id": "diagram-cold-bonded-lap-joint.jpg",
-   "credit": "Mogumin / CC BY-SA 4.0",
+   "asset_id": "ntsb-doc-lap-joint-design.jpg",
+   "credit": "NTSB",
    "props": {
     "camera": {
      "name": "push-in-drift-right",
@@ -2071,18 +2276,65 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "card": {
-     "title": "COLD-BONDED LAP JOINT",
-     "subline": "Three rivet rows",
+    "caption": {
+     "text": "NTSB \u00a71.6.2 \u2014 LAP JOINT DESIGN",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 6.173
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "docAspect": 1.7489,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      11,
+      14
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "788cbcc27c1d0b20ee72b98c9ee362a637471fcec3311fbf49042ee2e01d0ac6",
+     "passage": [
+      11,
+      14
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0525,
+       0.5654,
+       0.897,
+       0.6038
+      ],
+      [
+       0.0525,
+       0.6038,
+       0.8866,
+       0.6422
+      ],
+      [
+       0.0531,
+       0.6422,
+       0.3338,
+       0.6892
+      ],
+      [
+       0.0518,
+       0.6915,
+       0.8911,
+       0.7448
+      ]
+     ],
+     "rect": [
+      0.0518,
+      0.5654,
+      0.897,
+      0.7448
+     ]
+    }
    }
   },
   {
@@ -2090,7 +2342,7 @@
    "start": 204.565,
    "end": 220.138,
    "duration_s": 15.573,
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "chapter": "4-glued-seam",
    "line": "On early 737s, through production line number two hundred and ninety-one, that overlap was also glued. Boeing called it cold bonding. An epoxy-impregnated woven cloth, the scrim, was stored at dry-ice temperature because it reacted at room temperature, then warmed, installed, and cured in place.",
    "narration": {
@@ -2105,12 +2357,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "NTSB Figure 4a: lap joint section between tearstraps, line 1-291 vs 292-and-after (AAR-89/03)",
+   "notes": "Dry ice sublimating, 2012 \u2014 generic dry-ice detail",
    "asset": {
-    "file": "ntsb-fig4a-lap-between-tearstraps.jpg"
+    "file": "dry-ice-2012.jpg"
    },
-   "asset_id": "ntsb-fig4a-lap-between-tearstraps.jpg",
-   "credit": "NTSB",
+   "asset_id": "dry-ice-2012.jpg",
+   "credit": "APN MJM / CC BY-SA 3.0",
    "props": {
     "camera": {
      "name": "slow-pan-left",
@@ -2123,18 +2375,74 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "card": {
-     "title": "NTSB FIG. 4a \u2014 TEARSTRAPS",
-     "subline": "Line 1\u2013291 vs 292-and-after",
+    "caption": {
+     "text": "DRY ICE \u2014 THE SCRIM WAS STORED COLD",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 15.473
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "title": "COLD BONDING",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "EPOXY SCRIM",
+       "sub": "cloth, glue layer"
+      },
+      {
+       "text": "DRY-ICE COLD",
+       "sub": "stored cold"
+      },
+      {
+       "text": "WARMED, CURED",
+       "sub": "installed, set"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 10.209
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.9
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 9.227
+      }
+     ],
+     "steps": [
+      9.227,
+      10.209,
+      12.9
+     ],
+     "step_anchors": [
+      {
+       "word": "scrim",
+       "onset_s": 9.227
+      },
+      {
+       "word": "dry-ice",
+       "onset_s": 10.209
+      },
+      {
+       "word": "warmed",
+       "onset_s": 12.9
+      }
+     ],
+     "out": 15.493
+    }
    }
   },
   {
@@ -2142,7 +2450,7 @@
    "start": 220.138,
    "end": 231.001,
    "duration_s": 10.863,
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "chapter": "4-glued-seam",
    "line": "Pressurization pulls the skin around its circumference. Those hoop loads were meant to travel through the bond, not the rivets, allowing thinner, lighter skin. N73711 was line number one hundred and fifty-two.",
    "narration": {
@@ -2166,7 +2474,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "LINE 152 OF 291",
+     "text": "PRODUCTION LINE NUMBERS",
      "reveal": [
       0.25,
       0.65
@@ -2175,31 +2483,18 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "beforeLabel": "LINE 1",
-     "afterLabel": "LINE 291",
-     "highlight": "N73711",
-     "lines": [
-      {
-       "label": "N73711",
-       "before": 1,
-       "beforeText": "1",
-       "after": 152,
-       "afterText": "152",
-       "claim": "C12",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "COLD-BONDED",
-       "before": 152,
-       "beforeText": "152",
-       "after": 291,
-       "afterText": "291",
-       "claim": "C12",
-       "value": 152,
-       "valueText": "152"
-      }
-     ],
+     "before": {
+      "label": "N73711 LINE",
+      "value": 152,
+      "valueText": "152",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "COLD-BONDED TO LINE",
+      "value": 291,
+      "valueText": "291",
+      "claim": "C12"
+     },
      "reveal": [
       0.25,
       0.9
@@ -2213,7 +2508,7 @@
    "start": 231.001,
    "end": 234.992,
    "duration_s": 3.991,
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "chapter": "4-glued-seam",
    "line": "It had the glued joint, and skin only thirty-six thousandths of an inch thick.",
    "narration": {
@@ -2234,7 +2529,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "SKIN: 0.036 INCH",
+     "text": "OVERLAP VS SKIN, INCHES",
      "reveal": [
       0.25,
       0.65
@@ -2243,31 +2538,18 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "beforeLabel": "GLUED JOINT",
-     "afterLabel": "SKIN",
-     "highlight": "SKIN IN",
-     "lines": [
-      {
-       "label": "SKIN IN",
-       "before": 0.036,
-       "beforeText": "0.036",
-       "after": 0.036,
-       "afterText": "0.036",
-       "claim": "C10",
-       "value": 0.036,
-       "valueText": "0.036"
-      },
-      {
-       "label": "JOINT",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C13",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+     "before": {
+      "label": "PANEL OVERLAP, IN",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "SKIN THICKNESS, IN",
+      "value": 0.036,
+      "valueText": "0.036",
+      "claim": "C10"
+     },
      "reveal": [
       0.25,
       0.9
@@ -2296,12 +2578,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Close view of a hand holding a non-destructive inspection probe against aircraft structure, USAF 2025 (present-day NDI)",
+   "notes": "Boeing 737 final assembly line, 1975 \u2014 period production",
    "asset": {
-    "file": "ndi-probe-close-2025.jpg"
+    "file": "b737-final-assembly-1975.jpg"
    },
-   "asset_id": "ndi-probe-close-2025.jpg",
-   "credit": "U.S. Air Force / Public domain",
+   "asset_id": "b737-final-assembly-1975.jpg",
+   "credit": "Click Americana / CC BY 2.0",
    "props": {
     "camera": {
      "name": "slow-push-in",
@@ -2313,11 +2595,11 @@
      "tyTo": 0
     },
     "focal": {
-     "x": 0.36,
-     "y": 0.08
+     "x": 0.5,
+     "y": 0.45
     },
     "caption": {
-     "text": "NDI PROBE \u2014 2025, NOT ALOHA",
+     "text": "737 ASSEMBLY, 1975 \u2014 BONDING SURFACES",
      "reveal": [
       0.2,
       0.5
@@ -2347,12 +2629,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Kahului Airport terminal entrance, Maui, photographed 2021 (present day, not 1988)",
+   "notes": "Close view of a corroded bolt and rusted metal, 2014 \u2014 generic corrosion detail",
    "asset": {
-    "file": "kahului-terminal-2021.jpg"
+    "file": "corroded-bolt-2014.jpg"
    },
-   "asset_id": "kahului-terminal-2021.jpg",
-   "credit": "Larry D. Moore / CC BY 4.0",
+   "asset_id": "corroded-bolt-2014.jpg",
+   "credit": "ImagePerson / CC BY-SA 4.0",
    "props": {
     "camera": {
      "name": "push-in-drift-right",
@@ -2368,7 +2650,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "KAHULUI TERMINAL \u2014 2021",
+     "text": "CONDENSATION CONTAMINATED THE SCRIM",
      "reveal": [
       0.2,
       0.5
@@ -2383,7 +2665,7 @@
    "start": 248.32,
    "end": 254.61,
    "duration_s": 6.29,
-   "template": "SlopeChart2",
+   "template": "KineticStatement",
    "chapter": "4-glued-seam",
    "line": "The result, investigators found, was random: some bonds with low durability, some areas that never bonded at all.",
    "narration": {
@@ -2398,52 +2680,113 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Aerial photograph of the Hana coast, Maui, 2004",
+   "asset": {
+    "file": "maui-hana-coast2-2004.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "maui-hana-coast2-2004.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "BONDS AS FOUND: RANDOM",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 6.14
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "EXPECTED",
-     "afterLabel": "AS FOUND",
-     "highlight": "NEVER BONDED",
-     "lines": [
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "SOME BONDS NEVER BONDED",
+     "headline": true,
+     "groups": [
       {
-       "label": "LOW DURABILITY",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C13",
-       "value": 1,
-       "valueText": "1"
+       "text": "SOME",
+       "at": 0.35
       },
       {
-       "label": "NEVER BONDED",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C13",
-       "value": 0,
-       "valueText": "0"
+       "text": "BONDS",
+       "at": 0.63
+      },
+      {
+       "text": "NEVER",
+       "at": 0.91
+      },
+      {
+       "text": "BONDED",
+       "at": 1.19
       }
      ],
      "reveal": [
-      0.25,
-      0.9
+      0.35,
+      1.47
      ],
-     "out": 6.14
-    }
+     "out": 5.94,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "BOND QUALITY",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "RESULT: RANDOM",
+       "sub": "investigators found"
+      },
+      {
+       "text": "BOND QUALITY",
+       "sub": "random, place to place"
+      },
+      {
+       "text": "NEVER BONDED",
+       "sub": "some, no load"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.8
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 2.909
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.909
+      }
+     ],
+     "steps": [
+      0.2,
+      1.8,
+      2.909
+     ],
+     "step_anchors": [
+      {
+       "word": "result",
+       "onset_s": 0.127
+      },
+      {
+       "word": "random",
+       "onset_s": 1.8
+      },
+      {
+       "word": "some",
+       "onset_s": 2.909
+      }
+     ],
+     "out": 6.21
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
    }
   },
   {
@@ -2451,7 +2794,7 @@
    "start": 254.61,
    "end": 263.429,
    "duration_s": 8.819,
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "chapter": "4-glued-seam",
    "line": "Boeing discontinued the cold-bond process in 1972. Later 737s got a riveted, sealed joint with extra thickness.",
    "narration": {
@@ -2466,16 +2809,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Approach view along Hilo Airport runways, photographed 2013",
-   "asset": {
-    "file": "hilo-approach-runway-2013.jpg",
-    "backing_dimmed": true
-   },
-   "asset_id": "hilo-approach-runway-2013.jpg",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
    "credit": null,
    "props": {
     "title": {
-     "text": "COLD BONDING ENDED",
+     "text": "COLD BONDING ENDED, 1972",
      "reveal": [
       0.25,
       0.65
@@ -2484,31 +2824,18 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "beforeLabel": "BEFORE 1972",
-     "afterLabel": "LATER 737s",
-     "highlight": "RIVETED JOINT",
-     "lines": [
-      {
-       "label": "COLD BOND",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C14",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "RIVETED JOINT",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C14",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+     "before": {
+      "label": "COLD-BONDED, YRS",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "RIVETED ERA, YRS",
+      "value": 16,
+      "valueText": "16",
+      "claim": "C14"
+     },
      "reveal": [
       0.25,
       0.9
@@ -2537,28 +2864,28 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "U.S. Air Force non-destructive inspection technician with inspection equipment on an aircraft, 2025 (present-day NDI, not Aloha 1988)",
+   "notes": "Aerial view of the Kahakuloa coast, West Maui, 2012",
    "asset": {
-    "file": "ndi-technician-2025.jpg"
+    "file": "maui-west-coast-2012.jpg"
    },
-   "asset_id": "ndi-technician-2025.jpg",
-   "credit": "U.S. Air Force / Public domain",
+   "asset_id": "maui-west-coast-2012.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
     "camera": {
-     "name": "slow-push-in",
+     "name": "push-in-tilt-up",
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -5,
-     "txTo": 5,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 4
     },
     "focal": {
-     "x": 0.534,
-     "y": 0.25
+     "x": 0.5,
+     "y": 0.45
     },
     "caption": {
-     "text": "NDI TECHNICIAN \u2014 2025, PRESENT DAY",
+     "text": "HIDDEN UNDER PAINT, IN SALT AIR",
      "reveal": [
       0.2,
       0.5
@@ -2573,7 +2900,7 @@
    "start": 270.738,
    "end": 274.574,
    "duration_s": 3.836,
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "chapter": "4-glued-seam",
    "line": "Moisture entering a disbonded area started corrosion, which pried the joint further apart.",
    "narration": {
@@ -2588,28 +2915,29 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "USAF nondestructive-inspection airman working with equipment on an aircraft panel at Ramstein, 2021 (present-day NDI)",
+   "notes": "NTSB Figure 4a: lap joint section between tearstraps, line 1-291 vs 292-and-after (AAR-89/03)",
    "asset": {
-    "file": "ndi-ramstein-panel-2021.jpg"
+    "file": "ntsb-fig4a-lap-between-tearstraps.jpg"
    },
-   "asset_id": "ndi-ramstein-panel-2021.jpg",
-   "credit": "U.S. Air Force / Public domain",
+   "asset_id": "ntsb-fig4a-lap-between-tearstraps.jpg",
+   "credit": "NTSB",
    "props": {
     "camera": {
      "name": "slow-push-in",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -5,
-     "txTo": 5,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "focal": {
-     "x": 0.492,
-     "y": 0.308
+     "x": 0.5,
+     "y": 0.5
     },
-    "caption": {
-     "text": "NDI PANEL \u2014 2021, PRESENT DAY",
+    "card": {
+     "title": "NTSB FIG. 4a \u2014 BETWEEN TEARSTRAPS",
+     "subline": "Moisture and corrosion pry the joint",
      "reveal": [
       0.2,
       0.5
@@ -2647,10 +2975,10 @@
    "credit": "NTSB",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
      "scaleTo": 1.14,
-     "txFrom": -3,
+     "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
@@ -2660,8 +2988,8 @@
      "y": 0.5
     },
     "card": {
-     "title": "NTSB FIG. 4b \u2014 TEARSTRAPS",
-     "subline": "Line 1\u2013291 vs 292-and-after",
+     "title": "NTSB FIG. 4b \u2014 AT TEARSTRAPS",
+     "subline": "Load moves from bond to rivets",
      "reveal": [
       0.2,
       0.5
@@ -2727,7 +3055,7 @@
    "start": 280.164,
    "end": 288.491,
    "duration_s": 8.327,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "5-msd",
    "line": "The rivets were countersunk flush, cutting through the entire outer skin sheet and leaving a knife edge at each hole, where stress concentrated.",
    "narration": {
@@ -2740,53 +3068,84 @@
      "E04_S041"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 knife-edge analysis: countersunk rivets, stress concentration at the hole edge",
+   "asset": {
+    "file": "ntsb-doc-knife-edge.jpg"
+   },
+   "asset_id": "ntsb-doc-knife-edge.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "KNIFE EDGE",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 8.177
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "SKIN",
-     "afterLabel": "HOLE EDGE",
-     "highlight": "STRESS",
-     "lines": [
-      {
-       "label": "STRESS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C15",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "SKIN IN",
-       "before": 0.036,
-       "beforeText": "0.036",
-       "after": 0.036,
-       "afterText": "0.036",
-       "claim": "C10",
-       "value": 0.036,
-       "valueText": "0.036"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB \u2014 THE KNIFE EDGE",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 8.177
+     "out": 8.227
+    },
+    "docAspect": 1.7489,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      4,
+      7
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "1c8c6d939844c87566791f3b7f5bf5ddb6f02771699990919b3e25023a28907c",
+     "passage": [
+      4,
+      7
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0525,
+       0.3308,
+       0.6026,
+       0.3819
+      ],
+      [
+       0.0531,
+       0.3819,
+       0.8518,
+       0.4335
+      ],
+      [
+       0.0525,
+       0.4335,
+       0.9023,
+       0.4719
+      ],
+      [
+       0.0525,
+       0.4719,
+       0.9016,
+       0.5103
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.3308,
+      0.9023,
+      0.5103
+     ]
     }
    }
   },
@@ -2795,7 +3154,7 @@
    "start": 288.491,
    "end": 293.945,
    "duration_s": 5.454,
-   "template": "DualLineChart2",
+   "template": "PhotoFull",
    "chapter": "5-msd",
    "line": "With the glue gone, every cycle pulled on those edges, hardest along the upper rivet row.",
    "narration": {
@@ -2808,64 +3167,88 @@
      "E04_S042"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB Figure 1: Boeing 737-200 body stations, stringers and section locations, missing area marked (AAR-89/03)",
+   "asset": {
+    "file": "ntsb-fig1-body-stations.jpg"
+   },
+   "asset_id": "ntsb-fig1-body-stations.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "UPPER RIVET ROW",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 5.304
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "series": [
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 1 BODY STATIONS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 5.354
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "UPPER ROW",
+     "titleAt": 0.1,
+     "nodes": [
       {
-       "name": "CYCLES",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
-        },
-        {
-         "label": "1988",
-         "value": 89680,
-         "valueText": "89,680",
-         "claim": "C08"
-        }
-       ]
+       "text": "WITH GLUE GONE",
+       "sub": "nothing carried"
       },
       {
-       "name": "GOAL",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
-        },
-        {
-         "label": "1988",
-         "value": 75000,
-         "valueText": "75,000",
-         "claim": "C09"
-        }
-       ]
+       "text": "CYCLE PULLED",
+       "sub": "knife edges"
+      },
+      {
+       "text": "UPPER ROW",
+       "sub": "hardest, rivets"
       }
      ],
-     "reveal": [
-      0.25,
-      0.9
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.345
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.345
+      }
      ],
-     "out": 5.304
+     "steps": [
+      0.364,
+      1.345,
+      3.345
+     ],
+     "step_anchors": [
+      {
+       "word": "gone",
+       "onset_s": 0.364
+      },
+      {
+       "word": "cycle",
+       "onset_s": 1.345
+      },
+      {
+       "word": "hardest",
+       "onset_s": 3.345
+      }
+     ],
+     "out": 5.374
     }
    }
   },
@@ -2889,7 +3272,7 @@
    },
    "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "NTSB AAR-89/03 Conclusions incl. multiple-site fatigue cracking at the lap joint upper rivet row (report PDF p.59)",
+   "notes": "NTSB AAR-89/03 Conclusions item 7: failure initiated at S-10L, multiple-site fatigue cracking, tear-strap disbond",
    "asset": {
     "file": "ntsb-doc-conclusions-msd.jpg"
    },
@@ -2910,54 +3293,54 @@
      "y": 0.45
     },
     "caption": {
-     "text": "NTSB CONCLUSIONS",
+     "text": "NTSB CONCLUSIONS, ITEM 7",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 8.373
     },
-    "docAspect": 1.3845,
+    "docAspect": 2.7982,
     "camera_move": "push-in",
     "passage": {
      "lines": [
-      7,
-      9
+      2,
+      4
      ]
     },
     "band_derived": {
      "tool": "measure_text_block/2.11",
-     "source_sha256": "fca03068ffa788759bfc1ffbd4417cd31731ed1d6cb7548465336378e33445f6",
+     "source_sha256": "f76dceba5b06c1b94d1891c08c6c7f5803d74333240547f7ef065cedf9c5c0f5",
      "passage": [
-      7,
-      9
+      2,
+      4
      ],
      "view": null,
      "lines": [
       [
-       0.0315,
-       0.303,
-       0.9405,
-       0.349
+       0.0869,
+       0.3193,
+       0.9226,
+       0.4083
       ],
       [
-       0.065,
-       0.349,
-       0.9213,
-       0.3868
+       0.0833,
+       0.4083,
+       0.9043,
+       0.4817
       ],
       [
-       0.065,
-       0.3868,
-       0.9145,
-       0.4328
+       0.0833,
+       0.4817,
+       0.8977,
+       0.5706
       ]
      ],
      "rect": [
-      0.0315,
-      0.303,
-      0.9405,
-      0.4328
+      0.0833,
+      0.3193,
+      0.9226,
+      0.5706
      ]
     }
    }
@@ -2967,7 +3350,7 @@
    "start": 302.418,
    "end": 308.145,
    "duration_s": 5.727,
-   "template": "PhotoCard",
+   "template": "DocPage",
    "chapter": "5-msd",
    "line": "The National Transportation Safety Board defined it plainly. \"Multiple site damage (MSD) describes multiple",
    "narration": {
@@ -2980,13 +3363,13 @@
      "E04_S044"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "NTSB Figure 1: Boeing 737-200 body stations, stringers and section locations, missing area marked (AAR-89/03)",
+   "notes": "NTSB AAR-89/03 \u00a72.3 Fuselage Separation Sequence: multiple site damage defined",
    "asset": {
-    "file": "ntsb-fig1-body-stations.jpg"
+    "file": "ntsb-doc-msd-definition.jpg"
    },
-   "asset_id": "ntsb-fig1-body-stations.jpg",
+   "asset_id": "ntsb-doc-msd-definition.jpg",
    "credit": "NTSB",
    "props": {
     "camera": {
@@ -3000,18 +3383,59 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "card": {
-     "title": "NTSB FIG. 1 \u2014 BODY STATIONS",
-     "subline": "Multiple site damage, defined",
+    "caption": {
+     "text": "NTSB \u00a72.3 \u2014 MULTIPLE SITE DAMAGE",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 5.627
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "docAspect": 1.9452,
+    "camera_move": "pan-zoom",
+    "passage": {
+     "lines": [
+      8,
+      10
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "207da99cff93f44929843b8362881418dffa499e804b9e0062cdac27c9a65b44",
+     "passage": [
+      8,
+      10
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0525,
+       0.4841,
+       0.8885,
+       0.5268
+      ],
+      [
+       0.0525,
+       0.5268,
+       0.9141,
+       0.5702
+      ],
+      [
+       0.0531,
+       0.5702,
+       0.9213,
+       0.6129
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.4841,
+      0.9213,
+      0.6129
+     ]
+    }
    }
   },
   {
@@ -3019,7 +3443,7 @@
    "start": 308.145,
    "end": 312.836,
    "duration_s": 4.691,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "5-msd",
    "line": "fatigue cracks along a rivet line.\" Not one big crack you can find and fix.",
    "narration": {
@@ -3032,54 +3456,37 @@
      "E04_S045"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Eddy-current probe in use, photographed 28 July 1980 (NARA) \u2014 period inspection method",
+   "asset": {
+    "file": "eddy-current-probe-1980.jpg"
+   },
+   "asset_id": "eddy-current-probe-1980.jpg",
+   "credit": "NARA / Public domain",
    "props": {
-    "title": {
-     "text": "ALONG THE RIVET LINE",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 4.541
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "RIVET LINE",
-     "afterLabel": "NOT ONE",
-     "highlight": "CRACKS",
-     "lines": [
-      {
-       "label": "CRACKS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C16",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "ONE CRACK",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C16",
-       "value": 1,
-       "valueText": "1"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EDDY-CURRENT PROBE \u2014 1980",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 4.541
-    }
+     "out": 4.591
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -3110,11 +3517,11 @@
    "credit": "U.S. Air Force / Public domain",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3123,66 +3530,14 @@
      "y": 0.45
     },
     "caption": {
-     "text": "NDI PROBE \u2014 2021",
+     "text": "DOZENS OF CRACKS, GROWING TOGETHER",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 8.864
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "loop",
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "DOZENS"
-      },
-      {
-       "text": "CRACKS"
-      },
-      {
-       "text": "TOGETHER"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.8
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 1.655
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 0.2
-      }
-     ],
-     "steps": [
-      0.2,
-      0.8,
-      1.655
-     ],
-     "step_anchors": [
-      {
-       "word": "dozens",
-       "onset_s": 0.0
-      },
-      {
-       "word": "cracks",
-       "onset_s": 0.8
-      },
-      {
-       "word": "together",
-       "onset_s": 1.655
-      }
-     ],
-     "out": 8.884
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -3226,14 +3581,14 @@
      "y": 0.45
     },
     "caption": {
-     "text": "NTSB FIG. 5",
+     "text": "NTSB FIG. 5 \u2014 BULLETINS AND ADs",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 6.373
     },
-    "docAspect": 2.2873,
+    "docAspect": 2.7039,
     "camera_move": "push-in",
     "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
@@ -3264,10 +3619,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Federal Aviation Administration headquarters building and sign, Washington DC, photographed 2006",
+   "asset": {
+    "file": "faa-headquarters-sign.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "faa-headquarters-sign.jpg",
+   "credit": "Runner1928 / CC BY-SA 4.0",
    "props": {
     "camera": {
      "name": "push-in-tilt-up",
@@ -3298,7 +3656,8 @@
       1.1
      ],
      "out": 13.427
-    }
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
    }
   },
   {
@@ -3306,7 +3665,7 @@
    "start": 341.8,
    "end": 350.673,
    "duration_s": 8.873,
-   "template": "DualLineChart2",
+   "template": "UnitGrid2",
    "chapter": "6-known-narrowed",
    "line": "But compliance was not made mandatory. In August 1987, after multiple fatigue cracks were reported at several lap joints, including stringer ten on the right side,",
    "narration": {
@@ -3327,7 +3686,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "CRACKS, AUG 1987",
+     "text": "KNOWN SINCE 1972",
      "reveal": [
       0.25,
       0.65
@@ -3336,47 +3695,22 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "series": [
-      {
-       "name": "JOINTS",
-       "points": [
-        {
-         "label": "START",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C19"
-        },
-        {
-         "label": "END",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C19"
-        }
-       ]
-      },
-      {
-       "name": "BULLETIN",
-       "points": [
-        {
-         "label": "START",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C19"
-        },
-        {
-         "label": "END",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C19"
-        }
-       ]
-      }
-     ],
+     "highlighted": 15,
+     "total": 16,
+     "countText": "15 YEARS",
+     "value": 15,
+     "valueText": "15",
      "reveal": [
-      0.25,
-      0.9
+      0.145,
+      0.645
      ],
-     "out": 8.723
+     "out": 8.723,
+     "sync": {
+      "word": "compliance",
+      "cue": "E04_S049",
+      "onset_s": 0.145
+     },
+     "claim": "C17"
     }
    }
   },
@@ -3385,7 +3719,7 @@
    "start": 350.673,
    "end": 353.244,
    "duration_s": 2.571,
-   "template": "SlopeChart2",
+   "template": "NumberCard2",
    "chapter": "6-known-narrowed",
    "line": "Boeing raised that bulletin to alert status.",
    "narration": {
@@ -3400,52 +3734,60 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Aerial photograph of West Maui, 2003",
+   "asset": {
+    "file": "maui-west-aerial-2003.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "maui-west-aerial-2003.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "ALERT STATUS, 1987",
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1987",
+     "unit": "YEAR",
+     "count": false,
      "reveal": [
-      0.25,
-      0.65
+      0.0,
+      1.2
+     ],
+     "out": 2.421,
+     "claim": "C19",
+     "sync": {
+      "word": "Boeing",
+      "cue": "E04_S050",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "BULLETIN RAISED TO ALERT",
+     "reveal": [
+      0.0,
+      0.3
      ],
      "out": 2.421
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "1974",
-     "afterLabel": "AUG 1987",
-     "highlight": "STATUS",
-     "lines": [
-      {
-       "label": "STATUS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C19",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "MANDATORY",
-       "before": 0,
-       "beforeText": "0",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C19",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "title": {
+     "text": "BULLETIN RAISED TO ALERT",
      "reveal": [
-      0.25,
-      0.9
+      0.0,
+      0.3
      ],
      "out": 2.421
-    }
+    },
+    "band_none": "number plate; no document passage"
    }
   },
   {
@@ -3474,7 +3816,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "BULLETIN JOINTS",
+     "text": "6 STRINGERS \u00d7 2 SIDES",
      "reveal": [
       0.25,
       0.65
@@ -3507,7 +3849,7 @@
    "start": 359.298,
    "end": 367.553,
    "duration_s": 8.255,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "6-known-narrowed",
    "line": "Then the Federal Aviation Administration issued Airworthiness Directive 87-21-08, effective November 2, 1987.",
    "narration": {
@@ -3520,56 +3862,78 @@
      "E04_S052"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Federal Aviation Administration headquarters building and sign, Washington DC, photographed 2006",
+   "notes": "NTSB AAR-89/03 \u00a71.6.4 Airworthiness Directive AD 87-21-08 compliance",
    "asset": {
-    "file": "faa-headquarters-sign.jpg",
-    "backing_dimmed": true
+    "file": "ntsb-doc-ad-compliance.jpg"
    },
-   "asset_id": "faa-headquarters-sign.jpg",
-   "credit": null,
+   "asset_id": "ntsb-doc-ad-compliance.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "AD 87-21-08 ISSUED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 8.105
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "BULLETIN",
-     "afterLabel": "FAA ORDER",
-     "highlight": "MANDATORY",
-     "lines": [
-      {
-       "label": "MANDATORY",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C21",
-       "value": 0,
-       "valueText": "0"
-      },
-      {
-       "label": "JOINTS",
-       "before": 12,
-       "beforeText": "12",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C20",
-       "value": 12,
-       "valueText": "12"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB \u00a71.6.4 \u2014 AD 87-21-08",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 8.105
+     "out": 8.155
+    },
+    "docAspect": 1.6648,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      10,
+      12
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "415c9bad5d293e26618eb850781efb6702f3ef6bb628a5d74b7d24c03031bb43",
+     "passage": [
+      10,
+      12
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0452,
+       0.5917,
+       0.8925,
+       0.655
+      ],
+      [
+       0.0452,
+       0.655,
+       0.9285,
+       0.6927
+      ],
+      [
+       0.0452,
+       0.6927,
+       0.9187,
+       0.7609
+      ]
+     ],
+     "rect": [
+      0.0452,
+      0.5917,
+      0.9285,
+      0.7609
+     ]
     }
    }
   },
@@ -3599,7 +3963,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "BULLETIN VS FAA ORDER",
+     "text": "JOINTS: BULLETIN VS ORDER",
      "reveal": [
       0.25,
       0.65
@@ -3633,7 +3997,7 @@
    "start": 370.935,
    "end": 379.025,
    "duration_s": 8.09,
-   "template": "PhotoFull",
+   "template": "DocPage",
    "chapter": "6-known-narrowed",
    "line": "The joint that would fail five months later, stringer ten left, known as S-10L, was in Boeing's bulletin. It was not in the FAA's order.",
    "narration": {
@@ -3646,14 +4010,14 @@
      "E04_S054"
     ]
    },
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "FAA diagram of Hilo International Airport (ITO), Hawaii",
+   "notes": "NTSB AAR-89/03 Findings items 13-15: AD scope, eddy-current record, proper scan would have found more cracks",
    "asset": {
-    "file": "hilo-airport-diagram-faa.jpg"
+    "file": "ntsb-doc-findings-eddy.jpg"
    },
-   "asset_id": "hilo-airport-diagram-faa.jpg",
-   "credit": "FAA / Public domain",
+   "asset_id": "ntsb-doc-findings-eddy.jpg",
+   "credit": "NTSB",
    "props": {
     "camera": {
      "name": "slow-push-in",
@@ -3669,14 +4033,56 @@
      "y": 0.45
     },
     "caption": {
-     "text": "HILO (ITO) DIAGRAM",
+     "text": "NTSB FINDINGS, ITEMS 13\u201315",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 7.99
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "docAspect": 2.7039,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      0,
+      2
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "6edc4774a7554e0080e464991ca1426e52e4660320c56acf77a8fdb0481d3e49",
+     "passage": [
+      0,
+      2
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0833,
+       0.0922,
+       0.1954,
+       0.1986
+      ],
+      [
+       0.0525,
+       0.1986,
+       0.8584,
+       0.2899
+      ],
+      [
+       0.0839,
+       0.2899,
+       0.8826,
+       0.3759
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.0922,
+      0.8826,
+      0.3759
+     ]
+    }
    }
   },
   {
@@ -3684,7 +4090,7 @@
    "start": 379.025,
    "end": 381.171,
    "duration_s": 2.146,
-   "template": "WaterfallChart2",
+   "template": "UnitGrid2",
    "chapter": "7-wrong-clock",
    "line": "Aloha did inspect stringer four.",
    "narration": {
@@ -3705,40 +4111,31 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "CYCLES TO FAILURE",
+     "text": "INSPECTED: STRINGER 4 ONLY",
      "reveal": [
-      0.25,
-      0.65
+      0.05,
+      0.35
      ],
      "out": 1.996
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "start": {
-      "label": "NOV 1987",
-      "value": 87056,
-      "valueText": "87,056",
-      "claim": "C22"
-     },
-     "steps": [
-      {
-       "label": "MORE CYCLES",
-       "value": 2624,
-       "valueText": "+2,624",
-       "claim": "C22"
-      }
-     ],
-     "total": {
-      "label": "APR 1988",
-      "value": 89680,
-      "valueText": "89,680",
-      "claim": "C08"
-     },
+     "highlighted": 2,
+     "total": 16,
+     "countText": "S-4L + S-4R",
+     "value": 2,
+     "valueText": "2",
      "reveal": [
-      0.25,
-      0.646
+      0.0,
+      0.5
      ],
-     "out": 1.996
+     "out": 1.996,
+     "sync": {
+      "word": "Aloha",
+      "cue": "E04_S055",
+      "onset_s": 0.0
+     },
+     "claim": "C20"
     }
    }
   },
@@ -3800,7 +4197,7 @@
      }
     },
     "label": {
-     "text": "CYCLES IN NOVEMBER 1987",
+     "text": "CYCLES \u00b7 NOVEMBER 1987",
      "reveal": [
       3.554,
       3.854
@@ -3808,7 +4205,7 @@
      "out": 7.814
     },
     "title": {
-     "text": "CYCLES IN NOVEMBER 1987",
+     "text": "CYCLES \u00b7 NOVEMBER 1987",
      "reveal": [
       3.554,
       3.854
@@ -3823,7 +4220,7 @@
    "start": 389.135,
    "end": 393.389,
    "duration_s": 4.254,
-   "template": "UnitGrid2",
+   "template": "PhotoFull",
    "chapter": "7-wrong-clock",
    "line": "But investigators found no record proving the required eddy-current inspection,",
    "narration": {
@@ -3836,40 +4233,37 @@
      "E04_S057"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Boeing 737-200 nose in Lufthansa Technical Training hangar, 2010 \u2014 maintenance training airframe",
+   "asset": {
+    "file": "b737-lufthansa-training-2010.jpg"
+   },
+   "asset_id": "b737-lufthansa-training-2010.jpg",
+   "credit": "Schummchen / Public domain",
    "props": {
-    "title": {
-     "text": "THE REQUIRED SCAN",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 4.104
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "highlighted": 1,
-     "total": 16,
-     "countText": "EDDY-CURRENT",
-     "value": 1,
-     "valueText": "1",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "737-200 MAINTENANCE TRAINING \u2014 2010",
      "reveal": [
-      0.49,
-      0.99
+      0.2,
+      0.5
      ],
-     "out": 4.104,
-     "sync": {
-      "word": "investigators",
-      "cue": "E04_S057",
-      "onset_s": 0.49
-     },
-     "claim": "C23"
-    }
+     "out": 4.154
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -3877,7 +4271,7 @@
    "start": 393.389,
    "end": 398.407,
    "duration_s": 5.018,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "7-wrong-clock",
    "line": "the electronic scan meant to find cracks around the rivet holes, had actually been done.",
    "narration": {
@@ -3890,54 +4284,37 @@
      "E04_S058"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Fluorescent-penetrant nondestructive inspection detail, USAF 2013 (present day)",
+   "asset": {
+    "file": "ndi-fluorescent-probe-2013.jpg"
+   },
+   "asset_id": "ndi-fluorescent-probe-2013.jpg",
+   "credit": "U.S. Air Force / Public domain",
    "props": {
-    "title": {
-     "text": "EDDY-CURRENT RECORD",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 4.868
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "REQUIRED",
-     "afterLabel": "PROVEN",
-     "highlight": "SCAN",
-     "lines": [
-      {
-       "label": "SCAN",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C23",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "CRACKS FOUND",
-       "before": 1,
-       "beforeText": "1",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C23",
-       "value": 1,
-       "valueText": "1"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NO RECORD THE SCAN WAS DONE",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 4.868
-    }
+     "out": 4.918
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -3945,7 +4322,7 @@
    "start": 398.407,
    "end": 401.516,
    "duration_s": 3.109,
-   "template": "DualLineChart2",
+   "template": "PhotoCard",
    "chapter": "7-wrong-clock",
    "line": "They could not determine whether it was skipped or done ineffectively.",
    "narration": {
@@ -3958,65 +4335,38 @@
      "E04_S059"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "U.S. Navy aircraft inspection on a fuselage top, 2025 (present day, not Aloha)",
+   "asset": {
+    "file": "aircraft-inspection-fuselage-2025.jpg"
+   },
+   "asset_id": "aircraft-inspection-fuselage-2025.jpg",
+   "credit": "U.S. Navy / Public domain",
    "props": {
-    "title": {
-     "text": "SKIPPED? INEFFECTIVE?",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 2.959
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "series": [
-      {
-       "name": "SKIPPED",
-       "points": [
-        {
-         "label": "SCAN",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C23"
-        },
-        {
-         "label": "RECORD",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C23"
-        }
-       ]
-      },
-      {
-       "name": "INEFFECTIV",
-       "points": [
-        {
-         "label": "SCAN",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C23"
-        },
-        {
-         "label": "RECORD",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C23"
-        }
-       ]
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "SKIPPED, OR DONE INEFFECTIVELY?",
+     "subline": "Present-day inspection, not Aloha",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 2.959
-    }
+     "out": 3.009
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -4024,7 +4374,7 @@
    "start": 401.516,
    "end": 405.844,
    "duration_s": 4.328,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "7-wrong-clock",
    "line": "A properly conducted scan, they concluded, would have found more cracks there.",
    "narration": {
@@ -4037,54 +4387,37 @@
      "E04_S060"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "U.S. Navy aircraft inspection in a hangar, 2025 (present day, not Aloha)",
+   "asset": {
+    "file": "hangar-inspection-2025.jpg"
+   },
+   "asset_id": "hangar-inspection-2025.jpg",
+   "credit": "U.S. Navy / Public domain",
    "props": {
-    "title": {
-     "text": "PROPER SCAN: MORE",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 4.178
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "FOUND",
-     "afterLabel": "PROPER SCAN",
-     "highlight": "CRACKS",
-     "lines": [
-      {
-       "label": "CRACKS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C23",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "RECORD",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C23",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A PROPER SCAN: MORE CRACKS",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 4.178
-    }
+     "out": 4.228
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -4092,7 +4425,7 @@
    "start": 405.844,
    "end": 410.771,
    "duration_s": 4.927,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "7-wrong-clock",
    "line": "Meanwhile, the airline's heavy structural check, the D-check, ran on the wrong clock.",
    "narration": {
@@ -4105,54 +4438,37 @@
      "E04_S061"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "C-130J isochronal (heavy) inspection in a maintenance hangar, Ramstein 2020 (present day)",
+   "asset": {
+    "file": "hangar-isochronal-c130-2020.jpg"
+   },
+   "asset_id": "hangar-isochronal-c130-2020.jpg",
+   "credit": "U.S. Air Force / Public domain",
    "props": {
-    "title": {
-     "text": "D-CHECK ON HOURS",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 4.777
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "HOURS",
-     "afterLabel": "CYCLES",
-     "highlight": "FATIGUE",
-     "lines": [
-      {
-       "label": "FATIGUE",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C24",
-       "value": 0,
-       "valueText": "0"
-      },
-      {
-       "label": "D-CHECK",
-       "before": 15000,
-       "beforeText": "15,000",
-       "after": 15000,
-       "afterText": "15,000",
-       "claim": "C24",
-       "value": 15000,
-       "valueText": "15,000"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "HEAVY INSPECTION HANGAR \u2014 PRESENT DAY",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 4.777
-    }
+     "out": 4.827
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -4191,7 +4507,7 @@
     "source": "NTSB AAR-89/03",
     "chart": {
      "before": {
-      "label": "ALOHA D-CHECK",
+      "label": "ALOHA D-CHECK, HRS",
       "value": 15000,
       "valueText": "15,000",
       "claim": "C24"
@@ -4246,13 +4562,13 @@
     "source": "NTSB AAR-89/03",
     "chart": {
      "before": {
-      "label": "ASSUMED RATE",
+      "label": "ASSUMED RATE (\u00d7)",
       "value": 1,
       "valueText": "1",
       "claim": "C25"
      },
      "after": {
-      "label": "ALOHA RATE, ROUGHLY",
+      "label": "ALOHA RATE (\u00d7)",
       "value": 2,
       "valueText": "2",
       "claim": "C25"
@@ -4291,7 +4607,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "52 D-CHECK BLOCKS",
+     "text": "D-CHECK IN 52 BLOCKS",
      "reveal": [
       0.25,
       0.65
@@ -4324,7 +4640,7 @@
    "start": 427.233,
    "end": 431.887,
    "duration_s": 4.654,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "7-wrong-clock",
    "line": "The interior was never completely removed at once for one deep structural inspection.",
    "narration": {
@@ -4337,54 +4653,37 @@
      "E04_S065"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Deep inspection inside a C-130J cargo hold, USAF 2023 (present day, not Aloha)",
+   "asset": {
+    "file": "c130-deep-inspection-2023.jpg"
+   },
+   "asset_id": "c130-deep-inspection-2023.jpg",
+   "credit": "U.S. Air Force / Public domain",
    "props": {
-    "title": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
      "text": "NEVER REMOVED AT ONCE",
      "reveal": [
-      0.25,
-      0.65
+      0.2,
+      0.5
      ],
-     "out": 4.504
+     "out": 4.554
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "DEEP CHECK",
-     "afterLabel": "AS DONE",
-     "highlight": "BLOCKS",
-     "lines": [
-      {
-       "label": "BLOCKS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 52,
-       "afterText": "52",
-       "claim": "C26",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "REMOVAL",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C26",
-       "value": 1,
-       "valueText": "1"
-      }
-     ],
-     "reveal": [
-      0.25,
-      0.9
-     ],
-     "out": 4.504
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -4392,7 +4691,7 @@
    "start": 431.887,
    "end": 435.524,
    "duration_s": 3.637,
-   "template": "UnitGrid2",
+   "template": "WaterfallChart2",
    "chapter": "7-wrong-clock",
    "line": "On April 28, the cracks along S-10L linked up.",
    "narration": {
@@ -4413,7 +4712,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "S-10L LINKED UP",
+     "text": "CYCLES BY 28 APR 1988",
      "reveal": [
       0.25,
       0.65
@@ -4422,22 +4721,31 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "highlighted": 10,
-     "total": 16,
-     "countText": "S-10L",
-     "value": 10,
-     "valueText": "10",
-     "reveal": [
-      0.091,
-      0.591
-     ],
-     "out": 3.487,
-     "sync": {
-      "word": "April",
-      "cue": "E04_S066",
-      "onset_s": 0.091
+     "start": {
+      "label": "GOAL",
+      "value": 75000,
+      "valueText": "75,000",
+      "claim": "C09"
      },
-     "claim": "C27"
+     "steps": [
+      {
+       "label": "PAST GOAL",
+       "value": 14680,
+       "valueText": "+14,680",
+       "claim": "C38"
+      }
+     ],
+     "total": {
+      "label": "N73711",
+      "value": 89680,
+      "valueText": "89,680",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 3.487
     }
    }
   },
@@ -4446,7 +4754,7 @@
    "start": 435.524,
    "end": 442.796,
    "duration_s": 7.272,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "8-s10l",
    "line": "The tear straps that were supposed to stop a rip and allow a controlled decompression were themselves disbonded, so the fail-safe design was negated.",
    "narration": {
@@ -4459,53 +4767,84 @@
      "E04_S067"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 \u00a71.17.2 The B-737 Fail-Safe design and tear straps",
+   "asset": {
+    "file": "ntsb-doc-fail-safe.jpg"
+   },
+   "asset_id": "ntsb-doc-fail-safe.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "FAIL-SAFE, NEGATED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 7.122
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "BY DESIGN",
-     "afterLabel": "AS FOUND",
-     "highlight": "TEAR STRAPS",
-     "lines": [
-      {
-       "label": "TEAR STRAPS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C28",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "FAIL-SAFE",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C28",
-       "value": 1,
-       "valueText": "1"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB \u00a71.17.2 \u2014 THE FAIL-SAFE DESIGN",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 7.122
+     "out": 7.172
+    },
+    "docAspect": 1.8921,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      2,
+      5
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "ea488228f29f59182bcfd658adeff3d7f60f4625f960a571e14a3dc86311e6fd",
+     "passage": [
+      2,
+      5
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0531,
+       0.2295,
+       0.9095,
+       0.2723
+      ],
+      [
+       0.0525,
+       0.2723,
+       0.8892,
+       0.3232
+      ],
+      [
+       0.0525,
+       0.3232,
+       0.8721,
+       0.3648
+      ],
+      [
+       0.0525,
+       0.3648,
+       0.9246,
+       0.4069
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.2295,
+      0.9246,
+      0.4069
+     ]
     }
    }
   },
@@ -4514,7 +4853,7 @@
    "start": 442.796,
    "end": 445.269,
    "duration_s": 2.473,
-   "template": "SlopeChart2",
+   "template": "PhotoCard",
    "chapter": "8-s10l",
    "line": "The upper lobe of the fuselage separated.",
    "narration": {
@@ -4527,54 +4866,38 @@
      "E04_S068"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 \u00a71.3 Damage to Airplane: upper lobe separated, section 43",
+   "asset": {
+    "file": "ntsb-doc-damage.jpg"
+   },
+   "asset_id": "ntsb-doc-damage.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "UPPER LOBE GONE",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 2.323
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "BEFORE",
-     "afterLabel": "AFTER",
-     "highlight": "UPPER LOBE",
-     "lines": [
-      {
-       "label": "UPPER LOBE",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C01",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "SKIN LOST FT",
-       "before": 0,
-       "beforeText": "0",
-       "after": 18,
-       "afterText": "18",
-       "claim": "C01",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB \u00a71.3 \u2014 DAMAGE TO AIRPLANE",
+     "subline": "Upper lobe separated in flight",
      "reveal": [
-      0.25,
-      0.9
+      0.05,
+      0.3
      ],
-     "out": 2.323
-    }
+     "out": 2.423
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -4603,24 +4926,24 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "NEVER RECOVERED",
+     "text": "NEVER RECOVERED, FEET",
      "reveal": [
-      0.25,
-      0.496
+      0.05,
+      0.35
      ],
      "out": 1.796
     },
     "source": "NTSB AAR-89/03",
     "chart": {
      "start": {
-      "label": "SKIN LOST, FT",
+      "label": "LOST, FT",
       "value": 18,
       "valueText": "18",
       "claim": "C01"
      },
      "steps": [
       {
-       "label": "RECOVERED",
+       "label": "FOUND, FT",
        "value": 0,
        "valueText": "0",
        "claim": "C29"
@@ -4645,7 +4968,7 @@
    "start": 447.215,
    "end": 455.142,
    "duration_s": 7.927,
-   "template": "DocPage",
+   "template": "PhotoFull",
    "chapter": "8-s10l",
    "line": "so investigators reconstructed the origin from the remaining structure, from sister airplanes in Aloha's fleet, and from the known history of the joint.",
    "narration": {
@@ -4658,14 +4981,14 @@
      "E04_S070"
     ]
    },
-   "visual_kind": "document",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "NTSB AAR-89/03 Probable Cause section (p.61 of report PDF): failure of Aloha maintenance program to detect disbonding/fatigue at S-10L",
+   "notes": "Sister Aloha Boeing 737-200 N810AL taxiing at Honolulu, 2005 \u2014 not N73711",
    "asset": {
-    "file": "ntsb-doc-probable-cause.jpg"
+    "file": "aloha-737-n810al-hnl-2005.jpg"
    },
-   "asset_id": "ntsb-doc-probable-cause.jpg",
-   "credit": "NTSB",
+   "asset_id": "aloha-737-n810al-hnl-2005.jpg",
+   "credit": "Aero Icarus / CC BY-SA 2.0",
    "props": {
     "camera": {
      "name": "push-in-drift-right",
@@ -4681,55 +5004,70 @@
      "y": 0.45
     },
     "caption": {
-     "text": "NTSB PROBABLE CAUSE",
+     "text": "SISTER 737-200 \u2014 2005",
      "reveal": [
       0.2,
       0.5
      ],
      "out": 7.827
     },
-    "docAspect": 1.846,
-    "camera_move": "push-in",
-    "passage": {
-     "lines": [
-      3,
-      5
-     ]
-    },
-    "band_derived": {
-     "tool": "measure_text_block/2.11",
-     "source_sha256": "99ffd0bb234c54b1e796ce78b095576178cb03aadccb7a84fd57efe9c59f8495",
-     "passage": [
-      3,
-      5
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "WHAT REMAINED",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "REMAINING PARTS",
+       "sub": "investigators had"
+      },
+      {
+       "text": "SISTER AIRPLANES",
+       "sub": "Aloha fleet"
+      },
+      {
+       "text": "JOINT HISTORY",
+       "sub": "known record"
+      }
      ],
-     "view": null,
-     "lines": [
-      [
-       0.0328,
-       0.2462,
-       0.9275,
-       0.2891
-      ],
-      [
-       0.0328,
-       0.2891,
-       0.9248,
-       0.3314
-      ],
-      [
-       0.0328,
-       0.3314,
-       0.9049,
-       0.3737
-      ]
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.545
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 6.163
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.163
+      }
      ],
-     "rect": [
-      0.0328,
-      0.2462,
-      0.9275,
-      0.3737
-     ]
+     "steps": [
+      2.054,
+      3.545,
+      6.163
+     ],
+     "step_anchors": [
+      {
+       "word": "remaining",
+       "onset_s": 2.054
+      },
+      {
+       "word": "sister",
+       "onset_s": 3.545
+      },
+      {
+       "word": "known",
+       "onset_s": 6.163
+      }
+     ],
+     "out": 7.847
     }
    }
   },
@@ -4738,7 +5076,7 @@
    "start": 455.142,
    "end": 459.196,
    "duration_s": 4.054,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "8-s10l",
    "line": "Their probable cause was blunt: \"the failure of the Aloha Airlines maintenance program",
    "narration": {
@@ -4751,53 +5089,78 @@
      "E04_S071"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 \u00a73.2 Probable Cause: maintenance program failed to detect disbonding and fatigue at S-10L",
+   "asset": {
+    "file": "ntsb-doc-probable-cause.jpg"
+   },
+   "asset_id": "ntsb-doc-probable-cause.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "DETECTION FAILED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.904
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "EXPECTED",
-     "afterLabel": "FOUND",
-     "highlight": "DETECTION",
-     "lines": [
-      {
-       "label": "DETECTION",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C30",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "DAMAGE",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C30",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB \u00a73.2 \u2014 PROBABLE CAUSE",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 3.904
+     "out": 3.931
+    },
+    "docAspect": 2.7982,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      2,
+      4
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "7e1b451d9096f74141a591cc7dc8cdb2aad2b3d37503c052e610c821027d79a4",
+     "passage": [
+      2,
+      4
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0525,
+       0.3826,
+       0.8911,
+       0.444
+      ],
+      [
+       0.0525,
+       0.444,
+       0.9102,
+       0.5064
+      ],
+      [
+       0.0525,
+       0.5064,
+       0.9075,
+       0.5679
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.3826,
+      0.9102,
+      0.5679
+     ]
     }
    }
   },
@@ -4806,7 +5169,7 @@
    "start": 459.196,
    "end": 469.178,
    "duration_s": 9.982,
-   "template": "DualLineChart2",
+   "template": "QuoteCard",
    "chapter": "8-s10l",
    "line": "to detect the presence of significant disbonding and fatigue damage which ultimately led to failure of the lap joint at S-10L and the separation of the fuselage upper lobe.\"",
    "narration": {
@@ -4827,60 +5190,39 @@
     "backing_dimmed": true
    },
    "asset_id": "kahului-aerial-2005.jpg",
-   "credit": null,
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "PROBABLE CAUSE, IN SHORT",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 9.832
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "series": [
-      {
-       "name": "DISBONDING",
-       "points": [
-        {
-         "label": "DETECT",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C30"
-        },
-        {
-         "label": "S-10L",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C30"
-        }
-       ]
-      },
-      {
-       "name": "FATIGUE",
-       "points": [
-        {
-         "label": "DETECT",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C30"
-        },
-        {
-         "label": "S-10L",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C30"
-        }
-       ]
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "failure of the lap joint at S-10L and the separation of the fuselage upper lobe",
      "reveal": [
-      0.25,
+      0.3,
       0.9
      ],
-     "out": 9.832
-    }
+     "out": 9.882,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "NTSB AAR-89/03, probable cause",
+     "reveal": [
+      0.7,
+      1.1
+     ],
+     "out": 9.882
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
    }
   },
   {
@@ -4888,7 +5230,7 @@
    "start": 469.178,
    "end": 476.324,
    "duration_s": 7.146,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "8-s10l",
    "line": "They also faulted Aloha supervision, FAA oversight, the narrowed inspection order, and the absence of a complete cold-bond fix.",
    "narration": {
@@ -4901,53 +5243,84 @@
      "E04_S073"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 Recommendations to the FAA: inspection, corrosion control, aging-airplane program",
+   "asset": {
+    "file": "ntsb-doc-recommendations.jpg"
+   },
+   "asset_id": "ntsb-doc-recommendations.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "ALSO FAULTED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 6.996
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "EXPECTED",
-     "afterLabel": "FOUND",
-     "highlight": "OVERSIGHT",
-     "lines": [
-      {
-       "label": "OVERSIGHT",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C31",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "ORDER SCOPE",
-       "before": 12,
-       "beforeText": "12",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C20",
-       "value": 12,
-       "valueText": "12"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB RECOMMENDATIONS TO THE FAA",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 6.996
+     "out": 7.046
+    },
+    "docAspect": 1.7489,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      11,
+      14
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "8ee8db7b5f50b84b45230546ea47538ebd8e370890c8222a520aa5daf66a1027",
+     "passage": [
+      11,
+      14
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0836,
+       0.6904,
+       0.9066,
+       0.7368
+      ],
+      [
+       0.083,
+       0.7368,
+       0.8548,
+       0.7827
+      ],
+      [
+       0.083,
+       0.7827,
+       0.9203,
+       0.8383
+      ],
+      [
+       0.0836,
+       0.8383,
+       0.9085,
+       0.8945
+      ]
+     ],
+     "rect": [
+      0.083,
+      0.6904,
+      0.9203,
+      0.8945
+     ]
     }
    }
   },
@@ -4956,7 +5329,7 @@
    "start": 476.324,
    "end": 480.451,
    "duration_s": 4.127,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "9-new-rules",
    "line": "Aloha 243 changed what \"old airplane\" means.",
    "narration": {
@@ -4969,54 +5342,41 @@
      "E04_S074"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Aerial view of Honolulu's Daniel K. Inouye International Airport and reef runway, photographed 2025 (present day)",
+   "asset": {
+    "file": "honolulu-airport-aerial-2025.jpg"
+   },
+   "asset_id": "honolulu-airport-aerial-2025.jpg",
+   "credit": "Coolcaesar / CC BY 4.0",
    "props": {
-    "title": {
-     "text": "OLD AIRPLANE, REDEFINED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.977
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "Aging Aircraft Safety Act of 1991",
-    "chart": {
-     "beforeLabel": "1988",
-     "afterLabel": "1991",
-     "highlight": "RULES",
-     "lines": [
-      {
-       "label": "RULES",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C32",
-       "value": 0,
-       "valueText": "0"
-      },
-      {
-       "label": "ACT YEAR",
-       "before": 1988,
-       "beforeText": "1,988",
-       "after": 1991,
-       "afterText": "1,991",
-       "claim": "C32",
-       "value": 1988,
-       "valueText": "1,988"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WHAT 'OLD AIRPLANE' NOW MEANS",
      "reveal": [
-      0.25,
-      0.9
+      0.75,
+      1.05
      ],
-     "out": 3.977
-    }
+     "out": 4.027
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
    }
   },
   {
@@ -5045,7 +5405,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "AGING AIRCRAFT ACT",
+     "text": "AGING AIRCRAFT ACT, 1991",
      "reveal": [
       0.25,
       0.65
@@ -5054,11 +5414,11 @@
     },
     "source": "Aging Aircraft Safety Act of 1991",
     "chart": {
-     "highlighted": 1,
+     "highlighted": 3,
      "total": 16,
-     "countText": "ACT OF 1991",
-     "value": 1,
-     "valueText": "1",
+     "countText": "3 YEARS",
+     "value": 3,
+     "valueText": "3",
      "reveal": [
       0.0,
       0.5
@@ -5078,7 +5438,7 @@
    "start": 483.542,
    "end": 493.142,
    "duration_s": 9.6,
-   "template": "SlopeChart2",
+   "template": "PhotoCard",
    "chapter": "9-new-rules",
    "line": "requiring the FAA to ensure the continuing airworthiness of aging aircraft, with inspections and records reviews at heavy checks after the fourteenth year in service.",
    "narration": {
@@ -5091,57 +5451,38 @@
      "E04_S076"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Aerial view of Honolulu's Daniel K. Inouye International Airport and reef runway, photographed 2025 (present day)",
+   "notes": "Aerial view along a Kahului Airport runway, Maui, 2010 (present day)",
    "asset": {
-    "file": "honolulu-airport-aerial-2025.jpg",
-    "backing_dimmed": true
+    "file": "kahului-runway-aerial-2010.jpg"
    },
-   "asset_id": "honolulu-airport-aerial-2025.jpg",
-   "credit": null,
+   "asset_id": "kahului-runway-aerial-2010.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "HEAVY-CHECK REVIEW",
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "HEAVY-CHECK REVIEW AFTER YEAR 14",
+     "subline": "Inspections and records, by law",
      "reveal": [
-      0.25,
-      0.65
+      0.2,
+      0.5
      ],
      "out": 8.84
     },
-    "source": "Aging Aircraft Safety Act of 1991",
-    "chart": {
-     "beforeLabel": "ACT",
-     "afterLabel": "REVIEW",
-     "highlight": "YEAR",
-     "lines": [
-      {
-       "label": "YEAR",
-       "before": 1991,
-       "beforeText": "1,991",
-       "after": 14,
-       "afterText": "14",
-       "claim": "C32",
-       "value": 1991,
-       "valueText": "1,991"
-      },
-      {
-       "label": "RECORDS",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C32",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
-     "reveal": [
-      0.25,
-      0.9
-     ],
-     "out": 8.84
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5149,7 +5490,7 @@
    "start": 493.142,
    "end": 498.222,
    "duration_s": 5.08,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "9-new-rules",
    "line": "Structural service bulletins that had once been advice became mandatory.",
    "narration": {
@@ -5162,54 +5503,37 @@
      "E04_S077"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Boeing 737 at Wellington Airport, 1969 \u2014 period 737, other operator",
+   "asset": {
+    "file": "wellington-737-1969.jpg"
+   },
+   "asset_id": "wellington-737-1969.jpg",
+   "credit": "Phillip Capper / CC BY 2.0",
    "props": {
-    "title": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
      "text": "ADVICE BECAME MANDATORY",
      "reveal": [
-      0.25,
-      0.65
+      0.2,
+      0.5
      ],
-     "out": 4.93
+     "out": 4.98
     },
-    "source": "FAA aging-airplane program",
-    "chart": {
-     "beforeLabel": "BEFORE",
-     "afterLabel": "AFTER",
-     "highlight": "BULLETINS",
-     "lines": [
-      {
-       "label": "BULLETINS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C33",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "CORROSION",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C33",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
-     "reveal": [
-      0.25,
-      0.9
-     ],
-     "out": 4.93
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5217,7 +5541,7 @@
    "start": 498.222,
    "end": 501.822,
    "duration_s": 3.6,
-   "template": "UnitGrid2",
+   "template": "PhotoCard",
    "chapter": "9-new-rules",
    "line": "Corrosion prevention programs became required, not optional.",
    "narration": {
@@ -5230,40 +5554,38 @@
      "E04_S078"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Gloved hand holding a fluorescent-penetrant vial under UV, USAF NDI 2013 (present day)",
+   "asset": {
+    "file": "ndi-fluorescent-hand-2013.jpg"
+   },
+   "asset_id": "ndi-fluorescent-hand-2013.jpg",
+   "credit": "U.S. Air Force / Public domain",
    "props": {
-    "title": {
-     "text": "CORROSION: REQUIRED",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.45
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "FAA aging-airplane program",
-    "chart": {
-     "highlighted": 1,
-     "total": 16,
-     "countText": "REQUIRED",
-     "value": 1,
-     "valueText": "1",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "CORROSION PROGRAMMES: REQUIRED",
+     "subline": "NDI under UV light, present day",
      "reveal": [
-      0.0,
+      0.2,
       0.5
      ],
-     "out": 3.45,
-     "sync": {
-      "word": "Corrosion",
-      "cue": "E04_S078",
-      "onset_s": 0.0
-     },
-     "claim": "C33"
-    }
+     "out": 3.5
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5271,7 +5593,7 @@
    "start": 501.822,
    "end": 507.204,
    "duration_s": 5.382,
-   "template": "DualLineChart2",
+   "template": "PhotoFull",
    "chapter": "9-new-rules",
    "line": "And over the following decades, regulators formalized widespread fatigue damage, with a limit of validity:",
    "narration": {
@@ -5284,65 +5606,37 @@
      "E04_S079"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NASA MODIS satellite view of the Island of Hawaii (Big Island), 14 Feb 2017",
+   "asset": {
+    "file": "nasa-modis-big-island.jpg"
+   },
+   "asset_id": "nasa-modis-big-island.jpg",
+   "credit": "NASA GSFC / Public domain",
    "props": {
-    "title": {
-     "text": "WIDESPREAD FATIGUE",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 5.232
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "FAA widespread fatigue damage rule",
-    "chart": {
-     "series": [
-      {
-       "name": "CYCLES",
-       "points": [
-        {
-         "label": "VALID",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C34"
-        },
-        {
-         "label": "LIMIT",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C34"
-        }
-       ]
-      },
-      {
-       "name": "HOURS",
-       "points": [
-        {
-         "label": "VALID",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C34"
-        },
-        {
-         "label": "LIMIT",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C34"
-        }
-       ]
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WIDESPREAD FATIGUE: LIMIT OF VALIDITY",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 5.232
-    }
+     "out": 5.282
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5350,7 +5644,7 @@
    "start": 507.204,
    "end": 515.586,
    "duration_s": 8.382,
-   "template": "SlopeChart2",
+   "template": "PhotoCard",
    "chapter": "9-new-rules",
    "line": "a number of cycles or hours beyond which an inspection program can no longer be assumed to catch fatigue damage before it becomes dangerous.",
    "narration": {
@@ -5363,57 +5657,38 @@
      "E04_S080"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "Schematic B737 fuselage cross-section marking the missing upper-lobe area on Aloha 243 (after NTSB AAR-89/03)",
+   "notes": "Aerial photograph of Kuau, Maui coast and fields, 2004",
    "asset": {
-    "file": "diagram-b737-cross-section-missing.jpg",
-    "backing_dimmed": true
+    "file": "maui-kuau-aerial-2004.jpg"
    },
-   "asset_id": "diagram-b737-cross-section-missing.jpg",
-   "credit": null,
+   "asset_id": "maui-kuau-aerial-2004.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "BEYOND VALIDITY",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 8.232
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "FAA widespread fatigue damage rule",
-    "chart": {
-     "beforeLabel": "WITHIN LIMIT",
-     "afterLabel": "BEYOND",
-     "highlight": "INSPECTION",
-     "lines": [
-      {
-       "label": "INSPECTION",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C34",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "BURDEN",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C34",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "BEYOND THE LIMIT: NOT ASSUMED SAFE",
+     "subline": "Kuau, Maui, 2004",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 8.232
-    }
+     "out": 8.282
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5421,7 +5696,7 @@
    "start": 515.586,
    "end": 519.64,
    "duration_s": 4.054,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "9-new-rules",
    "line": "An airplane does not fly forever because it passed yesterday's inspection.",
    "narration": {
@@ -5434,54 +5709,37 @@
      "E04_S081"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Kahului Airport apron and West Maui mountains, 2005",
+   "asset": {
+    "file": "kahului-airport-ground-2005.jpg"
+   },
+   "asset_id": "kahului-airport-ground-2005.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "PASSED YESTERDAY",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.904
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "FAA widespread fatigue damage rule",
-    "chart": {
-     "beforeLabel": "YESTERDAY",
-     "afterLabel": "FOREVER",
-     "highlight": "INSPECTION",
-     "lines": [
-      {
-       "label": "INSPECTION",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C34",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "LIFE LIMIT",
-       "before": 0,
-       "beforeText": "0",
-       "after": 1,
-       "afterText": "1",
-       "claim": "C34",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PASSED YESTERDAY IS NOT FOREVER",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 3.904
-    }
+     "out": 3.954
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5489,7 +5747,7 @@
    "start": 519.64,
    "end": 523.313,
    "duration_s": 3.673,
-   "template": "WaterfallChart2",
+   "template": "PhotoCard",
    "chapter": "9-new-rules",
    "line": "Beyond its validated life, the burden of proof changes.",
    "narration": {
@@ -5502,49 +5760,38 @@
      "E04_S082"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Aerial photograph of the Hana coast, Maui, 2004",
+   "asset": {
+    "file": "maui-hana-coast-2004.jpg"
+   },
+   "asset_id": "maui-hana-coast-2004.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "BURDEN OF PROOF",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.523
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
     },
-    "source": "FAA widespread fatigue damage rule",
-    "chart": {
-     "start": {
-      "label": "VALIDATED",
-      "value": 1,
-      "valueText": "1",
-      "claim": "C34"
-     },
-     "steps": [
-      {
-       "label": "BEYOND",
-       "value": 1,
-       "valueText": "1",
-       "claim": "C34"
-      }
-     ],
-     "total": {
-      "label": "PROOF",
-      "value": 2,
-      "valueText": "2",
-      "claim": "C34"
-     },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "BEYOND VALIDITY: BURDEN OF PROOF",
+     "subline": "Hana coast, Maui, 2004",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 3.523
-    }
+     "out": 3.573
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -5567,10 +5814,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Sister Aloha Boeing 737-200 N807AL at Honolulu, 2006 \u2014 not N73711",
+   "asset": {
+    "file": "aloha-737-n807al-hnl-2006.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "aloha-737-n807al-hnl-2006.jpg",
+   "credit": "Aero Icarus / CC BY-SA 2.0",
    "props": {
     "camera": {
      "name": "push-in-tilt-up",
@@ -5602,18 +5852,18 @@
      }
     },
     "label": {
-     "text": "NEARLY 37 YEARS",
+     "text": "NEARLY 37 YEARS WITH ALOHA",
      "reveal": [
-      1.982,
-      2.282
+      1.418,
+      1.718
      ],
      "out": 3.759
     },
     "title": {
-     "text": "NEARLY 37 YEARS",
+     "text": "NEARLY 37 YEARS WITH ALOHA",
      "reveal": [
-      1.982,
-      2.282
+      1.418,
+      1.718
      ],
      "out": 3.759
     },
@@ -5625,7 +5875,7 @@
    "start": 527.222,
    "end": 531.986,
    "duration_s": 4.764,
-   "template": "DualLineChart2",
+   "template": "AreaCompare",
    "chapter": "10-the-sky",
    "line": "She died because a glued seam, made before some of her passengers were born,",
    "narration": {
@@ -5646,7 +5896,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "OLDER THAN PASSENGERS",
+     "text": "YEARS: SEAM VS SERVICE",
      "reveal": [
       0.25,
       0.65
@@ -5655,42 +5905,18 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "series": [
-      {
-       "name": "SEAM AGE",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C35"
-        },
-        {
-         "label": "1988",
-         "value": 19,
-         "valueText": "19",
-         "claim": "C35"
-        }
-       ]
-      },
-      {
-       "name": "CYCLES",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
-        },
-        {
-         "label": "1988",
-         "value": 89680,
-         "valueText": "89,680",
-         "claim": "C08"
-        }
-       ]
-      }
-     ],
+     "before": {
+      "label": "SEAM AGE, YEARS",
+      "value": 19,
+      "valueText": "19",
+      "claim": "C35"
+     },
+     "after": {
+      "label": "NEARLY, AT ALOHA YRS",
+      "value": 37,
+      "valueText": "37",
+      "claim": "C03"
+     },
      "reveal": [
       0.25,
       0.9
@@ -5725,7 +5951,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "LOAD TO RIVETS",
+     "text": "CYCLES VS 75,000 GOAL",
      "reveal": [
       0.25,
       0.65
@@ -5757,9 +5983,9 @@
        "points": [
         {
          "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
+         "value": 75000,
+         "valueText": "75,000",
+         "claim": "C09"
         },
         {
          "label": "1988",
@@ -5783,7 +6009,7 @@
    "start": 535.822,
    "end": 543.058,
    "duration_s": 7.236,
-   "template": "SlopeChart2",
+   "template": "DocPage",
    "chapter": "10-the-sky",
    "line": "and the system meant to catch that cracking was looking at the wrong joint, on the wrong clock, in pieces.",
    "narration": {
@@ -5796,53 +6022,78 @@
      "E04_S086"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "NTSB AAR-89/03 \u00a71.6.3.1 Aloha Maintenance Program: check types A-D",
+   "asset": {
+    "file": "ntsb-doc-maintenance-program.jpg"
+   },
+   "asset_id": "ntsb-doc-maintenance-program.jpg",
+   "credit": "NTSB",
    "props": {
-    "title": {
-     "text": "WRONG JOINT. WRONG CLOCK.",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 7.086
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "SYSTEM",
-     "afterLabel": "AS FOUND",
-     "highlight": "JOINT",
-     "lines": [
-      {
-       "label": "JOINT",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C20",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "CLOCK",
-       "before": 1,
-       "beforeText": "1",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C24",
-       "value": 1,
-       "valueText": "1"
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB \u00a71.6.3.1 \u2014 MAINTENANCE PROGRAM",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 7.086
+     "out": 7.136
+    },
+    "docAspect": 2.339,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      6,
+      8
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "e1bf28cd58311beb1c48989813a5e3a8e6a96865de9f314aab62b3cb5c92a25c",
+     "passage": [
+      6,
+      8
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0531,
+       0.5491,
+       0.5993,
+       0.6419
+      ],
+      [
+       0.0531,
+       0.6419,
+       0.6177,
+       0.7293
+      ],
+      [
+       0.0525,
+       0.7293,
+       0.663,
+       0.8221
+      ]
+     ],
+     "rect": [
+      0.0525,
+      0.5491,
+      0.663,
+      0.8221
+     ]
     }
    }
   },
@@ -5851,7 +6102,7 @@
    "start": 543.058,
    "end": 547.858,
    "duration_s": 4.8,
-   "template": "DualLineChart2",
+   "template": "AreaCompare",
    "chapter": "10-the-sky",
    "line": "Eighty-nine thousand six hundred and eighty flights did not tear the roof off in one moment.",
    "narration": {
@@ -5872,7 +6123,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "89,680 FLIGHTS",
+     "text": "CYCLES TO 89,680 FLIGHTS",
      "reveal": [
       0.25,
       0.65
@@ -5881,42 +6132,18 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "series": [
-      {
-       "name": "CYCLES",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
-        },
-        {
-         "label": "1988",
-         "value": 89680,
-         "valueText": "89,680",
-         "claim": "C08"
-        }
-       ]
-      },
-      {
-       "name": "GOAL",
-       "points": [
-        {
-         "label": "1969",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C15"
-        },
-        {
-         "label": "1988",
-         "value": 75000,
-         "valueText": "75,000",
-         "claim": "C09"
-        }
-       ]
-      }
-     ],
+     "before": {
+      "label": "NOV 1987 CYCLES",
+      "value": 87056,
+      "valueText": "87,056",
+      "claim": "C22"
+     },
+     "after": {
+      "label": "APR 1988 CYCLES",
+      "value": 89680,
+      "valueText": "89,680",
+      "claim": "C08"
+     },
      "reveal": [
       0.25,
       0.9
@@ -5930,7 +6157,7 @@
    "start": 547.858,
    "end": 555.367,
    "duration_s": 7.509,
-   "template": "SlopeChart2",
+   "template": "PhotoFull",
    "chapter": "10-the-sky",
    "line": "They tore it off a fraction at a time, invisibly, until one ordinary afternoon the metal simply finished the job.",
    "narration": {
@@ -5943,57 +6170,37 @@
      "E04_S088"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "NASA MODIS satellite view of the Island of Hawaii (Big Island), 14 Feb 2017",
+   "notes": "Aerial photograph of Maui coastline, 2005",
    "asset": {
-    "file": "nasa-modis-big-island.jpg",
-    "backing_dimmed": true
+    "file": "maui-aerial-2005.jpg"
    },
-   "asset_id": "nasa-modis-big-island.jpg",
-   "credit": null,
+   "asset_id": "maui-aerial-2005.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
      "text": "A FRACTION AT A TIME",
      "reveal": [
-      0.25,
-      0.65
+      0.2,
+      0.5
      ],
-     "out": 7.359
+     "out": 7.409
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "beforeLabel": "EACH FLIGHT",
-     "afterLabel": "28 APR 1988",
-     "highlight": "CRACKS",
-     "lines": [
-      {
-       "label": "CRACKS",
-       "before": 1,
-       "beforeText": "1",
-       "after": 2,
-       "afterText": "2",
-       "claim": "C16",
-       "value": 1,
-       "valueText": "1"
-      },
-      {
-       "label": "WARNING",
-       "before": 0,
-       "beforeText": "0",
-       "after": 0,
-       "afterText": "0",
-       "claim": "C36",
-       "value": 0,
-       "valueText": "0"
-      }
-     ],
-     "reveal": [
-      0.25,
-      0.9
-     ],
-     "out": 7.359
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -6001,7 +6208,7 @@
    "start": 555.367,
    "end": 559.24,
    "duration_s": 3.873,
-   "template": "UnitGrid2",
+   "template": "ShareDonut2",
    "chapter": "10-the-sky",
    "line": "The miracle of Flight 243 is that ninety-four people lived.",
    "narration": {
@@ -6022,7 +6229,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "FLIGHT 243 MIRACLE",
+     "text": "PEOPLE ABOARD: OUTCOME",
      "reveal": [
       0.25,
       0.65
@@ -6031,22 +6238,32 @@
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "highlighted": 94,
-     "total": 100,
-     "countText": "94 LIVED",
-     "value": 94,
-     "valueText": "94",
-     "reveal": [
-      0.164,
-      0.664
+     "segments": [
+      {
+       "label": "SURVIVED",
+       "value": 94,
+       "valueText": "94",
+       "claim": "C02"
+      },
+      {
+       "label": "KILLED",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C02"
+      }
      ],
-     "out": 3.723,
-     "sync": {
-      "word": "miracle",
-      "cue": "E04_S089",
-      "onset_s": 0.164
+     "highlight": "SURVIVED",
+     "total": {
+      "label": "PEOPLE",
+      "value": 95,
+      "valueText": "95",
+      "claim": "C02"
      },
-     "claim": "C02"
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 3.723
     }
    }
   },
@@ -6055,7 +6272,7 @@
    "start": 559.24,
    "end": 563.331,
    "duration_s": 4.091,
-   "template": "DualLineChart2",
+   "template": "PhotoFull",
    "chapter": "10-the-sky",
    "line": "The lesson is harder: fatigue does not announce itself.",
    "narration": {
@@ -6068,65 +6285,37 @@
      "E04_S090"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-27",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Aerial view of the Spreckelsville coast near Kahului, Maui, 2017, wing in frame",
+   "asset": {
+    "file": "maui-spreckelsville-aerial-2017.jpg"
+   },
+   "asset_id": "maui-spreckelsville-aerial-2017.jpg",
+   "credit": "Starr / CC BY 3.0",
    "props": {
-    "title": {
-     "text": "FATIGUE IS QUIET",
-     "reveal": [
-      0.25,
-      0.65
-     ],
-     "out": 3.941
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "series": [
-      {
-       "name": "FATIGUE",
-       "points": [
-        {
-         "label": "GROWS",
-         "value": 1,
-         "valueText": "1",
-         "claim": "C16"
-        },
-        {
-         "label": "FAILS",
-         "value": 2,
-         "valueText": "2",
-         "claim": "C16"
-        }
-       ]
-      },
-      {
-       "name": "WARNING",
-       "points": [
-        {
-         "label": "GROWS",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C36"
-        },
-        {
-         "label": "FAILS",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C36"
-        }
-       ]
-      }
-     ],
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FATIGUE DOES NOT ANNOUNCE ITSELF",
      "reveal": [
-      0.25,
-      0.9
+      0.2,
+      0.5
      ],
-     "out": 3.941
-    }
+     "out": 3.991
+    },
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {

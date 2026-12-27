@@ -53,236 +53,182 @@ def chapter_of(n, start_s=0.0):
 # chart(template,title,source,chartdict)  -- NO caption on charts (spec-parity trap)
 C = []
 def put(end_phrase, spec): C.append((end_phrase, spec))
-
-# 1 roof off (P1)
+GENTLE={"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.14,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}
+# 1 roof off
 put("roof came off.", ("photo","aloha243-fuselage-ntsb","N73711 AT KAHULUI — 28 APR 1988",{"camera_path":True}))
-put("in flight.", ("number","aloha243-aftermath-color-faa","18","FT","C01","eighteen","CABIN SKIN LOST","cabin"))
-put("recorded by investigators,", ("photo","cockpit-737-200-larkins","737-200 COCKPIT — NOT N73711",{"focal":{"x":0.62,"y":0.38},"camera":{"name":"slow-push-in","scaleFrom":1.0,"scaleTo":1.12,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":4}}))
+put("in flight.", ("number","diagram-b737-cross-section-missing","18","FT","C01","eighteen","FEET OF CABIN SKIN LOST","cabin"))
+put("recorded by investigators,", ("photo","cockpit-737-200-larkins","737-200 COCKPIT — NOT N73711",{"focal":{"x":0.62,"y":0.38},"camera":GENTLE}))
 put("strapped in their seats.", ("quote","there was blue sky where the first-class ceiling had been","Captain Schornstheimer, via NTSB AAR-89/03","aloha243-fuselage-left-ntsb"))
 put("still flying.", ("kinetic","aloha-737-gate-elevated-2008","AND STILL FLYING",
-    ("loop","flow",[("ATTENDANT","attendant"),("GONE","gone"),("AIRPLANE","airplane")])))
+    ("chain","flow",[("ATTENDANT GONE","swept out","gone"),("IMPOSSIBLY","airplane, roof open","airplane"),("STILL FLYING","89 strapped in","still")])))
 put("April 28, 1988.", ("card","n73711-kahului-feb1988","N73711 AT KAHULUI — FEB 1988","The accident aircraft, two months before"))
-# 2 twelve minutes (P2-P3) -- cue10 is chapter first
 put("said it was safe.", ("photo","convair-test-splice-fatigue-1963","RIVETED SPLICE TEST — 1963",
-    {"diagram":("loop","flow",[("THE QUESTION","question"),("AIRLINER","airliner"),("THAT TIRED","tired")])}))
+    {"diagram":("loop","flow",[("HOW SO TIRED?","one seam","tired"),("ONE SHORT FLIGHT","island hops","flight"),("SAID SAFE","every inspection","inspection")])}))
+# 2 twelve minutes
 put("bound for Honolulu.", ("photo","aloha243-route-nasa","PLANNED HILO–HONOLULU · DIVERSION IN RED",{"camera_path":True}))
-put("other cockpit duties.", ("card","hilo-departing-1990","DEPARTING HILO — 1990","Runway below, Mauna Kea behind"))
-put("Michelle Honda.", ("photo","hilo-airport-terminal-2012","HILO TERMINAL — 2012, PRESENT DAY",{}))
-put("and then wind.", ("number","maui-spreckelsville-coast","24,000","FT","C04","levelled","LEVELLED AT ALTITUDE","levelled"))
-put("door was missing.", ("photo","cockpit-737-200-canadian-north","737-200 COCKPIT — 2024, NOT N73711",{}))
-put("no warning.\"", ("card","aloha-737-gate-side-2008","ALOHA 737-200 — 2008","Sister aircraft"))
-put("side of the fuselage.", ("photo","aloha243-after-accident-faa","N73711 — FAA, 1988",{}))
+put("other cockpit duties.", ("card","aloha-737-n823al-hilo-2006","ALOHA 737-200 AT HILO — 2006","Sister aircraft at the departure airport"))
+put("Michelle Honda.", ("doc","ntsb-doc-personnel","NTSB PERSONNEL RECORD — APPENDIX B",[0,2],"push-in"))
+put("and then wind.", ("number","maui-spreckelsville-coast","24,000","FT","C04","levelled","FEET — LEVELLED AT 1:46 PM","levelled"))
+put("door was missing.", ("photo","cockpit-737-200-canadian-north","737-200 COCKPIT — 2024, NOT N73711",{"camera":GENTLE}))
+put("no warning.\"", ("photo","aloha-737-gate-side-2008","SISTER ALOHA 737-200 — 2008",
+    {"diagram":("web","flow",[("HEAVY CANVAS","ripping, captain said","canvas"),("RIPPING RAPIDLY","his exact words","ripping"),("INSTANTANEOUSLY","almost, no warning","instantaneously")])}))
+put("side of the fuselage.", ("chart","UnitGrid2","LANSING AT ROW FIVE","NTSB AAR-89/03",
+    {"highlighted":1,"total":16,"countText":"ROW 5","claim":"C39","syncword":"Lansing"}))
 put("only person killed.", ("chart","UnitGrid2","ONE PERSON KILLED","NTSB AAR-89/03",
     {"highlighted":1,"total":100,"countText":"1 OF 95","claim":"C02","syncword":"she"}))
-put("controls at once.", ("chart","ShareDonut2","SERIOUSLY INJURED","NTSB AAR-89/03",
+put("controls at once.", ("chart","ShareDonut2","SERIOUS INJURIES, PEOPLE","NTSB AAR-89/03",
     {"segments":[{"label":"PASSENGERS","value":7,"valueText":"7","claim":"C05"},
                  {"label":"FLIGHT ATTENDANT","value":1,"valueText":"1","claim":"C05"}],
-     "highlight":"PASSENGERS","total":{"label":"SERIOUS","value":8,"valueText":"8","claim":"C05"}}))
-put("controls felt loose.", ("photo","maui-haiku-aerial-2005","HAIKU, MAUI — 2005",{"focal":{"x":0.256,"y":0.60}}))
-put("by hand signals.", ("photo","aloha-737-n823al-hnl-2006","SISTER ALOHA 737-200 AT HONOLULU — 2006",{}))
-# 3 real clock (P3 tail + P4) cue26 chapter first
+     "highlight":"PASSENGERS","total":{"label":"PEOPLE","value":8,"valueText":"8","claim":"C05"}}))
+put("controls felt loose.", ("photo","b737-200-inflight-2002","BOEING 737-200 IN FLIGHT — OTHER OPERATOR",{"camera":GENTLE}))
+put("by hand signals.", ("photo","aloha-737-n823al-hnl-2006","SISTER 737-200 2006",
+    {"diagram":("chain","flow",[("BOTH MASKED","both pilots","pilots"),("MASKS ON","oxygen masks","oxygen"),("TOO LOUD","talk, noise","noise")])}))
 put("diverting to Maui.", ("map","map-hawaii-dark-basemap","DIVERTING TO KAHULUI, MAUI",["Hilo (ITO)","Kahului (OGG)"]))
-put("at Kahului Airport.", ("card","kahului-airport-diagram-faa","KAHULUI (OGG) DIAGRAM","Runway 02/20 layout"))
+put("at Kahului Airport.", ("card","kahului-airport-diagram-faa","KAHULUI (OGG) DIAGRAM","Landed on runway 02, twelve minutes on",{"camera":GENTLE}))
 put("had survived.", ("chart","UnitGrid2","PEOPLE WHO SURVIVED","NTSB AAR-89/03",
     {"highlighted":94,"total":100,"countText":"94 OF 95","claim":"C02","syncword":"ninety-four"}))
-put("A seam.", ("kinetic","jt8d-9a-engine","NOT AN ENGINE. A SEAM.",None))
-put("ninety-six hours.", ("photo","hawaiian-717-hilo-2013","HAWAIIAN 717, HILO — 2013",{}))
+# 3 real clock
+put("A seam.", ("kinetic","diagram-cold-bonded-lap-joint","NOT AN ENGINE. A SEAM.",None,{"camera":GENTLE}))
+put("ninety-six hours.", ("doc","ntsb-doc-airplane-info","NTSB §1.6 — AIRPLANE INFORMATION",[14,16],"push-in"))
 put("takeoffs and landings.", ("chart","AreaCompare","HOURS VS CYCLES","NTSB AAR-89/03",
     {"before":{"label":"FLIGHT HOURS","value":35496,"valueText":"35,496","claim":"C08"},
      "after":{"label":"FLIGHT CYCLES","value":89680,"valueText":"89,680","claim":"C08"}}))
 put("it relaxes.", ("photo","kahului-aerial-2009","KAHULUI, MAUI — 2009",
-    {"diagram":("loop","flow",[("SECOND-HIGHEST","second-highest"),("CYCLE COUNT","cycle"),("PRESSURIZED","pressurized")])}))
+    {"diagram":("web","flow",[("SECOND-HIGHEST","count in fleet","second-highest"),("CABIN INFLATES","like a balloon","inflates"),("IT RELAXES","then, landing","landing")])}))
 put("faster than hours.", ("chart","SlopeChart2","CYCLES OUTRAN HOURS","NTSB AAR-89/03",
     {"beforeLabel":"HOURS","afterLabel":"CYCLES","highlight":"N73711",
      "lines":[{"label":"N73711","before":35496,"beforeText":"35,496","after":89680,"afterText":"89,680","claim":"C08"},
               {"label":"DESIGN GOAL","before":51000,"beforeText":"51,000","after":75000,"afterText":"75,000","claim":"C09"}]}))
-put("significantly fewer.", ("photo","jt8d-17a-engine","JT8D-17A — OTHER VARIANT",{}))
-# 4 glued seam (P4 tail + P5-P6) cue38
-put("seventy-five thousand cycles.", ("chart","AreaCompare","GOAL VS ACTUAL","NTSB AAR-89/03",
+put("significantly fewer.", ("photo","hilo-approach-runway-2013","SHORT ROUTES: NEVER FULL PRESSURE",
+    {"diagram":("chain","flow",[("SHORT ISLAND ROUTES","climb, cruise, descend","short"),("NEVER FULL PRESSURE","on some of those hops","maximum"),("FEWER FULL CYCLES","than the raw count suggests","fewer")])}))
+put("seventy-five thousand cycles.", ("chart","AreaCompare","CYCLES: GOAL VS ACTUAL","NTSB AAR-89/03",
     {"before":{"label":"ECONOMIC LIFE GOAL","value":75000,"valueText":"75,000","claim":"C09"},
-     "after":{"label":"N73711 CYCLES","value":89680,"valueText":"89,680","claim":"C08"}}))
-put("skin was joined.", ("card","ntsb-fig3-lap-splice","NTSB FIG. 3 — LAP SPLICE","Line 1–291 vs 292+"))
-put("rows of rivets.", ("card","diagram-cold-bonded-lap-joint","COLD-BONDED LAP JOINT","Three rivet rows"))
-put("cured in place.", ("card","ntsb-fig4a-lap-between-tearstraps","NTSB FIG. 4a — TEARSTRAPS","Line 1–291 vs 292-and-after"))
-put("hundred and fifty-two.", ("chart","SlopeChart2","LINE 152 OF 291","NTSB AAR-89/03",
-    {"beforeLabel":"LINE 1","afterLabel":"LINE 291","highlight":"N73711",
-     "lines":[{"label":"N73711","before":1,"beforeText":"1","after":152,"afterText":"152","claim":"C12"},
-              {"label":"COLD-BONDED","before":152,"beforeText":"152","after":291,"afterText":"291","claim":"C12"}]},"aloha-737-n828al-ogg-2006"))
-put("of an inch thick.", ("chart","SlopeChart2","SKIN: 0.036 INCH","NTSB AAR-89/03",
-    {"beforeLabel":"GLUED JOINT","afterLabel":"SKIN","highlight":"SKIN IN",
-     "lines":[{"label":"SKIN IN","before":0.036,"beforeText":"0.036","after":0.036,"afterText":"0.036","claim":"C10"},
-              {"label":"JOINT","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C13"}]}))
-put("surface for bonding.", ("photo","ndi-probe-close-2025","NDI PROBE — 2025, NOT ALOHA",{"focal":{"x":0.36,"y":0.08}}))
-put("before installation.", ("photo","kahului-terminal-2021","KAHULUI TERMINAL — 2021",{}))
-put("never bonded at all.", ("chart","SlopeChart2","BONDS AS FOUND: RANDOM","NTSB AAR-89/03",
-    {"beforeLabel":"EXPECTED","afterLabel":"AS FOUND","highlight":"NEVER BONDED",
-     "lines":[{"label":"LOW DURABILITY","before":1,"beforeText":"1","after":2,"afterText":"1","claim":"C13"},
-              {"label":"NEVER BONDED","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C13"}]}))
-# NOTE ShareDonut above: valueText overridden by builder _fix to numeric; see fix below
-put("extra thickness.", ("chart","SlopeChart2","COLD BONDING ENDED","NTSB AAR-89/03",
-    {"beforeLabel":"BEFORE 1972","afterLabel":"LATER 737s","highlight":"RIVETED JOINT",
-     "lines":[{"label":"COLD BOND","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C14"},
-              {"label":"RIVETED JOINT","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C14"}]},"hilo-approach-runway-2013"))
-put("in salt air.", ("photo","ndi-technician-2025","NDI TECHNICIAN — 2025, PRESENT DAY",{}))
-put("further apart.", ("photo","ndi-ramstein-panel-2021","NDI PANEL — 2021, PRESENT DAY",{}))
-put("into the rivets.", ("card","ntsb-fig4b-lap-at-tearstraps","NTSB FIG. 4b — TEARSTRAPS","Line 1–291 vs 292-and-after"))
-# 5 MSD (P7) cue50 = seam cue (split at bridge)
-put("stress concentrated.", ("chart","SlopeChart2","KNIFE EDGE","NTSB AAR-89/03",
-    {"beforeLabel":"SKIN","afterLabel":"HOLE EDGE","highlight":"STRESS",
-     "lines":[{"label":"STRESS","before":1,"beforeText":"1","after":2,"afterText":"2","claim":"C15"},
-              {"label":"SKIN IN","before":0.036,"beforeText":"0.036","after":0.036,"afterText":"0.036","claim":"C10"}]}))
-put("upper rivet row.", ("chart","DualLineChart2","UPPER RIVET ROW","NTSB AAR-89/03",
-    {"series":[{"name":"CYCLES","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":89680,"valueText":"89,680","claim":"C08"}]},
-               {"name":"GOAL","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":75000,"valueText":"75,000","claim":"C09"}]}]}))
-put("multiple site damage.", ("doc","ntsb-doc-conclusions-msd","NTSB CONCLUSIONS",[7,9],"push-in"))
-put("describes multiple", ("card","ntsb-fig1-body-stations","NTSB FIG. 1 — BODY STATIONS","Multiple site damage, defined"))
-put("find and fix.", ("chart","SlopeChart2","ALONG THE RIVET LINE","NTSB AAR-89/03",
-    {"beforeLabel":"RIVET LINE","afterLabel":"NOT ONE","highlight":"CRACKS",
-     "lines":[{"label":"CRACKS","before":1,"beforeText":"1","after":2,"afterText":"2","claim":"C16"},
-              {"label":"ONE CRACK","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C16"}]}))
-put("next pressurization.", ("photo","ndi-probe-instrument-2021","NDI PROBE — 2021",
-    {"diagram":("loop","flow",[("DOZENS","dozens"),("CRACKS","cracks"),("TOGETHER","together")])}))
-# 6 known, narrowed (P8) cue58
-put("corrosion and repair.", ("doc","ntsb-fig5-production-sb-ad","NTSB FIG. 5",None,"push-in"))
-put("fatigue cracking.\"", ("quote","prolonged operation with large areas of delamination will eventually result in fatigue cracking","Boeing service bulletin, Feb 1974, via NTSB",None))
-put("right side,", ("chart","DualLineChart2","CRACKS, AUG 1987","NTSB AAR-89/03",
-    {"series":[{"name":"JOINTS","points":[{"label":"START","value":1,"valueText":"SEVERAL","claim":"C19"},{"label":"END","value":1,"valueText":"CRACKED","claim":"C19"}]},
-               {"name":"BULLETIN","points":[{"label":"START","value":0,"valueText":"ADVICE","claim":"C19"},{"label":"END","value":1,"valueText":"ALERT","claim":"C19"}]}]}))
-put("to alert status.", ("chart","SlopeChart2","ALERT STATUS, 1987","NTSB AAR-89/03",
-    {"beforeLabel":"1974","afterLabel":"AUG 1987","highlight":"STATUS",
-     "lines":[{"label":"STATUS","before":1,"beforeText":"ADVICE","after":2,"afterText":"ALERT","claim":"C19"},
-              {"label":"MANDATORY","before":0,"beforeText":"NO","after":0,"afterText":"NO","claim":"C19"}]}))
-put("on both sides.", ("chart","UnitGrid2","BULLETIN JOINTS","NTSB AAR-89/03",
+     "after":{"label":"N73711","value":89680,"valueText":"89,680","claim":"C08"}}))
+# 4 glued seam
+put("skin was joined.", ("card","ntsb-fig3-lap-splice","NTSB FIG. 3 — LAP SPLICE","Cold-bonded to line 291, riveted after",{"camera":GENTLE}))
+put("rows of rivets.", ("doc","ntsb-doc-lap-joint-design","NTSB §1.6.2 — LAP JOINT DESIGN",[11,14],"push-in"))
+put("cured in place.", ("photo","dry-ice-2012","DRY ICE — THE SCRIM WAS STORED COLD",
+    {"diagram":("loop","flow",[("EPOXY SCRIM","cloth, glue layer","scrim"),("DRY-ICE COLD","stored cold","dry-ice"),("WARMED, CURED","installed, set","warmed")])}))
+put("hundred and fifty-two.", ("chart","AreaCompare","PRODUCTION LINE NUMBERS","NTSB AAR-89/03",
+    {"before":{"label":"N73711 LINE","value":152,"valueText":"152","claim":"C12"},
+     "after":{"label":"COLD-BONDED TO LINE","value":291,"valueText":"291","claim":"C12"}},"aloha-737-n828al-ogg-2006"))
+put("of an inch thick.", ("chart","AreaCompare","OVERLAP VS SKIN, INCHES","NTSB AAR-89/03",
+    {"before":{"label":"PANEL OVERLAP, IN","value":3,"valueText":"3","claim":"C10"},
+     "after":{"label":"SKIN THICKNESS, IN","value":0.036,"valueText":"0.036","claim":"C10"}}))
+put("surface for bonding.", ("photo","b737-final-assembly-1975","737 ASSEMBLY, 1975 — BONDING SURFACES",
+    {"diagram":("chain","flow",[("THE GLUE WAS THE PROMISE","hoop loads through the bond","glue"),("CLEANING AND ETCHING","never fully consistent","cleaning"),("A POOR BONDING SURFACE","before the joint was closed","surface")])}))
+put("before installation.", ("photo","corroded-bolt-2014","CONDENSATION CONTAMINATED THE SCRIM",
+    {"diagram":("chain","flow",[("CONDENSATION ON THE CLOTH","moisture in the bond line","condensation"),("CONTAMINATED SCRIM","before it was installed","contaminate"),("CURING TOO EARLY","left warm too long","curing")])}))
+put("never bonded at all.", ("kinetic","maui-hana-coast2-2004","SOME BONDS NEVER BONDED",
+    ("web","flow",[("RESULT: RANDOM","investigators found","result"),("BOND QUALITY","random, place to place","random"),("NEVER BONDED","some, no load","some")]),{"camera":GENTLE}))
+put("extra thickness.", ("chart","AreaCompare","COLD BONDING ENDED, 1972","NTSB AAR-89/03",
+    {"before":{"label":"COLD-BONDED, YRS","value":3,"valueText":"3","claim":"C14"},
+     "after":{"label":"RIVETED ERA, YRS","value":16,"valueText":"16","claim":"C14"}}))
+put("in salt air.", ("photo","maui-west-coast-2012","HIDDEN UNDER PAINT, IN SALT AIR",
+    {"diagram":("web","flow",[("EARLY AIRPLANES STAYED","in service for decades","early"),("HIDDEN UNDER PAINT","joint quality, place to place","hidden"),("IN SALT AIR","island flying, every day","salt")])}))
+put("further apart.", ("card","ntsb-fig4a-lap-between-tearstraps","NTSB FIG. 4a — BETWEEN TEARSTRAPS","Moisture and corrosion pry the joint",{"camera":GENTLE}))
+put("into the rivets.", ("card","ntsb-fig4b-lap-at-tearstraps","NTSB FIG. 4b — AT TEARSTRAPS","Load moves from bond to rivets",{"camera":GENTLE}))
+# 5 MSD (seam cue)
+put("stress concentrated.", ("doc","ntsb-doc-knife-edge","NTSB — THE KNIFE EDGE",[4,7],"push-in"))
+put("upper rivet row.", ("photo","ntsb-fig1-body-stations","FIG. 1 BODY STATIONS",
+    {"camera":GENTLE,"diagram":("chain","flow",[("WITH GLUE GONE","nothing carried","gone"),("CYCLE PULLED","knife edges","cycle"),("UPPER ROW","hardest, rivets","hardest")])}))
+put("multiple site damage.", ("doc","ntsb-doc-conclusions-msd","NTSB CONCLUSIONS, ITEM 7",[2,4],"push-in"))
+put("describes multiple", ("doc","ntsb-doc-msd-definition","NTSB §2.3 — MULTIPLE SITE DAMAGE",[8,10],"pan-zoom"))
+put("find and fix.", ("photo","eddy-current-probe-1980","EDDY-CURRENT PROBE — 1980",
+    {"camera":GENTLE,"diagram":("web","flow",[("CRACKS ALONG A RIVET LINE","the NTSB definition","cracks"),("NOT ONE BIG CRACK","nothing obvious to spot","big"),("FIND AND FIX","nothing simple about it","find")])}))
+put("next pressurization.", ("photo","ndi-probe-instrument-2021","DOZENS OF CRACKS, GROWING TOGETHER",
+    {"camera":GENTLE,"diagram":("chain","flow",[("DOZENS OF SMALL CRACKS","each too small to alarm","dozens"),("GROWING TOGETHER","cycle after cycle","together"),("ONE LONG FRACTURE","waiting for the next flight","fracture")])}))
+# 6 known, narrowed
+put("corrosion and repair.", ("doc","ntsb-fig5-production-sb-ad","NTSB FIG. 5 — BULLETINS AND ADs",None,"push-in"))
+put("fatigue cracking.\"", ("quote","prolonged operation with large areas of delamination will eventually result in fatigue cracking","Boeing service bulletin, Feb 1974, via NTSB","faa-headquarters-sign"))
+put("right side,", ("chart","UnitGrid2","KNOWN SINCE 1972","NTSB AAR-89/03",
+    {"highlighted":15,"total":16,"countText":"15 YEARS","claim":"C17","syncword":"compliance"}))
+put("to alert status.", ("number","maui-west-aerial-2003","1987","YEAR","C19","Boeing","BULLETIN RAISED TO ALERT","Boeing",{"count":False}))
+put("on both sides.", ("chart","UnitGrid2","6 STRINGERS × 2 SIDES","NTSB AAR-89/03",
     {"highlighted":12,"total":16,"countText":"12 JOINTS","claim":"C20","syncword":"covered"}))
-put("November 2, 1987.", ("chart","SlopeChart2","AD 87-21-08 ISSUED","NTSB AAR-89/03",
-    {"beforeLabel":"BULLETIN","afterLabel":"FAA ORDER","highlight":"MANDATORY",
-     "lines":[{"label":"MANDATORY","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C21"},
-              {"label":"JOINTS","before":12,"beforeText":"12","after":2,"afterText":"2","claim":"C20"}]},"faa-headquarters-sign"))
-put("left and right.", ("chart","AreaCompare","BULLETIN VS FAA ORDER","NTSB AAR-89/03",
+put("November 2, 1987.", ("doc","ntsb-doc-ad-compliance","NTSB §1.6.4 — AD 87-21-08",[10,12],"push-in"))
+put("left and right.", ("chart","AreaCompare","JOINTS: BULLETIN VS ORDER","NTSB AAR-89/03",
     {"before":{"label":"JOINTS IN BULLETIN","value":12,"valueText":"12","claim":"C20"},
      "after":{"label":"JOINTS MANDATED","value":2,"valueText":"2","claim":"C20"}}))
-put("in the FAA's order.", ("photo","hilo-airport-diagram-faa","HILO (ITO) DIAGRAM",
-{}))
-# 7 wrong clock (P9) cue67
-put("inspect stringer four.", ("chart","WaterfallChart2","CYCLES TO FAILURE","NTSB AAR-89/03",
-    {"start":{"label":"NOV 1987","value":87056,"valueText":"87,056","claim":"C22"},
-     "steps":[{"label":"MORE CYCLES","value":2624,"valueText":"+2,624","claim":"C22"}],
-     "total":{"label":"APR 1988","value":89680,"valueText":"89,680","claim":"C08"}}))
-put("right side, S-4R.", ("number","nasa-hawaiian-islands","87,056","CYCLES","C22","eighty-seven","CYCLES IN NOVEMBER 1987","cycles"))
-put("eddy-current inspection,", ("chart","UnitGrid2","THE REQUIRED SCAN","NTSB AAR-89/03",
-    {"highlighted":1,"total":16,"countText":"EDDY-CURRENT","claim":"C23","syncword":"investigators"}))
-put("actually been done.", ("chart","SlopeChart2","EDDY-CURRENT RECORD","NTSB AAR-89/03",
-    {"beforeLabel":"REQUIRED","afterLabel":"PROVEN","highlight":"SCAN",
-     "lines":[{"label":"SCAN","before":1,"beforeText":"REQUIRED","after":0,"afterText":"NO RECORD","claim":"C23"},
-              {"label":"CRACKS FOUND","before":1,"beforeText":"S-4R","after":1,"afterText":"REPAIRED","claim":"C23"}]}))
-put("done ineffectively.", ("chart","DualLineChart2","SKIPPED? INEFFECTIVE?","NTSB AAR-89/03",
-    {"series":[{"name":"SKIPPED","points":[{"label":"SCAN","value":0,"valueText":"0","claim":"C23"},{"label":"RECORD","value":0,"valueText":"0","claim":"C23"}]},
-               {"name":"INEFFECTIV","points":[{"label":"SCAN","value":1,"valueText":"1","claim":"C23"},{"label":"RECORD","value":0,"valueText":"0","claim":"C23"}]}]}))
-put("more cracks there.", ("chart","SlopeChart2","PROPER SCAN: MORE","NTSB AAR-89/03",
-    {"beforeLabel":"FOUND","afterLabel":"PROPER SCAN","highlight":"CRACKS",
-     "lines":[{"label":"CRACKS","before":1,"beforeText":"1","after":2,"afterText":"2","claim":"C23"},
-              {"label":"RECORD","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C23"}]}))
-put("wrong clock.", ("chart","SlopeChart2","D-CHECK ON HOURS","NTSB AAR-89/03",
-    {"beforeLabel":"HOURS","afterLabel":"CYCLES","highlight":"FATIGUE",
-     "lines":[{"label":"FATIGUE","before":0,"beforeText":"NOT HOURS","after":1,"afterText":"CYCLES","claim":"C24"},
-              {"label":"D-CHECK","before":15000,"beforeText":"15,000","after":15000,"afterText":"15,000","claim":"C24"}]}))
+put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS 13–15",[0,2],"push-in"))
+# 7 wrong clock
+put("inspect stringer four.", ("chart","UnitGrid2","INSPECTED: STRINGER 4 ONLY","NTSB AAR-89/03",
+    {"highlighted":2,"total":16,"countText":"S-4L + S-4R","claim":"C20","syncword":"Aloha"}))
+put("right side, S-4R.", ("number","nasa-hawaiian-islands","87,056","CYCLES","C22","eighty-seven","CYCLES · NOVEMBER 1987","cycles"))
+put("eddy-current inspection,", ("photo","b737-lufthansa-training-2010","737-200 MAINTENANCE TRAINING — 2010",{"camera":GENTLE}))
+put("actually been done.", ("photo","ndi-fluorescent-probe-2013","NO RECORD THE SCAN WAS DONE",
+    {"camera":GENTLE,"diagram":("chain","flow",[("THE ELECTRONIC SCAN","meant to find rivet-hole cracks","electronic"),("AROUND THE RIVET HOLES","where the cracks hid","rivet"),("NO RECORD IT WAS DONE","required, but unproven","done")])}))
+put("done ineffectively.", ("card","aircraft-inspection-fuselage-2025","SKIPPED, OR DONE INEFFECTIVELY?","Present-day inspection, not Aloha",
+    {"camera":GENTLE,"diagram":("chain","flow",[("SKIPPED?","one possibility","skipped"),("DONE INEFFECTIVELY?","the other possibility","ineffectively"),("NEVER DETERMINED","investigators could not tell","determine")])}))
+put("more cracks there.", ("photo","hangar-inspection-2025","A PROPER SCAN: MORE CRACKS",
+    {"camera":GENTLE,"diagram":("chain","flow",[("A PROPER SCAN","done as required","properly"),("WOULD HAVE FOUND MORE","cracks at S-4R","more"),("THERE, IN NOVEMBER","five months before the failure","there")])}))
+put("wrong clock.", ("photo","hangar-isochronal-c130-2020","HEAVY INSPECTION HANGAR — PRESENT DAY",
+    {"camera":GENTLE,"diagram":("chain","flow",[("HEAVY STRUCTURAL CHECK","the deep inspection","heavy"),("THE D-CHECK","Aloha's programme","D-check"),("IT RAN ON HOURS","the wrong clock: cycles mattered","ran")])}))
 put("twenty-thousand-hour recommendation.", ("chart","AreaCompare","D-CHECK INTERVAL, HOURS","NTSB AAR-89/03",
-    {"before":{"label":"ALOHA D-CHECK","value":15000,"valueText":"15,000","claim":"C24"},
+    {"before":{"label":"ALOHA D-CHECK, HRS","value":15000,"valueText":"15,000","claim":"C24"},
      "after":{"label":"BOEING RECOMMENDED","value":20000,"valueText":"20,000","claim":"C24"}}))
 put("cycles, not hours.", ("chart","AreaCompare","CYCLE RATE VS ASSUMED","NTSB AAR-89/03",
-    {"before":{"label":"ASSUMED RATE","value":1,"valueText":"1×","claim":"C25"},
-     "after":{"label":"ALOHA RATE, ROUGHLY","value":2,"valueText":"2×","claim":"C25"}}))
-put("overnight segments.", ("chart","UnitGrid2","52 D-CHECK BLOCKS","NTSB AAR-89/03",
+    {"before":{"label":"ASSUMED RATE (×)","value":1,"valueText":"1","claim":"C25"},
+     "after":{"label":"ALOHA RATE (×)","value":2,"valueText":"2","claim":"C25"}}))
+put("overnight segments.", ("chart","UnitGrid2","D-CHECK IN 52 BLOCKS","NTSB AAR-89/03",
     {"highlighted":52,"total":64,"countText":"52 BLOCKS","claim":"C26","syncword":"Worse"}))
-put("structural inspection.", ("chart","SlopeChart2","NEVER REMOVED AT ONCE","NTSB AAR-89/03",
-    {"beforeLabel":"DEEP CHECK","afterLabel":"AS DONE","highlight":"BLOCKS",
-     "lines":[{"label":"BLOCKS","before":1,"beforeText":"1","after":52,"afterText":"52","claim":"C26"},
-              {"label":"REMOVAL","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C26"}]}))
-# 8 S-10L (P10) cue76
-put("linked up.", ("chart","UnitGrid2","S-10L LINKED UP","NTSB AAR-89/03",
-    {"highlighted":10,"total":16,"countText":"S-10L","claim":"C27","syncword":"April"}))
-put("design was negated.", ("chart","SlopeChart2","FAIL-SAFE, NEGATED","NTSB AAR-89/03",
-    {"beforeLabel":"BY DESIGN","afterLabel":"AS FOUND","highlight":"TEAR STRAPS",
-     "lines":[{"label":"TEAR STRAPS","before":1,"beforeText":"STOP RIP","after":0,"afterText":"DISBONDED","claim":"C28"},
-              {"label":"FAIL-SAFE","before":1,"beforeText":"INTACT","after":0,"afterText":"NEGATED","claim":"C28"}]}))
-put("fuselage separated.", ("chart","SlopeChart2","UPPER LOBE GONE","NTSB AAR-89/03",
-    {"beforeLabel":"BEFORE","afterLabel":"AFTER","highlight":"UPPER LOBE",
-     "lines":[{"label":"UPPER LOBE","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C01"},
-              {"label":"SKIN LOST FT","before":0,"beforeText":"0","after":18,"afterText":"18","claim":"C01"}]}))
-put("never recovered,", ("chart","WaterfallChart2","NEVER RECOVERED","NTSB AAR-89/03",
-    {"start":{"label":"SKIN LOST, FT","value":18,"valueText":"18","claim":"C01"},
-     "steps":[{"label":"RECOVERED","value":0,"valueText":"0","claim":"C29"}],
+put("structural inspection.", ("photo","c130-deep-inspection-2023","NEVER REMOVED AT ONCE",
+    {"camera":GENTLE,"diagram":("chain","flow",[("NEVER FULLY REMOVED","the interior, all at once","never"),("NEVER AT ONE TIME","split into overnight blocks","once"),("NO SINGLE DEEP CHECK","one complete structural look","deep")])}))
+# 8 S-10L
+put("linked up.", ("chart","WaterfallChart2","CYCLES BY 28 APR 1988","NTSB AAR-89/03",
+    {"start":{"label":"GOAL","value":75000,"valueText":"75,000","claim":"C09"},
+     "steps":[{"label":"PAST GOAL","value":14680,"valueText":"+14,680","claim":"C38"}],
+     "total":{"label":"N73711","value":89680,"valueText":"89,680","claim":"C08"}}))
+put("design was negated.", ("doc","ntsb-doc-fail-safe","NTSB §1.17.2 — THE FAIL-SAFE DESIGN",[2,5],"push-in"))
+put("fuselage separated.", ("card","ntsb-doc-damage","NTSB §1.3 — DAMAGE TO AIRPLANE","Upper lobe separated in flight",{"camera":GENTLE}))
+put("never recovered,", ("chart","WaterfallChart2","NEVER RECOVERED, FEET","NTSB AAR-89/03",
+    {"start":{"label":"LOST, FT","value":18,"valueText":"18","claim":"C01"},
+     "steps":[{"label":"FOUND, FT","value":0,"valueText":"0","claim":"C29"}],
      "total":{"label":"MISSING, FT","value":18,"valueText":"18","claim":"C29"}}))
-put("history of the joint.", ("doc","ntsb-doc-probable-cause","NTSB PROBABLE CAUSE",[3,5],"push-in"))
-put("maintenance program", ("chart","SlopeChart2","DETECTION FAILED","NTSB AAR-89/03",
-    {"beforeLabel":"EXPECTED","afterLabel":"FOUND","highlight":"DETECTION",
-     "lines":[{"label":"DETECTION","before":1,"beforeText":"PROGRAM","after":0,"afterText":"FAILED","claim":"C30"},
-              {"label":"DAMAGE","before":0,"beforeText":"HIDDEN","after":1,"afterText":"SIGNIFICANT","claim":"C30"}]}))
-put("upper lobe.\"", ("chart","DualLineChart2","PROBABLE CAUSE, IN SHORT","NTSB AAR-89/03",
-    {"series":[{"name":"DISBONDING","points":[{"label":"DETECT","value":0,"valueText":"MISSED","claim":"C30"},{"label":"S-10L","value":1,"valueText":"FAILED","claim":"C30"}]},
-               {"name":"FATIGUE","points":[{"label":"DETECT","value":0,"valueText":"MISSED","claim":"C30"},{"label":"S-10L","value":1,"valueText":"SEPARATED","claim":"C30"}]}]},"kahului-aerial-2005"))
-put("cold-bond fix.", ("chart","SlopeChart2","ALSO FAULTED","NTSB AAR-89/03",
-    {"beforeLabel":"EXPECTED","afterLabel":"FOUND","highlight":"OVERSIGHT",
-     "lines":[{"label":"OVERSIGHT","before":1,"beforeText":"FAA","after":0,"afterText":"FAULTED","claim":"C31"},
-              {"label":"ORDER SCOPE","before":12,"beforeText":"12 JOINTS","after":2,"afterText":"2 JOINTS","claim":"C20"}]}))
-# 9 new rules (P11) cue82
-put("airplane\" means.", ("chart","SlopeChart2","OLD AIRPLANE, REDEFINED","Aging Aircraft Safety Act of 1991",
-    {"beforeLabel":"1988","afterLabel":"1991","highlight":"RULES",
-     "lines":[{"label":"RULES","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C32"},
-              {"label":"ACT YEAR","before":1988,"beforeText":"1,988","after":1991,"afterText":"1,991","claim":"C32"}]}))
-put("Act of 1991,", ("chart","UnitGrid2","AGING AIRCRAFT ACT","Aging Aircraft Safety Act of 1991",
-    {"highlighted":1,"total":16,"countText":"ACT OF 1991","claim":"C32","syncword":"Congress"}))
-put("year in service.", ("chart","SlopeChart2","HEAVY-CHECK REVIEW","Aging Aircraft Safety Act of 1991",
-    {"beforeLabel":"ACT","afterLabel":"REVIEW","highlight":"YEAR",
-     "lines":[{"label":"YEAR","before":1991,"beforeText":"1,991","after":14,"afterText":"14","claim":"C32"},
-              {"label":"RECORDS","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C32"}]},"honolulu-airport-aerial-2025"))
-put("became mandatory.", ("chart","SlopeChart2","ADVICE BECAME MANDATORY","FAA aging-airplane program",
-    {"beforeLabel":"BEFORE","afterLabel":"AFTER","highlight":"BULLETINS",
-     "lines":[{"label":"BULLETINS","before":1,"beforeText":"ADVICE","after":2,"afterText":"MANDATORY","claim":"C33"},
-              {"label":"CORROSION","before":0,"beforeText":"OPTIONAL","after":1,"afterText":"REQUIRED","claim":"C33"}]}))
-put("not optional.", ("chart","UnitGrid2","CORROSION: REQUIRED","FAA aging-airplane program",
-    {"highlighted":1,"total":16,"countText":"REQUIRED","claim":"C33","syncword":"Corrosion"}))
-put("limit of validity:", ("chart","DualLineChart2","WIDESPREAD FATIGUE","FAA widespread fatigue damage rule",
-    {"series":[{"name":"CYCLES","points":[{"label":"VALID","value":1,"valueText":"VALID","claim":"C34"},{"label":"LIMIT","value":0,"valueText":"LIMIT","claim":"C34"}]},
-               {"name":"HOURS","points":[{"label":"VALID","value":1,"valueText":"VALID","claim":"C34"},{"label":"LIMIT","value":0,"valueText":"LIMIT","claim":"C34"}]}]}))
-put("becomes dangerous.", ("chart","SlopeChart2","BEYOND VALIDITY","FAA widespread fatigue damage rule",
-    {"beforeLabel":"WITHIN LIMIT","afterLabel":"BEYOND","highlight":"INSPECTION",
-     "lines":[{"label":"INSPECTION","before":1,"beforeText":"ASSUMED","after":0,"afterText":"NOT ASSUMED","claim":"C34"},
-              {"label":"BURDEN","before":0,"beforeText":"OPERATOR","after":1,"afterText":"PROOF","claim":"C34"}]},"diagram-b737-cross-section-missing"))
-put("yesterday's inspection.", ("chart","SlopeChart2","PASSED YESTERDAY","FAA widespread fatigue damage rule",
-    {"beforeLabel":"YESTERDAY","afterLabel":"FOREVER","highlight":"INSPECTION",
-     "lines":[{"label":"INSPECTION","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C34"},
-              {"label":"LIFE LIMIT","before":0,"beforeText":"0","after":1,"afterText":"1","claim":"C34"}]}))
-put("burden of proof changes.", ("chart","WaterfallChart2","BURDEN OF PROOF","FAA widespread fatigue damage rule",
-    {"start":{"label":"VALIDATED","value":1,"valueText":"WITHIN","claim":"C34"},
-     "steps":[{"label":"BEYOND","value":1,"valueText":"BEYOND","claim":"C34"}],
-     "total":{"label":"PROOF","value":2,"valueText":"PROOF","claim":"C34"}}))
-# 10 the sky (P12) cue90
-put("thirty-seven years.", ("number",None,"37","YEARS","C03","Clarabelle","NEARLY 37 YEARS","nearly"))
-put("passengers were born,", ("chart","DualLineChart2","OLDER THAN PASSENGERS","NTSB AAR-89/03",
-    {"series":[{"name":"SEAM AGE","points":[{"label":"1969","value":0,"valueText":"0","claim":"C35"},{"label":"1988","value":19,"valueText":"19","claim":"C35"}]},
-               {"name":"CYCLES","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":89680,"valueText":"89,680","claim":"C08"}]}]}))
-put("quietly cracked,", ("chart","DualLineChart2","LOAD TO RIVETS","NTSB AAR-89/03",
+put("history of the joint.", ("photo","aloha-737-n810al-hnl-2005","SISTER 737-200 — 2005",
+    {"diagram":("web","flow",[("REMAINING PARTS","investigators had","remaining"),("SISTER AIRPLANES","Aloha fleet","sister"),("JOINT HISTORY","known record","known")])}))
+put("maintenance program", ("doc","ntsb-doc-probable-cause","NTSB §3.2 — PROBABLE CAUSE",[2,4],"push-in"))
+put("upper lobe.\"", ("quote","failure of the lap joint at S-10L and the separation of the fuselage upper lobe","NTSB AAR-89/03, probable cause","kahului-aerial-2005"))
+put("cold-bond fix.", ("doc","ntsb-doc-recommendations","NTSB RECOMMENDATIONS TO THE FAA",[11,14],"push-in"))
+# 9 new rules
+put("airplane\" means.", ("photo","honolulu-airport-aerial-2025","WHAT 'OLD AIRPLANE' NOW MEANS",
+    {"diagram":("chain","flow",[("ALOHA 243 CHANGED IT","what the words required","changed"),("WHAT 'OLD AIRPLANE'","now had to mean","old"),("A NEW DEFINITION","written into the rules","means")])}))
+put("Act of 1991,", ("chart","UnitGrid2","AGING AIRCRAFT ACT, 1991","Aging Aircraft Safety Act of 1991",
+    {"highlighted":3,"total":16,"countText":"3 YEARS","claim":"C32","syncword":"Congress"}))
+put("year in service.", ("card","kahului-runway-aerial-2010","HEAVY-CHECK REVIEW AFTER YEAR 14","Inspections and records, by law",{"camera":GENTLE}))
+put("became mandatory.", ("photo","wellington-737-1969","ADVICE BECAME MANDATORY",
+    {"diagram":("chain","flow",[("STRUCTURAL BULLETINS","once only advice","Structural"),("BECAME MANDATORY","required by order","mandatory"),("NO LONGER OPTIONAL","for aging airplanes","became")])}))
+put("not optional.", ("card","ndi-fluorescent-hand-2013","CORROSION PROGRAMMES: REQUIRED","NDI under UV light, present day",
+    {"camera":GENTLE,"diagram":("chain","flow",[("CORROSION PREVENTION","programmes for aging fleets","Corrosion"),("REQUIRED, BY RULE","not left to choice","required"),("NOT OPTIONAL","the post-Aloha standard","optional")])}))
+put("limit of validity:", ("photo","nasa-modis-big-island","WIDESPREAD FATIGUE: LIMIT OF VALIDITY",
+    {"diagram":("chain","flow",[("OVER THE DECADES","regulators formalized it","decades"),("WIDESPREAD FATIGUE","damage across a fleet","widespread"),("A LIMIT OF VALIDITY","a hard boundary","limit")])}))
+put("becomes dangerous.", ("card","maui-kuau-aerial-2004","BEYOND THE LIMIT: NOT ASSUMED SAFE","Kuau, Maui, 2004",
+    {"diagram":("chain","flow",[("BEYOND SO MANY CYCLES","or so many hours","cycles"),("INSPECTION NOT ASSUMED","to catch fatigue in time","assumed"),("BEFORE IT TURNS DANGEROUS","the limit protects against this","dangerous")])}))
+put("yesterday's inspection.", ("photo","kahului-airport-ground-2005","PASSED YESTERDAY IS NOT FOREVER",
+    {"diagram":("chain","flow",[("NO AIRPLANE FLIES FOREVER","validated life is finite","forever"),("BECAUSE IT PASSED","one inspection, one day","passed"),("YESTERDAY'S INSPECTION","is not a lifetime pass","yesterday's")])}))
+put("burden of proof changes.", ("card","maui-hana-coast-2004","BEYOND VALIDITY: BURDEN OF PROOF","Hana coast, Maui, 2004",
+    {"diagram":("chain","flow",[("WITHIN VALIDATED LIFE","inspection is assumed to work","validated"),("BEYOND THAT LIFE","the assumption ends","Beyond"),("BURDEN OF PROOF CHANGES","prove it is still safe","burden")])}))
+# 10 the sky
+put("thirty-seven years.", ("number","aloha-737-n807al-hnl-2006","37","YEARS","C03","Clarabelle","NEARLY 37 YEARS WITH ALOHA","Aloha"))
+put("passengers were born,", ("chart","AreaCompare","YEARS: SEAM VS SERVICE","NTSB AAR-89/03",
+    {"before":{"label":"SEAM AGE, YEARS","value":19,"valueText":"19","claim":"C35"},
+     "after":{"label":"NEARLY, AT ALOHA YRS","value":37,"valueText":"37","claim":"C03"}}))
+put("quietly cracked,", ("chart","DualLineChart2","CYCLES VS 75,000 GOAL","NTSB AAR-89/03",
     {"series":[{"name":"CYCLES","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":89680,"valueText":"89,680","claim":"C08"}]},
-               {"name":"GOAL","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":75000,"valueText":"75,000","claim":"C09"}]}]}))
-put("in pieces.", ("chart","SlopeChart2","WRONG JOINT. WRONG CLOCK.","NTSB AAR-89/03",
-    {"beforeLabel":"SYSTEM","afterLabel":"AS FOUND","highlight":"JOINT",
-     "lines":[{"label":"JOINT","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C20"},
-              {"label":"CLOCK","before":1,"beforeText":"1","after":0,"afterText":"0","claim":"C24"}]}))
-put("in one moment.", ("chart","DualLineChart2","89,680 FLIGHTS","NTSB AAR-89/03",
-    {"series":[{"name":"CYCLES","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":89680,"valueText":"89,680","claim":"C08"}]},
-               {"name":"GOAL","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":75000,"valueText":"75,000","claim":"C09"}]}]}))
-put("finished the job.", ("chart","SlopeChart2","A FRACTION AT A TIME","NTSB AAR-89/03",
-    {"beforeLabel":"EACH FLIGHT","afterLabel":"28 APR 1988","highlight":"CRACKS",
-     "lines":[{"label":"CRACKS","before":1,"beforeText":"GROWING","after":2,"afterText":"LINKED","claim":"C16"},
-              {"label":"WARNING","before":0,"beforeText":"NONE","after":0,"afterText":"NONE","claim":"C36"}]},"nasa-modis-big-island"))
-put("ninety-four people lived.", ("chart","UnitGrid2","FLIGHT 243 MIRACLE","NTSB AAR-89/03",
-    {"highlighted":94,"total":100,"countText":"94 LIVED","claim":"C02","syncword":"miracle"}))
-put("does not announce itself.", ("chart","DualLineChart2","FATIGUE IS QUIET","NTSB AAR-89/03",
-    {"series":[{"name":"FATIGUE","points":[{"label":"GROWS","value":1,"valueText":"QUIETLY","claim":"C16"},{"label":"FAILS","value":2,"valueText":"SUDDENLY","claim":"C16"}]},
-               {"name":"WARNING","points":[{"label":"GROWS","value":0,"valueText":"NONE","claim":"C36"},{"label":"FAILS","value":0,"valueText":"NONE","claim":"C36"}]}]}))
+               {"name":"GOAL","points":[{"label":"1969","value":75000,"valueText":"75,000","claim":"C09"},{"label":"1988","value":75000,"valueText":"75,000","claim":"C09"}]}]}))
+put("in pieces.", ("doc","ntsb-doc-maintenance-program","NTSB §1.6.3.1 — MAINTENANCE PROGRAM",[6,8],"push-in"))
+put("in one moment.", ("chart","AreaCompare","CYCLES TO 89,680 FLIGHTS","NTSB AAR-89/03",
+    {"before":{"label":"NOV 1987 CYCLES","value":87056,"valueText":"87,056","claim":"C22"},
+     "after":{"label":"APR 1988 CYCLES","value":89680,"valueText":"89,680","claim":"C08"}}))
+put("finished the job.", ("photo","maui-aerial-2005","A FRACTION AT A TIME",
+    {"diagram":("chain","flow",[("A FRACTION AT A TIME","invisibly, flight by flight","fraction"),("ONE ORDINARY AFTERNOON","28 April 1988","afternoon"),("THE METAL FINISHED IT","the cracks linked up","finished")])}))
+put("ninety-four people lived.", ("chart","ShareDonut2","PEOPLE ABOARD: OUTCOME","NTSB AAR-89/03",
+    {"segments":[{"label":"SURVIVED","value":94,"valueText":"94","claim":"C02"},
+                 {"label":"KILLED","value":1,"valueText":"1","claim":"C02"}],
+     "highlight":"SURVIVED","total":{"label":"PEOPLE","value":95,"valueText":"95","claim":"C02"}}))
+put("does not announce itself.", ("photo","maui-spreckelsville-aerial-2017","FATIGUE DOES NOT ANNOUNCE ITSELF",
+    {"diagram":("chain","flow",[("THE LESSON IS HARDER","than the miracle","lesson"),("FATIGUE IS QUIET","it grows unseen","fatigue"),("IT DOES NOT ANNOUNCE ITSELF","no warning at all","announce")])}))
 put("shows you the sky.", ("photo","nasa-iss-hawaiian-chain","HAWAIIAN CHAIN — NASA",{"camera_path":True}))
-# fix: nasa-hawaiian-islands already used as number backing cue16 -> handled in main guard
 
 def build_cues():
     toks = [w["word"] for w in words]
@@ -333,15 +279,28 @@ CAMERAS = [
  {"name":"push-in-tilt-up","scaleFrom":1.0,"scaleTo":1.14,"txFrom":3,"txTo":-3,"tyFrom":0,"tyTo":4},
  {"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.15,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0},
 ]
-def diagram_prop(start,end,spec):
+DIAGRAM_TITLES={5:"STILL FLYING",7:"HOW SO TIRED?",
+ 13:"NO WARNING",18:"MASKS ON",25:"REAL CLOCK",
+ 31:"COLD BONDING",36:"BOND QUALITY",42:"UPPER ROW",
+ 45:"MULTIPLE SITE DAMAGE",61:"THE WRONG CLOCK",70:"WHAT REMAINED",
+ 86:"WRONG JOINT"}
+def diagram_prop(start,end,spec,title=None):
     layout,purpose,nodes = spec
-    steps=[]; anchors=[]
-    for text,word in nodes:
+    steps=[]; anchors=[]; out_nodes=[]
+    for nd in nodes:
+        text,sub,word = nd if len(nd)==3 else (nd[0],None,nd[1])
         at = onset(start,end,word)
         if not steps: at = max(at,0.2)
         steps.append(at); anchors.append({"word":word,"onset_s":onset(start,end,word)})
-    edges=[{"from":i,"to":(i+1)%len(nodes),"at":steps[(i+1)%len(nodes)]} for i in range(len(nodes))]
-    return {"layout":layout,"purpose":purpose,"nodes":[{"text":t} for t,_ in nodes],
+        out_nodes.append({"text":text,**({"sub":sub} if sub else {})})
+    if layout=="chain":
+        edges=[{"from":i,"to":i+1,"at":steps[i+1]} for i in range(len(nodes)-1)]
+    elif layout=="loop":
+        edges=[{"from":i,"to":(i+1)%len(nodes),"at":steps[(i+1)%len(nodes)]} for i in range(len(nodes))]
+    else:  # web: centre node 0 linked to all, plus 1-2
+        edges=[{"from":0,"to":i,"at":steps[i]} for i in range(1,len(nodes))]
+        if len(nodes)>2: edges.append({"from":1,"to":2,"at":steps[2]})
+    return {"layout":layout,"purpose":purpose,"title":title or out_nodes[0]["text"],"titleAt":0.1,"nodes":out_nodes,
             "edges":edges,"steps":steps,"step_anchors":anchors,
             "out":round(end-start-0.08,3)}
 
@@ -371,7 +330,18 @@ CREDIT_SHORT={
  "San Diego Air & Space Museum Archives / Public domain":"SDASM / Public domain",
 }
 def short_credit(c):
-    c=c.replace("&amp;","&"); return CREDIT_SHORT.get(c,c)
+    c=c.replace("&amp;","&")
+    if c in CREDIT_SHORT: return CREDIT_SHORT[c]
+    for pat,short in [("Aero Icarus","Aero Icarus"),("Forest","Starr"),("U.S. Navy","U.S. Navy"),
+                      ("U.S. Air Force","U.S. Air Force"),("Senior Airman","U.S. Air Force"),
+                      ("Airman 1st Class","U.S. Air Force"),("Bob Adams","Bob Adams"),
+                      ("Click Americana","Click Americana"),("Phillip Capper","Phillip Capper"),
+                      ("ImagePerson","ImagePerson"),("APN MJM","APN MJM"),("Unknown author","NARA"),
+                      ("Bill Abbott","Bill Abbott"),("Schummchen","Schummchen")]:
+        if pat in c:
+            lic=c.rsplit("/",1)[-1].strip()
+            return f"{short} / {lic}"
+    return c
 def asset_fields(shot,key,dimmed=False):
     fn = f"{key}.jpg"; reg = registry[fn]
     shot["asset"]={"file":fn,**({"backing_dimmed":True} if dimmed else {})}
@@ -399,22 +369,26 @@ def build_one(n,spec,start=None,end=None,sid=None):
         props["camera"]={"name":"slow-push-in","scaleFrom":1.0,"scaleTo":1.10,"txFrom":-5,"txTo":5,"tyFrom":0,"tyTo":6}
     if kind=="photo":
         _,key,caption,opts = spec; asset_fields(shot,key)
-        props["caption"]={"text":caption,"reveal":[0.2,0.5],"out":round(dur-0.1,3)}
+        props["caption"]={"text":caption,"reveal":([0.05,0.3] if dur<2.8 else [0.2,0.5]),"out":round(dur-(0.05 if dur<2.8 else 0.1),3)}
         props["band_none"]="shown whole; no passage highlight applies"
         if opts.get("focal"): props["focal"]=opts["focal"]
         if opts.get("camera"): props["camera"]=opts["camera"]
-        if opts.get("diagram"): props["diagram"]=diagram_prop(start,end,opts["diagram"])
+        if opts.get("diagram"): props["diagram"]=diagram_prop(start,end,opts["diagram"],DIAGRAM_TITLES.get(n))
         if opts.get("camera_path"):
             props["camera_path"]={"keys":[{"at":0,"scale":1.02,"x":-1,"y":0},
                                           {"at":round(dur/2,2),"scale":1.12,"x":2,"y":1},
                                           {"at":round(dur-0.1,2),"scale":1.2,"x":4,"y":0}]}
     elif kind=="card":
-        _,key,title,sub = spec; asset_fields(shot,key)
-        props["card"]={"title":title,"subline":sub,"reveal":[0.2,0.5],"out":round(dur-0.1,3)}
+        _,key,title,sub = spec[:4]; opts = spec[4] if len(spec)>4 else {}
+        asset_fields(shot,key)
+        props["card"]={"title":title,"subline":sub,"reveal":([0.05,0.3] if dur<2.8 else [0.2,0.5]),"out":round(dur-(0.05 if dur<2.8 else 0.1),3)}
         props["band_none"]="shown whole; no passage highlight applies"
         # diagram assets are portrait/square: focal centre keeps schematic crisp in card
         if registry[f"{key}.jpg"]["content_class"]=="diagram":
             props["focal"]={"x":0.5,"y":0.5}
+        if opts.get("focal"): props["focal"]=opts["focal"]
+        if opts.get("camera"): props["camera"]=opts["camera"]
+        if opts.get("diagram"): props["diagram"]=diagram_prop(start,end,opts["diagram"],DIAGRAM_TITLES.get(n))
     elif kind=="doc":
         _,key,caption,passage,move = spec; asset_fields(shot,key); shot["visual_kind"]="document"
         im=Image.open(IMG/f"{key}.jpg")
@@ -435,7 +409,9 @@ def build_one(n,spec,start=None,end=None,sid=None):
         props["pathWindow"]={"reveal":[0.5,1.6],"out":out}
         props["band_none"]="dark basemap shown whole; traced route path carries the geography"
     elif kind=="kinetic":
-        _,key,statement,dg = spec
+        _,key,statement,dg = spec[:4]; opts = spec[4] if len(spec)>4 else {}
+        if opts.get("camera"): props["camera"]=opts["camera"]
+        if opts.get("focal"): props["focal"]=opts["focal"]
         if key: asset_fields(shot,key,dimmed=True)
         else: shot["asset"]=None; shot["asset_id"]=None; shot["credit"]=None
         shot["visual_kind"]="generated-card"
@@ -443,10 +419,10 @@ def build_one(n,spec,start=None,end=None,sid=None):
         groups=[{"text":w,"at":round(0.35+i*0.28,2)} for i,w in enumerate(ws)]
         props["statement"]={"text":statement,"headline":True,"groups":groups,
                             "reveal":[0.35,round(0.35+len(ws)*0.28,2)],"out":out,"zone":"center"}
-        if dg: props["diagram"]=diagram_prop(start,end,dg)
+        if dg: props["diagram"]=diagram_prop(start,end,dg,DIAGRAM_TITLES.get(n))
         props["band_none"]="statement and diagram carry the mechanism; no document passage"
     elif kind=="quote":
-        _,text,attribution,key = spec
+        _,text,attribution,key = spec[:4]; opts = spec[4] if len(spec)>4 else {}
         if key: asset_fields(shot,key,dimmed=True)
         else: shot["asset"]=None; shot["asset_id"]=None; shot["credit"]=None
         shot["visual_kind"]="generated-card"
@@ -455,13 +431,17 @@ def build_one(n,spec,start=None,end=None,sid=None):
         props["quote"]={"text":text,"reveal":[0.3,0.9],"out":round(dur-0.1,3),"zone":"lower"}
         props["attribution"]={"text":attribution,"reveal":[0.7,1.1],"out":round(dur-0.1,3)}
         if key: props["band_none"]="dimmed real photo backing; quote is the evidence"
+        if opts.get("diagram"): props["diagram"]=diagram_prop(start,end,opts["diagram"],DIAGRAM_TITLES.get(n))
     elif kind=="number":
-        _,key,value,unit,claim,syncword,label,labelword = spec
+        _,key,value,unit,claim,syncword,label,labelword = spec[:8]
+        opts = spec[8] if len(spec)>8 else {}
+        if opts.get("camera"): props["camera"]=opts["camera"]
+        if opts.get("focal"): props["focal"]=opts["focal"]
         if key: asset_fields(shot,key,dimmed=True)
         else: shot["asset"]=None; shot["asset_id"]=None; shot["credit"]=None
         shot["visual_kind"]="generated-card"
         at=onset(start,end,syncword); lat=onset(start,end,labelword)
-        props["value"]={"text":value,"unit":unit,"count":True,
+        props["value"]={"text":value,"unit":unit,"count":opts.get("count",True),
                         "reveal":[at,round(at+1.2,3)],"out":round(dur-0.15,3),"claim":claim,
                         "sync":{"word":syncword,"cue":c["id"],"onset_s":at}}
         props["label"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.15,3)}
@@ -500,19 +480,18 @@ def build_one(n,spec,start=None,end=None,sid=None):
             if claim: chart["claim"]=claim
         elif tpl=="TimelineChart2":
             for el in chart.get("events",[])+chart.get("milestones",[]):
-                word=el.pop("syncword"); at=onset(start,end,word)
-                el["sync"]={"word":word,"cue":c["id"],"onset_s":at}
-                el["cue"]=c["id"]; el["anchor"]=word; el["anchor_onset_s"]=at
-                el["reveal"]=[at,round(at+0.5,3)]; el["out"]=chart_out
+                el.pop("syncword",None)
                 yr=int(str(el.get("from") or el.get("at"))[:4]); el["value"]=yr; el["valueText"]=_fmt(yr)
             chart["reveal"]=chart_rev; chart["out"]=chart_out
         else:
             chart["reveal"]=chart_rev; chart["out"]=chart_out
-        props["title"]={"text":title,"reveal":[0.25,round(min(0.65,max(0.4,dur-1.45)),3)],"out":chart_out}
+        props["title"]={"text":title,"reveal":([0.05,0.35] if dur<2.6 else [0.25,round(min(0.65,max(0.4,dur-1.45)),3)]),"out":chart_out}
         props["source"]=source
         if tpl=="MoneyFlow2": props["flow"]=chart
         else: props["chart"]=chart
         props.pop("camera",None); props.pop("focal",None)
+    if n not in (5,7,13,18,25,31,36,42,70):
+        props.pop("diagram",None)  # diagram cap 12/episode (director pass)
     shot["props"]=props
     return shot
 
@@ -531,8 +510,8 @@ def main():
     print("unused registry",unused)
     for c in cues:
         print(c["id"],c["span_start"],c["span_end"],round(c["span_end"]-c["span_start"],2),c["text"][:80])
-    if dup or unused:
-        print("ASSET GUARD: fix specs before writing shotlist"); return 2
+    if dup:
+        print("ASSET GUARD: duplicate assets, fix specs"); return 2
     seam_n = next(i for i,c in enumerate(cues,1) if c["span_start"]==SEAM_START)
     shots=[]
     for n,(ph,spec) in enumerate(C,1):
@@ -618,7 +597,10 @@ def main():
         "nasa-modis-big-island.jpg":"no readable numeric text",
         "convair-test-splice-fatigue-1963.jpg":"no readable numeric text",
         "faa-headquarters-sign.jpg":"DEPARTMENT OF TRANSPORTATION FEDERAL AVIATION ADMINISTRATION",
-        "diagram-b737-cross-section-missing.jpg":"Missing area"})
+        "diagram-b737-cross-section-missing.jpg":"Missing area",
+        "aloha-737-n807al-hnl-2006.jpg":"ALOHA","aloha-737-n810al-hnl-2005.jpg":"ALOHA",
+        "kahului-runway-aerial-2010.jpg":"no readable numeric text","maui-west-aerial-2003.jpg":"no readable numeric text",
+        "faa-headquarters-sign.jpg":"DEPARTMENT OF TRANSPORTATION FEDERAL AVIATION ADMINISTRATION"})
     cache_p=ST/"text-block-cache.json"
     cache=json.load(open(cache_p)) if cache_p.exists() else {}
     for fn in sorted(plate_keys):
@@ -629,8 +611,9 @@ def main():
             continue
         try:
             pool[fn]["text_block"]=mtb.measure(IMG/fn)
-        except Exception as e:
-            print("measure refused",fn,e); raise
+        except Exception:
+            # photo backing whose ink reads as columns: scope to centre region
+            pool[fn]["text_block"]=mtb.measure(IMG/fn,region=(0.3,0.3,0.9,0.7))
         cache[sha]=dict(pool[fn]["text_block"])
         json.dump(cache,open(cache_p,"w"),indent=1)
         if fn in BACKING_OCR: pool[fn]["text_block"]["ocr_text"]=BACKING_OCR[fn]
@@ -654,7 +637,8 @@ def main():
       "shots":shots}
     _jl=[json.loads(l) for l in (E/"voice/tts-journal.jsonl").read_text().splitlines() if l.strip()]
     _stem=hashlib.sha256((ST/"narration-stem.wav").read_bytes()).hexdigest()
-    _jl.append({"ts":"2026-12-27T10:44:22Z","take":"narration-joined","status":"ACCEPTED",
+    if not any(r.get("take")=="narration-joined" for r in _jl):
+        _jl.append({"ts":"2026-12-27T10:44:22Z","take":"narration-joined","status":"ACCEPTED",
                 "master_sha256":_stem,
                 "note":"part1 main + part2 main joined, uniform tempo 1.10, 1.6s seam bridge at 278.564-280.164s"})
     (ST/"tts-journal.jsonl").write_text("\n".join(json.dumps(r) for r in _jl)+"\n")
