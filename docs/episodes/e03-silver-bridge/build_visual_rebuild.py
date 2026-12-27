@@ -174,7 +174,7 @@ put(71, ("photo","ntsb-secondary-crack","GROWING FOR THE LIFE OF THE BRIDGE",{})
 put(72, ("number","ntsb-fresh-crack","0.125","IN","C19","eighth","CRACK DEPTH","crack"))
 put(73, ("photo","ntsb-microstructure","THE WORST POSSIBLE ADDRESS",{}))
 put(74, ("photo","inspection-under-deck","RAINWATER IN THE GAP",{}))
-put(75, ("doc","doc-cause-finding","THE BOARD'S CAUSE",[2,3],"push-in"))
+put(75, ("doc","doc-cause-finding","THE BOARD'S CAUSE",[3,3],"push-in"))  # narrowed render#1: band covered 3 non-spoken ink lines
 put(76, ("quote","over the forty-year life of the structure","NTSB HAR-71-1",None))
 put(77, ("chart","AnimatedLineChart","FORTY YEARS OF GROWTH","NTSB HAR-71-1",
          {"unit":"YR","points":[{"x":1928,"label":"1928","value":0,"valueText":"0","claim":"C32"},
@@ -351,12 +351,22 @@ def diagram_prop(start,end,spec):
     steps=[]; anchors=[]
     for text,word in nodes:
         at = onset(start,end,word)
-        steps.append(at); anchors.append({"word":word,"onset_s":at})
+        # render#1 mech proof: a node revealing at frame 0 has no
+        # pre-onset frame (E03_021 INCOMPLETE); floor the first step
+        # at 0.2s (inside the 0.25s sync tolerance, anchor unchanged)
+        if not steps: at = max(at,0.2)
+        steps.append(at); anchors.append({"word":word,"onset_s":onset(start,end,word)})
     edges=[{"from":i,"to":(i+1)%len(nodes),"at":steps[(i+1)%len(nodes)]} for i in range(len(nodes))]
+    # render#1 mech proof: out=dur-0.35 faded the diagram out before
+    # the settled sample (post+1s capped last-6), so the last node
+    # read not-settled MAD 51-60 (E03_005/025/106). Hold to dur-0.08:
+    # the 5-frame fade then starts at/after the settled frame, while
+    # staying inside word-sync's stale bound where the next shot's
+    # first word straddles the cut (E03_021: allowed out <=6.436).
     return {"layout":layout,"purpose":purpose,
             "nodes":[{"text":t} for t,_ in nodes],
             "edges":edges,"steps":steps,"step_anchors":anchors,
-            "out":round(end-start-0.35,3)}
+            "out":round(end-start-0.08,3)}
 
 def base_shot(sid,start,end,cue_ids,chapter,template):
     text = " ".join(cue[c]["text"] for c in cue_ids)

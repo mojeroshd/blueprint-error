@@ -542,7 +542,7 @@
        "onset_s": 2.605
       }
      ],
-     "out": 4.232
+     "out": 4.502
     },
     "band_none": "dimmed real photo backing; diagram carries the mechanism"
    }
@@ -1534,11 +1534,11 @@
       {
        "from": 2,
        "to": 0,
-       "at": 0.0
+       "at": 0.2
       }
      ],
      "steps": [
-      0.0,
+      0.2,
       0.95,
       2.441
      ],
@@ -1556,7 +1556,7 @@
        "onset_s": 2.441
       }
      ],
-     "out": 6.159
+     "out": 6.429
     },
     "band_none": "dimmed real photo backing; diagram carries the mechanism"
    }
@@ -1833,7 +1833,7 @@
        "onset_s": 1.859
       }
      ],
-     "out": 3.868
+     "out": 4.138
     }
    }
   },
@@ -4715,7 +4715,7 @@
     "camera_move": "push-in",
     "passage": {
      "lines": [
-      2,
+      3,
       3
      ]
     },
@@ -4723,17 +4723,11 @@
      "tool": "measure_text_block/2.11",
      "source_sha256": "f4927f146e6d6f47f609d5145b5e92e3f0dc9c739c6e8fad5cac44615d9e8782",
      "passage": [
-      2,
+      3,
       3
      ],
      "view": null,
      "lines": [
-      [
-       0.0393,
-       0.1826,
-       0.4829,
-       0.2271
-      ],
       [
        0.0379,
        0.2271,
@@ -4743,7 +4737,7 @@
      ],
      "rect": [
       0.0379,
-      0.1826,
+      0.2271,
       0.5514,
       0.2846
      ]
@@ -6704,7 +6698,7 @@
        "onset_s": 2.477
       }
      ],
-     "out": 4.218
+     "out": 4.488
     },
     "band_none": "dimmed real photo backing; diagram carries the mechanism"
    }
