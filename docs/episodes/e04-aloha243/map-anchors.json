@@ -1,0 +1,48 @@
+{
+ "basemap": "map-hawaii-dark-basemap.jpg",
+ "bbox_lonlat": [
+  -160.6,
+  18.7,
+  -154.4,
+  22.4
+ ],
+ "projection": "equirectangular cos(20.6deg) x-scale, 1920x1080",
+ "anchors": {
+  "Hilo (ITO)": {
+   "lon": -155.048,
+   "lat": 19.721,
+   "x_frac": 0.835,
+   "y_frac": 0.7151
+  },
+  "Kahului (OGG)": {
+   "lon": -156.43,
+   "lat": 20.899,
+   "x_frac": 0.6462,
+   "y_frac": 0.4094
+  },
+  "Honolulu (HNL)": {
+   "lon": -157.925,
+   "lat": 21.324,
+   "x_frac": 0.4419,
+   "y_frac": 0.2992
+  },
+  "Maui": {
+   "lon": -156.33,
+   "lat": 20.8,
+   "x_frac": 0.6598,
+   "y_frac": 0.4351
+  },
+  "Oahu": {
+   "lon": -157.98,
+   "lat": 21.47,
+   "x_frac": 0.4344,
+   "y_frac": 0.2613
+  },
+  "Hawaii (Big Island)": {
+   "lon": -155.58,
+   "lat": 19.64,
+   "x_frac": 0.7623,
+   "y_frac": 0.7361
+  }
+ }
+}

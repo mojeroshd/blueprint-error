@@ -1,0 +1,67 @@
+{
+ "title": "Aloha 243: 90,000 Flights Tore the Roof Off",
+ "thumbnail_text": "ROOF GONE",
+ "category": "Science & Technology",
+ "audience": "not made for kids",
+ "language": "en-US",
+ "duration_seconds": 574.173,
+ "tags": [
+  "Aloha Airlines Flight 243",
+  "Aloha 243",
+  "Boeing 737-200",
+  "N73711",
+  "metal fatigue",
+  "multiple site damage",
+  "lap joint",
+  "NTSB",
+  "aviation accident",
+  "engineering failure",
+  "aircraft inspection",
+  "documentary",
+  "Blueprint Error"
+ ],
+ "chapters": [
+  {
+   "start": "00:00",
+   "title": "The Roof Came Off"
+  },
+  {
+   "start": "00:45",
+   "title": "Twelve Minutes Down"
+  },
+  {
+   "start": "02:20",
+   "title": "The Real Clock"
+  },
+  {
+   "start": "03:12",
+   "title": "The Glued Seam"
+  },
+  {
+   "start": "04:40",
+   "title": "Multiple Site Damage"
+  },
+  {
+   "start": "05:21",
+   "title": "Known, Then Narrowed"
+  },
+  {
+   "start": "06:19",
+   "title": "The Wrong Clock"
+  },
+  {
+   "start": "07:15",
+   "title": "Stringer Ten Left"
+  },
+  {
+   "start": "07:56",
+   "title": "New Rules"
+  },
+  {
+   "start": "08:43",
+   "title": "Go Looking"
+  }
+ ],
+ "thumbnail_status": "LOCAL PROOF ONLY package/thumbnail-proof.jpg (agent typeset ROOF GONE); Google Flow final by parent, not a substitute",
+ "endcard_status": "BLOCKER: E5 queue-head card_title not supplied; EndCard title is generic NEXT INVESTIGATION"
+}

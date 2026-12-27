@@ -1,0 +1,1 @@
+DESIGN PRECHECK PASS: 93 shot(s) clean on the design classes (statement caps, tail rests, card character caps, focal/face audits, asset binding, text fidelity) — the full validator remains the build backstop

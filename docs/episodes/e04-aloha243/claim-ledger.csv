@@ -1,0 +1,38 @@
+claim_id,claim,status,source,claim_value
+C01,Approximately 18 feet of cabin skin and structure separated at 24000 feet 28 Apr 1988,confirmed,NTSB AAR-89/03 abstract,18;24000;1988;28;1;0
+C02,89 passengers and 6 crew aboard 95 total 94 survived 1 flight attendant killed,confirmed,NTSB AAR-89/03 abstract,89;6;95;94;1
+C03,Clarabelle Lansing age 58 with Aloha since 1951 nearly 37 years,confirmed,NTSB AAR-89/03 and fact-check,58;1951;37;1988
+C04,Failure levelling at 24000 feet at 1346 HST after 1325 Hilo departure,confirmed,NTSB AAR-89/03,24000;1346;1325
+C05,Serious injuries 7 passengers and 1 flight attendant total 8,confirmed,NTSB AAR-89/03 abstract,7;1;8
+C06,Descent 280 to 290 knots and 4100 feet per minute observed landing Kahului runway 02 at 1358,confirmed,NTSB AAR-89/03,280;290;4100;2;1358;12
+C07,N73711 Boeing 737-200 line 152 delivered to Aloha 10 May 1969,confirmed,NTSB AAR-89/03,737;200;152;10;1969
+C08,N73711 35496 flight hours and 89680 flight cycles second-highest in worldwide 737 fleet,confirmed,NTSB AAR-89/03,35496;89680;2;0
+C09,737 economic life goal 51000 hours and 75000 cycles,confirmed,NTSB AAR-89/03 fact-check,51000;75000;20
+C10,Lap joint overlap about 3 inches 3 rivet rows skin 0.036 inch thick,confirmed,NTSB AAR-89/03,3;0.036
+C11,Hoop loads meant through cold bond not rivets qualitative carries or let go states 0 and 1,confirmed,NTSB AAR-89/03,0;1
+C12,N73711 production line number 152 early cold-bonded through line 291,confirmed,NTSB AAR-89/03,152;291;292;1
+C13,Bond quality random some low durability some areas never bonded qualitative states 0 1 2,confirmed,NTSB AAR-89/03,0;1;2
+C14,Cold-bond process discontinued 1972 later riveted sealed joint extra thickness,confirmed,NTSB AAR-89/03,1972;1;0
+C15,Single counts and zero start for cycle growth mechanism diagrams,confirmed,NTSB AAR-89/03 derived,0;1;2
+C16,Multiple site damage multiple fatigue cracks along a rivet line qualitative many states 1 2 3,confirmed,NTSB AAR-89/03,1;2;3;0
+C17,Boeing service bulletin 1972 February 1974 revision two years later,confirmed,NTSB AAR-89/03,1972;1974;2
+C18,February 1974 revision disbonding and corrosion on 30 airplanes fatigue cracking warning,confirmed,NTSB AAR-89/03,30;1974;0;1
+C19,August 1987 alert bulletin after cracks including S-10R compliance not mandatory qualitative states 0 1 2,confirmed,NTSB AAR-89/03,1987;0;1;2
+C20,Bulletin covered 6 stringers both sides 12 joints FAA order mandated S-4 both sides 2 joints,confirmed,NTSB AAR-89/03 derived arithmetic,6;12;2;4;10;14;19;20;24;1;0
+C21,FAA Airworthiness Directive 87-21-08 effective 2 November 1987,confirmed,NTSB AAR-89/03,87;21;8;2;1987;0;1
+C22,S-4R cracks found November 1987 at 87056 cycles 2624 cycles before 89680 at failure,confirmed,NTSB AAR-89/03 derived arithmetic,87056;2624;89680;1987
+C23,No record proving required eddy-current inspection done skipped or ineffective undetermined qualitative states 0 1 2,confirmed,NTSB AAR-89/03,0;1;2
+C24,Aloha D-check 15000 flight hours Boeing recommendation 20000 hours,confirmed,NTSB AAR-89/03,15000;20000;0;1
+C25,Aloha accumulated cycles at roughly twice assumed rate 1x versus 2x,confirmed,NTSB AAR-89/03,1;2
+C26,D-check split into 52 overnight blocks interior never completely removed at once qualitative states 1 2,confirmed,NTSB AAR-89/03,52;1;2
+C27,Cracks along S-10L stringer 10 left linked up 28 April 1988,confirmed,NTSB AAR-89/03,10;28;1988
+C28,Tear straps disbonded fail-safe design negated qualitative states 0 1,confirmed,NTSB AAR-89/03,0;1
+C29,Separated upper-lobe section never recovered 18 feet lost 0 recovered,confirmed,NTSB AAR-89/03,18;0
+C30,Probable cause maintenance program failed to detect disbonding and fatigue at S-10L qualitative states 0 1,confirmed,NTSB AAR-89/03,0;1;10
+C31,Aloha supervision FAA oversight narrowed order and no complete cold-bond fix faulted qualitative states 0 1 12 2,confirmed,NTSB AAR-89/03,0;1;12;2
+C32,Aging Aircraft Safety Act of 1991 inspections and records after 14th year in service,confirmed,Pub L 102-143 fact-check,1991;14;1988;0;1
+C33,Structural bulletins became mandatory corrosion prevention required qualitative states 0 1,confirmed,FAA aging-airplane program fact-check,0;1;2
+C34,Widespread fatigue damage limit of validity beyond which inspection cannot be assumed qualitative states 0 1 2,confirmed,FAA WFD rule fact-check,0;1;2
+C35,Aircraft delivered 1969 failed 1988 seam age 19 years derived arithmetic,confirmed,NTSB AAR-89/03 derived arithmetic,1969;1988;19;0
+C36,No warning before failure qualitative zero warning state,confirmed,Schornstheimer via Maui News and NTSB,0;1;2
+C37,Cold-bond scrim stored at dry-ice temperature warmed installed cured qualitative states 0 1,confirmed,NTSB AAR-89/03,0;1

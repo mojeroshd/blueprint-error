@@ -1,0 +1,56 @@
+At 24,000 feet over Hawaii, about eighteen feet of cabin skin tore away from Aloha Airlines Flight 243 — and the Boeing 737 still landed. This episode follows the NTSB record to the real clock that mattered: not flight hours, but 89,680 pressurization cycles on a cold-bonded lap joint whose tear straps had quietly disbonded.
+
+Boeing had warned about delamination and fatigue cracking years earlier. The FAA mandated inspection of two joints; the joint that failed, stringer 10 left, was in Boeing's bulletin but not in the order. One flight attendant, Clarabelle Lansing, was lost. Ninety-four people survived.
+
+Chapters:
+00:00 The Roof Came Off
+00:45 Twelve Minutes Down
+02:20 The Real Clock
+03:12 The Glued Seam
+04:40 Multiple Site Damage
+05:21 Known, Then Narrowed
+06:19 The Wrong Clock
+07:15 Stringer Ten Left
+07:56 New Rules
+08:43 Go Looking
+
+Sources:
+- NTSB Aircraft Accident Report NTSB/AAR-89/03, Aloha Airlines Flight 243, Boeing 737-200 N73711, near Maui, Hawaii, April 28, 1988 — findings, figures, probable cause, and quotations credited on screen.
+- Aging Aircraft Safety Act of 1991 — post-accident inspection and records requirements.
+- Archival photographs and diagrams credited on screen; full credits below.
+- Music: cleared YouTube Audio Library rotation bank (EBB — Density & Time).
+
+Photo and diagram credits:
+- Aero Icarus from Zürich, Switzerland / CC BY-SA 2.0
+- Alan Radecki Akradecki / CC BY-SA 4.0
+- ArtBrom / CC BY-SA 2.0
+- Bill Abbott / CC BY-SA 2.0
+- Bill Larkins / CC BY-SA 2.0
+- Coolcaesar / CC BY 4.0
+- Don Ramey Logan / CC BY-SA 4.0
+- FAA / Public domain
+- Federal Aviation Administration / CC BY-SA 4.0
+- Federal Aviation Administration / Public domain
+- Forest & Kim Starr / CC BY 3.0
+- Forest and Kim Starr / CC BY 2.0
+- Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC / Public domain
+- Juerg Schmid / CC BY-SA 4.0
+- Larry D. Moore / CC BY 4.0
+- MKFI / Public domain
+- Macpro3000 / CC BY-SA 4.0
+- Mogumin / CC BY-SA 4.0
+- NASA / Public domain
+- NASA/Goddard Space Flight Center / Public domain
+- NTSB / Public domain
+- National Transportation Safety Board (NTSB) / Public domain
+- National Transportation Safety Board (NTSB/AAR-89/03) / Public domain
+- Natural Earth (public domain) / generated in-house
+- Polihale / CC BY-SA 3.0
+- Quintin Soloviev / CC BY 4.0
+- Runner1928 / CC BY-SA 4.0
+- San Diego Air & Space Museum Archives / Public domain
+- Simon Allardice from San Francisco, USA / CC BY-SA 2.0
+- U.S. Air Force photo by Airman 1st Class Taylor Slater / Public domain
+- U.S. Air Force photo by Senior Airman Erin Dunkleberger / Public domain
+
+Blueprint Error investigates engineering, industrial, aviation, and space failures — one failure chain at a time.

@@ -1,0 +1,65 @@
+[ WARN:0@56.158] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@104.159] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 21074ebaba87…)
+preflight: face stage enumerated 46 backing asset(s) before layout (24 face(s) recorded)
+preflight: validator PASS
+preflight: layout PASS
+preflight: layout PASS at 960x540 (v2.10, D3)
+preflight: photo motion gate: E04_001 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_003 path=0.240 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_006 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_007 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_008 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_009 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_010 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_012 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_013 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_014 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_017 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_018 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_020 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_023 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_025 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_027 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_029 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_030 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_031 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_034 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_035 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_038 path=0.260 scale_travel=0.100 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_039 path=0.260 scale_travel=0.100 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_040 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_SEAM path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_044 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_046 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_054 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_091 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: geometry PASS (photo motion floor: 29 photo shot(s) clear)
+preflight: face adjudications bound (16 row(s), sha256 c9b24d066fff…)
+preflight: acoustic onsets bound (master narration-stem.wav, 271 measured silence(s))
+preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
+preflight: assembly PASS (0 statement(s))
+preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=pass, count_window=pass, first_reveal=pass)
+preflight: chart-plate-margin PASS (72 enforced label(s) measured, margin 40px at 1080)
+preflight: spec-parity PASS (438 field(s)/element(s) judged, no divergence)
+preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 2.9%)
+preflight: stills pack PASS
+preflight: band-fit crops verified (2 banded shot(s), edge strips content-checked in the pack)
+PREFLIGHT INCOMPLETE at face-overlap: 4 finding(s) — face occlusion BLOCKS from Episode 21 (landmark-eye/mouth, area, unregistered, no-face-registered):
+  - E04_002: resolution_limited
+  - E04_009: resolution_limited
+  - E04_014: resolution_limited
+  - E04_048: no_raw_backing
+no preflight record written — the full render must not start
+preflight: collect-all — face_overlap INCOMPLETE recorded; continuing so every independent layer reports in this run (exit stays nonzero, no record will be written)
+preflight: zoom-framing core FAIL (record written, consumers refuse):
+  - E04_022: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.12241395313438692, asset_share=0.0890786711740311) (2026-12-04 root fix)
+  - E04_034: rule EYE_TARGET_UNREACHABLE (dy=0.37671756429511416, end_h_frac=0.6640528316025658, asset_share=0.48773007247483385) (2026-12-04 root fix)
+  - E04_038: rule EYE_TARGET_UNREACHABLE (dy=0.6260393648605646, end_h_frac=0.3507420015929846, asset_share=0.26911243525418366) (2026-12-04 root fix)
+preflight: continuing to write the record — the core zoom verdict blocks consumers
+preflight: endcard ADVISORY INCOMPLETE: None
+preflight: endcard INCOMPLETE (state INCOMPLETE, 10 titled card(s))
+preflight: audio-denylist PASS (8 audio file(s) hashed, 0 banned)
+PREFLIGHT SUMMARY (collect-all): 1 layer(s) failed in this run:
+  - face_overlap: INCOMPLETE (exit 3) — its findings are printed above
+exit 3 (first failing layer: face_overlap); no preflight record written — the full render must not start
