@@ -150,7 +150,7 @@ put("November 2, 1987.", ("doc","ntsb-doc-ad-compliance","NTSB §1.6.4 — AD 87
 put("left and right.", ("chart","AreaCompare","JOINTS: BULLETIN VS ORDER","NTSB AAR-89/03",
     {"before":{"label":"JOINTS IN BULLETIN","value":12,"valueText":"12","claim":"C20"},
      "after":{"label":"JOINTS MANDATED","value":2,"valueText":"2","claim":"C20"}}))
-put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS 13–15",[1,2],"push-in"))
+put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS 13–14",[1,2],"push-in"))
 # 7 wrong clock
 put("inspect stringer four.", ("chart","UnitGrid2","INSPECTED: STRINGER 4 ONLY","NTSB AAR-89/03",
     {"highlighted":2,"total":16,"countText":"S-4L + S-4R","claim":"C20","syncword":"Aloha"}))
@@ -394,6 +394,11 @@ def build_one(n,spec,start=None,end=None,sid=None):
         im=Image.open(IMG/f"{key}.jpg")
         props["caption"]={"text":caption,"reveal":[0.2,0.5],"out":round(dur-0.1,3)}
         props["docAspect"]=round(im.width/im.height,4); props["camera_move"]=move
+        if key=="ntsb-doc-findings-eddy":
+            # Render#2 band probe: passage sat above view centre, so the
+            # mid-shot band bbox sampled empty navy. Crop the excerpt so
+            # items 13-14 centre the view (layout crop mechanism).
+            props["crop"]={"x0":0,"y0":0.02,"x1":1,"y1":0.55}
         if passage: props["passage"]={"lines":passage}
         else:
             props["band_none"]="figure shown whole; caption identifies it, no single printed line is highlighted"
@@ -513,6 +518,17 @@ def grade_dark_assets():
             out=np.clip(a*1.7+22,0,255)
         Image.fromarray(out.astype("uint8")).save(path,quality=92)
         print("graded",fn,round(a.mean(),1),"->",round(out.mean(),1))
+    # Render#2 probe: E04_002 photo std 7.1 (<8.0) — flat navy diagram
+    # backing. Contrast-stretch the cross-section about its mean
+    # (idempotent: skip once grayscale std >= 12).
+    path=IMG/"diagram-b737-cross-section-missing.jpg"
+    im=Image.open(path).convert("RGB"); a=np.asarray(im).astype(float)
+    gray=a.mean(axis=2)
+    if gray.std()<12:
+        mu=a.mean(axis=(0,1))
+        out=np.clip(mu+(a-mu)*1.6,0,255)
+        Image.fromarray(out.astype("uint8")).save(path,quality=92)
+        print("contrast",path.name,round(gray.std(),1),"->",round(out.mean(axis=2).std(),1))
 
 
 def main():
@@ -640,7 +656,8 @@ def main():
         if fn in BACKING_OCR: pool[fn]["text_block"]["ocr_text"]=BACKING_OCR[fn]
     for sh in shots:
         if sh["template"]=="DocPage" and "passage" in sh["props"]:
-            sh["props"]["band_derived"]=mtb.derive_band(IMG/sh["asset_id"],pool[sh["asset_id"]]["text_block"],sh["props"]["passage"])
+            _c=sh["props"].get("crop")
+            sh["props"]["band_derived"]=mtb.derive_band(IMG/sh["asset_id"],pool[sh["asset_id"]]["text_block"],sh["props"]["passage"],view=[_c["x0"],_c["y0"],_c["x1"],_c["y1"]] if _c else None)
     chapters=[]
     for cid,title,q,first in CHAPTERS:
         hs=[s for s in shots if s["chapter"]==cid][0]; hero=hs["shot_id"]

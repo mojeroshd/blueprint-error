@@ -4033,7 +4033,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "NTSB FINDINGS, ITEMS 13\u201315",
+     "text": "NTSB FINDINGS, ITEMS 13\u201314",
      "reveal": [
       0.2,
       0.5
@@ -4042,6 +4042,12 @@
     },
     "docAspect": 2.7039,
     "camera_move": "push-in",
+    "crop": {
+     "x0": 0,
+     "y0": 0.02,
+     "x1": 1,
+     "y1": 0.55
+    },
     "passage": {
      "lines": [
       1,
@@ -4055,7 +4061,12 @@
       1,
       2
      ],
-     "view": null,
+     "view": [
+      0.0,
+      0.02,
+      1.0,
+      0.55
+     ],
      "lines": [
       [
        0.0525,
