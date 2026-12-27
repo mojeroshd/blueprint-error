@@ -1,0 +1,6742 @@
+{
+ "episode": "E3",
+ "title": "Silver Bridge Fell at 41% Load \u2014 One Hidden Crack",
+ "version": "stage2-visual-rebuild-task-b",
+ "total_s": 576.355,
+ "narration_words": 1649,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-hook",
+   "title": "Nine Days Before",
+   "question": "How does a looked-at bridge fall at 41% load?",
+   "hero_shot": "E03_001",
+   "hero_hold_s": 4.505
+  },
+  {
+   "id": "2-chain",
+   "title": "A Bridge Made of Chain Links",
+   "question": "Why two bars per link?",
+   "hero_shot": "E03_009",
+   "hero_hold_s": 5.127
+  },
+  {
+   "id": "3-alternate",
+   "title": "The Cheaper Alternate",
+   "question": "What did stronger steel trade away?",
+   "hero_shot": "E03_023",
+   "hero_hold_s": 5.109
+  },
+  {
+   "id": "4-inspected",
+   "title": "Inspected, Repaired, Visited",
+   "question": "What did the system actually see?",
+   "hero_shot": "E03_032",
+   "hero_hold_s": 4.454
+  },
+  {
+   "id": "5-collapse",
+   "title": "Five O'Clock, December 15",
+   "question": "What happened in about a minute?",
+   "hero_shot": "E03_041",
+   "hero_hold_s": 5.055
+  },
+  {
+   "id": "6-eyebar330",
+   "title": "Eyebar 330",
+   "question": "Which bar broke first?",
+   "hero_shot": "E03_SEAM",
+   "hero_hold_s": 1.6
+  },
+  {
+   "id": "7-crack",
+   "title": "The Crack Nobody Could See",
+   "question": "Where did the flaw grow?",
+   "hero_shot": "E03_070",
+   "hero_hold_s": 5.273
+  },
+  {
+   "id": "8-paradox",
+   "title": "The Inspection Paradox",
+   "question": "Why could no inspection find it?",
+   "hero_shot": "E03_082",
+   "hero_hold_s": 5.982
+  },
+  {
+   "id": "9-ledger",
+   "title": "No Backup",
+   "question": "What does the ledger read?",
+   "hero_shot": "E03_092",
+   "hero_hold_s": 6.103
+  },
+  {
+   "id": "10-changed",
+   "title": "What Changed",
+   "question": "What did the country build after?",
+   "hero_shot": "E03_096",
+   "hero_hold_s": 6.29
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-hook",
+    "title": "Nine Days Before",
+    "question": "How does a looked-at bridge fall at 41% load?",
+    "hero_shot": "E03_001",
+    "hero_hold_s": 4.505
+   },
+   {
+    "id": "2-chain",
+    "title": "A Bridge Made of Chain Links",
+    "question": "Why two bars per link?",
+    "hero_shot": "E03_009",
+    "hero_hold_s": 5.127
+   },
+   {
+    "id": "3-alternate",
+    "title": "The Cheaper Alternate",
+    "question": "What did stronger steel trade away?",
+    "hero_shot": "E03_023",
+    "hero_hold_s": 5.109
+   },
+   {
+    "id": "4-inspected",
+    "title": "Inspected, Repaired, Visited",
+    "question": "What did the system actually see?",
+    "hero_shot": "E03_032",
+    "hero_hold_s": 4.454
+   },
+   {
+    "id": "5-collapse",
+    "title": "Five O'Clock, December 15",
+    "question": "What happened in about a minute?",
+    "hero_shot": "E03_041",
+    "hero_hold_s": 5.055
+   },
+   {
+    "id": "6-eyebar330",
+    "title": "Eyebar 330",
+    "question": "Which bar broke first?",
+    "hero_shot": "E03_SEAM",
+    "hero_hold_s": 1.6
+   },
+   {
+    "id": "7-crack",
+    "title": "The Crack Nobody Could See",
+    "question": "Where did the flaw grow?",
+    "hero_shot": "E03_070",
+    "hero_hold_s": 5.273
+   },
+   {
+    "id": "8-paradox",
+    "title": "The Inspection Paradox",
+    "question": "Why could no inspection find it?",
+    "hero_shot": "E03_082",
+    "hero_hold_s": 5.982
+   },
+   {
+    "id": "9-ledger",
+    "title": "No Backup",
+    "question": "What does the ledger read?",
+    "hero_shot": "E03_092",
+    "hero_hold_s": 6.103
+   },
+   {
+    "id": "10-changed",
+    "title": "What Changed",
+    "question": "What did the country build after?",
+    "hero_shot": "E03_096",
+    "hero_hold_s": 6.29
+   }
+  ],
+  "seam": {
+   "shot_id": "E03_056",
+   "hold_s": 1.654
+  },
+  "audio_seam": {
+   "shot_id": "E03_SEAM",
+   "start_s": 271.055,
+   "end_s": 272.655
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E03_001",
+   "start": 0.0,
+   "end": 4.505,
+   "duration_s": 4.505,
+   "template": "PhotoFull",
+   "chapter": "1-hook",
+   "line": "Nine days before the Silver Bridge fell, a state maintenance engineer visited it.",
+   "narration": {
+    "text": "Nine days before the Silver Bridge fell, a state maintenance engineer visited it.",
+    "word_count": 13,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S001"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Intact Silver Bridge between Point Pleasant and Kanauga, colour postcard view across the Ohio River, pre-collapse",
+   "asset": {
+    "file": "silver-postcard.jpg"
+   },
+   "asset_id": "silver-postcard.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SILVER BRIDGE \u2014 BEFORE THE FALL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.155
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "parallax": {
+     "layers": [
+      {
+       "file": "silver-postcard-px0.png",
+       "depth": 0
+      },
+      {
+       "file": "silver-postcard-px1.png",
+       "depth": 1
+      }
+     ],
+     "move": "push",
+     "amount": 0.7
+    }
+   }
+  },
+  {
+   "shot_id": "E03_002",
+   "start": 4.505,
+   "end": 9.014,
+   "duration_s": 4.509,
+   "template": "PhotoCard",
+   "chapter": "1-hook",
+   "line": "That summer, inspectors had checked it twice. And when it collapsed at rush hour, it was",
+   "narration": {
+    "text": "That summer, inspectors had checked it twice. And when it collapsed at rush hour, it was",
+    "word_count": 16,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S002"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Former State Theatre building in Point Pleasant, West Virginia",
+   "asset": {
+    "file": "pp-state-theatre.jpg"
+   },
+   "asset_id": "pp-state-theatre.jpg",
+   "credit": "Pokemonprime / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "POINT PLEASANT, WEST VIRGINIA",
+     "subline": "Checked twice that summer",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.159
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_003",
+   "start": 9.014,
+   "end": 13.45,
+   "duration_s": 4.436,
+   "template": "UnitGrid2",
+   "chapter": "1-hook",
+   "line": "carrying only forty-one percent of the traffic load it was designed for. So how does a",
+   "narration": {
+    "text": "carrying only forty-one percent of the traffic load it was designed for. So how does a",
+    "word_count": 16,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S003"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DESIGN LIVE LOAD IN USE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.086
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "highlighted": 41,
+     "total": 100,
+     "countText": "41 OF 100",
+     "value": 41,
+     "valueText": "41",
+     "reveal": [
+      0.295,
+      0.795
+     ],
+     "out": 4.086,
+     "sync": {
+      "word": "forty-one",
+      "cue": "E03_S003",
+      "onset_s": 0.295
+     },
+     "claim": "C05"
+    },
+    "caption": {
+     "text": "TRAFFIC LOAD AT COLLAPSE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.086
+    }
+   }
+  },
+  {
+   "shot_id": "E03_004",
+   "start": 13.45,
+   "end": 18.195,
+   "duration_s": 4.745,
+   "template": "PhotoFull",
+   "chapter": "1-hook",
+   "line": "bridge that was looked at, repaired, and nowhere near overloaded drop into a river",
+   "narration": {
+    "text": "bridge that was looked at, repaired, and nowhere near overloaded drop into a river",
+    "word_count": 14,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Silver Memorial Bridge, the cantilever replacement opened in 1969, photographed in 2008",
+   "asset": {
+    "file": "silver-memorial-2008.jpg"
+   },
+   "asset_id": "silver-memorial-2008.jpg",
+   "credit": "Scott Stewart / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE OHIO RIVER CROSSING TODAY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.395
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 2.37,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 4.65,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E03_005",
+   "start": 18.195,
+   "end": 22.777,
+   "duration_s": 4.582,
+   "template": "KineticStatement",
+   "chapter": "1-hook",
+   "line": "in about a minute? The answer is one steel bar, one joint,",
+   "narration": {
+    "text": "in about a minute? The answer is one steel bar, one joint,",
+    "word_count": 12,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E03_S005"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Stacked eyebars on a pin joint, Fort Wayne Street Bridge, Goshen, Indiana",
+   "asset": {
+    "file": "goshen-eyebar-joint.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "goshen-eyebar-joint.jpg",
+   "credit": "Chris Light / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "ONE BAR \u00b7 ONE JOINT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "ONE",
+       "at": 0.35
+      },
+      {
+       "text": "BAR",
+       "at": 0.63
+      },
+      {
+       "text": "\u00b7",
+       "at": 0.91
+      },
+      {
+       "text": "ONE",
+       "at": 1.19
+      },
+      {
+       "text": "JOINT",
+       "at": 1.47
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.75
+     ],
+     "out": 4.232,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "ONE MINUTE"
+      },
+      {
+       "text": "THE ANSWER"
+      },
+      {
+       "text": "ONE STEEL BAR"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.532
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.605
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.278
+      }
+     ],
+     "steps": [
+      0.278,
+      1.532,
+      2.605
+     ],
+     "step_anchors": [
+      {
+       "word": "minute",
+       "onset_s": 0.278
+      },
+      {
+       "word": "answer",
+       "onset_s": 1.532
+      },
+      {
+       "word": "steel",
+       "onset_s": 2.605
+      }
+     ],
+     "out": 4.502
+    },
+    "band_none": "dimmed real photo backing; diagram carries the mechanism"
+   }
+  },
+  {
+   "shot_id": "E03_006",
+   "start": 22.777,
+   "end": 27.086,
+   "duration_s": 4.309,
+   "template": "PhotoCard",
+   "chapter": "1-hook",
+   "line": "and one crack about an eighth of an inch deep, in the one place no inspector",
+   "narration": {
+    "text": "and one crack about an eighth of an inch deep, in the one place no inspector",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S006"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Secondary crack following grain boundaries in eyebar 330 steel, U.S. Steel photographs in NTSB HAR-71-1 Figure 33",
+   "asset": {
+    "file": "ntsb-secondary-crack.jpg"
+   },
+   "asset_id": "ntsb-secondary-crack.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "EYEBAR 330 \u2014 THE HIDDEN CRACK",
+     "subline": "About an eighth of an inch deep",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.959
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_007",
+   "start": 27.086,
+   "end": 31.85,
+   "duration_s": 4.764,
+   "template": "TimeBreakdown2",
+   "chapter": "1-hook",
+   "line": "on Earth could see. This is the story of eyebar three thirty, and of a design",
+   "narration": {
+    "text": "on Earth could see. This is the story of eyebar three thirty, and of a design",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S007"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "FORTY YEARS OF GROWTH",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.414
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "1928",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
+      {
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C26",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C26",
+       "value": 40,
+       "valueText": "40"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.414
+    }
+   }
+  },
+  {
+   "shot_id": "E03_008",
+   "start": 31.85,
+   "end": 37.268,
+   "duration_s": 5.418,
+   "template": "SlopeChart2",
+   "chapter": "1-hook",
+   "line": "with no backup. Start with what this bridge actually was, because it was not built the",
+   "narration": {
+    "text": "with no backup. Start with what this bridge actually was, because it was not built the",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E03_S008"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ONE BAR, NO BACKUP",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.068
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "DESIGN",
+     "afterLabel": "FAILURE",
+     "highlight": "BACKUP",
+     "lines": [
+      {
+       "label": "BACKUP",
+       "before": 0,
+       "beforeText": "0",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "BARS",
+       "before": 2,
+       "beforeText": "2",
+       "after": 1,
+       "afterText": "1",
+       "claim": "C10",
+       "value": 2,
+       "valueText": "2"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.068
+    }
+   }
+  },
+  {
+   "shot_id": "E03_009",
+   "start": 37.268,
+   "end": 42.395,
+   "duration_s": 5.127,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "way you picture a suspension bridge. Most suspension bridges hang from cables, thousands of steel wires",
+   "narration": {
+    "text": "way you picture a suspension bridge. Most suspension bridges hang from cables, thousands of steel wires",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S009"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Cable strands fanning into the eyebar anchorage of the Verrazano-Narrows Bridge, HAER photograph by Jet Lowe",
+   "asset": {
+    "file": "verrazano-anchorage.jpg"
+   },
+   "asset_id": "verrazano-anchorage.jpg",
+   "credit": "Jet Lowe / Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CABLE STRANDS \u2014 VERRAZANO-NARROWS",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 4.777
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E03_010",
+   "start": 42.395,
+   "end": 47.705,
+   "duration_s": 5.31,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "twisted together, so if one wire breaks, thousands remain. The Silver Bridge, carrying U.S.",
+   "narration": {
+    "text": "twisted together, so if one wire breaks, thousands remain. The Silver Bridge, carrying U.S.",
+    "word_count": 14,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S010"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Eyebar connections to cable strands with a scale stick, Verrazano-Narrows Bridge, HAER photograph",
+   "asset": {
+    "file": "verrazano-eyebar-strands.jpg"
+   },
+   "asset_id": "verrazano-eyebar-strands.jpg",
+   "credit": "Jet Lowe / Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THOUSANDS OF WIRES, FANNED OUT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.96
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_011",
+   "start": 47.705,
+   "end": 53.086,
+   "duration_s": 5.381,
+   "template": "MapShot",
+   "chapter": "2-chain",
+   "line": "Route 35 over the Ohio River between Point Pleasant, West Virginia, and Kanauga, Ohio, hung from",
+   "narration": {
+    "text": "Route 35 over the Ohio River between Point Pleasant, West Virginia, and Kanauga, Ohio, hung from",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S011"
+    ]
+   },
+   "visual_kind": "map",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "USGS National Map topographic basemap of Point Pleasant, Kanauga and the Ohio River, dark-graded",
+   "asset": {
+    "file": "map-point-pleasant.jpg"
+   },
+   "asset_id": "map-point-pleasant.jpg",
+   "credit": "USGS National Map",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "POINT PLEASANT \u2014 KANAUGA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.031
+    },
+    "path": {
+     "points": [
+      [
+       0.4393,
+       0.3615
+      ],
+      [
+       0.4697,
+       0.5554
+      ],
+      [
+       0.4272,
+       0.6385
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.031
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.031
+    },
+    "band_none": "dark USGS basemap shown whole; traced route path carries the geography"
+   }
+  },
+  {
+   "shot_id": "E03_012",
+   "start": 53.086,
+   "end": 59.632,
+   "duration_s": 6.546,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "chains. Giant flat steel bars, each with a ring, an eye, forged into both ends.",
+   "narration": {
+    "text": "chains. Giant flat steel bars, each with a ring, an eye, forged into both ends.",
+    "word_count": 15,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S012"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Eyebar attachments on the pony truss of Hominy Creek Bridge, Oklahoma, HAER photograph",
+   "asset": {
+    "file": "hominy-eyebar-attachments.jpg"
+   },
+   "asset_id": "hominy-eyebar-attachments.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FLAT STEEL BARS, EYE AT EACH END",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.196
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_013",
+   "start": 59.632,
+   "end": 64.686,
+   "duration_s": 5.054,
+   "template": "LineChart",
+   "chapter": "2-chain",
+   "line": "Pin the eyes together, bar after bar, tower to tower, and you have a suspension chain.",
+   "narration": {
+    "text": "Pin the eyes together, bar after bar, tower to tower, and you have a suspension chain.",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E03_S013"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CHAIN LINKS, TOWER TO TOWER",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.704
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "points": [
+      {
+       "label": "SIDE",
+       "value": 380,
+       "valueText": "380",
+       "claim": "C10",
+       "x": 0
+      },
+      {
+       "label": "CENTER",
+       "value": 700,
+       "valueText": "700",
+       "claim": "C10",
+       "x": 1
+      },
+      {
+       "label": "SIDE",
+       "value": 380,
+       "valueText": "380",
+       "claim": "C10",
+       "x": 2
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.704
+    }
+   }
+  },
+  {
+   "shot_id": "E03_014",
+   "start": 64.686,
+   "end": 69.855,
+   "duration_s": 5.169,
+   "template": "AreaCompare",
+   "chapter": "2-chain",
+   "line": "Each link was just two bars side by side. Each bar was two inches thick, twelve",
+   "narration": {
+    "text": "Each link was just two bars side by side. Each bar was two inches thick, twelve",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S014"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "BAR THICKNESS VS WIDTH",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.819
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "before": {
+      "label": "THICK IN",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "WIDE IN",
+      "value": 12,
+      "valueText": "12",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.819
+    }
+   }
+  },
+  {
+   "shot_id": "E03_015",
+   "start": 69.855,
+   "end": 74.528,
+   "duration_s": 4.673,
+   "template": "SlopeChart2",
+   "chapter": "2-chain",
+   "line": "inches wide, and forty-five to fifty-five feet long, joined to the next link by a steel",
+   "narration": {
+    "text": "inches wide, and forty-five to fifty-five feet long, joined to the next link by a steel",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S015"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "EYEBAR LENGTH RANGE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.323
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "beforeLabel": "SHORTEST",
+     "afterLabel": "LONGEST",
+     "highlight": "EYEBAR",
+     "lines": [
+      {
+       "label": "EYEBAR",
+       "before": 45,
+       "beforeText": "45 FT",
+       "after": 55,
+       "afterText": "55 FT",
+       "claim": "C10",
+       "value": 45,
+       "valueText": "45"
+      },
+      {
+       "label": "PIN",
+       "before": 11,
+       "beforeText": "11 IN",
+       "after": 11,
+       "afterText": "11 IN",
+       "claim": "C10",
+       "value": 11,
+       "valueText": "11"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.323
+    }
+   }
+  },
+  {
+   "shot_id": "E03_016",
+   "start": 74.528,
+   "end": 80.019,
+   "duration_s": 5.491,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "pin eleven inches across. Two chains, one on each side of the road, carried a seven-hundred-foot",
+   "narration": {
+    "text": "pin eleven inches across. Two chains, one on each side of the road, carried a seven-hundred-foot",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S016"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Eyebar connector plate with radiating bars, Freeport Bridge, Iowa, HAER photograph",
+   "asset": {
+    "file": "freeport-connector-plate.jpg"
+   },
+   "asset_id": "freeport-connector-plate.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A PIN THROUGH THE EYES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.141
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_017",
+   "start": 80.019,
+   "end": 86.582,
+   "duration_s": 6.563,
+   "template": "AreaCompare",
+   "chapter": "2-chain",
+   "line": "center span and two three-hundred-eighty-foot side spans. Fourteen hundred sixty feet of suspended bridge, hanging on",
+   "narration": {
+    "text": "center span and two three-hundred-eighty-foot side spans. Fourteen hundred sixty feet of suspended bridge, hanging on",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S017"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CENTER SPAN VS SIDE SPAN",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 6.213
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "before": {
+      "label": "CENTER FT",
+      "value": 700,
+      "valueText": "700",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "SIDE FT",
+      "value": 380,
+      "valueText": "380",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 6.213
+    },
+    "caption": {
+     "text": "SUSPENDED BRIDGE, TOWER TO TOWER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.213
+    }
+   }
+  },
+  {
+   "shot_id": "E03_018",
+   "start": 86.582,
+   "end": 91.946,
+   "duration_s": 5.364,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "pairs of bars. Here is the detail the whole disaster turns on. A cable has thousands",
+   "narration": {
+    "text": "pairs of bars. Here is the detail the whole disaster turns on. A cable has thousands",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E03_S018"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "South truss with double-eyebar lower chord, Washingtonville Bridge, Pennsylvania, HAER photograph",
+   "asset": {
+    "file": "washingtonville-double-eyebar.jpg"
+   },
+   "asset_id": "washingtonville-double-eyebar.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "HANGING ON PAIRS OF BARS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.014
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_019",
+   "start": 91.946,
+   "end": 97.691,
+   "duration_s": 5.745,
+   "template": "ShareDonut2",
+   "chapter": "2-chain",
+   "line": "of wires. This chain had two bars per link. If one failed, the other held everything,",
+   "narration": {
+    "text": "of wires. This chain had two bars per link. If one failed, the other held everything,",
+    "word_count": 16,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S019"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "BARS IN EVERY LINK",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.395
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "segments": [
+      {
+       "label": "BAR ONE",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      },
+      {
+       "label": "BAR TWO",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      }
+     ],
+     "highlight": "BAR ONE",
+     "total": {
+      "label": "BARS",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.395
+    }
+   }
+  },
+  {
+   "shot_id": "E03_020",
+   "start": 97.691,
+   "end": 102.419,
+   "duration_s": 4.728,
+   "template": "PhotoFull",
+   "chapter": "2-chain",
+   "line": "alone, on the same pin. No third bar. No alternate path for the load.",
+   "narration": {
+    "text": "alone, on the same pin. No third bar. No alternate path for the load.",
+    "word_count": 14,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S020"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Eyebar along the deck of the North Carolina Route 1852 bridge at Lake Summit, HAER photograph",
+   "asset": {
+    "file": "nc-eyebar-detail.jpg"
+   },
+   "asset_id": "nc-eyebar-detail.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NO THIRD BAR IN THE LINK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.378
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_021",
+   "start": 102.419,
+   "end": 108.928,
+   "duration_s": 6.509,
+   "template": "KineticStatement",
+   "chapter": "2-chain",
+   "line": "Engineers today call that fracture-critical: one part breaks, the structure falls. In nineteen twenty-seven, they called",
+   "narration": {
+    "text": "Engineers today call that fracture-critical: one part breaks, the structure falls. In nineteen twenty-seven, they called",
+    "word_count": 16,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S021"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Mid-panel eyebar connection detail, Burlington Bridge, Iowa, HAER photograph",
+   "asset": {
+    "file": "burlington-eyebar-connection.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "burlington-eyebar-connection.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "FRACTURE-CRITICAL: NO BACKUP",
+     "headline": true,
+     "groups": [
+      {
+       "text": "FRACTURE-CRITICAL:",
+       "at": 0.35
+      },
+      {
+       "text": "NO",
+       "at": 0.63
+      },
+      {
+       "text": "BACKUP",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 6.159,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "ENGINEERS TODAY"
+      },
+      {
+       "text": "FRACTURE"
+      },
+      {
+       "text": "ONE PART"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.95
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.441
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.2
+      }
+     ],
+     "steps": [
+      0.2,
+      0.95,
+      2.441
+     ],
+     "step_anchors": [
+      {
+       "word": "engineers",
+       "onset_s": 0.0
+      },
+      {
+       "word": "fracture-critical",
+       "onset_s": 0.95
+      },
+      {
+       "word": "part",
+       "onset_s": 2.441
+      }
+     ],
+     "out": 6.429
+    },
+    "band_none": "dimmed real photo backing; diagram carries the mechanism"
+   }
+  },
+  {
+   "shot_id": "E03_022",
+   "start": 108.928,
+   "end": 113.255,
+   "duration_s": 4.327,
+   "template": "PhotoCard",
+   "chapter": "2-chain",
+   "line": "it efficient. Because that is how the Silver Bridge got its chains. The J.E.",
+   "narration": {
+    "text": "it efficient. Because that is how the Silver Bridge got its chains. The J.E.",
+    "word_count": 14,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E03_S022"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "American Bridge Company office building at Gary, Indiana, postcard dated 1920",
+   "asset": {
+    "file": "american-bridge-office-1920.jpg"
+   },
+   "asset_id": "american-bridge-office-1920.jpg",
+   "credit": "Steve Shook / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "AMERICAN BRIDGE COMPANY",
+     "subline": "The eyebar alternate came from here",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.977
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_023",
+   "start": 113.255,
+   "end": 118.364,
+   "duration_s": 5.109,
+   "template": "TimeBreakdown2",
+   "chapter": "3-alternate",
+   "line": "Greiner Company designed it with conventional wire cables. But when the Gallia County Ohio River Bridge",
+   "narration": {
+    "text": "Greiner Company designed it with conventional wire cables. But when the Gallia County Ohio River Bridge",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S023"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CABLE DESIGN VS EYEBAR BID",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.759
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "beforeLabel": "GREINER",
+     "afterLabel": "ALTERNATE",
+     "beforeTotal": 100,
+     "afterTotal": 100,
+     "segments": [
+      {
+       "label": "WIRE CABLE",
+       "before": 100,
+       "beforeText": "100",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C29",
+       "value": 100,
+       "valueText": "100"
+      },
+      {
+       "label": "EYEBARS",
+       "before": 0,
+       "beforeText": "0",
+       "after": 100,
+       "afterText": "100",
+       "claim": "C29",
+       "value": 0,
+       "valueText": "0"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.759
+    }
+   }
+  },
+  {
+   "shot_id": "E03_024",
+   "start": 118.364,
+   "end": 123.746,
+   "duration_s": 5.382,
+   "template": "PhotoCard",
+   "chapter": "3-alternate",
+   "line": "Company put the job out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated",
+   "narration": {
+    "text": "Company put the job out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S024"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "American Bridge Company works at Gary, Indiana, postcard dated 1911",
+   "asset": {
+    "file": "american-bridge-1911.jpg"
+   },
+   "asset_id": "american-bridge-1911.jpg",
+   "credit": "Steve Shook / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "U.S. STEEL'S AMERICAN BRIDGE",
+     "subline": "Gary works, postcard dated 1911",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.032
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_025",
+   "start": 123.746,
+   "end": 127.964,
+   "duration_s": 4.218,
+   "template": "PhotoFull",
+   "chapter": "3-alternate",
+   "line": "eyebars instead of cable. It came in at a lower price, and it won.",
+   "narration": {
+    "text": "eyebars instead of cable. It came in at a lower price, and it won.",
+    "word_count": 14,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S025"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Downtown Gallipolis, Ohio storefronts, 2018",
+   "asset": {
+    "file": "gallipolis-downtown-2018.jpg"
+   },
+   "asset_id": "gallipolis-downtown-2018.jpg",
+   "credit": "Kurt Tarvis / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EYEBARS INSTEAD OF CABLE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.868
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "INSTEAD OF CABLE"
+      },
+      {
+       "text": "CABLE DESIGN"
+      },
+      {
+       "text": "IT CAME IN"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.732
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.859
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.223
+      }
+     ],
+     "steps": [
+      0.223,
+      0.732,
+      1.859
+     ],
+     "step_anchors": [
+      {
+       "word": "instead",
+       "onset_s": 0.223
+      },
+      {
+       "word": "cable",
+       "onset_s": 0.732
+      },
+      {
+       "word": "came",
+       "onset_s": 1.859
+      }
+     ],
+     "out": 4.138
+    }
+   }
+  },
+  {
+   "shot_id": "E03_026",
+   "start": 127.964,
+   "end": 136.351,
+   "duration_s": 8.387,
+   "template": "DocPage",
+   "chapter": "3-alternate",
+   "line": "Built in about a year across nineteen twenty-seven and twenty-eight, it opened on Memorial Day, May thirtieth, nineteen twenty-eight, painted with aluminum paint that gave",
+   "narration": {
+    "text": "Built in about a year across nineteen twenty-seven and twenty-eight, it opened on Memorial Day, May thirtieth, nineteen twenty-eight, painted with aluminum paint that gave",
+    "word_count": 25,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S026"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Silver Bridge Cities tourism brochure page for Gallipolis and Point Pleasant, Columbus Metropolitan Library via DPLA",
+   "asset": {
+    "file": "silver-cities-brochure.jpg"
+   },
+   "asset_id": "silver-cities-brochure.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE SILVER BRIDGE CITIES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 8.037
+    },
+    "docAspect": 0.8568,
+    "camera_move": "push-in",
+    "band_none": "brochure page shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.08,
+     "y0": 0.08,
+     "x1": 0.92,
+     "y1": 0.92
+    }
+   }
+  },
+  {
+   "shot_id": "E03_027",
+   "start": 136.351,
+   "end": 143.333,
+   "duration_s": 6.982,
+   "template": "PhotoFull",
+   "chapter": "3-alternate",
+   "line": "it its silver name. The steel was the selling point: heat-treated carbon steel, ultimate strength one",
+   "narration": {
+    "text": "it its silver name. The steel was the selling point: heat-treated carbon steel, ultimate strength one",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E03_S027"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Blast furnace at the Carnegie-Illinois Steel mill in Etna, Pennsylvania, Alfred T. Palmer photograph",
+   "asset": {
+    "file": "etna-blast-furnace.jpg"
+   },
+   "asset_id": "etna-blast-furnace.jpg",
+   "credit": "Alfred T. Palmer / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "HEAT-TREATED CARBON STEEL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.632
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_028",
+   "start": 143.333,
+   "end": 149.624,
+   "duration_s": 6.291,
+   "template": "SlopeChart2",
+   "chapter": "3-alternate",
+   "line": "hundred five thousand pounds per square inch, maximum working stress fifty thousand pounds per square inch. Stronger steel meant fewer",
+   "narration": {
+    "text": "hundred five thousand pounds per square inch, maximum working stress fifty thousand pounds per square inch. Stronger steel meant fewer",
+    "word_count": 20,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S028"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ULTIMATE VS WORKING STRESS",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.941
+    },
+    "source": "Structure Magazine",
+    "chart": {
+     "beforeLabel": "ULTIMATE",
+     "afterLabel": "WORKING",
+     "highlight": "STEEL PSI",
+     "lines": [
+      {
+       "label": "STEEL PSI",
+       "before": 105000,
+       "beforeText": "105,000",
+       "after": 50000,
+       "afterText": "50,000",
+       "claim": "C11",
+       "value": 105000,
+       "valueText": "105,000"
+      },
+      {
+       "label": "ELASTIC PSI",
+       "before": 75000,
+       "beforeText": "75,000",
+       "after": 50000,
+       "afterText": "50,000",
+       "claim": "C21",
+       "value": 75000,
+       "valueText": "75,000"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.941
+    }
+   }
+  },
+  {
+   "shot_id": "E03_029",
+   "start": 149.624,
+   "end": 155.405,
+   "duration_s": 5.781,
+   "template": "MapShot",
+   "chapter": "3-alternate",
+   "line": "bars could carry the load. In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight",
+   "narration": {
+    "text": "bars could carry the load. In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S029"
+    ]
+   },
+   "visual_kind": "map",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "USGS National Map topographic basemap of downtown Pittsburgh and the Allegheny River bridges, dark-graded",
+   "asset": {
+    "file": "map-pittsburgh-sisters.jpg"
+   },
+   "asset_id": "map-pittsburgh-sisters.jpg",
+   "credit": "USGS National Map",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "PITTSBURGH \u2014 THREE SISTERS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.431
+    },
+    "path": {
+     "points": [
+      [
+       0.5243,
+       0.6701
+      ],
+      [
+       0.4842,
+       0.5113
+      ],
+      [
+       0.5303,
+       0.4858
+      ],
+      [
+       0.591,
+       0.4575
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.431
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.431
+    },
+    "band_none": "dark USGS basemap shown whole; traced route path carries the geography"
+   }
+  },
+  {
+   "shot_id": "E03_030",
+   "start": 155.405,
+   "end": 160.787,
+   "duration_s": 5.382,
+   "template": "AreaCompare",
+   "chapter": "3-alternate",
+   "line": "or nine bars into every link. At Point Pleasant, stronger steel justified just two.",
+   "narration": {
+    "text": "or nine bars into every link. At Point Pleasant, stronger steel justified just two.",
+    "word_count": 14,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S030"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "BARS PER LINK \u2014 PITTSBURGH VS SILVER",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.032
+    },
+    "source": "Structure Magazine",
+    "chart": {
+     "before": {
+      "label": "PITTSBURGH",
+      "value": 9,
+      "valueText": "9",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "POINT PLEASANT",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.032
+    }
+   }
+  },
+  {
+   "shot_id": "E03_031",
+   "start": 160.787,
+   "end": 167.333,
+   "duration_s": 6.546,
+   "template": "PhotoFull",
+   "chapter": "3-alternate",
+   "line": "Strength was traded for redundancy, and on paper, the arithmetic worked. For almost forty years, it",
+   "narration": {
+    "text": "Strength was traded for redundancy, and on paper, the arithmetic worked. For almost forty years, it",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E03_S031"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Pittsburgh's Three Sisters eyebar suspension bridges over the Allegheny River",
+   "asset": {
+    "file": "three-sisters-aerial.jpg"
+   },
+   "asset_id": "three-sisters-aerial.jpg",
+   "credit": "Britt Reints / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STRENGTH TRADED FOR REDUNDANCY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.196
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_032",
+   "start": 167.333,
+   "end": 171.787,
+   "duration_s": 4.454,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "worked in fact. The state of West Virginia took the bridge over from its private owners,",
+   "narration": {
+    "text": "worked in fact. The state of West Virginia took the bridge over from its private owners,",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S032"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph, 2015",
+   "asset": {
+    "file": "pp-downtown-highsmith.jpg"
+   },
+   "asset_id": "pp-downtown-highsmith.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WEST VIRGINIA TOOK OVER",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 4.104
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E03_033",
+   "start": 171.787,
+   "end": 177.855,
+   "duration_s": 6.068,
+   "template": "TimeBreakdown2",
+   "chapter": "4-inspected",
+   "line": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
+   "narration": {
+    "text": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S033"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "INSPECTIONS ON THE RECORD",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.718
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "beforeLabel": "1959",
+     "afterLabel": "1964",
+     "beforeTotal": 5,
+     "afterTotal": 5,
+     "segments": [
+      {
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 5,
+       "afterText": "5",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "YEARS AHEAD",
+       "before": 5,
+       "beforeText": "5",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C39",
+       "value": 5,
+       "valueText": "5"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.718
+    },
+    "caption": {
+     "text": "STATE ROAD COMMISSION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.718
+    }
+   }
+  },
+  {
+   "shot_id": "E03_034",
+   "start": 177.855,
+   "end": 183.078,
+   "duration_s": 5.223,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "sixty-three, nineteen sixty-four. After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended repairs",
+   "narration": {
+    "text": "sixty-three, nineteen sixty-four. After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended repairs",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S034"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Historic commercial buildings on Main Street, Point Pleasant, West Virginia",
+   "asset": {
+    "file": "pp-main-st-buildings.jpg"
+   },
+   "asset_id": "pp-main-st-buildings.jpg",
+   "credit": "Pokemonprime / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "$30,000 OF RECOMMENDED REPAIRS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.873
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_035",
+   "start": 183.078,
+   "end": 189.06,
+   "duration_s": 5.982,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "were completed. In the summer of nineteen sixty-seven, inspectors came twice more. And on December sixth,",
+   "narration": {
+    "text": "were completed. In the summer of nineteen sixty-seven, inspectors came twice more. And on December sixth,",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S035"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Side street in downtown Point Pleasant, West Virginia",
+   "asset": {
+    "file": "pp-side-street.jpg"
+   },
+   "asset_id": "pp-side-street.jpg",
+   "credit": "Pokemonprime / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SUMMER 1967 \u2014 TWICE MORE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.632
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_036",
+   "start": 189.06,
+   "end": 195.696,
+   "duration_s": 6.636,
+   "template": "PhotoCard",
+   "chapter": "4-inspected",
+   "line": "nineteen sixty-seven, the Commission's area maintenance engineer made a final visit. Nine days later, the bridge",
+   "narration": {
+    "text": "nineteen sixty-seven, the Commission's area maintenance engineer made a final visit. Nine days later, the bridge",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S036"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Viand Street (WV Route 62) in Point Pleasant, West Virginia, looking north, 2017",
+   "asset": {
+    "file": "pp-viand-st.jpg"
+   },
+   "asset_id": "pp-viand-st.jpg",
+   "credit": "Famartin / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "DECEMBER 6 \u2014 THE FINAL VISIT",
+     "subline": "Nine days before the fall",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.286
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_037",
+   "start": 195.696,
+   "end": 199.769,
+   "duration_s": 4.073,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "was in the river. Hold on to that, because it is the real mystery.",
+   "narration": {
+    "text": "was in the river. Hold on to that, because it is the real mystery.",
+    "word_count": 14,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E03_S037"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Aerial view of the Kanawha and Ohio river confluence at Point Pleasant, U.S. Army Corps of Engineers photograph",
+   "asset": {
+    "file": "confluence-aerial.jpg"
+   },
+   "asset_id": "confluence-aerial.jpg",
+   "credit": "U.S. Army Corps of Engineers",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NINE DAYS LATER, THE RIVER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.723
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_038",
+   "start": 199.769,
+   "end": 204.811,
+   "duration_s": 5.042,
+   "template": "PhotoCard",
+   "chapter": "4-inspected",
+   "line": "This was not a bridge nobody looked at. Either the safety system failed, or it was",
+   "narration": {
+    "text": "This was not a bridge nobody looked at. Either the safety system failed, or it was",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S038"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Snooper inspection truck with its arm under a steel truss bridge, Oregon DOT photograph",
+   "asset": {
+    "file": "inspection-snooper.jpg"
+   },
+   "asset_id": "inspection-snooper.jpg",
+   "credit": "Oregon Department of Transportation / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NOT A BRIDGE NOBODY LOOKED AT",
+     "subline": "Either the system failed, or it could not see",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.692
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_039",
+   "start": 204.811,
+   "end": 209.901,
+   "duration_s": 5.09,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "never capable of seeing the thing that killed forty-six people. The federal investigation would say it",
+   "narration": {
+    "text": "never capable of seeing the thing that killed forty-six people. The federal investigation would say it",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S039"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "West Virginia historical marker for the Silver Bridge collapse, photographed in 2010",
+   "asset": {
+    "file": "collapse-marker.jpg"
+   },
+   "asset_id": "collapse-marker.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.85
+    },
+    "caption": {
+     "text": "FORTY-SIX PEOPLE KILLED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.74
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_040",
+   "start": 209.901,
+   "end": 216.192,
+   "duration_s": 6.291,
+   "template": "PhotoFull",
+   "chapter": "4-inspected",
+   "line": "was the second one, and that answer is more frightening. Friday, December fifteenth, nineteen sixty-seven, about five",
+   "narration": {
+    "text": "was the second one, and that answer is more frightening. Friday, December fifteenth, nineteen sixty-seven, about five",
+    "word_count": 17,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E03_S040"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Mason County Library in Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+   "asset": {
+    "file": "pp-mason-library.jpg"
+   },
+   "asset_id": "pp-mason-library.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE SECOND ANSWER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.941
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_041",
+   "start": 216.192,
+   "end": 221.247,
+   "duration_s": 5.055,
+   "template": "PhotoCard",
+   "chapter": "5-collapse",
+   "line": "in the evening. Ten days before Christmas, rush hour, two lanes of cars and trucks over",
+   "narration": {
+    "text": "in the evening. Ten days before Christmas, rush hour, two lanes of cars and trucks over",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S041"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Colour postcard of the business section of Second Avenue facing City Park, Gallipolis, Ohio",
+   "asset": {
+    "file": "gallipolis-business-postcard.jpg"
+   },
+   "asset_id": "gallipolis-business-postcard.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "FRIDAY, DECEMBER 15, 1967",
+     "subline": "About five in the evening",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 4.705
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E03_042",
+   "start": 221.247,
+   "end": 225.938,
+   "duration_s": 4.691,
+   "template": "PhotoFull",
+   "chapter": "5-collapse",
+   "line": "the Ohio River in the December dark. Thirty-seven vehicles were on the bridge.",
+   "narration": {
+    "text": "the Ohio River in the December dark. Thirty-seven vehicles were on the bridge.",
+    "word_count": 13,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S042"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Circle's Motel postcard at State Route 7 and U.S. 35, Gallipolis, Ohio",
+   "asset": {
+    "file": "circles-motel-us35.jpg"
+   },
+   "asset_id": "circles-motel-us35.jpg",
+   "credit": "Nationwide Post Cards / Public domain",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "TWO LANES OVER THE OHIO RIVER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.341
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_043",
+   "start": 225.938,
+   "end": 232.247,
+   "duration_s": 6.309,
+   "template": "PhotoFull",
+   "chapter": "5-collapse",
+   "line": "Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their words, folding like a",
+   "narration": {
+    "text": "Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their words, folding like a",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S043"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Colour postcard of Second Avenue looking north, Gallipolis, Ohio",
+   "asset": {
+    "file": "gallipolis-second-ave-postcard.jpg"
+   },
+   "asset_id": "gallipolis-second-ave-postcard.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A GUNSHOT-LIKE NOISE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.959
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_044",
+   "start": 232.247,
+   "end": 237.374,
+   "duration_s": 5.127,
+   "template": "QuoteCard",
+   "chapter": "5-collapse",
+   "line": "deck of cards. The National Transportation Safety Board, an agency that had only begun operations that",
+   "narration": {
+    "text": "deck of cards. The National Transportation Safety Board, an agency that had only begun operations that",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S044"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "deck of cards",
+     "attribution": "Eyewitnesses via West Virginia DOT",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.777,
+     "zone": "lower"
+    }
+   }
+  },
+  {
+   "shot_id": "E03_045",
+   "start": 237.374,
+   "end": 242.974,
+   "duration_s": 5.6,
+   "template": "WaterfallChart2",
+   "chapter": "5-collapse",
+   "line": "April, put the full sequence at about one minute: the Ohio side span first, the collapse",
+   "narration": {
+    "text": "April, put the full sequence at about one minute: the Ohio side span first, the collapse",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S045"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "THE COLLAPSE SEQUENCE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.25
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "start": {
+      "label": "OHIO SPAN",
+      "value": 380,
+      "valueText": "380",
+      "claim": "C10"
+     },
+     "steps": [
+      {
+       "label": "CENTER",
+       "value": 700,
+       "valueText": "700",
+       "claim": "C10"
+      },
+      {
+       "label": "FAR SPAN",
+       "value": 380,
+       "valueText": "380",
+       "claim": "C10"
+      }
+     ],
+     "total": {
+      "label": "SUSPENDED",
+      "value": 1460,
+      "valueText": "1,460",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.25
+    }
+   }
+  },
+  {
+   "shot_id": "E03_046",
+   "start": 242.974,
+   "end": 247.92,
+   "duration_s": 4.946,
+   "template": "SlopeChart2",
+   "chapter": "5-collapse",
+   "line": "moving eastward, the center span, the far side span, and both towers gone.",
+   "narration": {
+    "text": "moving eastward, the center span, the far side span, and both towers gone.",
+    "word_count": 13,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S046"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "THE FALL RAN EASTWARD",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.596
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "SIDE SPAN",
+     "afterLabel": "CENTER",
+     "highlight": "SPAN FT",
+     "lines": [
+      {
+       "label": "SPAN FT",
+       "before": 380,
+       "beforeText": "380",
+       "after": 700,
+       "afterText": "700",
+       "claim": "C33",
+       "value": 380,
+       "valueText": "380"
+      },
+      {
+       "label": "BACKUP",
+       "before": 0,
+       "beforeText": "0",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.596
+    }
+   }
+  },
+  {
+   "shot_id": "E03_047",
+   "start": 247.92,
+   "end": 252.374,
+   "duration_s": 4.454,
+   "template": "ShareDonut2",
+   "chapter": "5-collapse",
+   "line": "Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the river and seven onto",
+   "narration": {
+    "text": "Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the river and seven onto",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S047"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "VEHICLES ON THE BRIDGE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.104
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "segments": [
+      {
+       "label": "INTO RIVER",
+       "value": 24,
+       "valueText": "24",
+       "claim": "C02"
+      },
+      {
+       "label": "OHIO SHORE",
+       "value": 7,
+       "valueText": "7",
+       "claim": "C02"
+      },
+      {
+       "label": "DID NOT FALL",
+       "value": 6,
+       "valueText": "6",
+       "claim": "C02"
+      }
+     ],
+     "highlight": "INTO RIVER",
+     "total": {
+      "label": "VEHICLES",
+      "value": 37,
+      "valueText": "37",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.104
+    }
+   }
+  },
+  {
+   "shot_id": "E03_048",
+   "start": 252.374,
+   "end": 258.265,
+   "duration_s": 5.891,
+   "template": "UnitGrid2",
+   "chapter": "5-collapse",
+   "line": "the Ohio shore. Forty-six people died. Nine were injured. Two of the dead were never found.",
+   "narration": {
+    "text": "the Ohio shore. Forty-six people died. Nine were injured. Two of the dead were never found.",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E03_S048"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "THE HUMAN COUNT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.541
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "highlighted": 46,
+     "total": 100,
+     "countText": "46",
+     "value": 46,
+     "valueText": "46",
+     "reveal": [
+      1.005,
+      1.505
+     ],
+     "out": 5.541,
+     "sync": {
+      "word": "forty-six",
+      "cue": "E03_S048",
+      "onset_s": 1.005
+     },
+     "claim": "C02"
+    },
+    "caption": {
+     "text": "DIED THAT EVENING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.541
+    }
+   }
+  },
+  {
+   "shot_id": "E03_049",
+   "start": 258.265,
+   "end": 262.611,
+   "duration_s": 4.346,
+   "template": "PhotoFull",
+   "chapter": "5-collapse",
+   "line": "You may know Point Pleasant for the Mothman reports of the year before, and legend later",
+   "narration": {
+    "text": "You may know Point Pleasant for the Mothman reports of the year before, and legend later",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S049"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Mothman statue on a Point Pleasant, West Virginia street",
+   "asset": {
+    "file": "mothman-statue.jpg"
+   },
+   "asset_id": "mothman-statue.jpg",
+   "credit": "Csassen13 / CC0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "POINT PLEASANT'S OTHER STORY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.996
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_050",
+   "start": 262.611,
+   "end": 267.465,
+   "duration_s": 4.854,
+   "template": "PhotoCard",
+   "chapter": "5-collapse",
+   "line": "welded the two stories together. The investigators who rebuilt this bridge piece by piece on land",
+   "narration": {
+    "text": "welded the two stories together. The investigators who rebuilt this bridge piece by piece on land",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S050"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
+   "asset": {
+    "file": "mothman-museum.jpg"
+   },
+   "asset_id": "mothman-museum.jpg",
+   "credit": "Richie Diesterheft / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "REBUILT PIECE BY PIECE",
+     "subline": "Investigators, not omens",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.504
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_051",
+   "start": 267.465,
+   "end": 271.055,
+   "duration_s": 3.59,
+   "template": "PhotoFull",
+   "chapter": "5-collapse",
+   "line": "found no omen. They found steel, and a specific piece of it.",
+   "narration": {
+    "text": "found no omen. They found steel, and a specific piece of it.",
+    "word_count": 12,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E03_S051"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Outboard fragment of the original eyebar 330, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 30",
+   "asset": {
+    "file": "ntsb-fragment-330.jpg"
+   },
+   "asset_id": "ntsb-fragment-330.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THEY FOUND STEEL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.24
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_SEAM",
+   "start": 271.055,
+   "end": 272.655,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S052"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Scale-model test of an eyebar chain joint, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 28",
+   "asset": {
+    "file": "ntsb-model-joint-test.jpg"
+   },
+   "asset_id": "ntsb-model-joint-test.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "JOINT C13N",
+     "reveal": [
+      0.1,
+      0.35
+     ],
+     "out": 1.55
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 0.8,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 1.5,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E03_052",
+   "start": 272.655,
+   "end": 279.523,
+   "duration_s": 6.868,
+   "template": "DocPage",
+   "chapter": "6-eyebar330",
+   "line": "The Safety Board traced the first failure to a single joint: C13N, the first chain joint",
+   "narration": {
+    "text": "The Safety Board traced the first failure to a single joint: C13N, the first chain joint",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S052"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "In-house redrawn joint card naming eyebar 33, eyebar 330 and joint C13N from NTSB HAR-71-1",
+   "asset": {
+    "file": "doc-joint-c13n.jpg"
+   },
+   "asset_id": "doc-joint-c13n.jpg",
+   "credit": "Blueprint Error",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "JOINT C13N \u2014 THE FIRST FAILURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.518
+    },
+    "docAspect": 0.8,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      4,
+      5
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "34b9e9a3f951de1339030ee240d84524a7c091e342a9e537e441c58a8abde29e",
+     "passage": [
+      4,
+      5
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0229,
+       0.298,
+       0.58,
+       0.3557
+      ],
+      [
+       0.02,
+       0.3557,
+       0.4086,
+       0.4134
+      ]
+     ],
+     "rect": [
+      0.02,
+      0.298,
+      0.58,
+      0.4134
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E03_053",
+   "start": 279.523,
+   "end": 283.664,
+   "duration_s": 4.141,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "west of the Ohio tower, in the north chain, on the Ohio side span.",
+   "narration": {
+    "text": "west of the Ohio tower, in the north chain, on the Ohio side span.",
+    "word_count": 14,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S053"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Pin through an eyebar at a bearing shoe, Ponakin Road Bridge, Massachusetts, HAER photograph",
+   "asset": {
+    "file": "ponakin-eyebar-pin.jpg"
+   },
+   "asset_id": "ponakin-eyebar-pin.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE FIRST CHAIN JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.791
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_054",
+   "start": 283.664,
+   "end": 288.086,
+   "duration_s": 4.422,
+   "template": "ShareDonut2",
+   "chapter": "6-eyebar330",
+   "line": "Two bars met there on one pin. The southern bar was eyebar thirty-three.",
+   "narration": {
+    "text": "Two bars met there on one pin. The southern bar was eyebar thirty-three.",
+    "word_count": 13,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S054"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "TWO BARS, ONE PIN",
+     "reveal": [
+      0.05,
+      0.45
+     ],
+     "out": 4.072
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "segments": [
+      {
+       "label": "EYEBAR 33",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      },
+      {
+       "label": "EYEBAR 330",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      }
+     ],
+     "highlight": "EYEBAR 330",
+     "total": {
+      "label": "BARS",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.08,
+      1.4
+     ],
+     "out": 4.072
+    }
+   }
+  },
+  {
+   "shot_id": "E03_055",
+   "start": 288.086,
+   "end": 293.65,
+   "duration_s": 5.564,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "The northern bar was eyebar three thirty. And eyebar three thirty broke first.",
+   "narration": {
+    "text": "The northern bar was eyebar three thirty. And eyebar three thirty broke first.",
+    "word_count": 13,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E03_S055"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Pre-existing semicircular crack in eyebar 330 marked by arrows, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 7",
+   "asset": {
+    "file": "ntsb-crack-330.jpg"
+   },
+   "asset_id": "ntsb-crack-330.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EYEBAR 330 BROKE FIRST",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.214
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_056",
+   "start": 293.65,
+   "end": 299.814,
+   "duration_s": 6.164,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "Here is the sequence, exactly as the Board found it. The lower half of eyebar three",
+   "narration": {
+    "text": "Here is the sequence, exactly as the Board found it. The lower half of eyebar three",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S056"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Model eyebar at the instant of brittle fracture in the lower limb, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 29",
+   "asset": {
+    "file": "ntsb-model-fracture.jpg"
+   },
+   "asset_id": "ntsb-model-fracture.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE LOWER HALF SPLIT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.814
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_057",
+   "start": 299.814,
+   "end": 304.868,
+   "duration_s": 5.054,
+   "template": "PhotoCard",
+   "chapter": "6-eyebar330",
+   "line": "thirty's eye split in a cleavage fracture, a brittle snap, the way glass breaks, not the",
+   "narration": {
+    "text": "thirty's eye split in a cleavage fracture, a brittle snap, the way glass breaks, not the",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S057"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Cleavage fracture in hanger U17-C17N, secondary damage, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 12",
+   "asset": {
+    "file": "ntsb-cleavage-hanger.jpg"
+   },
+   "asset_id": "ntsb-cleavage-hanger.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "A BRITTLE SNAP",
+     "subline": "The way glass breaks",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.704
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_058",
+   "start": 304.868,
+   "end": 308.668,
+   "duration_s": 3.8,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "way steel is supposed to bend and tear. Then the upper half tore.",
+   "narration": {
+    "text": "way steel is supposed to bend and tear. Then the upper half tore.",
+    "word_count": 13,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S058"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Cleavage fracture in chord L12-L13N with crack origin at a rivet hole, secondary damage, NTSB HAR-71-1 Figure 13",
+   "asset": {
+    "file": "ntsb-cleavage-chord.jpg"
+   },
+   "asset_id": "ntsb-cleavage-chord.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THEN THE UPPER HALF TORE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.45
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_059",
+   "start": 308.668,
+   "end": 314.232,
+   "duration_s": 5.564,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "The bar came free of the pin. And its partner, eyebar thirty-three, now alone on that",
+   "narration": {
+    "text": "The bar came free of the pin. And its partner, eyebar thirty-three, now alone on that",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S059"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Polished and etched burr detail from eyebar 33, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 10",
+   "asset": {
+    "file": "ntsb-burr-33.jpg"
+   },
+   "asset_id": "ntsb-burr-33.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "ITS PARTNER, ALONE ON THE PIN",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.214
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_060",
+   "start": 314.232,
+   "end": 318.523,
+   "duration_s": 4.291,
+   "template": "SlopeChart2",
+   "chapter": "6-eyebar330",
+   "line": "pin with the whole load of the north chain slamming into it from one side, slipped",
+   "narration": {
+    "text": "pin with the whole load of the north chain slamming into it from one side, slipped",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S060"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "LOAD ON THE SURVIVING BAR",
+     "reveal": [
+      0.05,
+      0.45
+     ],
+     "out": 3.941
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "SHARED",
+     "afterLabel": "ALONE",
+     "highlight": "NORTH CHAIN",
+     "lines": [
+      {
+       "label": "NORTH CHAIN",
+       "before": 2,
+       "beforeText": "2 BARS",
+       "after": 1,
+       "afterText": "1 BAR",
+       "claim": "C10",
+       "value": 2,
+       "valueText": "2"
+      },
+      {
+       "label": "BACKUP",
+       "before": 1,
+       "beforeText": "1",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C32",
+       "value": 1,
+       "valueText": "1"
+      }
+     ],
+     "reveal": [
+      0.08,
+      1.4
+     ],
+     "out": 3.941
+    }
+   }
+  },
+  {
+   "shot_id": "E03_061",
+   "start": 318.523,
+   "end": 322.777,
+   "duration_s": 4.254,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "off the end of the pin. The north chain was cut in two.",
+   "narration": {
+    "text": "off the end of the pin. The north chain was cut in two.",
+    "word_count": 13,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S061"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Eyebar repair at panel point 24 of the Sewickley Bridge over the Ohio River, Pennsylvania, HAER photograph",
+   "asset": {
+    "file": "sewickley-eyebar-repair.jpg"
+   },
+   "asset_id": "sewickley-eyebar-repair.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EYEBAR REPAIR AT SEWICKLEY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.904
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_062",
+   "start": 322.777,
+   "end": 328.032,
+   "duration_s": 5.255,
+   "template": "QuoteCard",
+   "chapter": "6-eyebar330",
+   "line": "From that instant, the Board concluded, total collapse was inevitable. The towers even stood on rocker",
+   "narration": {
+    "text": "From that instant, the Board concluded, total collapse was inevitable. The towers even stood on rocker",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S062"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "total collapse was inevitable",
+     "attribution": "NTSB HAR-71-1",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.905,
+     "zone": "lower"
+    }
+   }
+  },
+  {
+   "shot_id": "E03_063",
+   "start": 328.032,
+   "end": 332.977,
+   "duration_s": 4.945,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "bearings, designed to sway with shifting loads. With one chain severed, there was nothing left to",
+   "narration": {
+    "text": "bearings, designed to sway with shifting loads. With one chain severed, there was nothing left to",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S063"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Suspender detail on Pittsburgh's Sixth Street Bridge with the other two Sisters behind, HAER photograph",
+   "asset": {
+    "file": "sixth-suspender-detail.jpg"
+   },
+   "asset_id": "sixth-suspender-detail.jpg",
+   "credit": "Jet Lowe / Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "TOWERS ON ROCKER BEARINGS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.595
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_064",
+   "start": 332.977,
+   "end": 340.068,
+   "duration_s": 7.091,
+   "template": "PhotoCard",
+   "chapter": "6-eyebar330",
+   "line": "hold the geometry together. But why did eyebar three thirty snap, that evening, under ordinary traffic?",
+   "narration": {
+    "text": "hold the geometry together. But why did eyebar three thirty snap, that evening, under ordinary traffic?",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E03_S064"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Roberto Clemente (Sixth Street) eyebar suspension bridge, Pittsburgh, 2024",
+   "asset": {
+    "file": "roberto-clemente-bridge.jpg"
+   },
+   "asset_id": "roberto-clemente-bridge.jpg",
+   "credit": "Cbaile19 / CC0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NOTHING HELD THE GEOMETRY",
+     "subline": "Why did it snap that evening?",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.741
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_065",
+   "start": 340.068,
+   "end": 344.686,
+   "duration_s": 4.618,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "Remember the number from the opening. The bridge was carrying forty-one percent of its design live",
+   "narration": {
+    "text": "Remember the number from the opening. The bridge was carrying forty-one percent of its design live",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S065"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Intact Silver Bridge in the distance on a postcard printed with a collapse title; the bridge itself is standing",
+   "asset": {
+    "file": "silver-collapsed-postcard.jpg"
+   },
+   "asset_id": "silver-collapsed-postcard.jpg",
+   "credit": "Columbus Metropolitan Library / DPLA",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "41% OF DESIGN LIVE LOAD",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.268
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_066",
+   "start": 344.686,
+   "end": 349.825,
+   "duration_s": 5.139,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "load, the traffic load it was built for, and it had carried far heavier traffic before.",
+   "narration": {
+    "text": "load, the traffic load it was built for, and it had carried far heavier traffic before.",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S066"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Large-letter Greetings from Point Pleasant, West Virginia postcard, Curt Teich, 1953",
+   "asset": {
+    "file": "greetings-point-pleasant.jpg"
+   },
+   "asset_id": "greetings-point-pleasant.jpg",
+   "credit": "Steve Shook / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "HEAVIER TRAFFIC BEFORE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.789
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_067",
+   "start": 349.825,
+   "end": 354.371,
+   "duration_s": 4.546,
+   "template": "TimeBreakdown2",
+   "chapter": "6-eyebar330",
+   "line": "The cars were almost beside the point. Most of the force in those bars, every hour",
+   "narration": {
+    "text": "The cars were almost beside the point. Most of the force in those bars, every hour",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S067"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHERE THE FORCE LIVED",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.196
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "TRAFFIC",
+     "afterLabel": "DEAD LOAD",
+     "beforeTotal": 100,
+     "afterTotal": 100,
+     "segments": [
+      {
+       "label": "LIVE LOAD",
+       "before": 41,
+       "beforeText": "41",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C05",
+       "value": 41,
+       "valueText": "41"
+      },
+      {
+       "label": "OWN WEIGHT",
+       "before": 59,
+       "beforeText": "59",
+       "after": 100,
+       "afterText": "100",
+       "claim": "C29",
+       "value": 59,
+       "valueText": "59"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.196
+    }
+   }
+  },
+  {
+   "shot_id": "E03_068",
+   "start": 354.371,
+   "end": 359.535,
+   "duration_s": 5.164,
+   "template": "PhotoFull",
+   "chapter": "6-eyebar330",
+   "line": "of every day for forty years, was the bridge's own weight. Eyebar three thirty did not",
+   "narration": {
+    "text": "of every day for forty years, was the bridge's own weight. Eyebar three thirty did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S068"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Andy Warhol (Seventh Street) eyebar suspension bridge, Pittsburgh, 2023",
+   "asset": {
+    "file": "andy-warhol-bridge.jpg"
+   },
+   "asset_id": "andy-warhol-bridge.jpg",
+   "credit": "Cbaile19 / CC0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVERY HOUR, FOR FORTY YEARS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.814
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_069",
+   "start": 359.535,
+   "end": 364.862,
+   "duration_s": 5.327,
+   "template": "PhotoCard",
+   "chapter": "6-eyebar330",
+   "line": "need an overload. It needed only time. Inside the eye of that bar, on the inner",
+   "narration": {
+    "text": "need an overload. It needed only time. Inside the eye of that bar, on the inner",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E03_S069"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Sixth Street Bridge in the foreground with the Seventh and Ninth Street bridges beyond, Pittsburgh, HAER photograph",
+   "asset": {
+    "file": "sixth-street-bridge-haer.jpg"
+   },
+   "asset_id": "sixth-street-bridge-haer.jpg",
+   "credit": "Jet Lowe / Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "IT NEEDED ONLY TIME",
+     "subline": "Inside the eye of the bar",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.977
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_070",
+   "start": 364.862,
+   "end": 370.135,
+   "duration_s": 5.273,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "surface of the hole, where the eleven-inch pin pressed against the steel, a flaw had been",
+   "narration": {
+    "text": "surface of the hole, where the eleven-inch pin pressed against the steel, a flaw had been",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S070"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Forged eyebar splice over water, Freeport Bridge, Iowa, HAER photograph",
+   "asset": {
+    "file": "freeport-forged-splice.jpg"
+   },
+   "asset_id": "freeport-forged-splice.jpg",
+   "credit": "Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INSIDE THE EYE OF THE BAR",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 4.923
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E03_071",
+   "start": 370.135,
+   "end": 375.116,
+   "duration_s": 4.981,
+   "template": "PhotoCard",
+   "chapter": "7-crack",
+   "line": "growing for the life of the bridge. The National Bureau of Standards found the origin on",
+   "narration": {
+    "text": "growing for the life of the bridge. The National Bureau of Standards found the origin on",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S071"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Microstructure of eyebar steel at the outer surface and interior, National Bureau of Standards photographs in NTSB HAR-71-1 Figure 8",
+   "asset": {
+    "file": "ntsb-microstructure.jpg"
+   },
+   "asset_id": "ntsb-microstructure.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "GROWING FOR THE LIFE OF THE BRIDGE",
+     "subline": "Origin found by the Bureau of Standards",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.631
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_072",
+   "start": 375.116,
+   "end": 379.953,
+   "duration_s": 4.837,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "the fracture face: a semicircular crack about an eighth of an inch deep, with a smaller",
+   "narration": {
+    "text": "the fracture face: a semicircular crack about an eighth of an inch deep, with a smaller",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S072"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Freshly opened crack surface in eyebar steel, U.S. Steel photograph in NTSB HAR-71-1 Figure 24",
+   "asset": {
+    "file": "ntsb-fresh-crack.jpg"
+   },
+   "asset_id": "ntsb-fresh-crack.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "AN EIGHTH OF AN INCH DEEP",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.487
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_073",
+   "start": 379.953,
+   "end": 385.825,
+   "duration_s": 5.872,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "one beside it. The pin hole was the worst possible address. A hole concentrates stress at",
+   "narration": {
+    "text": "one beside it. The pin hole was the worst possible address. A hole concentrates stress at",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S073"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Overhead view of a snooper inspection truck working under a steel bridge, Oregon DOT photograph",
+   "asset": {
+    "file": "inspection-overhead.jpg"
+   },
+   "asset_id": "inspection-overhead.jpg",
+   "credit": "Oregon Department of Transportation / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE WORST POSSIBLE ADDRESS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.522
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_074",
+   "start": 385.825,
+   "end": 391.28,
+   "duration_s": 5.455,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "its edge, rainwater could creep into the gap between pin and steel and sit there, and",
+   "narration": {
+    "text": "its edge, rainwater could creep into the gap between pin and steel and sit there, and",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S074"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Inspectors in a platform bucket under the upper deck of a steel bridge, Oregon DOT photograph",
+   "asset": {
+    "file": "inspection-under-deck.jpg"
+   },
+   "asset_id": "inspection-under-deck.jpg",
+   "credit": "Oregon Department of Transportation / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RAINWATER IN THE GAP",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.105
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_075",
+   "start": 391.28,
+   "end": 397.407,
+   "duration_s": 6.127,
+   "template": "DocPage",
+   "chapter": "7-crack",
+   "line": "hard heat-treated steel has little tolerance for a crack once one starts. The Board's cause, in",
+   "narration": {
+    "text": "hard heat-treated steel has little tolerance for a crack once one starts. The Board's cause, in",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E03_S075"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "In-house redrawn cause card quoting the NTSB HAR-71-1 cause finding for eyebar 330 at joint C13N",
+   "asset": {
+    "file": "doc-cause-finding.jpg"
+   },
+   "asset_id": "doc-cause-finding.jpg",
+   "credit": "Blueprint Error",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE BOARD'S CAUSE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.777
+    },
+    "docAspect": 0.8,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      3,
+      3
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "50b216badff3492e4c78e8e9183afb97b80a88d5418b9e3a72560b9652eaed65",
+     "passage": [
+      3,
+      3
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0379,
+       0.2271,
+       0.5514,
+       0.2846
+      ]
+     ],
+     "rect": [
+      0.0379,
+      0.2271,
+      0.5514,
+      0.2846
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E03_076",
+   "start": 397.407,
+   "end": 402.007,
+   "duration_s": 4.6,
+   "template": "TimeBreakdown2",
+   "chapter": "7-crack",
+   "line": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
+   "narration": {
+    "text": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S076"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "A CRITICAL-SIZE FLAW",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.25
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "1928",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
+      {
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C07",
+       "value": 40,
+       "valueText": "40"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.25
+    }
+   }
+  },
+  {
+   "shot_id": "E03_077",
+   "start": 402.007,
+   "end": 408.171,
+   "duration_s": 6.164,
+   "template": "QuoteCard",
+   "chapter": "7-crack",
+   "line": "three thirty at joint C13N, from a critical-size flaw that developed, quote, over the forty-year life",
+   "narration": {
+    "text": "three thirty at joint C13N, from a critical-size flaw that developed, quote, over the forty-year life",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S077"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "over the forty-year life of the structure",
+     "attribution": "NTSB HAR-71-1",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 5.814,
+     "zone": "lower"
+    }
+   }
+  },
+  {
+   "shot_id": "E03_078",
+   "start": 408.171,
+   "end": 412.207,
+   "duration_s": 4.036,
+   "template": "MoneyFlow2",
+   "chapter": "7-crack",
+   "line": "of the structure, through the joint action of stress corrosion and corrosion fatigue.",
+   "narration": {
+    "text": "of the structure, through the joint action of stress corrosion and corrosion fatigue.",
+    "word_count": 13,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S078"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "JOINT ACTION, ONE FLAW",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 3.686
+    },
+    "source": "NTSB HAR-71-1",
+    "flow": {
+     "sources": [
+      {
+       "label": "STRESS CORROSION",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      },
+      {
+       "label": "CORROSION FATIGUE",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C32"
+      }
+     ],
+     "target": {
+      "label": "CRITICAL FLAW",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 3.686
+    },
+    "caption": {
+     "text": "TWO MECHANISMS, ONE JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.686
+    }
+   }
+  },
+  {
+   "shot_id": "E03_079",
+   "start": 412.207,
+   "end": 420.116,
+   "duration_s": 7.909,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "Stress corrosion: steel held in tension by dead weight, in a wet, contaminated crevice, cracking slowly inside the joint.",
+   "narration": {
+    "text": "Stress corrosion: steel held in tension by dead weight, in a wet, contaminated crevice, cracking slowly inside the joint.",
+    "word_count": 19,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S079"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Rivet fractures in the hanger connection at U13N, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 14",
+   "asset": {
+    "file": "ntsb-rivet-fractures.jpg"
+   },
+   "asset_id": "ntsb-rivet-fractures.jpg",
+   "credit": "NTSB HAR-71-1",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CRACKING SLOWLY INSIDE THE JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 7.559
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_080",
+   "start": 420.116,
+   "end": 427.837,
+   "duration_s": 7.721,
+   "template": "QuoteCard",
+   "chapter": "7-crack",
+   "line": "Corrosion fatigue: every passing truck flexing that crack a fraction further. Forty years of both, in",
+   "narration": {
+    "text": "Corrosion fatigue: every passing truck flexing that crack a fraction further. Forty years of both, in",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S080"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "every passing truck flexing that crack",
+     "attribution": "NTSB HAR-71-1 mechanism",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 7.371,
+     "zone": "lower"
+    }
+   }
+  },
+  {
+   "shot_id": "E03_081",
+   "start": 427.837,
+   "end": 434.528,
+   "duration_s": 6.691,
+   "template": "PhotoFull",
+   "chapter": "7-crack",
+   "line": "the dark, inside a joint. And now the inspection paradox resolves, in the worst way.",
+   "narration": {
+    "text": "the dark, inside a joint. And now the inspection paradox resolves, in the worst way.",
+    "word_count": 15,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E03_S081"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Ironworker on the Red Bridge viaduct, Massachusetts, September 2019, MassDOT photograph",
+   "asset": {
+    "file": "ironworker-red-bridge.jpg"
+   },
+   "asset_id": "ironworker-red-bridge.jpg",
+   "credit": "MassDOT / Public domain",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FORTY YEARS IN THE DARK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.341
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_082",
+   "start": 434.528,
+   "end": 440.51,
+   "duration_s": 5.982,
+   "template": "DocPage",
+   "chapter": "8-paradox",
+   "line": "The Board listed its contributing causes plainly. In nineteen twenty-seven, when the bridge was designed, stress",
+   "narration": {
+    "text": "The Board listed its contributing causes plainly. In nineteen twenty-seven, when the bridge was designed, stress",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S082"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "In-house redrawn contributing-causes card quoting NTSB HAR-71-1 on visual inspection and disassembly",
+   "asset": {
+    "file": "doc-contributing-causes.jpg"
+   },
+   "asset_id": "doc-contributing-causes.jpg",
+   "credit": "Blueprint Error",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CONTRIBUTING CAUSES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.632
+    },
+    "docAspect": 0.8,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      1,
+      2
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "0f2da179681c97b6333b4b967b0466e8c6c6db2e791967a0a392b5dee3ab192a",
+     "passage": [
+      1,
+      2
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0364,
+       0.1251,
+       0.4779,
+       0.1797
+      ],
+      [
+       0.0371,
+       0.1797,
+       0.45,
+       0.2243
+      ]
+     ],
+     "rect": [
+      0.0364,
+      0.1251,
+      0.4779,
+      0.2243
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E03_083",
+   "start": 440.51,
+   "end": 445.128,
+   "duration_s": 4.618,
+   "template": "TimeBreakdown2",
+   "chapter": "8-paradox",
+   "line": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
+   "narration": {
+    "text": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
+    "word_count": 15,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S083"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KNOWN ONLY LATER",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.268
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "1927",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
+      {
+       "label": "KNOWN RISK",
+       "before": 0,
+       "beforeText": "0",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "UNSEEN YEARS",
+       "before": 40,
+       "beforeText": "40",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C26",
+       "value": 40,
+       "valueText": "40"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.268
+    },
+    "caption": {
+     "text": "RURAL CONDITIONS, UNKNOWN MECHANISM",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.268
+    }
+   }
+  },
+  {
+   "shot_id": "E03_084",
+   "start": 445.128,
+   "end": 450.183,
+   "duration_s": 5.055,
+   "template": "QuoteCard",
+   "chapter": "8-paradox",
+   "line": "The location of the flaw, quote, was inaccessible to visual inspection. And it could not have",
+   "narration": {
+    "text": "The location of the flaw, quote, was inaccessible to visual inspection. And it could not have",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S084"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Inspection platform suspended under the roadway of the Tamar Bridge, Saltash, Cornwall",
+   "asset": {
+    "file": "tamar-inspection-platform.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "tamar-inspection-platform.jpg",
+   "credit": "Nilfanion / CC BY-SA 3.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "was inaccessible to visual inspection",
+     "attribution": "NTSB HAR-71-1",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.705,
+     "zone": "lower"
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E03_085",
+   "start": 450.183,
+   "end": 455.528,
+   "duration_s": 5.345,
+   "template": "QuoteCard",
+   "chapter": "8-paradox",
+   "line": "been detected by any inspection method then known, quote, without disassembly of the eyebar joint.",
+   "narration": {
+    "text": "been detected by any inspection method then known, quote, without disassembly of the eyebar joint.",
+    "word_count": 15,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S085"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "without disassembly of the eyebar joint",
+     "attribution": "NTSB HAR-71-1",
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.995,
+     "zone": "lower"
+    }
+   }
+  },
+  {
+   "shot_id": "E03_086",
+   "start": 455.528,
+   "end": 462.31,
+   "duration_s": 6.782,
+   "template": "WaterfallChart2",
+   "chapter": "8-paradox",
+   "line": "Read that again. The summer inspections, the thirty thousand dollars of repairs, the engineer's visit nine",
+   "narration": {
+    "text": "Read that again. The summer inspections, the thirty thousand dollars of repairs, the engineer's visit nine",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S086"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHAT INSPECTION BOUGHT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 6.432
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "start": {
+      "label": "REPAIRS $",
+      "value": 30000,
+      "valueText": "30,000",
+      "claim": "C13"
+     },
+     "steps": [
+      {
+       "label": "CRACK",
+       "value": 0,
+       "valueText": "0",
+       "claim": "C32"
+      }
+     ],
+     "total": {
+      "label": "HIDDEN",
+      "value": 30000,
+      "valueText": "30,000",
+      "claim": "C13"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 6.432
+    }
+   }
+  },
+  {
+   "shot_id": "E03_087",
+   "start": 462.31,
+   "end": 466.783,
+   "duration_s": 4.473,
+   "template": "PhotoFull",
+   "chapter": "8-paradox",
+   "line": "days before: none of it could have found the crack, because finding it meant taking the",
+   "narration": {
+    "text": "days before: none of it could have found the crack, because finding it meant taking the",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S087"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+   "asset": {
+    "file": "pp-old-store.jpg"
+   },
+   "asset_id": "pp-old-store.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NONE OF IT COULD FIND THE CRACK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.123
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_088",
+   "start": 466.783,
+   "end": 473.346,
+   "duration_s": 6.563,
+   "template": "PhotoFull",
+   "chapter": "8-paradox",
+   "line": "chain apart, pin by pin, and nobody, anywhere, inspected bridges that way. The system did not",
+   "narration": {
+    "text": "chain apart, pin by pin, and nobody, anywhere, inspected bridges that way. The system did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S088"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph, Library of Congress",
+   "asset": {
+    "file": "pp-downtown-highsmith2.jpg"
+   },
+   "asset_id": "pp-downtown-highsmith2.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PIN BY PIN, NOBODY INSPECTED SO",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.213
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_089",
+   "start": 473.346,
+   "end": 478.401,
+   "duration_s": 5.055,
+   "template": "PhotoFull",
+   "chapter": "8-paradox",
+   "line": "miss the flaw. The flaw lived where the system could not look. That is why the",
+   "narration": {
+    "text": "miss the flaw. The flaw lived where the system could not look. That is why the",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E03_S089"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "View from Tu-Endie-Wei Park at Point Pleasant in August 1973, with the Silver Memorial Bridge in the distance, NARA photograph",
+   "asset": {
+    "file": "tu-endie-wei-1973.jpg"
+   },
+   "asset_id": "tu-endie-wei-1973.jpg",
+   "credit": "NARA",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WHERE THE SYSTEM COULD NOT LOOK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.705
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_090",
+   "start": 478.401,
+   "end": 484.583,
+   "duration_s": 6.182,
+   "template": "MapShot",
+   "chapter": "8-paradox",
+   "line": "twin bridge upstream at St. Marys, same design, was closed three days later, reopened, then closed again.",
+   "narration": {
+    "text": "twin bridge upstream at St. Marys, same design, was closed three days later, reopened, then closed again.",
+    "word_count": 17,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "E03_S090"
+    ]
+   },
+   "visual_kind": "map",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "USGS National Map topographic basemap of St. Marys, West Virginia and the Ohio River crossing, dark-graded",
+   "asset": {
+    "file": "map-st-marys.jpg"
+   },
+   "asset_id": "map-st-marys.jpg",
+   "credit": "USGS National Map",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "ST. MARYS \u2014 THE TWIN BRIDGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.832
+    },
+    "path": {
+     "points": [
+      [
+       0.5334,
+       0.486
+      ],
+      [
+       0.4927,
+       0.5063
+      ],
+      [
+       0.4454,
+       0.5279
+      ],
+      [
+       0.4697,
+       0.6884
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.832
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.832
+    },
+    "band_none": "dark USGS basemap shown whole; traced route path carries the geography"
+   }
+  },
+  {
+   "shot_id": "E03_091",
+   "start": 484.583,
+   "end": 491.692,
+   "duration_s": 7.109,
+   "template": "PhotoFull",
+   "chapter": "8-paradox",
+   "line": "Nobody had found anything wrong with it. That was precisely the problem: every eyebar joint on it was an unanswered question.",
+   "narration": {
+    "text": "Nobody had found anything wrong with it. That was precisely the problem: every eyebar joint on it was an unanswered question.",
+    "word_count": 21,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "E03_S091"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Original Hi Carpenter Bridge, the Silver Bridge eyebar twin at St. Marys, in 1970 after closure, with a temporary ferry in the foreground",
+   "asset": {
+    "file": "hi-carpenter-twin-1970.jpg"
+   },
+   "asset_id": "hi-carpenter-twin-1970.jpg",
+   "credit": "J.B. Lenhart / Public domain",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVERY JOINT AN UNANSWERED QUESTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.759
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "parallax": {
+     "layers": [
+      {
+       "file": "hi-carpenter-twin-1970-px0.png",
+       "depth": 0
+      },
+      {
+       "file": "hi-carpenter-twin-1970-px1.png",
+       "depth": 1
+      }
+     ],
+     "move": "push",
+     "amount": 0.7
+    }
+   }
+  },
+  {
+   "shot_id": "E03_092",
+   "start": 491.692,
+   "end": 497.795,
+   "duration_s": 6.103,
+   "template": "SlopeChart2",
+   "chapter": "9-ledger",
+   "line": "So the ledger reads like this. A cheaper alternate design traded thousands of cable wires for",
+   "narration": {
+    "text": "So the ledger reads like this. A cheaper alternate design traded thousands of cable wires for",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S092"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "THOUSANDS OF WIRES TO TWO BARS",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.753
+    },
+    "source": "West Virginia Department of Transportation",
+    "chart": {
+     "beforeLabel": "CABLE",
+     "afterLabel": "EYEBAR",
+     "highlight": "BACKUP BARS",
+     "lines": [
+      {
+       "label": "BACKUP BARS",
+       "before": 9,
+       "beforeText": "9",
+       "after": 2,
+       "afterText": "2",
+       "claim": "C12",
+       "value": 9,
+       "valueText": "9"
+      },
+      {
+       "label": "STEEL PSI K",
+       "before": 50,
+       "beforeText": "50K",
+       "after": 105,
+       "afterText": "105K",
+       "claim": "C36",
+       "value": 50,
+       "valueText": "50"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.753
+    }
+   }
+  },
+  {
+   "shot_id": "E03_093",
+   "start": 497.795,
+   "end": 503.013,
+   "duration_s": 5.218,
+   "template": "PhotoFull",
+   "chapter": "9-ledger",
+   "line": "two bars per link. Stronger steel made the arithmetic pass and quietly removed the backup.",
+   "narration": {
+    "text": "two bars per link. Stronger steel made the arithmetic pass and quietly removed the backup.",
+    "word_count": 15,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S093"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Ninth Street Bridge, one of Pittsburgh's Three Sisters eyebar bridges, looking north, HAER photograph",
+   "asset": {
+    "file": "ninth-street-bridge-haer.jpg"
+   },
+   "asset_id": "ninth-street-bridge-haer.jpg",
+   "credit": "Jet Lowe / Library of Congress / HAER",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE ARITHMETIC PASSED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.868
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_094",
+   "start": 503.013,
+   "end": 507.504,
+   "duration_s": 4.491,
+   "template": "TimeBreakdown2",
+   "chapter": "9-ledger",
+   "line": "A crack grew for forty years in the one spot no inspection could reach.",
+   "narration": {
+    "text": "A crack grew for forty years in the one spot no inspection could reach.",
+    "word_count": 14,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S094"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "FORTY YEARS UNREACHED",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.141
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "beforeLabel": "1928",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
+      {
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C07",
+       "value": 40,
+       "valueText": "40"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 4.141
+    }
+   }
+  },
+  {
+   "shot_id": "E03_095",
+   "start": 507.504,
+   "end": 512.286,
+   "duration_s": 4.782,
+   "template": "NumberCard2",
+   "chapter": "9-ledger",
+   "line": "And forty-six people paid for a flaw that was, by the official finding, undetectable until it",
+   "narration": {
+    "text": "And forty-six people paid for a flaw that was, by the official finding, undetectable until it",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S095"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "46",
+     "unit": "",
+     "count": true,
+     "reveal": [
+      0.15,
+      1.35
+     ],
+     "out": 4.532,
+     "claim": "C02",
+     "sync": {
+      "word": "forty-six",
+      "cue": "E03_S095",
+      "onset_s": 0.15
+     }
+    },
+    "label": {
+     "text": "PEOPLE PAID",
+     "reveal": [
+      0.786,
+      1.086
+     ],
+     "out": 4.532
+    },
+    "title": {
+     "text": "PEOPLE PAID",
+     "reveal": [
+      0.786,
+      1.086
+     ],
+     "out": 4.532
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E03_096",
+   "start": 512.286,
+   "end": 518.576,
+   "duration_s": 6.29,
+   "template": "PhotoFull",
+   "chapter": "10-changed",
+   "line": "was fatal. What changed was the country. President Lyndon B. Johnson's Task Force on Bridge Safety,",
+   "narration": {
+    "text": "was fatal. What changed was the country. President Lyndon B. Johnson's Task Force on Bridge Safety,",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E03_S096"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Ohio River and the Silver Memorial Bridge seen from a hill road in Gallipolis, Ohio",
+   "asset": {
+    "file": "view-from-gallipolis.jpg"
+   },
+   "asset_id": "view-from-gallipolis.jpg",
+   "credit": "Kurttarvis / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WHAT CHANGED WAS THE COUNTRY",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 5.94
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E03_097",
+   "start": 518.576,
+   "end": 523.013,
+   "duration_s": 4.437,
+   "template": "PhotoCard",
+   "chapter": "10-changed",
+   "line": "headed by Federal Highway Administrator Lowell K. Bridwell, was established within days.",
+   "narration": {
+    "text": "headed by Federal Highway Administrator Lowell K. Bridwell, was established within days.",
+    "word_count": 12,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S097"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
+   "asset": {
+    "file": "lbj-1968.jpg"
+   },
+   "asset_id": "lbj-1968.jpg",
+   "credit": "Warren K. Leffler / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.34,
+     "y": 0.23
+    },
+    "card": {
+     "title": "PRESIDENT LYNDON B. JOHNSON",
+     "subline": "Task Force on Bridge Safety",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.087
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_098",
+   "start": 523.013,
+   "end": 529.813,
+   "duration_s": 6.8,
+   "template": "WaterfallChart2",
+   "chapter": "10-changed",
+   "line": "On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering national bridge inspection standards",
+   "narration": {
+    "text": "On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering national bridge inspection standards",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S098"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "NATIONAL STANDARDS ORDERED",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 6.45
+    },
+    "source": "Federal Highway Administration",
+    "chart": {
+     "start": {
+      "label": "1968 ACT",
+      "value": 0,
+      "valueText": "0",
+      "claim": "C32"
+     },
+     "steps": [
+      {
+       "label": "YEARS",
+       "value": 3,
+       "valueText": "3",
+       "claim": "C38"
+      }
+     ],
+     "total": {
+      "label": "1971 LIVE",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C38"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 6.45
+    },
+    "caption": {
+     "text": "SIGNED AUGUST 1968",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.45
+    }
+   }
+  },
+  {
+   "shot_id": "E03_099",
+   "start": 529.813,
+   "end": 536.34,
+   "duration_s": 6.527,
+   "template": "TimeBreakdown2",
+   "chapter": "10-changed",
+   "line": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
+   "narration": {
+    "text": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S099"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "STANDARDS TAKE EFFECT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 6.177
+    },
+    "source": "Federal Highway Administration",
+    "chart": {
+     "beforeLabel": "1968",
+     "afterLabel": "1971",
+     "beforeTotal": 3,
+     "afterTotal": 3,
+     "segments": [
+      {
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 3,
+       "afterText": "3",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
+      },
+      {
+       "label": "YEARS AHEAD",
+       "before": 3,
+       "beforeText": "3",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C38",
+       "value": 3,
+       "valueText": "3"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 6.177
+    }
+   }
+  },
+  {
+   "shot_id": "E03_100",
+   "start": 536.34,
+   "end": 541.795,
+   "duration_s": 5.455,
+   "template": "MapShot",
+   "chapter": "10-changed",
+   "line": "every two years, with a national inventory behind it. The replacement Silver Memorial Bridge had opened",
+   "narration": {
+    "text": "every two years, with a national inventory behind it. The replacement Silver Memorial Bridge had opened",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S100"
+    ]
+   },
+   "visual_kind": "map",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "USGS National Map topographic basemap of Gallipolis, Henderson and the Silver Memorial Bridge crossing, dark-graded",
+   "asset": {
+    "file": "map-gallipolis-memorial.jpg"
+   },
+   "asset_id": "map-gallipolis-memorial.jpg",
+   "credit": "USGS National Map",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "SILVER MEMORIAL BRIDGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.105
+    },
+    "path": {
+     "points": [
+      [
+       0.4017,
+       0.626
+      ],
+      [
+       0.5695,
+       0.401
+      ],
+      [
+       0.5674,
+       0.4536
+      ],
+      [
+       0.5965,
+       0.4605
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.105
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 5.105
+    },
+    "band_none": "dark USGS basemap shown whole; traced route path carries the geography"
+   }
+  },
+  {
+   "shot_id": "E03_101",
+   "start": 541.795,
+   "end": 547.867,
+   "duration_s": 6.072,
+   "template": "WaterfallChart2",
+   "chapter": "10-changed",
+   "line": "on December fifteenth, nineteen sixty-nine, exactly two years after the collapse. The Silver Bridge did not",
+   "narration": {
+    "text": "on December fifteenth, nineteen sixty-nine, exactly two years after the collapse. The Silver Bridge did not",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E03_S101"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "TWO YEARS AFTER THE COLLAPSE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.722
+    },
+    "source": "Ohio History Connection",
+    "chart": {
+     "start": {
+      "label": "COLLAPSE",
+      "value": 0,
+      "valueText": "0",
+      "claim": "C32"
+     },
+     "steps": [
+      {
+       "label": "YEARS",
+       "value": 2,
+       "valueText": "2",
+       "claim": "C16"
+      }
+     ],
+     "total": {
+      "label": "REPLACED",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C16"
+     },
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 5.722
+    }
+   }
+  },
+  {
+   "shot_id": "E03_102",
+   "start": 547.867,
+   "end": 551.213,
+   "duration_s": 3.346,
+   "template": "PhotoFull",
+   "chapter": "10-changed",
+   "line": "fall because it was overloaded, and it did not fall because nobody looked.",
+   "narration": {
+    "text": "fall because it was overloaded, and it did not fall because nobody looked.",
+    "word_count": 13,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S102"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Downtown Gallipolis, Ohio, looking north near Ohio Route 7, 2006",
+   "asset": {
+    "file": "gallipolis-downtown-2006.jpg"
+   },
+   "asset_id": "gallipolis-downtown-2006.jpg",
+   "credit": "Youngamerican / CC BY-SA 3.0",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NOT OVERLOADED, NOT UNLOOKED-AT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 2.996
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_103",
+   "start": 551.213,
+   "end": 556.486,
+   "duration_s": 5.273,
+   "template": "UnitGrid2",
+   "chapter": "10-changed",
+   "line": "It fell at forty-one percent of its design traffic load, nine days after an engineer stood",
+   "narration": {
+    "text": "It fell at forty-one percent of its design traffic load, nine days after an engineer stood",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S103"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DESIGN TRAFFIC LOAD IN USE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.923
+    },
+    "source": "NTSB HAR-71-1",
+    "chart": {
+     "highlighted": 41,
+     "total": 100,
+     "countText": "41 OF 100",
+     "value": 41,
+     "valueText": "41",
+     "reveal": [
+      0.95,
+      1.45
+     ],
+     "out": 4.923,
+     "sync": {
+      "word": "forty-one",
+      "cue": "E03_S103",
+      "onset_s": 0.95
+     },
+     "claim": "C05"
+    },
+    "caption": {
+     "text": "NINE DAYS AFTER THE VISIT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.923
+    }
+   }
+  },
+  {
+   "shot_id": "E03_104",
+   "start": 556.486,
+   "end": 561.831,
+   "duration_s": 5.345,
+   "template": "PhotoFull",
+   "chapter": "10-changed",
+   "line": "on it, because one hidden crack met a chain with no backup. Every bridge inspection you",
+   "narration": {
+    "text": "on it, because one hidden crack met a chain with no backup. Every bridge inspection you",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S104"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Hi Carpenter Memorial Bridge, the cantilever replacement at St. Marys, West Virginia, Carol M. Highsmith photograph",
+   "asset": {
+    "file": "hi-carpenter-memorial.jpg"
+   },
+   "asset_id": "hi-carpenter-memorial.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE TWIN, REPLACED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.995
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_105",
+   "start": 561.831,
+   "end": 566.795,
+   "duration_s": 4.964,
+   "template": "PhotoFull",
+   "chapter": "10-changed",
+   "line": "have ever driven past, the trucks, the platforms, the men under the deck, exists because of",
+   "narration": {
+    "text": "have ever driven past, the trucks, the platforms, the men under the deck, exists because of",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S105"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Under-bridge inspection platform reaching beneath a steel bridge deck, Oregon DOT photograph",
+   "asset": {
+    "file": "inspection-underneath.jpg"
+   },
+   "asset_id": "inspection-underneath.jpg",
+   "credit": "Oregon Department of Transportation / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INSPECTIONS YOU DRIVE PAST",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.614
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E03_106",
+   "start": 566.795,
+   "end": 571.363,
+   "duration_s": 4.568,
+   "template": "KineticStatement",
+   "chapter": "10-changed",
+   "line": "that arithmetic: two bars, one crack, zero margin.",
+   "narration": {
+    "text": "that arithmetic: two bars, one crack, zero margin.",
+    "word_count": 8,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E03_S106"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-cues-2026-12-26",
+   "notes": "Aerial view in 2019 of the Silver Memorial Bridge and the Point Pleasant rail bridge over the Ohio River",
+   "asset": {
+    "file": "memorial-aerial-2019.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "memorial-aerial-2019.jpg",
+   "credit": "Antony-22 / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "ZERO MARGIN",
+     "headline": true,
+     "groups": [
+      {
+       "text": "ZERO",
+       "at": 0.35
+      },
+      {
+       "text": "MARGIN",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 4.218,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "web",
+     "purpose": "number",
+     "nodes": [
+      {
+       "text": "TWO BARS"
+      },
+      {
+       "text": "ONE CRACK"
+      },
+      {
+       "text": "ZERO MARGIN"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.531
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.477
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.368
+      }
+     ],
+     "steps": [
+      0.368,
+      1.531,
+      2.477
+     ],
+     "step_anchors": [
+      {
+       "word": "two",
+       "onset_s": 0.368
+      },
+      {
+       "word": "one",
+       "onset_s": 1.531
+      },
+      {
+       "word": "zero",
+       "onset_s": 2.477
+      }
+     ],
+     "out": 4.488
+    },
+    "band_none": "dimmed real photo backing; diagram carries the mechanism"
+   }
+  },
+  {
+   "shot_id": "E03_END",
+   "start": 571.363,
+   "end": 576.355,
+   "duration_s": 4.992,
+   "template": "EndCard",
+   "chapter": "10-changed",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "BLOCKER: E4 queue-head topic/card_title not supplied; generic title only, do not render until catalogue queue head is set",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT INVESTIGATION",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "title": "Silver Bridge Fell at 41% Load \u2014 One Hidden Crack",
+ "thumbnail_text": "NO BACKUP",
+ "category": "Science & Technology",
+ "audience": "not made for kids",
+ "language": "en-US",
+ "duration_seconds": 573.441,
+ "tags": [
+  "Silver Bridge",
+  "Point Pleasant",
+  "eyebar 330",
+  "bridge collapse",
+  "NTSB",
+  "engineering failure",
+  "fracture critical",
+  "stress corrosion",
+  "Ohio River",
+  "documentary",
+  "Blueprint Error",
+  "bridge inspection"
+ ],
+ "chapters": [
+  {
+   "start": "00:00",
+   "title": "Nine Days Before"
+  },
+  {
+   "start": "00:37",
+   "title": "A Bridge Made of Chain Links"
+  },
+  {
+   "start": "01:55",
+   "title": "The Cheaper Alternate"
+  },
+  {
+   "start": "02:51",
+   "title": "Inspected, Repaired, Visited"
+  },
+  {
+   "start": "03:40",
+   "title": "Five O'Clock, December 15"
+  },
+  {
+   "start": "04:38",
+   "title": "Eyebar 330"
+  },
+  {
+   "start": "06:07",
+   "title": "The Crack Nobody Could See"
+  },
+  {
+   "start": "07:11",
+   "title": "The Inspection Paradox"
+  },
+  {
+   "start": "08:08",
+   "title": "No Backup"
+  },
+  {
+   "start": "08:36",
+   "title": "What Changed"
+  }
+ ],
+ "thumbnail_status": "Google Flow final package/thumbnail.jpg + thumbnail-proof.json (parent, Pro account)",
+ "endcard_status": "BLOCKER: E4 queue-head card_title not supplied; EndCard title is generic NEXT INVESTIGATION"
+}

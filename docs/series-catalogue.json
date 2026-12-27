@@ -1,6 +1,5 @@
 {
- "in_production": null,
- "maintenance": "Blueprint Error catalogue. E1 published 2026-12-24 (lr4J8vqgxd4). E2 Challenger owner-approved, scheduled 2026-12-26 19:00 America/New_York (SBu4PkQ3jHs) — closed. E3 Silver Bridge is queue head; do NOT start until owner says so (Hark Phase 2 pipeline PR first). From E2 onward, 10-line Topic Proof Card + owner approval before research/scripting.",
+ "maintenance": "E3 closed 2026-12-27; E4 proof card pending owner approval.",
  "published": [
   {
    "n": 1,
@@ -10,13 +9,7 @@
    "published": "2026-12-24"
   }
  ],
- "queue": [
-  {
-   "n": 3,
-   "card_title": "SILVER BRIDGE",
-   "topic": "Silver Bridge (1967)"
-  }
- ],
+ "queue": [],
  "record": "series-catalogue",
  "recorded_defects": [],
  "scheduled": [
@@ -27,8 +20,16 @@
    "video_id": "SBu4PkQ3jHs",
    "title": "The 30-Minute Call That Overruled NASA's Engineers",
    "scheduled_for": "2026-12-26T19:00:00-05:00"
+  },
+  {
+   "n": 3,
+   "card_title": "SILVER BRIDGE",
+   "topic": "Silver Bridge (1967)",
+   "video_id": "3UxuZDCPdp0",
+   "title": "Silver Bridge Fell at 41% Load — One Hidden Crack",
+   "scheduled_for": "2026-12-28T19:00:00-05:00"
   }
  ],
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "version": 1
 }
