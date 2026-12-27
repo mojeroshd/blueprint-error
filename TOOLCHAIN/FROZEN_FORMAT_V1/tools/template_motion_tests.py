@@ -315,6 +315,52 @@ vs.check_owner_viewing(_vov2, _ov, 1)
 check("owner-viewing: closed episode not re-judged",
       not _vov2.findings, str(_vov2.findings))
 
+# --- QuoteCard zone (owner 2026-12-27): 'lower' seats the quote
+# low only over a photo asset; an asset-less card (banked
+# QUOTE_BACKDROPS, glowing horizon at ~0.68 H) always centres at
+# 0.47 H, above the horizon line.
+NODE_QZ = r"""
+const [src, file] = process.argv.slice(1);
+const { layoutShot } = await import(src + '/layout.mjs');
+const fs = await import('node:fs');
+const env = { width: 1920, height: 1080, fps: 30 };
+const out = {};
+for (const s of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+  const q = layoutShot(s, env).elements.find(
+    (e) => e.kind === 'text' && e.role === 'quote');
+  out[s.shot_id] = q ? q.bbox.y + q.bbox.h / 2 : null;
+}
+process.stdout.write(JSON.stringify(out));
+"""
+_qz = []
+if base.get("QuoteCard") is not None:
+    for _sid, _asset in (("QZ-bare", None), ("QZ-photo", {"file": "x.jpg"})):
+        _s = copy.deepcopy(base["QuoteCard"])
+        _s["shot_id"] = _sid
+        _s["props"]["quote"]["zone"] = "lower"
+        _s.pop("asset", None)
+        if _asset:
+            _s["asset"] = _asset
+        _qz.append(_s)
+with tempfile.NamedTemporaryFile(
+        "w", suffix=".json", delete=False) as fh:
+    json.dump(_qz, fh)
+    _qz_tmp = fh.name
+try:
+    r = subprocess.run(["node", "--input-type=module", "-e", NODE_QZ,
+                        str(ROOT / "src"), _qz_tmp],
+                       capture_output=True, text=True)
+finally:
+    os.unlink(_qz_tmp)
+_qy = json.loads(r.stdout) if r.returncode == 0 else {}
+check("quote zone: lower with no asset centres above the 0.68 horizon",
+      isinstance(_qy.get("QZ-bare"), (int, float))
+      and _qy["QZ-bare"] < 1080 * 0.55, str(_qy) + r.stderr[-300:])
+check("quote zone: lower with a photo asset still seats low (~0.68)",
+      isinstance(_qy.get("QZ-photo"), (int, float))
+      and 1080 * 0.58 < _qy["QZ-photo"] < 1080 * 0.75,
+      str(_qy) + r.stderr[-300:])
+
 # --- painted-text / counter / opening deliberate violations ---
 NODE2 = r"""
 const [src] = process.argv.slice(1);
