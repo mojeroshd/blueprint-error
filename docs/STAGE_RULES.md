@@ -158,13 +158,28 @@ the music balance (REL −21.0 dB ±1.0).
 
 - Template diversity — over the non-EndCard shots:
   PhotoCard/PhotoFull at most 70%; KineticStatement and
-  TimelineChart2 at most 8 uses each per episode; never two
+  TimelineChart2 at most 3 uses each per episode; never two
   KineticStatement shots back to back; at least 4 distinct
   animated templates from src/templates.tsx: BarChart, LineChart,
   DualLineChart2, AnimatedLineChart, WaterfallChart2, SlopeChart2,
   AreaCompare, ShareDonut2, UnitGrid2, TimeBreakdown2, MoneyFlow2,
   MapShot, DocPage, QuoteCard, NumberCard2. BarChart's own ban
   still applies wherever it binds.
+- Visual plan (owner order 2026-12-26, from Episode 3) — the scene
+  plan draws actively from docs/SCENE-AS-EVENT.md and the full active
+  template library instead of defaulting to flat zooms, hard cuts and
+  3-box chains. Pick by the line's job: the underused animated charts
+  (WaterfallChart2, SlopeChart2, DualLineChart2, MoneyFlow2,
+  TimeBreakdown2, UnitGrid2; also AnimatedLineChart, ShareDonut2,
+  MapShot on a real basemap, QuoteCard); 2.5D depth via
+  `props.parallax` (`tools/prep_parallax.py`) on key hero photos
+  whose mask cleanly separates the subject; `props.diagram` with
+  `layout: 'loop'` or `'web'` (`fray: true` on a broken link or
+  failure) synced to narration beats, not only `chain`;
+  `shot.transition_in` (dissolve/push/wipe) at chapter and section
+  shifts, and a multi-keyframe `props.camera_path` where one photo
+  carries several focal beats; `DocPage` with a `props.passage`
+  highlight band and auto-zoom on real, legible archival documents.
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
@@ -173,6 +188,19 @@ the music balance (REL −21.0 dB ±1.0).
   last narrated shot ends there. An alignment that cannot measure
   the last word (absent, or its final token untimed) is INCOMPLETE,
   never a pass.
+- Visual defects (`check_visual_defects`, owner order 2026-12-26
+  after the E3 render) — asset clones: two or more shots whose
+  files share one stem once a trailing -a/-b/-c/-d (or _a.._d) is
+  stripped, and "— DETAIL" / "— CLOSE-UP" captions on such
+  repeats; 1-bit / xerox scans: with `--assets-dir`, an asset whose
+  grey pixels sit over 85% below 20 or above 235 (both ends
+  present), or whose frame is over 75% blank white (generated
+  in-house cards are not judged); dummy MapShot paths: two or more
+  MapShots with the same `path.points`, or points all within 0.025
+  of the straight chord; internal strings: "fact-check" in an
+  on-screen source/credit, a "RECAP" prefix on an on-screen
+  title/label, and a repeated AreaCompare (before.value,
+  after.value) pair.
 
 Data-to-template map — which data goes to which template:
 
