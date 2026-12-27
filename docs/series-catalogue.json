@@ -1,10 +1,5 @@
 {
- "in_production": {
-  "n": 3,
-  "card_title": "SILVER BRIDGE",
-  "topic": "Silver Bridge (1967)"
- },
- "maintenance": "E3 Silver Bridge in production 2026-12-26. BLOCKER: E4 queue-head topic/card_title not supplied by owner/parent; silent EndCard cannot name next episode until queue head is set. Do not render final until EndCard title equals queue-head card_title.",
+ "maintenance": "E3 closed 2026-12-27; E4 proof card pending owner approval.",
  "published": [
   {
    "n": 1,
@@ -25,8 +20,16 @@
    "video_id": "SBu4PkQ3jHs",
    "title": "The 30-Minute Call That Overruled NASA's Engineers",
    "scheduled_for": "2026-12-26T19:00:00-05:00"
+  },
+  {
+   "n": 3,
+   "card_title": "SILVER BRIDGE",
+   "topic": "Silver Bridge (1967)",
+   "video_id": "3UxuZDCPdp0",
+   "title": "Silver Bridge Fell at 41% Load — One Hidden Crack",
+   "scheduled_for": "2026-12-28T19:00:00-05:00"
   }
  ],
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "version": 1
 }
