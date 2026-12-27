@@ -39,17 +39,17 @@
    "content_class": "photograph",
    "source": "Former State Theatre building in Point Pleasant, West Virginia",
    "source_url": "https://commons.wikimedia.org/wiki/File:State_Theatre,_Point_Pleasant,_West_Virginia.jpg",
-   "width": 1920,
-   "height": 1440,
-   "sha256": "62b30a89819010dbf5ac836062c9c4bd29910827df9ba8e99eec33823358ea48",
+   "width": 1728,
+   "height": 1210,
+   "sha256": "b418edba6f8d4e0f1798cbae4149ea9cb8406986b41a55af8a7d7b0089573a1d",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "silver-memorial-2008.jpg": {
@@ -117,17 +117,17 @@
    "content_class": "photograph",
    "source": "Secondary crack following grain boundaries in eyebar 330 steel, U.S. Steel photographs in NTSB HAR-71-1 Figure 33",
    "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
-   "width": 401,
-   "height": 706,
-   "sha256": "8a0c660146e9406db85e59b21252cb25b9b9eed859bc0f0d4a25f032840ed1a5",
+   "width": 1200,
+   "height": 2113,
+   "sha256": "4f78dbeac1dfc63f9828111bb67181186d8899fefb6e7c06df184f4eaa3b42be",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "verrazano-anchorage.jpg": {
@@ -18657,15 +18657,15 @@
    "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
    "width": 1920,
    "height": 1080,
-   "sha256": "87debfbbdc1a9825d7df1b0886786872c11e8942d47ef98feeb9ecbe09cb3208",
+   "sha256": "c7093441bcc6f1cc098314cafcd40728f22a6a712fdae4ad3a66104e048d8d6c",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "three-sisters-aerial.jpg": {
@@ -19013,23 +19013,23 @@
    "credit": "Richie Diesterheft / CC BY 2.0",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "narration_line": "E03_S050 \u2014 Mothman Museum storefront in Point Pleasant, West Virginia",
-   "subject": "Mothman Museum storefront in Point Pleasant, West Virginia",
-   "identity_as_read": "Mothman Museum storefront in Point Pleasant, West Virginia",
+   "narration_line": "E03_S050 \u2014 Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
+   "subject": "Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
+   "identity_as_read": "Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
    "content_class": "photograph",
-   "source": "Mothman Museum storefront in Point Pleasant, West Virginia",
+   "source": "Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
    "source_url": "https://commons.wikimedia.org/wiki/File:Mothman_Museum.jpg",
    "width": 1920,
-   "height": 1440,
-   "sha256": "41f8d67253427259372747c3db4701e4112e7f655a35e10be87dda67398da567",
+   "height": 691,
+   "sha256": "6339c496ac7407a9c96ed068ba012c6dd1b2f5875d56a46c22d408102835dd6a",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "ntsb-fragment-330.jpg": {
@@ -19223,17 +19223,17 @@
    "content_class": "photograph",
    "source": "Pre-existing semicircular crack in eyebar 330 marked by arrows, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 7",
    "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
-   "width": 1310,
-   "height": 529,
-   "sha256": "337a144b4ad66a48c5304964d7741bf2a239c4731e8914baafdcb774307a75c7",
+   "width": 1400,
+   "height": 660,
+   "sha256": "d94152ce7523ce6adec75574c8265f6290fb153a01f1cfe23b98b20290801eeb",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "ntsb-model-fracture.jpg": {
@@ -19301,17 +19301,17 @@
    "content_class": "photograph",
    "source": "Cleavage fracture in chord L12-L13N with crack origin at a rivet hole, secondary damage, NTSB HAR-71-1 Figure 13",
    "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
-   "width": 572,
-   "height": 933,
-   "sha256": "6ff2f8fa1d6347456ae16204d149ccda1e4b5802e935d2ec100556021caac2bf",
+   "width": 1400,
+   "height": 2284,
+   "sha256": "1a5397f47d2c76c040cecc95cfbb3e2461527851b26646b50b19a712b9d345f3",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "ntsb-burr-33.jpg": {
@@ -19587,17 +19587,17 @@
    "content_class": "photograph",
    "source": "Freshly opened crack surface in eyebar steel, U.S. Steel photograph in NTSB HAR-71-1 Figure 24",
    "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
-   "width": 666,
-   "height": 1138,
-   "sha256": "c38fc323a4a02750c7d833952163ad91b51f5e89b0dd277d89d3b3e17e0067ca",
+   "width": 1400,
+   "height": 1101,
+   "sha256": "5062bf68d7d7f9503c19b9a3110591d27700c405a9390cae083903244f6c8247",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "inspection-overhead.jpg": {
@@ -19936,30 +19936,30 @@
    "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
    "notes": "distinct asset, single use; no clone variants"
   },
-  "greetings-gallipolis.jpg": {
-   "file": "greetings-gallipolis.jpg",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Greetings_from_Gallipolis,_Ohio_-_Large_Letter_Postcard_(8502247917).jpg",
-   "credit": "Steve Shook / CC BY 2.0",
+  "pp-old-store.jpg": {
+   "file": "pp-old-store.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Old_store_in_downtown_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631944.tif",
+   "credit": "Carol M. Highsmith / Library of Congress",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "narration_line": "E03_S087 \u2014 Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
-   "subject": "Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
-   "identity_as_read": "Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
+   "narration_line": "E03_S087 \u2014 Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+   "subject": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+   "identity_as_read": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
    "content_class": "photograph",
-   "source": "Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Greetings_from_Gallipolis,_Ohio_-_Large_Letter_Postcard_(8502247917).jpg",
-   "width": 1000,
-   "height": 621,
-   "sha256": "5ed81ff676f236c8ccfb06013a290f1e26b1ab9ab796f70aa66e3d4a31d0871f",
+   "source": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Old_store_in_downtown_Point_Pleasant,_a_city_on_the_Ohio_River_in_West_Virginia_LCCN2015631944.tif",
+   "width": 1920,
+   "height": 1604,
+   "sha256": "4ab7ad10133f9d260f07d1bf2599f79ea745f4366ca832a74a8cc7448ac221fc",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
     "identity_audit_ref": "stage2/contact-sheet-rebuild.jpg",
-    "checked_by": "task-b-visual-rebuild",
-    "checked_on": "2026-12-26"
+    "checked_by": "muse-e03-facefix",
+    "checked_on": "2026-12-27"
    },
-   "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
+   "inspected": "contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)",
    "notes": "distinct asset, single use; no clone variants"
   },
   "pp-downtown-highsmith2.jpg": {
@@ -20125,24 +20125,24 @@
    "credit": "Warren K. Leffler / Library of Congress",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "narration_line": "E03_S097 \u2014 President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
-   "subject": "President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
-   "identity_as_read": "President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
+   "narration_line": "E03_S097 \u2014 President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
+   "subject": "President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
+   "identity_as_read": "President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
    "content_class": "photograph",
-   "source": "President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
+   "source": "President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
    "source_url": "https://commons.wikimedia.org/wiki/File:LBJ_signing_Civil_Rights_Act_of_1968_ppmsca.03196.jpg",
-   "width": 1920,
-   "height": 1279,
-   "sha256": "82ff1d18c3d1e75c4077b4d2fa7f7ee9f41739651ab2de2590b77707733fd655",
+   "width": 1421,
+   "height": 973,
+   "sha256": "750a5661499d7744a3f9b4df52c1dac3cebd345876b8297194e677c4918b62a7",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "inspected": "contact sheet 2026-12-26 (task B visual rebuild)",
    "notes": "distinct asset, single use; no clone variants",
    "face": {
-    "x0": 0.42,
-    "y0": 0.36,
-    "x1": 0.51,
-    "y1": 0.56
+    "x0": 0.292,
+    "y0": 0.281,
+    "x1": 0.429,
+    "y1": 0.515
    }
   },
   "map-gallipolis-memorial.jpg": {

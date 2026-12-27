@@ -636,28 +636,28 @@
     "chart": {
      "beforeLabel": "1928",
      "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
      "segments": [
       {
-       "label": "LIFE",
-       "value": 40,
-       "valueText": "40",
-       "claim": "C26"
-      }
-     ],
-     "before": [
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C26",
+       "value": 0,
+       "valueText": "0"
+      },
       {
-       "label": "LIFE",
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C26",
        "value": 40,
-       "valueText": "40",
-       "claim": "C26"
-      }
-     ],
-     "after": [
-      {
-       "label": "LIFE",
-       "value": 40,
-       "valueText": "40",
-       "claim": "C26"
+       "valueText": "40"
       }
      ],
      "reveal": [
@@ -779,8 +779,8 @@
     "caption": {
      "text": "CABLE STRANDS \u2014 VERRAZANO-NARROWS",
      "reveal": [
-      0.35,
-      0.75
+      0.75,
+      1.05
      ],
      "out": 4.777
     },
@@ -1514,7 +1514,7 @@
        "text": "ENGINEERS TODAY"
       },
       {
-       "text": "FRACTURE-CRITICAL"
+       "text": "FRACTURE"
       },
       {
        "text": "ONE PART"
@@ -1534,18 +1534,18 @@
       {
        "from": 2,
        "to": 0,
-       "at": -0.014
+       "at": 0.0
       }
      ],
      "steps": [
-      -0.014,
+      0.0,
       0.95,
       2.441
      ],
      "step_anchors": [
       {
        "word": "engineers",
-       "onset_s": -0.014
+       "onset_s": 0.0
       },
       {
        "word": "fracture-critical",
@@ -1680,10 +1680,6 @@
      ],
      "out": 4.759
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.5
    }
   },
   {
@@ -1890,7 +1886,7 @@
      "out": 8.037
     },
     "docAspect": 0.8568,
-    "camera_move": "pull-out",
+    "camera_move": "push-in",
     "band_none": "brochure page shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
      "x0": 0.08,
@@ -2251,8 +2247,8 @@
     "caption": {
      "text": "WEST VIRGINIA TOOK OVER",
      "reveal": [
-      0.35,
-      0.75
+      0.75,
+      1.05
      ],
      "out": 4.104
     },
@@ -2268,7 +2264,7 @@
    "start": 171.787,
    "end": 177.855,
    "duration_s": 6.068,
-   "template": "AnimatedLineChart",
+   "template": "TimeBreakdown2",
    "chapter": "4-inspected",
    "line": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
    "narration": {
@@ -2298,28 +2294,30 @@
     },
     "source": "West Virginia Department of Transportation",
     "chart": {
-     "unit": "YR",
-     "points": [
+     "beforeLabel": "1959",
+     "afterLabel": "1964",
+     "beforeTotal": 5,
+     "afterTotal": 5,
+     "segments": [
       {
-       "x": 1959,
-       "label": "1959",
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 5,
+       "afterText": "5",
+       "claim": "C32",
        "value": 0,
-       "valueText": "0",
-       "claim": "C32"
+       "valueText": "0"
       },
       {
-       "x": 1963,
-       "label": "1963",
-       "value": 4,
-       "valueText": "4",
-       "claim": "C39"
-      },
-      {
-       "x": 1964,
-       "label": "1964",
+       "label": "YEARS AHEAD",
+       "before": 5,
+       "beforeText": "5",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C39",
        "value": 5,
-       "valueText": "5",
-       "claim": "C39"
+       "valueText": "5"
       }
      ],
      "reveal": [
@@ -2741,8 +2739,8 @@
      "title": "FRIDAY, DECEMBER 15, 1967",
      "subline": "About five in the evening",
      "reveal": [
-      0.35,
-      0.75
+      0.75,
+      1.05
      ],
      "out": 4.705
     },
@@ -2979,7 +2977,7 @@
    "start": 242.974,
    "end": 247.92,
    "duration_s": 4.946,
-   "template": "AnimatedLineChart",
+   "template": "SlopeChart2",
    "chapter": "5-collapse",
    "line": "moving eastward, the center span, the far side span, and both towers gone.",
    "narration": {
@@ -3009,27 +3007,29 @@
     },
     "source": "NTSB HAR-71-1",
     "chart": {
-     "points": [
+     "beforeLabel": "SIDE SPAN",
+     "afterLabel": "CENTER",
+     "highlight": "SPAN FT",
+     "lines": [
       {
-       "label": "OHIO SIDE",
-       "value": 380,
-       "valueText": "380",
+       "label": "SPAN FT",
+       "before": 380,
+       "beforeText": "380",
+       "after": 700,
+       "afterText": "700",
        "claim": "C33",
-       "x": 0
+       "value": 380,
+       "valueText": "380"
       },
       {
-       "label": "CENTER",
-       "value": 700,
-       "valueText": "700",
-       "claim": "C33",
-       "x": 1
-      },
-      {
-       "label": "FAR SIDE",
-       "value": 380,
-       "valueText": "380",
-       "claim": "C33",
-       "x": 2
+       "label": "BACKUP",
+       "before": 0,
+       "beforeText": "0",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C32",
+       "value": 0,
+       "valueText": "0"
       }
      ],
      "reveal": [
@@ -3243,7 +3243,7 @@
    },
    "visual_kind": "photo",
    "timing_status": "retimed-cues-2026-12-26",
-   "notes": "Mothman Museum storefront in Point Pleasant, West Virginia",
+   "notes": "Mothman Museum awning and storefront sign in Point Pleasant, West Virginia",
    "asset": {
     "file": "mothman-museum.jpg"
    },
@@ -3397,10 +3397,6 @@
       }
      ]
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.5
    }
   },
   {
@@ -4271,7 +4267,7 @@
     "source": "NTSB HAR-71-1",
     "chart": {
      "beforeLabel": "TRAFFIC",
-     "afterLabel": "DEAD WEIGHT",
+     "afterLabel": "DEAD LOAD",
      "beforeTotal": 100,
      "afterTotal": 100,
      "segments": [
@@ -4450,8 +4446,8 @@
     "caption": {
      "text": "INSIDE THE EYE OF THE BAR",
      "reveal": [
-      0.35,
-      0.75
+      0.75,
+      1.05
      ],
      "out": 4.923
     },
@@ -4759,7 +4755,7 @@
    "start": 397.407,
    "end": 402.007,
    "duration_s": 4.6,
-   "template": "AnimatedLineChart",
+   "template": "TimeBreakdown2",
    "chapter": "7-crack",
    "line": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
    "narration": {
@@ -4789,28 +4785,30 @@
     },
     "source": "NTSB HAR-71-1",
     "chart": {
-     "unit": "YR",
-     "points": [
+     "beforeLabel": "1928",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
       {
-       "x": 1928,
-       "label": "1928",
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C32",
        "value": 0,
-       "valueText": "0",
-       "claim": "C32"
+       "valueText": "0"
       },
       {
-       "x": 1948,
-       "label": "1948",
-       "value": 20,
-       "valueText": "20",
-       "claim": "C35"
-      },
-      {
-       "x": 1967,
-       "label": "1967",
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C07",
        "value": 40,
-       "valueText": "40",
-       "claim": "C07"
+       "valueText": "40"
       }
      ],
      "reveal": [
@@ -5143,7 +5141,7 @@
      "out": 5.632
     },
     "docAspect": 0.8,
-    "camera_move": "pan-v",
+    "camera_move": "push-in",
     "passage": {
      "lines": [
       1,
@@ -5179,10 +5177,6 @@
       0.2243
      ]
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.5
    }
   },
   {
@@ -5190,7 +5184,7 @@
    "start": 440.51,
    "end": 445.128,
    "duration_s": 4.618,
-   "template": "SlopeChart2",
+   "template": "TimeBreakdown2",
    "chapter": "8-paradox",
    "line": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
    "narration": {
@@ -5222,8 +5216,9 @@
     "chart": {
      "beforeLabel": "1927",
      "afterLabel": "1967",
-     "highlight": "KNOWN",
-     "lines": [
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
       {
        "label": "KNOWN RISK",
        "before": 0,
@@ -5235,14 +5230,14 @@
        "valueText": "0"
       },
       {
-       "label": "YEARS",
-       "before": 0,
-       "beforeText": "0",
+       "label": "UNSEEN YEARS",
+       "before": 40,
+       "beforeText": "40",
        "after": 40,
        "afterText": "40",
        "claim": "C26",
-       "value": 0,
-       "valueText": "0"
+       "value": 40,
+       "valueText": "40"
       }
      ],
      "reveal": [
@@ -5408,14 +5403,14 @@
      },
      "steps": [
       {
-       "label": "CRACK FOUND",
+       "label": "CRACK",
        "value": 0,
        "valueText": "0",
        "claim": "C32"
       }
      ],
      "total": {
-      "label": "STILL HIDDEN",
+      "label": "HIDDEN",
       "value": 30000,
       "valueText": "30,000",
       "claim": "C13"
@@ -5448,12 +5443,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "retimed-cues-2026-12-26",
-   "notes": "Large-letter Greetings from Gallipolis, Ohio postcard, Curt Teich, 1953",
+   "notes": "Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph",
    "asset": {
-    "file": "greetings-gallipolis.jpg"
+    "file": "pp-old-store.jpg"
    },
-   "asset_id": "greetings-gallipolis.jpg",
-   "credit": "Steve Shook / CC BY 2.0",
+   "asset_id": "pp-old-store.jpg",
+   "credit": "Carol M. Highsmith / Library of Congress",
    "props": {
     "camera": {
      "name": "pull-out-tilt-down",
@@ -5636,8 +5631,8 @@
        0.486
       ],
       [
-       0.4939,
-       0.507
+       0.4927,
+       0.5063
       ],
       [
        0.4454,
@@ -5795,10 +5790,6 @@
      ],
      "out": 5.753
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.5
    }
   },
   {
@@ -5857,7 +5848,7 @@
    "start": 503.013,
    "end": 507.504,
    "duration_s": 4.491,
-   "template": "AnimatedLineChart",
+   "template": "TimeBreakdown2",
    "chapter": "9-ledger",
    "line": "A crack grew for forty years in the one spot no inspection could reach.",
    "narration": {
@@ -5887,28 +5878,30 @@
     },
     "source": "NTSB HAR-71-1",
     "chart": {
-     "unit": "YR",
-     "points": [
+     "beforeLabel": "1928",
+     "afterLabel": "1967",
+     "beforeTotal": 40,
+     "afterTotal": 40,
+     "segments": [
       {
-       "x": 1928,
-       "label": "1928",
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 40,
+       "afterText": "40",
+       "claim": "C32",
        "value": 0,
-       "valueText": "0",
-       "claim": "C32"
+       "valueText": "0"
       },
       {
-       "x": 1948,
-       "label": "1948",
-       "value": 20,
-       "valueText": "20",
-       "claim": "C35"
-      },
-      {
-       "x": 1967,
-       "label": "1967",
+       "label": "YEARS AHEAD",
+       "before": 40,
+       "beforeText": "40",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C07",
        "value": 40,
-       "valueText": "40",
-       "claim": "C07"
+       "valueText": "40"
       }
      ],
      "reveal": [
@@ -5965,7 +5958,7 @@
       0.15,
       1.35
      ],
-     "out": 4.702,
+     "out": 4.532,
      "claim": "C02",
      "sync": {
       "word": "forty-six",
@@ -5979,7 +5972,7 @@
       0.786,
       1.086
      ],
-     "out": 4.702
+     "out": 4.532
     },
     "title": {
      "text": "PEOPLE PAID",
@@ -5987,7 +5980,7 @@
       0.786,
       1.086
      ],
-     "out": 4.702
+     "out": 4.532
     },
     "band_none": "number plate; no document passage"
    }
@@ -6035,8 +6028,8 @@
     "caption": {
      "text": "WHAT CHANGED WAS THE COUNTRY",
      "reveal": [
-      0.35,
-      0.75
+      0.75,
+      1.05
      ],
      "out": 5.94
     },
@@ -6067,7 +6060,7 @@
    },
    "visual_kind": "photo",
    "timing_status": "retimed-cues-2026-12-26",
-   "notes": "President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph",
+   "notes": "President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph",
    "asset": {
     "file": "lbj-1968.jpg"
    },
@@ -6084,8 +6077,8 @@
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.34,
+     "y": 0.23
     },
     "card": {
      "title": "PRESIDENT LYNDON B. JOHNSON",
@@ -6175,7 +6168,7 @@
    "start": 529.813,
    "end": 536.34,
    "duration_s": 6.527,
-   "template": "AnimatedLineChart",
+   "template": "TimeBreakdown2",
    "chapter": "10-changed",
    "line": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
    "narration": {
@@ -6205,28 +6198,30 @@
     },
     "source": "Federal Highway Administration",
     "chart": {
-     "unit": "YR",
-     "points": [
+     "beforeLabel": "1968",
+     "afterLabel": "1971",
+     "beforeTotal": 3,
+     "afterTotal": 3,
+     "segments": [
       {
-       "x": 1968,
-       "label": "1968",
+       "label": "YEARS ELAPSED",
+       "before": 0,
+       "beforeText": "0",
+       "after": 3,
+       "afterText": "3",
+       "claim": "C32",
        "value": 0,
-       "valueText": "0",
-       "claim": "C32"
+       "valueText": "0"
       },
       {
-       "x": 1969,
-       "label": "1969",
-       "value": 1,
-       "valueText": "1",
-       "claim": "C32"
-      },
-      {
-       "x": 1971,
-       "label": "1971",
+       "label": "YEARS AHEAD",
+       "before": 3,
+       "beforeText": "3",
+       "after": 0,
+       "afterText": "0",
+       "claim": "C38",
        "value": 3,
-       "valueText": "3",
-       "claim": "C38"
+       "valueText": "3"
       }
      ],
      "reveal": [
@@ -6370,7 +6365,7 @@
       }
      ],
      "total": {
-      "label": "REPLACEMENT",
+      "label": "REPLACED",
       "value": 2,
       "valueText": "2",
       "claim": "C16"
@@ -6640,45 +6635,21 @@
      "y": 0.45
     },
     "statement": {
-     "text": "TWO BARS \u00b7 ONE CRACK \u00b7 ZERO MARGIN",
+     "text": "ZERO MARGIN",
      "headline": true,
      "groups": [
       {
-       "text": "TWO",
+       "text": "ZERO",
        "at": 0.35
       },
       {
-       "text": "BARS",
-       "at": 0.63
-      },
-      {
-       "text": "\u00b7",
-       "at": 0.91
-      },
-      {
-       "text": "ONE",
-       "at": 1.19
-      },
-      {
-       "text": "CRACK",
-       "at": 1.47
-      },
-      {
-       "text": "\u00b7",
-       "at": 1.75
-      },
-      {
-       "text": "ZERO",
-       "at": 2.03
-      },
-      {
        "text": "MARGIN",
-       "at": 2.31
+       "at": 0.63
       }
      ],
      "reveal": [
       0.35,
-      2.59
+      0.91
      ],
      "out": 4.218,
      "zone": "center"
@@ -6701,7 +6672,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 2.113
+       "at": 1.531
       },
       {
        "from": 1,
@@ -6716,7 +6687,7 @@
      ],
      "steps": [
       0.368,
-      2.113,
+      1.531,
       2.477
      ],
      "step_anchors": [
@@ -6725,8 +6696,8 @@
        "onset_s": 0.368
       },
       {
-       "word": "crack",
-       "onset_s": 2.113
+       "word": "one",
+       "onset_s": 1.531
       },
       {
        "word": "zero",

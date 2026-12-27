@@ -34,10 +34,10 @@ COMMONS = {
  "greetings-point-pleasant": ("File:Greetings from Point Pleasant, West Virginia, \"The Site of the First Battle of the American Revolution\" - Large Letter Postcard (7987972706).jpg","Steve Shook / CC BY 2.0","Large-letter Greetings from Point Pleasant, West Virginia postcard, Curt Teich, 1953"),
  "tamar-inspection-platform": ("File:Inspection platform under Tamar Bridge.jpg","Nilfanion / CC BY-SA 3.0","Inspection platform suspended under the roadway of the Tamar Bridge, Saltash, Cornwall"),
  "ironworker-red-bridge": ("File:Iron worker on Red Bridge viaduct, September 2019.jpg","MassDOT / Public domain","Ironworker on the Red Bridge viaduct, Massachusetts, September 2019, MassDOT photograph"),
- "lbj-1968": ("File:LBJ signing Civil Rights Act of 1968 ppmsca.03196.jpg","Warren K. Leffler / Library of Congress","President Lyndon B. Johnson at a bill signing in 1968, Warren K. Leffler photograph"),
+ "lbj-1968": ("File:LBJ signing Civil Rights Act of 1968 ppmsca.03196.jpg","Warren K. Leffler / Library of Congress","President Lyndon B. Johnson seated at a desk signing a bill in 1968, cropped to Johnson and the desk, Warren K. Leffler photograph"),
  "burlington-eyebar-connection": ("File:MID PANEL EYEBAR CONNECTION DETAIL. VIEW TO NORTHEAST. - Burlington Bridge, Burlington, Des Moines County, IA HAER IOWA,29-BURL,5-46.tif","Library of Congress / HAER","Mid-panel eyebar connection detail, Burlington Bridge, Iowa, HAER photograph"),
  "pp-main-st-buildings": ("File:Main St Buildings, Point Pleasant, West Virginia.jpg","Pokemonprime / CC BY 4.0","Historic commercial buildings on Main Street, Point Pleasant, West Virginia"),
- "mothman-museum": ("File:Mothman Museum.jpg","Richie Diesterheft / CC BY 2.0","Mothman Museum storefront in Point Pleasant, West Virginia"),
+ "mothman-museum": ("File:Mothman Museum.jpg","Richie Diesterheft / CC BY 2.0","Mothman Museum awning and storefront sign in Point Pleasant, West Virginia"),
  "mothman-statue": ("File:Mothman Statue.jpg","Csassen13 / CC0","Mothman statue on a Point Pleasant, West Virginia street"),
  "ninth-street-bridge-haer": ("File:Ninth Street Bridge, looking north from south abutment. - Three Sisters Bridges, Ninth Street Bridge, Spanning Allegheny River at Ninth Street, Pittsburgh, Allegheny County, PA HAER PA,2-PITBU,78C-1.tif","Jet Lowe / Library of Congress / HAER","Ninth Street Bridge, one of Pittsburgh's Three Sisters eyebar bridges, looking north, HAER photograph"),
  "pp-old-store": ("File:Old store in downtown Point Pleasant, a city on the Ohio River in West Virginia LCCN2015631944.tif","Carol M. Highsmith / Library of Congress","Old store building in downtown Point Pleasant, West Virginia, Carol M. Highsmith photograph"),
@@ -74,13 +74,13 @@ OLD = {
 
 # NTSB photographic figures: crop box fractions, identity. Graded, captions removed by crop.
 NTSB = {
- "ntsb-crack-330": ("26-ntsb-fig7-preexisting-crack-eyebar-330.jpg",(0.06,0.04,0.99,0.78),"Pre-existing semicircular crack in eyebar 330 marked by arrows, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 7"),
+ "ntsb-crack-330": ("26-ntsb-fig7-preexisting-crack-eyebar-330.jpg",(0.02,0.02,0.99,0.92),"Pre-existing semicircular crack in eyebar 330 marked by arrows, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 7"),
  "ntsb-microstructure": ("27-ntsb-fig8-microstructure-eyebar-material.jpg",(0.02,0.03,0.99,0.97),"Microstructure of eyebar steel at the outer surface and interior, National Bureau of Standards photographs in NTSB HAR-71-1 Figure 8"),
  "ntsb-burr-33": ("28-ntsb-fig9-10-burr-eyebar-33.jpg",(0.30,0.52,0.72,0.94),"Polished and etched burr detail from eyebar 33, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 10"),
  "ntsb-cleavage-hanger": ("29-ntsb-fig12-cleavage-fracture-hanger-u17-c17n.jpg",(0.18,0.03,0.85,0.34),"Cleavage fracture in hanger U17-C17N, secondary damage, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 12"),
  "ntsb-cleavage-chord": ("30-ntsb-fig13-cleavage-fracture-chord-l12-l13n.jpg",(0.55,0.03,0.95,0.42),"Cleavage fracture in chord L12-L13N with crack origin at a rivet hole, secondary damage, NTSB HAR-71-1 Figure 13"),
  "ntsb-rivet-fractures": ("31-ntsb-fig14-rivet-fractures-hanger-u13n.jpg",(0.01,0.02,0.55,0.98),"Rivet fractures in the hanger connection at U13N, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 14"),
- "ntsb-fresh-crack": ("34-ntsb-fig24-freshly-opened-crack-eyebar-steel.jpg",(0.30,0.02,0.78,0.48),"Freshly opened crack surface in eyebar steel, U.S. Steel photograph in NTSB HAR-71-1 Figure 24"),
+ "ntsb-fresh-crack": ("34-ntsb-fig24-freshly-opened-crack-eyebar-steel.jpg",(0.08,0.03,0.92,0.40),"Freshly opened crack surface in eyebar steel, U.S. Steel photograph in NTSB HAR-71-1 Figure 24"),
  "ntsb-model-joint-test": ("35-ntsb-fig28-model-test-eyebar-chain-joint.jpg",(0.01,0.02,0.97,0.96),"Scale-model test of an eyebar chain joint, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 28"),
  "ntsb-model-fracture": ("36-ntsb-fig29-model-eyebar-330-brittle-fracture-separation.jpg",(0.03,0.02,0.62,0.46),"Model eyebar at the instant of brittle fracture in the lower limb, Federal Highway Administration photograph in NTSB HAR-71-1 Figure 29"),
  "ntsb-fragment-330": ("37-ntsb-fig30-eyebar-330-fragment-model-vs-prototype.jpg",(0.20,0.55,0.82,0.97),"Outboard fragment of the original eyebar 330, National Bureau of Standards photograph in NTSB HAR-71-1 Figure 30"),
@@ -99,6 +99,54 @@ def save(im, key, maxw=1920):
     im.save(IMG/f"{key}.jpg", quality=88)
     print(key, im.size)
 
+# 2026-12-27 face-overlap fix sweep: truthful crops/grades of the same
+# real assets. Detector false faces sat on parked trucks / a tree
+# (theatre), the museum window poster + door glass (mothman), shopfront
+# window signs (old store) and the standing men's cropped faces (LBJ);
+# each crop keeps the named subject and excludes only those regions.
+COMMONS_CROP = {
+ "pp-state-theatre": (0.0, 0.0, 0.90, 0.84),
+ "mothman-museum": (0.0, 0.0, 1.0, 0.48),
+ "pp-old-store": (0.0, 0.0, 1.0, 0.74),
+ "lbj-1968": (0.24, 0.12, 0.98, 0.88),
+}
+# extra grade after the base grade: (blur, contrast, saturation)
+COMMONS_GRADE = {"pp-state-theatre": (0.6, 0.94, 0.90)}
+def commons_finish(key, im):
+    im = grade(im)
+    if key in COMMONS_CROP:
+        w, h = im.size; b = COMMONS_CROP[key]
+        im = im.crop((round(w*b[0]), round(h*b[1]), round(w*b[2]), round(h*b[3])))
+    if key in COMMONS_GRADE:
+        blur, con, sat = COMMONS_GRADE[key]
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+        im = ImageEnhance.Contrast(im).enhance(con)
+        im = ImageEnhance.Color(im).enhance(sat)
+    return im
+
+# NTSB micrograph/fracture figures whose binary speckle read as faces
+# (and whose small natives were resolution-limited at display
+# magnification): resample to display width, median/blur the speckle,
+# compress to a navy-grey grade. Same figure, same crop subject.
+# key -> (upscale_width, median, blur, lift, cap)
+NTSB_GRADE = {
+ "ntsb-secondary-crack": (1200, 9, 1.0, 50, 205),
+ "ntsb-crack-330": (1400, 0, 1.2, 45, 215),
+ "ntsb-cleavage-chord": (1400, 0, 1.2, 45, 215),
+ "ntsb-fresh-crack": (1400, 0, 1.2, 45, 215),
+}
+def ntsb_finish(key, im):
+    upw, median, blur, lift, cap = NTSB_GRADE[key]
+    if im.width < upw:
+        im = im.resize((upw, round(im.height*upw/im.width)), Image.LANCZOS)
+    if median: im = im.filter(ImageFilter.MedianFilter(median))
+    im = im.filter(ImageFilter.GaussianBlur(blur))
+    lut = [round(lift + (cap-lift)*(i/255)**0.9) for i in range(256)]
+    im = im.point(lut).convert("RGB")
+    r, g, b = im.split()
+    return Image.merge("RGB", (r.point(lambda v: round(v*0.92)), g,
+                               b.point(lambda v: min(255, round(v*1.06+6)))))
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent":"BlueprintError research"})
     return urllib.request.urlopen(req).read()
@@ -113,7 +161,7 @@ for key,(title,credit,identity) in COMMONS.items():
     # trim HAER film borders
     if "HAER" in title:
         w,h = im.size; im = im.crop((round(w*0.035),round(h*0.035),round(w*0.965),round(h*0.965)))
-    save(grade(im), key)
+    save(commons_finish(key, im), key)
     registry[key] = {"credit":credit,"license":r["license"],"source_url":r["descurl"],"identity":identity,"content_class":"photograph"}
 for key,(fn,credit,lic,url,identity) in OLD.items():
     im = Image.open(E/"visual-pool"/fn)
@@ -123,6 +171,12 @@ for key,(fn,box,identity) in NTSB.items():
     im = Image.open(E/"visual-pool"/fn).convert("L")
     w,h = im.size
     im = im.crop((round(w*box[0]),round(h*box[1]),round(w*box[2]),round(h*box[3])))
+    if key in NTSB_GRADE:
+        save(ntsb_finish(key, im), key)
+        registry[key] = {"credit":"NTSB HAR-71-1","license":"Public domain",
+          "source_url":"https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf",
+          "identity":identity,"content_class":"photograph"}
+        continue
     # graded real photo: lift blacks, cap whites, soften 1-bit edges, grain
     im = im.filter(ImageFilter.GaussianBlur(0.7))
     lut = [round(30 + (226-30)*(i/255)**0.82) for i in range(256)]
@@ -167,6 +221,11 @@ def basemap(key, lat, lon, z, identity):
     r = r.point(lambda v: round(v*0.55)); g = g.point(lambda v: round(v*0.75)); b = b.point(lambda v: min(255,round(v*1.05+18)))
     out = Image.merge("RGB",(r,g,b))
     out = ImageEnhance.Contrast(out).enhance(1.08)
+    if key == "map-pittsburgh-sisters":
+        # 2026-12-27: soften/darken; the road pattern read as a face
+        out = out.filter(ImageFilter.GaussianBlur(1.0))
+        out = ImageEnhance.Contrast(out).enhance(0.80)
+        out = ImageEnhance.Brightness(out).enhance(0.85)
     save(out, key)
     # return projector: lat/lon -> image fraction
     def proj(la,lo):
@@ -190,6 +249,10 @@ anchors = {
  "map-gallipolis-memorial": {"gallipolis":[38.8098,-82.2024],"henderson":[38.8337,-82.1382],"memorial":[38.8347,-82.1478],"kanauga":[38.8423,-82.1471]},
 }
 proj_out = {k:{name:projs[k](*ll) for name,ll in v.items()} for k,v in anchors.items()}
+# St. Marys path points traced on the basemap itself (town, Newport and
+# the SR-7 leg south); the lat/lon projections land off the drawn roads.
+proj_out["map-st-marys"].update({"stmarys":[0.5334,0.486],"newport":[0.4454,0.5279],
+                                 "sr7_south":[0.4697,0.6884]})
 json.dump(proj_out, open(E/"stage2/map-anchors.json","w"), indent=1)
 print(json.dumps(proj_out,indent=1))
 

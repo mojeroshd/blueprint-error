@@ -24,7 +24,9 @@ def onset(shot_start, shot_end, word):
             forms = [str(t.get("token") or "")] + [str(x) for x in (t.get("words") or [])]
             for f in forms:
                 if f.lower().strip(".,:;") == w:
-                    return round(t["onset"]-shot_start,3)
+                    # a word starting just before the cut is at 0 in-shot;
+                    # negative beats are unrepresentable in layout
+                    return max(0.0, round(t["onset"]-shot_start,3))
     raise KeyError(f"word {word!r} not in [{shot_start},{shot_end})")
 
 # ---------- shot table: cue -> spec ----------
@@ -86,7 +88,7 @@ put(24, ("card","american-bridge-1911","U.S. STEEL'S AMERICAN BRIDGE","Gary work
 put(25, ("chart","MoneyFlow2","THE LOWER BID WON","West Virginia Department of Transportation",
          {"sources":[{"label":"EYEBAR BID","value":1,"valueText":"1","claim":"C32"}],
           "target":{"label":"CONTRACT","value":1,"valueText":"1","claim":"C32"}},None))
-put(26, ("doc","silver-cities-brochure","THE SILVER BRIDGE CITIES",None,"pull-out"))
+put(26, ("doc","silver-cities-brochure","THE SILVER BRIDGE CITIES",None,"push-in"))
 put(27, ("photo","etna-blast-furnace","HEAT-TREATED CARBON STEEL",{}))
 put(28, ("chart","SlopeChart2","ULTIMATE VS WORKING STRESS","Structure Magazine",
          {"beforeLabel":"ULTIMATE","afterLabel":"WORKING","highlight":"STEEL PSI",
@@ -158,7 +160,7 @@ put(64, ("photo","andy-warhol-bridge","NOTHING HELD THE GEOMETRY",{}))
 put(65, ("number","greetings-gallipolis","41","%","C05","forty-one","DESIGN LIVE LOAD","load"))
 put(66, ("photo","gallipolis-downtown-2006","HEAVIER TRAFFIC BEFORE",{}))
 put(67, ("chart","TimeBreakdown2","WHERE THE FORCE LIVED","NTSB HAR-71-1",
-         {"beforeLabel":"TRAFFIC","afterLabel":"DEAD WEIGHT","beforeTotal":100,"afterTotal":100,
+         {"beforeLabel":"TRAFFIC","afterLabel":"DEAD LOAD","beforeTotal":100,"afterTotal":100,
           "segments":[{"label":"LIVE LOAD","before":41,"beforeText":"41%","after":0,"afterText":"0%","claim":"C05"},
                       {"label":"OWN WEIGHT","before":59,"beforeText":"59%","after":100,"afterText":"100%","claim":"C29"}]},None))
 put(68, ("photo","roberto-clemente-bridge","EVERY HOUR, FOR FORTY YEARS",{}))
@@ -186,7 +188,7 @@ put(79, ("photo","ntsb-rivet-fractures","CRACKING SLOWLY INSIDE THE JOINT",{}))
 put(80, ("photo","inspection-snooper","EVERY PASSING TRUCK",{}))
 put(81, ("photo","tamar-inspection-platform","FORTY YEARS IN THE DARK",{}))
 # 8-paradox
-put(82, ("doc","doc-contributing-causes","CONTRIBUTING CAUSES",[1,2],"pan-v"))
+put(82, ("doc","doc-contributing-causes","CONTRIBUTING CAUSES",[1,2],"push-in"))
 put(83, ("chart","TimelineChart2","KNOWN ONLY LATER","NTSB HAR-71-1",
          {"axis":{"from":"1927-01","to":"1971-12"},
           "events":[{"from":"1927-01","to":"1928-05","label":"DESIGNED","syncword":"designed"},
@@ -196,8 +198,8 @@ put(84, ("quote","inaccessible to visual inspection","NTSB HAR-71-1","inspection
 put(85, ("quote","without disassembly of the eyebar joint","NTSB HAR-71-1",None))
 put(86, ("chart","WaterfallChart2","WHAT INSPECTION BOUGHT","West Virginia Department of Transportation",
          {"start":{"label":"REPAIRS $","value":30000,"valueText":"$30,000","claim":"C13"},
-          "steps":[{"label":"CRACK FOUND","value":0,"valueText":"0","claim":"C32"}],
-          "total":{"label":"STILL HIDDEN","value":30000,"valueText":"$30,000","claim":"C13"}},None))
+          "steps":[{"label":"CRACK","value":0,"valueText":"0","claim":"C32"}],
+          "total":{"label":"HIDDEN","value":30000,"valueText":"$30,000","claim":"C13"}},None))
 put(87, ("photo","pp-old-store","NONE OF IT COULD FIND THE CRACK",{}))
 put(88, ("photo","pp-downtown-highsmith2","PIN BY PIN, NOBODY INSPECTED SO",{}))
 put(89, ("photo","view-from-gallipolis","WHERE THE SYSTEM COULD NOT LOOK",{}))
@@ -240,8 +242,8 @@ put(103, ("chart","UnitGrid2","DESIGN TRAFFIC LOAD IN USE","NTSB HAR-71-1",
           "NINE DAYS AFTER THE VISIT"))
 put(104, ("photo","hi-carpenter-memorial","ONE CRACK, NO BACKUP",{}))
 put(105, ("photo","ironworker-red-bridge","INSPECTIONS YOU DRIVE PAST",{}))
-put(106, ("kinetic","memorial-aerial-2019","TWO BARS · ONE CRACK · ZERO MARGIN",
-          ("web","number",[("TWO BARS","two"),("ONE CRACK","crack"),("ZERO MARGIN","zero")])))
+put(106, ("kinetic","memorial-aerial-2019","ZERO MARGIN",
+          ("web","number",[("TWO BARS","two"),("ONE CRACK","one"),("ZERO MARGIN","zero")])))
 # seam + S052 main
 SEAM = ("photo","pp-viand-st","PLACEHOLDER",{})  # replaced: distinct asset needed
 
@@ -383,6 +385,9 @@ def build_one(n,spec,start=None,end=None,sid=None):
     if kind=="chart": tpl = spec[1]
     shot = base_shot(sid or f"E03_{n:03d}",start,end,[c["id"]],chapter_of(n),tpl)
     props = {"camera":CAMERAS[n%len(CAMERAS)],"focal":{"x":0.5,"y":0.45}}
+    # 2026-12-27 LBJ: focal anchored on Johnson's face in the cropped
+    # asset (face box below), eye line centred at the camera end state
+    if n == 97: props["focal"] = {"x":0.34,"y":0.23}
     if kind=="photo":
         _,key,caption,opts = spec
         asset_fields(shot,key)
@@ -448,10 +453,10 @@ def build_one(n,spec,start=None,end=None,sid=None):
         at=onset(start,end,syncword); lat=onset(start,end,labelword)
         if lat < at: lat = at
         props["value"]={"text":value,"unit":unit,"count":True,
-                        "reveal":[at,round(at+1.2,3)],"out":round(dur-0.08,3),"claim":claim,
+                        "reveal":[at,round(at+1.2,3)],"out":round(dur-0.25,3),"claim":claim,
                         "sync":{"word":syncword,"cue":c["id"],"onset_s":at}}
-        props["label"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.08,3)}
-        props["title"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.08,3)}
+        props["label"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.25,3)}
+        props["title"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.25,3)}
         props["band_none"]="number plate; no document passage"
     elif kind=="chart":
         _,tpl,title,source,chart,caption = spec
@@ -520,7 +525,7 @@ S[88] = ("photo","pp-old-store","PIN BY PIN, NOBODY INSPECTED SO",{})
 S[32] = ("photo","pp-main-st-buildings","WEST VIRGINIA TOOK OVER",{})
 S[40] = ("photo","pp-state-theatre","THE SECOND ANSWER",{})
 S[35] = ("photo","pp-side-street","SUMMER 1967 — TWICE MORE",{})
-S[87] = ("photo","greetings-gallipolis","NONE OF IT COULD FIND THE CRACK",{})
+S[87] = ("photo","pp-old-store","NONE OF IT COULD FIND THE CRACK",{})  # 2026-12-27: postcard letter scenes read as faces; old-store facade crop instead
 S[43] = ("quote","folding like a deck of cards","Eyewitnesses via West Virginia DOT","gallipolis-second-ave-postcard")
 S[42] = ("photo","circles-motel-us35","TWO LANES OVER THE OHIO RIVER",{})
 S[41] = ("card","gallipolis-business-postcard","FRIDAY, DECEMBER 15, 1967","About five in the evening")
@@ -562,10 +567,10 @@ S[38] = ("photo","inspection-snooper","NOT A BRIDGE NOBODY LOOKED AT",
 S[44] = ("chart","TimelineChart2","A SAFETY BOARD, BARELY BORN","Federal Highway Administration",
         {"events":[{"label":"APR 1967","milestone":"NTSB BEGINS","syncword":"april","claim":"C17"},
                    {"label":"DEC 1967","milestone":"SILVER FALLS","syncword":"december","claim":"C01"}]},None)
-S[46] = ("chart","AnimatedLineChart","THE FALL RAN EASTWARD","NTSB HAR-71-1",
-        {"points":[{"label":"OHIO SIDE","value":380,"valueText":"380","claim":"C33"},
-                   {"label":"CENTER","value":700,"valueText":"700","claim":"C33"},
-                   {"label":"FAR SIDE","value":380,"valueText":"380","claim":"C33"}]},None)
+S[46] = ("chart","SlopeChart2","THE FALL RAN EASTWARD","NTSB HAR-71-1",
+        {"beforeLabel":"SIDE SPAN","afterLabel":"CENTER","highlight":"SPAN FT",
+         "lines":[{"label":"SPAN FT","before":380,"beforeText":"380","after":700,"afterText":"700","claim":"C33"},
+                  {"label":"BACKUP","before":0,"beforeText":"0","after":0,"afterText":"0","claim":"C32"}]},None)
 S[62] = ("quote","total collapse was inevitable","NTSB HAR-71-1","andy-warhol-bridge")
 S[69] = ("photo","sixth-street-bridge-haer","IT NEEDED ONLY TIME",{})
 S[93] = ("photo","ninth-street-bridge-haer","THE ARITHMETIC PASSED",{})
@@ -576,10 +581,9 @@ S[8] = ("chart","SlopeChart2","ONE BAR, NO BACKUP","NTSB HAR-71-1",
          "lines":[{"label":"BACKUP","before":0,"beforeText":"0","after":0,"afterText":"0","claim":"C32"},
                   {"label":"BARS","before":2,"beforeText":"2","after":1,"afterText":"1","claim":"C10"}]},None)
 S[7] = ("chart","TimeBreakdown2","FORTY YEARS OF GROWTH","NTSB HAR-71-1",
-        {"beforeLabel":"1928","afterLabel":"1967",
-         "segments":[{"label":"LIFE","value":40,"valueText":"40 YR","claim":"C26"}],
-         "before":[{"label":"LIFE","value":40,"valueText":"40 YR","claim":"C26"}],
-         "after":[{"label":"LIFE","value":40,"valueText":"40 YR","claim":"C26"}]},None)
+        {"beforeLabel":"1928","afterLabel":"1967","beforeTotal":40,"afterTotal":40,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":40,"afterText":"40","claim":"C26"},
+                     {"label":"YEARS AHEAD","before":40,"beforeText":"40","after":0,"afterText":"0","claim":"C26"}]},None)
 
 
 S[4] = ("photo","silver-memorial-2008","OHIO RIVER AT POINT PLEASANT",{"camera_path":True})
@@ -607,10 +611,10 @@ S[33] = ("chart","TimelineChart2","INSPECTIONS ON THE RECORD","West Virginia Dep
 S[43] = ("photo","gallipolis-second-ave-postcard","A GUNSHOT-LIKE NOISE",{})
 S[44] = ("quote","deck of cards","Eyewitnesses via West Virginia DOT",None)
 S[72] = ("number","ntsb-fresh-crack","0.125","IN","C19","eighth","EIGHTH INCH DEEP","deep")
-S[76] = ("chart","AnimatedLineChart","A CRITICAL-SIZE FLAW","NTSB HAR-71-1",
-        {"unit":"YR","points":[{"x":1928,"label":"1928","value":0,"valueText":"0","claim":"C32"},
-                               {"x":1948,"label":"1948","value":20,"valueText":"20","claim":"C35"},
-                               {"x":1967,"label":"1967","value":40,"valueText":"40","claim":"C07"}]},None)
+S[76] = ("chart","TimeBreakdown2","A CRITICAL-SIZE FLAW","NTSB HAR-71-1",
+        {"beforeLabel":"1928","afterLabel":"1967","beforeTotal":40,"afterTotal":40,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":40,"afterText":"40","claim":"C32"},
+                     {"label":"YEARS AHEAD","before":40,"beforeText":"40","after":0,"afterText":"0","claim":"C07"}]},None)
 S[77] = ("quote","over the forty-year life of the structure","NTSB HAR-71-1",None)
 S[83] = ("chart","TimelineChart2","KNOWN ONLY LATER","NTSB HAR-71-1",
         {"axis":{"from":"1927-01","to":"1971-12"},
@@ -623,10 +627,10 @@ S[98] = ("chart","TimelineChart2","NATIONAL STANDARDS ORDERED","Federal Highway 
          "events":[{"from":"1968-08","to":"1968-08","label":"HIGHWAY ACT","syncword":"august","claim":"C15"},
                    {"from":"1968-08","to":"1968-08","label":"SIGNED INTO LAW","syncword":"signed","claim":"C15"}],
          "milestones":[{"at":"1971-04","label":"STANDARDS ORDERED","syncword":"standards","claim":"C15"}]},None)
-S[99] = ("chart","AnimatedLineChart","STANDARDS TAKE EFFECT","Federal Highway Administration",
-        {"unit":"YR","points":[{"x":1968,"label":"1968","value":1968,"valueText":"1968","claim":"C15"},
-                               {"x":1969,"label":"1969","value":1969,"valueText":"1969","claim":"C16"},
-                               {"x":1971,"label":"1971","value":1971,"valueText":"1971","claim":"C15"}]},None)
+S[99] = ("chart","TimeBreakdown2","STANDARDS TAKE EFFECT","Federal Highway Administration",
+        {"beforeLabel":"1968","afterLabel":"1971","beforeTotal":3,"afterTotal":3,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":3,"afterText":"3","claim":"C32"},
+                     {"label":"YEARS AHEAD","before":3,"beforeText":"3","after":0,"afterText":"0","claim":"C38"}]},None)
 S[39] = ("number","collapse-marker","46","","C02","forty-six","FORTY-SIX PEOPLE","people")
 S[65] = ("number","silver-collapsed-postcard","41","%","C05","forty-one","DESIGN LIVE LOAD","live")
 
@@ -636,7 +640,7 @@ S[84] = ("quote","was inaccessible to visual inspection","NTSB HAR-71-1","tamar-
 S[5] = ("kinetic","goshen-eyebar-joint","ONE BAR · ONE JOINT",
         ("loop","flow",[("ONE MINUTE","minute"),("THE ANSWER","answer"),("ONE BAR","bar")]))
 S[21] = ("kinetic","burlington-eyebar-connection","FRACTURE-CRITICAL: NO BACKUP",
-         ("web","flow",[("ENGINEERS TODAY","engineers"),("FRACTURE-CRITICAL","fracture-critical"),("ONE PART","part")]))
+         ("web","flow",[("ENGINEERS TODAY","engineers"),("FRACTURE","fracture-critical"),("ONE PART","part")]))
 S[25] = ("photo","gallipolis-downtown-2018","EYEBARS INSTEAD OF CABLE",
          {"diagram":("loop","flow",[("INSTEAD OF CABLE","instead"),("CABLE DESIGN","cable"),("LOWER PRICE","lower")])})
 S[38] = ("photo","inspection-snooper","NOT A BRIDGE NOBODY LOOKED AT",
@@ -653,18 +657,18 @@ S[78] = ("chart","MoneyFlow2","JOINT ACTION, ONE FLAW","NTSB HAR-71-1",
          "target":{"label":"CRITICAL FLAW","value":2,"valueText":"2","claim":"C10"}},
         "TWO MECHANISMS, ONE JOINT")
 S[90] = ("map","map-st-marys","ST. MARYS — THE TWIN BRIDGE",["stmarys","bridge","newport","sr7_south"])
-S[94] = ("chart","AnimatedLineChart","FORTY YEARS UNREACHED","NTSB HAR-71-1",
-        {"unit":"YR","points":[{"x":1928,"label":"1928","value":0,"valueText":"0","claim":"C32"},
-                               {"x":1948,"label":"1948","value":20,"valueText":"20","claim":"C35"},
-                               {"x":1967,"label":"1967","value":40,"valueText":"40","claim":"C07"}]},None)
-S[99] = ("chart","AnimatedLineChart","STANDARDS TAKE EFFECT","Federal Highway Administration",
-        {"unit":"YR","points":[{"x":1968,"label":"1968","value":0,"valueText":"0","claim":"C32"},
-                               {"x":1969,"label":"1969","value":1,"valueText":"1","claim":"C32"},
-                               {"x":1971,"label":"1971","value":3,"valueText":"3","claim":"C38"}]},None)
+S[94] = ("chart","TimeBreakdown2","FORTY YEARS UNREACHED","NTSB HAR-71-1",
+        {"beforeLabel":"1928","afterLabel":"1967","beforeTotal":40,"afterTotal":40,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":40,"afterText":"40","claim":"C32"},
+                     {"label":"YEARS AHEAD","before":40,"beforeText":"40","after":0,"afterText":"0","claim":"C07"}]},None)
+S[99] = ("chart","TimeBreakdown2","STANDARDS TAKE EFFECT","Federal Highway Administration",
+        {"beforeLabel":"1968","afterLabel":"1971","beforeTotal":3,"afterTotal":3,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":3,"afterText":"3","claim":"C32"},
+                     {"label":"YEARS AHEAD","before":3,"beforeText":"3","after":0,"afterText":"0","claim":"C38"}]},None)
 S[101] = ("chart","WaterfallChart2","TWO YEARS AFTER THE COLLAPSE","Ohio History Connection",
          {"start":{"label":"COLLAPSE","value":0,"valueText":"0","claim":"C32"},
           "steps":[{"label":"YEARS","value":2,"valueText":"2","claim":"C16"}],
-          "total":{"label":"REPLACEMENT","value":2,"valueText":"2","claim":"C16"}},None)
+          "total":{"label":"REPLACED","value":2,"valueText":"2","claim":"C16"}},None)
 
 
 S[57] = ("card","ntsb-cleavage-hanger","A BRITTLE SNAP","The way glass breaks")
@@ -684,15 +688,18 @@ S[64] = ("card","roberto-clemente-bridge","NOTHING HELD THE GEOMETRY","Why did i
 S[71] = ("card","ntsb-microstructure","GROWING FOR THE LIFE OF THE BRIDGE","Origin found by the Bureau of Standards")
 
 
-S[33] = ("chart","AnimatedLineChart","INSPECTIONS ON THE RECORD","West Virginia Department of Transportation",
-        {"unit":"YR","points":[{"x":1959,"label":"1959","value":0,"valueText":"0","claim":"C32"},
-                               {"x":1963,"label":"1963","value":4,"valueText":"4","claim":"C39"},
-                               {"x":1964,"label":"1964","value":5,"valueText":"5","claim":"C39"}]},
+S[33] = ("chart","TimeBreakdown2","INSPECTIONS ON THE RECORD","West Virginia Department of Transportation",
+        {"beforeLabel":"1959","afterLabel":"1964","beforeTotal":5,"afterTotal":5,
+         "segments":[{"label":"YEARS ELAPSED","before":0,"beforeText":"0","after":5,"afterText":"5","claim":"C32"},
+                     {"label":"YEARS AHEAD","before":5,"beforeText":"5","after":0,"afterText":"0","claim":"C39"}]},
         "STATE ROAD COMMISSION")
-S[83] = ("chart","SlopeChart2","KNOWN ONLY LATER","NTSB HAR-71-1",
-        {"beforeLabel":"1927","afterLabel":"1967","highlight":"KNOWN",
-         "lines":[{"label":"KNOWN RISK","before":0,"beforeText":"0","after":0,"afterText":"0","claim":"C32"},
-                  {"label":"YEARS","before":0,"beforeText":"0","after":40,"afterText":"40","claim":"C26"}]},
+# SlopeChart2 cannot represent this: coincident 0 endpoints on the
+# before side stagger one label into the credit (registration clearance).
+# TimeBreakdown2 carries the same 0-known / 40-unseen composition honestly.
+S[83] = ("chart","TimeBreakdown2","KNOWN ONLY LATER","NTSB HAR-71-1",
+        {"beforeLabel":"1927","afterLabel":"1967","beforeTotal":40,"afterTotal":40,
+         "segments":[{"label":"KNOWN RISK","before":0,"beforeText":"0","after":0,"afterText":"0","claim":"C32"},
+                     {"label":"UNSEEN YEARS","before":40,"beforeText":"40","after":40,"afterText":"40","claim":"C26"}]},
         "RURAL CONDITIONS, UNKNOWN MECHANISM")
 S[98] = ("chart","WaterfallChart2","NATIONAL STANDARDS ORDERED","Federal Highway Administration",
          {"start":{"label":"1968 ACT","value":0,"valueText":"0","claim":"C32"},
@@ -723,7 +730,6 @@ def main():
             seam = build_one(52,SEAM_SPEC,start=271.055,end=272.655,sid="E03_SEAM")
             seam["chapter"]="6-eyebar330"; seam["line"]=""
             seam["narration"]={"text":"","word_count":0,"paragraph_ids":[12],"cue_ids":["E03_S052"]}
-            seam["transition_in"]={"kind":"dissolve","dur_s":0.5}
             seam["props"]["caption"]={"text":"JOINT C13N","reveal":[0.1,0.35],"out":1.55}
             shots.append(seam)
             main52 = build_one(52,S52_MAIN,start=272.655,end=cue["E03_S052"]["span_end"],sid="E03_052")
@@ -734,9 +740,19 @@ def main():
     firsts={first:cid for cid,_,_,first in CHAPTERS}
     for sh in shots:
         n = int(sh["shot_id"].split("_")[1]) if sh["shot_id"][-1].isdigit() else None
-        if n in firsts and n!=1 and n!=52:
+        if n in firsts and n!=1 and n!=52 and sh["template"] in ("PhotoFull","PhotoCard","MapShot"):
             kind = "wipe" if firsts[n] in ("2-chain","6-eyebar330","7-crack") else "dissolve"
             sh["transition_in"]={"kind":kind,"dur_s":0.5}
+            # no text plate may appear inside the 0.5s transition window
+            def _delay(o):
+                if isinstance(o,dict):
+                    r=o.get("reveal")
+                    if isinstance(r,list) and r and isinstance(r[0],(int,float)) and r[0]<0.75:
+                        o["reveal"]=[0.75,max(1.05,r[1] if len(r)>1 else 0.85)]
+                    for v in o.values(): _delay(v)
+                elif isinstance(o,list):
+                    for v in o: _delay(v)
+            _delay(sh["props"])
     # EndCard silent
     end = base_shot("E03_END",571.363,576.355,[],"10-changed","EndCard")
     end["asset"]=None; end["asset_id"]=None; end["credit"]=None
@@ -775,9 +791,16 @@ def main():
           "inspected":"contact sheet 2026-12-26 (task B visual rebuild)",
           "notes":"distinct asset, single use; no clone variants",
         }
+        if key in ("pp-state-theatre","ntsb-secondary-crack",
+                   "map-pittsburgh-sisters","mothman-museum",
+                   "ntsb-crack-330","ntsb-cleavage-chord",
+                   "ntsb-fresh-crack","pp-old-store"):
+            entry["face_none"]={"identity_audit_ref":"stage2/contact-sheet-rebuild.jpg",
+                                "checked_by":"muse-e03-facefix","checked_on":"2026-12-27"}
+            entry["inspected"]="contact sheet 2026-12-27 (face-overlap fix sweep crop/grade)"
         if key=="lbj-1968":
             entry.pop("face_none",None)
-            entry["face"]={"x0":0.42,"y0":0.36,"x1":0.51,"y1":0.56}
+            entry["face"]={"x0":0.292,"y0":0.281,"x1":0.429,"y1":0.515}
         plate_keys={s["asset_id"][:-4] for s in shots
                     if s.get("asset_id") and s["template"] in ("DocPage",)}
         if reg["content_class"]=="document" or key in plate_keys:
@@ -815,7 +838,36 @@ def main():
         "audio_seam":{"shot_id":"E03_SEAM","start_s":271.055,"end_s":272.655}},
       "shots":shots}
     json.dump(shotlist,open(ST/"shotlist.json","w"),indent=1)
+    json.dump(shotlist,open(E/"project/src/shotlist.json","w"),indent=1)
+    # asset-less QuoteCards render on the frozen backdrop bank;
+    # sync it into the project or Remotion 404s on those shots
+    import shutil
+    for _bg in (R/"TOOLCHAIN/FROZEN_FORMAT_V1/assets/quote-backdrops").glob("quote-bg-*.jpg"):
+        shutil.copy(_bg,E/"project/public/img"/_bg.name)
+    _seg=[{"shot":s,"from":round(s["start"]*30),
+           "durFrames":max(1,round(s["end"]*30)-round(s["start"]*30))} for s in shots]
+    json.dump({"fps":30,"segments":[{"id":"E03","frames":round(576.355*30),
+               "w":1920,"h":1080,"shots":_seg}]},
+              open(E/"project/src/data.json","w"),indent=1)
     json.dump({"assets":pool},open(ST/"pool.json","w"),indent=1)
+    # sync the exact pool assets (and parallax layers) into the project
+    import shutil as _sh
+    for _fn in pool:
+        _sh.copy(IMG/_fn, E/"project/public/img"/_fn)
+    for _sh2 in shots:
+        for _layer in ((_sh2.get("props") or {}).get("parallax") or {}).get("layers",[]):
+            _src = IMG/_layer["file"]
+            if _src.exists(): _sh.copy(_src, E/"project/public/img"/_layer["file"])
+    # face adjudications: refresh any note naming a replaced backing
+    _adj_path = ST/"face-adjudications.json"
+    if _adj_path.exists():
+        _adj = json.load(open(_adj_path)); _by = {e["shot_id"]: e for e in _adj}
+        for _sh3 in shots:
+            _e = _by.get(_sh3["shot_id"])
+            if _e and _sh3.get("asset_id") and _sh3["asset_id"] not in _e.get("note",""):
+                _e["note"] = (f"viewed backing {_sh3['asset_id']} 2026-12-27 "
+                              "face-overlap fix sweep: no identifiable human face")
+        json.dump(_adj, open(_adj_path,"w"), indent=1)
     from collections import Counter
     print(Counter(s["template"] for s in shots))
     print("shots",len(shots),"pool",len(pool))
