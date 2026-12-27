@@ -173,6 +173,19 @@ the music balance (REL −21.0 dB ±1.0).
   last narrated shot ends there. An alignment that cannot measure
   the last word (absent, or its final token untimed) is INCOMPLETE,
   never a pass.
+- Visual defects (`check_visual_defects`, owner order 2026-12-26
+  after the E3 render) — asset clones: two or more shots whose
+  files share one stem once a trailing -a/-b/-c/-d (or _a.._d) is
+  stripped, and "— DETAIL" / "— CLOSE-UP" captions on such
+  repeats; 1-bit / xerox scans: with `--assets-dir`, an asset whose
+  grey pixels sit over 85% below 20 or above 235 (both ends
+  present), or whose frame is over 75% blank white (generated
+  in-house cards are not judged); dummy MapShot paths: two or more
+  MapShots with the same `path.points`, or points all within 0.025
+  of the straight chord; internal strings: "fact-check" in an
+  on-screen source/credit, a "RECAP" prefix on an on-screen
+  title/label, and a repeated AreaCompare (before.value,
+  after.value) pair.
 
 Data-to-template map — which data goes to which template:
 
