@@ -2144,6 +2144,260 @@ def check_silent_endcard(v, shots, ep_num, alignment=None):
               check_id=cid)
 
 
+# E03 visual-defect gates (owner order 2026-12-26, after the E3
+# render 7KAd6PmNUpY): four machine-verifiable refusals that the
+# local preflight catches in about a second, before any render.
+# From Episode 3; E01 and E02 are sealed and never re-judged.
+#   1. ASSET CLONES — two or more shots whose asset files share
+#      one base stem once a trailing -a/-b/-c/-d (or _a.._d)
+#      suffix is stripped: one photo dressed up as several (E3:
+#      "...-postcard-dpla-a/-b/-c.jpg"), with "— DETAIL" /
+#      "— CLOSE-UP" captions on the repeats.
+#   2. 1-BIT / XEROX SCANS — an asset file on disk (when
+#      --assets-dir is given) whose grey pixels sit > 85% at the
+#      extremes (< 20 or > 235) with almost no midtones (both
+#      ends present: a binarized fax/CCITT scan such as the NTSB
+#      HAR-71-01 figures), or whose frame is > 75% blank white.
+#      Generated in-house cards are never judged by it.
+#   3. DUMMY MAPSHOT PATHS — two or more MapShots sharing the
+#      exact same path.points (E3: [[0.2,0.75],[0.5,0.5],
+#      [0.8,0.3]] on eight maps), or a path whose points all lie
+#      on the straight chord between its ends (no route bend).
+#   4. INTERNAL STRINGS ON SCREEN — "fact-check" (pipeline
+#      provenance) in an on-screen source/credit, a "RECAP"
+#      prefix on an on-screen title/label, and a repeated
+#      AreaCompare with the same (before.value, after.value).
+VISUAL_DEFECTS_FROM_EPISODE = 3
+_CLONE_SUFFIX = _re.compile(r"[-_][a-d]$", _re.IGNORECASE)
+_REPEAT_CAPTION = _re.compile(
+    r"\s[—–-]+\s*(DETAIL|CLOSE[- ]?UP)\s*$", _re.IGNORECASE)
+SCAN_EXTREME_DARK = 20
+SCAN_EXTREME_LIGHT = 235
+SCAN_EXTREME_SHARE = 0.85
+SCAN_END_MIN_SHARE = 0.01   # both ends present: binarized, not a dark card
+SCAN_WHITE_SHARE = 0.75
+SCAN_SAMPLE_MAX_PX = 800    # NEAREST downsample keeps pixel values
+MAP_CHORD_TOLERANCE = 0.025
+_INTERNAL_CREDIT = _re.compile(r"fact[- ]?check", _re.IGNORECASE)
+_RECAP = _re.compile(r"^\s*RECAP\b", _re.IGNORECASE)
+_ONSCREEN_CREDIT_KEYS = ("source", "credit", "sourceText",
+                         "creditText")
+_ONSCREEN_TEXT_KEYS = ("title", "label", "headline", "caption",
+                       "text", "kicker", "eyebrow")
+
+
+def _shot_asset_file(shot, pool_assets=None):
+    asset = shot.get("asset")
+    name = asset.get("file") if isinstance(asset, dict) else None
+    aid = shot.get("asset_id")
+    if not name and aid and isinstance(pool_assets, dict):
+        entry = pool_assets.get(aid)
+        if isinstance(entry, dict):
+            name = entry.get("file")
+    name = name or aid
+    return name if isinstance(name, str) and name.strip() else None
+
+
+def _clone_stem(name):
+    stem = Path(name).stem
+    return _CLONE_SUFFIX.sub("", stem).lower()
+
+
+def _onscreen_strings(node, keys, _key=None):
+    """(key, string) pairs under any of `keys`, recursively;
+    a string under a text-bearing dict inherits its parent key
+    (props.title.text -> 'title')."""
+    out = []
+    if isinstance(node, dict):
+        for k, val in node.items():
+            kk = k if k in keys else (_key if k == "text" else None)
+            if isinstance(val, str):
+                if kk in keys:
+                    out.append((kk, val))
+            else:
+                out += _onscreen_strings(val, keys,
+                                         kk if kk in keys else None)
+    elif isinstance(node, list):
+        for val in node:
+            out += _onscreen_strings(val, keys, _key)
+    return out
+
+
+def scan_tone_problem(path):
+    """None, or why the image at `path` reads as a 1-bit /
+    xerox scan or a blank white frame (see the module note)."""
+    from PIL import Image
+    with Image.open(path) as im:
+        grey = im.convert("L")
+        scale = max(grey.width, grey.height) / SCAN_SAMPLE_MAX_PX
+        if scale > 1:
+            grey = grey.resize((max(1, int(grey.width / scale)),
+                                max(1, int(grey.height / scale))),
+                               Image.NEAREST)
+        hist = grey.histogram()
+    total = float(sum(hist)) or 1.0
+    dark = sum(hist[:SCAN_EXTREME_DARK]) / total
+    light = sum(hist[SCAN_EXTREME_LIGHT + 1:]) / total
+    if light > SCAN_WHITE_SHARE:
+        return (f"{light:.0%} of the frame is blank white "
+                f"(> {SCAN_EXTREME_LIGHT}); cap {SCAN_WHITE_SHARE:.0%}")
+    if dark + light > SCAN_EXTREME_SHARE \
+            and min(dark, light) >= SCAN_END_MIN_SHARE:
+        return (f"{dark + light:.0%} of grey pixels sit at the "
+                f"extremes (< {SCAN_EXTREME_DARK} or > "
+                f"{SCAN_EXTREME_LIGHT}) with {1 - dark - light:.0%} "
+                f"midtones — a 1-bit binarized / fax scan; cap "
+                f"{SCAN_EXTREME_SHARE:.0%}")
+    return None
+
+
+def _path_points(shot):
+    path = (shot.get("props") or {}).get("path")
+    pts = path.get("points") if isinstance(path, dict) else None
+    if not isinstance(pts, list) or len(pts) < 2:
+        return None
+    out = []
+    for p in pts:
+        if not (isinstance(p, (list, tuple)) and len(p) == 2
+                and all(isinstance(c, (int, float))
+                        and not isinstance(c, bool) for c in p)):
+            return None
+        out.append((float(p[0]), float(p[1])))
+    return out
+
+
+def _straight_path(pts):
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    dx, dy = x1 - x0, y1 - y0
+    length = (dx * dx + dy * dy) ** 0.5
+    if length == 0:
+        return True
+    return all(abs(dx * (y - y0) - dy * (x - x0)) / length
+               <= MAP_CHORD_TOLERANCE for x, y in pts)
+
+
+def check_visual_defects(v, shots, ep_num, pool_assets=None,
+                         assets_dir=None):
+    if ep_num is None or ep_num < VISUAL_DEFECTS_FROM_EPISODE:
+        return
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    era = (f"E03 visual-defect gate (from episode "
+           f"{VISUAL_DEFECTS_FROM_EPISODE})")
+    pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
+
+    # 1. asset clones (suffix stems) and DETAIL/CLOSE-UP repeats
+    groups = {}
+    for s in seq:
+        name = _shot_asset_file(s, pool_assets)
+        if name and s.get("template") != "EndCard":
+            groups.setdefault(_clone_stem(name), []).append(
+                (s.get("shot_id"), name))
+    for stem, rows in groups.items():
+        if len({n for _sid, n in rows}) > 1:
+            v.add(f"{era}: asset clones — shots "
+                  f"{[sid for sid, _n in rows]} use "
+                  f"{sorted({n for _sid, n in rows})}, one photo "
+                  f"(stem {stem!r}) split into -a/-b/-c copies; "
+                  f"use one shot or a different real asset",
+                  check_id='validator.asset_binding_audit')
+    for s in seq:
+        name = _shot_asset_file(s, pool_assets)
+        stem = _clone_stem(name) if name else None
+        for _k, text in _onscreen_strings(s.get("props") or {},
+                                          ("caption", "label",
+                                           "title")):
+            if _REPEAT_CAPTION.search(text) and stem \
+                    and len(groups.get(stem, [])) > 1:
+                v.add(f"{s.get('shot_id')}: {era}: caption "
+                      f"{text!r} repeats photo stem {stem!r} as a "
+                      f"DETAIL/CLOSE-UP — a repeat of one photo is "
+                      f"not a new shot",
+                      check_id='validator.asset_binding_audit')
+
+    # 2. 1-bit / xerox scans and blank white frames (on disk)
+    if assets_dir:
+        judged = set()
+        for s in seq:
+            if s.get("template") == "EndCard":
+                continue
+            entry = pool_assets.get(s.get("asset_id")) or {}
+            if (str(entry.get("license") or "").strip().lower()
+                    == "generated in-house"):
+                continue
+            name = _shot_asset_file(s, pool_assets)
+            if not name or name in judged:
+                continue
+            judged.add(name)
+            f = Path(assets_dir) / name
+            if not f.is_file():
+                continue
+            try:
+                why = scan_tone_problem(f)
+            except Exception:  # undecodable: the asset checks own it
+                why = None
+            if why:
+                v.add(f"{s.get('shot_id')}: {era}: {name}: {why} — "
+                      f"re-source a clean greyscale/photo copy",
+                      check_id='validator.asset_binding_audit')
+
+    # 3. dummy MapShot paths
+    by_points = {}
+    for s in seq:
+        if s.get("template") != "MapShot":
+            continue
+        pts = _path_points(s)
+        if pts is None:
+            continue
+        by_points.setdefault(tuple(pts), []).append(s.get("shot_id"))
+        if _straight_path(pts):
+            v.add(f"{s.get('shot_id')}: {era}: MapShot path.points "
+                  f"{[list(p) for p in pts]} lie on one straight "
+                  f"diagonal (within {MAP_CHORD_TOLERANCE} of the "
+                  f"chord) — a placeholder, not a traced route",
+                  check_id='validator.template_contracts')
+    for pts, sids in by_points.items():
+        if len(sids) > 1:
+            v.add(f"{era}: MapShots {sids} share the exact same "
+                  f"path.points {[list(p) for p in pts]} — a "
+                  f"copy-pasted dummy path; trace each real route",
+                  check_id='validator.template_contracts')
+
+    # 4. internal credit leaks, RECAP titles, duplicate AreaCompare
+    pairs = {}
+    for s in seq:
+        sid = s.get("shot_id")
+        props = s.get("props") or {}
+        credits = _onscreen_strings(props, _ONSCREEN_CREDIT_KEYS)
+        if isinstance(s.get("credit"), str):
+            credits.append(("credit", s["credit"]))
+        for key, text in credits:
+            if _INTERNAL_CREDIT.search(text):
+                v.add(f"{sid}: {era}: on-screen {key} {text!r} leaks "
+                      f"the internal 'fact-check' pipeline step — "
+                      f"credit the real source",
+                      check_id='validator.credit_checks')
+        for key, text in _onscreen_strings(props, _ONSCREEN_TEXT_KEYS):
+            if _RECAP.match(text):
+                v.add(f"{sid}: {era}: on-screen {key} {text!r} carries "
+                      f"a RECAP prefix — recap chart spam is refused",
+                      check_id='validator.template_contracts')
+        if s.get("template") == "AreaCompare":
+            chart = props.get("chart") if isinstance(props.get("chart"),
+                                                     dict) else {}
+            b = (chart.get("before") or {}).get("value") \
+                if isinstance(chart.get("before"), dict) else None
+            a = (chart.get("after") or {}).get("value") \
+                if isinstance(chart.get("after"), dict) else None
+            if b is not None and a is not None:
+                if (b, a) in pairs:
+                    v.add(f"{sid}: {era}: AreaCompare repeats "
+                          f"(before {b}, after {a}) already shown by "
+                          f"{pairs[(b, a)]} — a duplicate chart",
+                          check_id='validator.template_contracts')
+                else:
+                    pairs[(b, a)] = sid
+
+
 # Owner-viewing root gates (correction round 2, 2026-12-15).
 # The statement cap's ONE home is word_sync_audit
 # (_wsa.STATEMENT_WORD_CAP, read here — this module imports
@@ -7654,6 +7908,13 @@ def _main_inner(v: Violations) -> int:
     # EndCard, starting >= 0.8 s after the last spoken word of
     # the sealed alignment (check_silent_endcard).
     check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
+
+    # E03 visual-defect gates (owner order 2026-12-26): asset
+    # clones, 1-bit/xerox scans, dummy MapShot paths, internal
+    # credit leaks / RECAP titles / duplicate AreaCompare.
+    check_visual_defects(v, shots, _ep_num,
+                         pool_assets=pool.get("assets", {}),
+                         assets_dir=args.assets_dir)
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----

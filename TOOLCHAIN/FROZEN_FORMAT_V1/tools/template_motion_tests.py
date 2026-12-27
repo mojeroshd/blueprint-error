@@ -745,12 +745,168 @@ check("endcard: sealed E01 / E02 / no identity not re-judged",
       and not _ec(_cued, ep=None, alignment=None
                   ).incomplete_findings)
 
+# --- E03 visual-defect gates (owner order 2026-12-26; from E03) ---
+def _vd(shots, ep=vs.VISUAL_DEFECTS_FROM_EPISODE, pool=None,
+        assets_dir=None):
+    v = vs.Violations()
+    vs.check_visual_defects(v, shots, ep, pool_assets=pool,
+                            assets_dir=assets_dir)
+    return v
+
+
+def _photo(sid, f, caption=None, tpl="PhotoFull"):
+    props = {"camera": {"name": "slow-push-in"}}
+    if caption:
+        props["caption"] = {"text": caption}
+    return {"shot_id": sid, "template": tpl, "asset": {"file": f},
+            "asset_id": f, "props": props}
+
+
+def _map(sid, f, pts):
+    s = _photo(sid, f, tpl="MapShot")
+    s["props"]["path"] = {"points": pts}
+    return s
+
+
+def _area(sid, b, a, title="SPAN", source="NTSB report HAR-71-01"):
+    return {"shot_id": sid, "template": "AreaCompare",
+            "props": {"title": {"text": title}, "source": source,
+                      "chart": {"before": {"label": "B", "value": b},
+                                "after": {"label": "A", "value": a}}}}
+
+
+_E3_DUMMY = [[0.2, 0.75], [0.5, 0.5], [0.8, 0.3]]
+# 1. asset clones — the exact E3 pattern
+_clones = [_photo("E03_001", "01-silver-bridge-postcard-dpla-a.jpg",
+                  "SILVER BRIDGE — PRE-COLLAPSE"),
+           _photo("E03_003", "01-silver-bridge-postcard-dpla-b.jpg"),
+           _photo("E03_052", "26-ntsb-fig7-crack-eyebar-330-b.jpg",
+                  "PRE-EXISTING CRACK, EYEBAR 330 — DETAIL"),
+           _photo("E03_054", "26-ntsb-fig7-crack-eyebar-330_c.jpg",
+                  "PRE-EXISTING CRACK, EYEBAR 330 — CLOSE-UP")]
+_v = _vd(_clones)
+check("visual: -a/-b and -b/_c asset clones block (E3 pattern)",
+      sum("asset clones" in x for x in _texts(_v)) == 2
+      and sum("DETAIL/CLOSE-UP" in x for x in _texts(_v)) == 2
+      and all(f["check_id"] in _lc.CORE_IDS for f in _v.findings),
+      str(_texts(_v)))
+_clean = [_photo("E03_001", "01-silver-bridge-postcard.jpg",
+                 "SILVER BRIDGE — PRE-COLLAPSE"),
+          _photo("E03_002", "02-collapse-aerial.jpg"),
+          _photo("E03_003", "03-eyebar-a-frame.jpg",
+                 "EYEBAR — DETAIL")]
+check("visual: distinct real assets (and a lone DETAIL caption) pass",
+      not _vd(_clean).findings, str(_texts(_vd(_clean))))
+
+# 2. 1-bit / xerox scans and blank white frames
+try:
+    from PIL import Image as _Img
+    import random as _rnd
+    _tmp = Path(tempfile.mkdtemp(prefix="vd-scan-"))
+    _rnd.seed(7)
+    _bin = _Img.new("L", (400, 300), 255)
+    _px = _bin.load()
+    for _y in range(300):
+        for _x in range(400):
+            if _rnd.random() < 0.35:
+                _px[_x, _y] = 0
+    _bin.convert("RGB").save(_tmp / "fax.png")
+    _white = _Img.new("L", (400, 300), 250)
+    for _x in range(40, 120):
+        _white.putpixel((_x, 150), 0)
+    _white.save(_tmp / "blank.png")
+    _photo_img = _Img.new("L", (400, 300))
+    _photo_img.putdata([int(30 + 190 * ((x / 400 + y / 300) / 2))
+                        for y in range(300) for x in range(400)])
+    _photo_img.save(_tmp / "archival.png")
+    _card = _Img.new("RGB", (400, 300), (11, 25, 44))   # navy #0B192C
+    for _x in range(60, 340):
+        for _y in range(140, 160):
+            _card.putpixel((_x, _y), (248, 250, 252))
+    _card.save(_tmp / "card.png")
+    _black_card = _Img.new("L", (400, 300), 5)
+    for _x in range(60, 340):
+        for _y in range(140, 200):
+            _black_card.putpixel((_x, _y), 250)
+    _black_card.save(_tmp / "gen.png")
+    _pool = {"gen.png": {"license": "generated in-house",
+                         "file": "gen.png"}}
+    _v = _vd([_photo("E03_010", "fax.png"),
+              _photo("E03_011", "blank.png")], assets_dir=_tmp)
+    check("visual: 1-bit fax scan and blank white frame block",
+          len(_v.findings) == 2
+          and any("1-bit" in x for x in _texts(_v))
+          and any("blank white" in x for x in _texts(_v)),
+          str(_texts(_v)))
+    _v = _vd([_photo("E03_012", "archival.png"),
+              _photo("E03_013", "card.png"),
+              _photo("E03_014", "gen.png")], pool=_pool,
+             assets_dir=_tmp)
+    check("visual: archival greyscale, navy card, generated card pass",
+          not _v.findings and not _v.incomplete_findings,
+          str(_texts(_v)))
+    check("visual: no --assets-dir means no tone judgement",
+          not _vd([_photo("E03_010", "fax.png")]).findings)
+except ImportError:
+    check("visual: Pillow present (suite prerequisite)", False)
+
+# 3. dummy MapShot paths
+_maps = [_map("E03_004", "13-confluence.jpg", _E3_DUMMY),
+         _map("E03_010", "08-memorial-bridge.jpg", _E3_DUMMY)]
+_v = _vd(_maps)
+check("visual: copy-pasted MapShot path.points block (E3 dummy)",
+      any("share the exact same" in x for x in _texts(_v))
+      and sum("straight" in x for x in _texts(_v)) == 2,
+      str(_texts(_v)))
+_v = _vd([_map("E03_020", "x.jpg", [[0.1, 0.1], [0.5, 0.5],
+                                     [0.9, 0.9]])])
+check("visual: a strictly collinear diagonal blocks",
+      len(_v.findings) == 1 and "straight" in _texts(_v)[0])
+_v = _vd([_map("E03_021", "route1.jpg", [[0.12, 0.70], [0.35, 0.42],
+                                         [0.52, 0.55], [0.81, 0.22]]),
+          _map("E03_022", "route2.jpg", [[0.30, 0.20], [0.62, 0.35],
+                                         [0.58, 0.71]])])
+check("visual: distinct bent routes pass", not _v.findings,
+      str(_texts(_v)))
+
+# 4. internal credit leak, RECAP title, duplicate AreaCompare
+_v = _vd([_area("E03_028", 105000, 26000,
+                source="Design figures via fact-check"),
+          _area("E03_104", 105000, 26000,
+                title="RECAP: ULTIMATE VS WORKING STRESS")])
+check("visual: fact-check credit, RECAP title, duplicate "
+      "AreaCompare block (E3 pattern)",
+      any("fact-check" in x for x in _texts(_v))
+      and any("RECAP" in x for x in _texts(_v))
+      and any("repeats (before 105000, after 26000)" in x
+              for x in _texts(_v))
+      and len(_v.findings) == 3, str(_texts(_v)))
+_v = _vd([_photo("E03_030", "y.jpg", "SPAN — 1928")])
+_v2 = _vd([dict(_photo("E03_031", "z.jpg"),
+                credit="Columbus Metropolitan Library via fact-check")])
+check("visual: a fact-check shot credit blocks; clean caption passes",
+      not _v.findings and len(_v2.findings) == 1)
+_v = _vd([_area("E03_040", 700, 380, title="CENTER SPAN VS SIDE SPAN",
+                source="WVDOT bridge history"),
+          _area("E03_041", 9, 2, title="BARS IN EVERY LINK",
+                source="Structure Magazine")])
+check("visual: distinct AreaCompares with real sources pass",
+      not _v.findings, str(_texts(_v)))
+
+# Sealed episodes are never re-judged.
+_bad = _clones + _maps + [_area("E03_028", 1, 2, source="via fact-check"),
+                          _area("E03_104", 1, 2, title="RECAP: X")]
+check("visual: sealed E01 / E02 / no identity not re-judged",
+      not _vd(_bad, ep=1).findings and not _vd(_bad, ep=2).findings
+      and not _vd(_bad, ep=None).findings)
+
 # Wiring: both gates run inside the validator's main path.
 _src = inspect.getsource(vs._main_inner)
-check("wiring: _main_inner runs the diversity and EndCard gates",
+check("wiring: _main_inner runs the diversity, EndCard and visual-defect gates",
       "check_template_diversity(" in _src
       and "check_silent_endcard(v, shots, _ep_num, "
-          "alignment=_alignment)" in _src)
+          "alignment=_alignment)" in _src
+      and "check_visual_defects(v, shots, _ep_num," in _src)
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "
