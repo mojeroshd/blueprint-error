@@ -18657,7 +18657,7 @@
    "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
    "width": 1920,
    "height": 1080,
-   "sha256": "c7093441bcc6f1cc098314cafcd40728f22a6a712fdae4ad3a66104e048d8d6c",
+   "sha256": "e34b5a650b2ee4bd728b0802eaf932d9ada014707c04f3fc3fcaec1423376e15",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
@@ -19099,7 +19099,7 @@
    "source_url": "in-house redraw from NTSB HAR-71-1 findings",
    "width": 1400,
    "height": 1750,
-   "sha256": "e314aa011da3007f43ed8d6b47787074cbd1c56c8eefd422de80f74d3eea17ec",
+   "sha256": "34b9e9a3f951de1339030ee240d84524a7c091e342a9e537e441c58a8abde29e",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
@@ -19173,7 +19173,7 @@
       0.944
      ]
     ],
-    "source_sha256": "e314aa011da3007f43ed8d6b47787074cbd1c56c8eefd422de80f74d3eea17ec",
+    "source_sha256": "34b9e9a3f951de1339030ee240d84524a7c091e342a9e537e441c58a8abde29e",
     "region": [
      0.0,
      0.0,
@@ -19667,7 +19667,7 @@
    "source_url": "in-house redraw from NTSB HAR-71-1 findings",
    "width": 1400,
    "height": 1750,
-   "sha256": "f4927f146e6d6f47f609d5145b5e92e3f0dc9c739c6e8fad5cac44615d9e8782",
+   "sha256": "50b216badff3492e4c78e8e9183afb97b80a88d5418b9e3a72560b9652eaed65",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
@@ -19725,7 +19725,7 @@
      [
       0.0671,
       0.3966,
-      0.5271,
+      0.5279,
       0.4223
      ],
      [
@@ -19747,7 +19747,7 @@
       0.944
      ]
     ],
-    "source_sha256": "f4927f146e6d6f47f609d5145b5e92e3f0dc9c739c6e8fad5cac44615d9e8782",
+    "source_sha256": "50b216badff3492e4c78e8e9183afb97b80a88d5418b9e3a72560b9652eaed65",
     "region": [
      0.0,
      0.0,
@@ -19825,7 +19825,7 @@
    "source_url": "in-house redraw from NTSB HAR-71-1 findings",
    "width": 1400,
    "height": 1750,
-   "sha256": "4cfe4b0260561c23a4466302d0c72c6683ff97f86de9faea7cb691402ce7d97c",
+   "sha256": "0f2da179681c97b6333b4b967b0466e8c6c6db2e791967a0a392b5dee3ab192a",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page",
    "face_none": {
@@ -19857,7 +19857,7 @@
       0.1674
      ],
      [
-      0.0657,
+      0.065,
       0.192,
       0.4221,
       0.212
@@ -19877,7 +19877,7 @@
      [
       0.0671,
       0.352,
-      0.5743,
+      0.575,
       0.3777
      ],
      [
@@ -19899,7 +19899,7 @@
       0.944
      ]
     ],
-    "source_sha256": "4cfe4b0260561c23a4466302d0c72c6683ff97f86de9faea7cb691402ce7d97c",
+    "source_sha256": "0f2da179681c97b6333b4b967b0466e8c6c6db2e791967a0a392b5dee3ab192a",
     "region": [
      0.0,
      0.0,

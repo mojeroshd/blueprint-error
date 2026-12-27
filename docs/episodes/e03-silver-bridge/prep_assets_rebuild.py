@@ -223,9 +223,11 @@ def basemap(key, lat, lon, z, identity):
     out = ImageEnhance.Contrast(out).enhance(1.08)
     if key == "map-pittsburgh-sisters":
         # 2026-12-27: soften/darken; the road pattern read as a face
-        out = out.filter(ImageFilter.GaussianBlur(1.0))
-        out = ImageEnhance.Contrast(out).enhance(0.80)
-        out = ImageEnhance.Brightness(out).enhance(0.85)
+        out = out.filter(ImageFilter.GaussianBlur(0.6))
+        out = ImageEnhance.Contrast(out).enhance(0.95)
+        # render#3: centre-content gate E03_029 near-black (mean 17.4);
+        # lift the basemap grade instead of darkening it
+        out = ImageEnhance.Brightness(out).enhance(1.45)
     save(out, key)
     # return projector: lat/lon -> image fraction
     def proj(la,lo):
@@ -257,7 +259,7 @@ json.dump(proj_out, open(E/"stage2/map-anchors.json","w"), indent=1)
 print(json.dumps(proj_out,indent=1))
 
 # ---- in-house DocPage cards (dark blueprint, measured passage lines)
-NAVY=(11,25,44); IVORY=(248,250,252); AMBER=(245,158,11); MUT=(170,190,210)
+NAVY=(30,52,84); IVORY=(248,250,252); AMBER=(245,158,11); MUT=(170,190,210)
 def font(sz,bold=False):
     for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
         if os.path.exists(p): return ImageFont.truetype(p,sz)

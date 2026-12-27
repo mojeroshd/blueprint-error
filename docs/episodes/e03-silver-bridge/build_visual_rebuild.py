@@ -398,6 +398,11 @@ def build_one(n,spec,start=None,end=None,sid=None):
     # 2026-12-27 LBJ: focal anchored on Johnson's face in the cropped
     # asset (face box below), eye line centred at the camera end state
     if n == 97: props["focal"] = {"x":0.34,"y":0.23}
+    # 2026-12-27 render#3: marker seal figures clipped at top read as a
+    # face (eye_framing E03_039); frame lower on the marker text instead
+    if n == 39:
+        props["focal"] = {"x":0.5,"y":0.85}
+        props["camera"] = {"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.15,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}
     if kind=="photo":
         _,key,caption,opts = spec
         asset_fields(shot,key)
@@ -509,6 +514,12 @@ def build_one(n,spec,start=None,end=None,sid=None):
         else:
             chart["reveal"]=[0.4,2.0]; chart["out"]=out
         props["title"]={"text":title,"reveal":[0.3,0.9],"out":out}
+        # 2026-12-27 render#3: E03_054/E03_060 chart-plate pixel probe at
+        # +0.35s measured std 4.2/4.9 (<5.0) before the draw landed;
+        # reveal title+chart earlier so the plate carries ink at probe
+        if n in (54,60):
+            props["title"]["reveal"]=[0.05,0.45]
+            chart["reveal"]=[0.08,1.4]
         props["source"]=source
         if tpl=="MoneyFlow2": props["flow"]=chart
         else: props["chart"]=chart

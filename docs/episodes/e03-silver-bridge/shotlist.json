@@ -2631,7 +2631,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.85
     },
     "caption": {
      "text": "FORTY-SIX PEOPLE KILLED",
@@ -3457,7 +3457,7 @@
     },
     "band_derived": {
      "tool": "measure_text_block/2.11",
-     "source_sha256": "e314aa011da3007f43ed8d6b47787074cbd1c56c8eefd422de80f74d3eea17ec",
+     "source_sha256": "34b9e9a3f951de1339030ee240d84524a7c091e342a9e537e441c58a8abde29e",
      "passage": [
       4,
       5
@@ -3565,8 +3565,8 @@
     "title": {
      "text": "TWO BARS, ONE PIN",
      "reveal": [
-      0.3,
-      0.9
+      0.05,
+      0.45
      ],
      "out": 4.072
     },
@@ -3594,8 +3594,8 @@
       "claim": "C10"
      },
      "reveal": [
-      0.4,
-      2.0
+      0.08,
+      1.4
      ],
      "out": 4.072
     }
@@ -3885,8 +3885,8 @@
     "title": {
      "text": "LOAD ON THE SURVIVING BAR",
      "reveal": [
-      0.3,
-      0.9
+      0.05,
+      0.45
      ],
      "out": 3.941
     },
@@ -3918,8 +3918,8 @@
       }
      ],
      "reveal": [
-      0.4,
-      2.0
+      0.08,
+      1.4
      ],
      "out": 3.941
     }
@@ -4721,7 +4721,7 @@
     },
     "band_derived": {
      "tool": "measure_text_block/2.11",
-     "source_sha256": "f4927f146e6d6f47f609d5145b5e92e3f0dc9c739c6e8fad5cac44615d9e8782",
+     "source_sha256": "50b216badff3492e4c78e8e9183afb97b80a88d5418b9e3a72560b9652eaed65",
      "passage": [
       3,
       3
@@ -5144,7 +5144,7 @@
     },
     "band_derived": {
      "tool": "measure_text_block/2.11",
-     "source_sha256": "4cfe4b0260561c23a4466302d0c72c6683ff97f86de9faea7cb691402ce7d97c",
+     "source_sha256": "0f2da179681c97b6333b4b967b0466e8c6c6db2e791967a0a392b5dee3ab192a",
      "passage": [
       1,
       2
@@ -5158,7 +5158,7 @@
        0.1797
       ],
       [
-       0.0379,
+       0.0371,
        0.1797,
        0.45,
        0.2243
