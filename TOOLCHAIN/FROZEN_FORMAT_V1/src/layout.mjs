@@ -6005,7 +6005,12 @@ export function layoutShot(shot, env) {
       // never cover eyes/mouth — 'lower' seats the plates in
       // the lower frame (gold/black treatment unchanged).
       // Default centre keeps closed-episode goldens identical.
-      const by = q.zone === 'lower'
+      // 'lower' is for photo-backed portraits only: with no
+      // shot.asset the banked QUOTE_BACKDROPS draw their glowing
+      // horizon line at ~0.68 H, and a lower seat would put the
+      // quote on/under that line — so an asset-less card always
+      // centres at 0.47 H, above the horizon (owner 2026-12-27).
+      const by = (q.zone === 'lower' && shot.asset)
         ? H * 0.68 - totalH / 2
         : H * 0.47 - totalH / 2;
       // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
