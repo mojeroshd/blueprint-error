@@ -557,6 +557,15 @@ class OneProductionOrder(unittest.TestCase):
         catalogue = json.loads(
             (ROOT / "docs/series-catalogue.json")
             .read_text(encoding="utf-8"))
+        # The live catalogue's queue empties whenever every
+        # episode is published/scheduled (E3 close, 2026-12-27);
+        # an empty queue reads INCOMPLETE ("no next topic"), which
+        # is not what this test is about. Pin a fixture next topic
+        # so a dropped-topic card is judged against a real queue.
+        if not catalogue.get("queue"):
+            catalogue = dict(catalogue, queue=[{
+                "n": 99, "card_title": "FIXTURE NEXT TOPIC",
+                "topic": "Fixture next topic"}])
         for card in ("THE PANIC OF 1873", "THE FIRST BANK",
                      "THE PANIC OF 1819", "CROSS OF GOLD",
                      "THE S&L CRISIS"):
