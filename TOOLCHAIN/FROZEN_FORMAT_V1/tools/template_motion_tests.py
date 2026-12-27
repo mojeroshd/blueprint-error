@@ -28,7 +28,7 @@ law (no fake intermediates) and the empty-opening law.
 
 Phase 2A half (2026-12-26, hard from Episode 3; E01-E02 sealed,
 never re-judged): check_template_diversity blocks a photo share
-over 70%, KineticStatement or TimelineChart2 over 8 uses,
+over 70%, KineticStatement or TimelineChart2 over 3 uses,
 back-to-back KineticStatement, and fewer than 4 distinct animated
 templates; the animated set is registered in src/templates.tsx.
 Every finding rides a CORE check id, so the run exits 1.
@@ -606,9 +606,9 @@ check("diversity: compliant E03 list passes",
       not _div(_div_good).findings, str(_texts(_div(_div_good))))
 check("diversity: era constant is episode 3 (E01-E02 sealed)",
       _DIV_EP == 3)
-check("diversity: owner thresholds (70%, 8 uses, 4 distinct)",
+check("diversity: owner thresholds (70%, 3 uses, 4 distinct)",
       vs.PHOTO_SHARE_CAP_PCT == 70.0
-      and vs.MOTION_TEMPLATE_MAX_USES == 8
+      and vs.MOTION_TEMPLATE_MAX_USES == 3
       and vs.MIN_DISTINCT_ANIMATED == 4
       and tuple(vs.CAPPED_TEMPLATES) == (_K, _T))
 
@@ -622,18 +622,18 @@ _v = _div(_dseq([_P] * 7 + _four))
 check("diversity: photo share 7 of 11 (63.6%) passes",
       not _v.findings, str(_texts(_v)))
 
-# 2. KineticStatement / TimelineChart2 over 8 uses.
+# 2. KineticStatement / TimelineChart2 over 3 uses.
 for _tpl in (_K, _T):
     _seq = []
-    for i in range(9):
+    for i in range(4):
         _seq += [_tpl, _four[i % 4]]
     _v = _div(_dseq(_seq))
-    check(f"diversity: {_tpl} used 9 times blocks (8-use cap)",
+    check(f"diversity: {_tpl} used 4 times blocks (3-use cap)",
           len(_v.findings) == 1
-          and f"{_tpl} is used 9 times" in _texts(_v)[0],
+          and f"{_tpl} is used 4 times" in _texts(_v)[0],
           str(_texts(_v)))
-    _v = _div(_dseq(_seq[:-2]))
-    check(f"diversity: {_tpl} used 8 times passes",
+    _v = _div(_dseq(_seq[:-2] + [_four[3]]))
+    check(f"diversity: {_tpl} used 3 times passes",
           not _v.findings, str(_texts(_v)))
 _v = _div(_dseq((["MapShot", "NumberCard2"] * 6) + _four))
 check("diversity: other animated templates are not use-capped",

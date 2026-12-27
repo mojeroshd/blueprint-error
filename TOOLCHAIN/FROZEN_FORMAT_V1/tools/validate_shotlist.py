@@ -108,7 +108,7 @@ Phase 2A addition (2026-12-26; hard from Episode 3 — E01 and
 E02 are sealed and never re-judged):
   * TEMPLATE DIVERSITY (check_template_diversity): PhotoCard/
     PhotoFull at most 70% of non-EndCard shots; KineticStatement
-    and TimelineChart2 at most 8 uses each; no back-to-back
+    and TimelineChart2 at most 3 uses each; no back-to-back
     KineticStatement; at least 4 distinct animated templates
     (ANIMATED_TEMPLATES, from src/templates.tsx)
   * SILENT ENDCARD (check_silent_endcard, Phase 2B): the last
@@ -1931,10 +1931,11 @@ ANIMATED_TEMPLATES = frozenset({
     "WaterfallChart2", "SlopeChart2", "AreaCompare", "ShareDonut2",
     "UnitGrid2", "TimeBreakdown2", "MoneyFlow2", "MapShot",
     "DocPage", "QuoteCard", "NumberCard2"})
-#: Repetition caps (owner Phase 2A brief): at most 8 uses per
-#: episode for each of these two templates.
+#: Repetition caps (owner Phase 2A brief, lowered 8 -> 3 by owner
+#: order 2026-12-26): at most 3 uses per episode for each of
+#: these two templates.
 CAPPED_TEMPLATES = ("KineticStatement", "TimelineChart2")
-MOTION_TEMPLATE_MAX_USES = 8
+MOTION_TEMPLATE_MAX_USES = 3
 MIN_DISTINCT_ANIMATED = 4
 
 #: Narration that states a figure: money, a percentage, or a
@@ -2008,7 +2009,7 @@ def check_template_diversity(v, shots, ep_num,
     re-judged). Over the non-EndCard shots:
       1. PhotoCard/PhotoFull shots are at most 70%;
       2. KineticStatement and TimelineChart2 are used at most
-         8 times each;
+         3 times each;
       3. no two KineticStatement shots stand back to back;
       4. at least 4 distinct ANIMATED_TEMPLATES are used.
     numeric_evidence is accepted for call compatibility and

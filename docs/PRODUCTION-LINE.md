@@ -258,6 +258,10 @@ voice stage seals.
       job from the ready-template inventory
       (docs/SCENE-AS-EVENT.md — abstract lines get a diagram/
       chart/map/number comparison, never decorative stock).
+      From Episode 3 the plan also draws on the underused
+      charts, parallax hero photos, loop/web diagrams,
+      chapter transitions + camera paths and DocPage passages
+      (docs/STAGE_RULES.md visual plan).
       The record's `asset_mix.template_motion` counts
       per-template use and the slideshow share
       (KineticStatement/QuoteCard/static NumberCard with no qualifying event;
