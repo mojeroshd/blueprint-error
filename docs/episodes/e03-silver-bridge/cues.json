@@ -6,1059 +6,1059 @@
    "beat": "1-hook",
    "text": "Nine days before the Silver Bridge fell, a state maintenance engineer visited it.",
    "span_start": 0.0,
-   "span_end": 4.829,
+   "span_end": 4.505,
    "cue_start": 0.0,
-   "cue_end": 4.829
+   "cue_end": 4.505
   },
   {
    "id": "E03_S002",
    "para": "1",
    "beat": "1-hook",
    "text": "That summer, inspectors had checked it twice. And when it collapsed at rush hour, it was",
-   "span_start": 4.829,
-   "span_end": 9.596,
-   "cue_start": 4.829,
-   "cue_end": 9.596
+   "span_start": 4.505,
+   "span_end": 9.014,
+   "cue_start": 4.505,
+   "cue_end": 9.014
   },
   {
    "id": "E03_S003",
    "para": "1",
    "beat": "1-hook",
    "text": "carrying only forty-one percent of the traffic load it was designed for. So how does a",
-   "span_start": 9.596,
-   "span_end": 14.381,
-   "cue_start": 9.596,
-   "cue_end": 14.381
+   "span_start": 9.014,
+   "span_end": 13.45,
+   "cue_start": 9.014,
+   "cue_end": 13.45
   },
   {
    "id": "E03_S004",
    "para": "1",
    "beat": "1-hook",
    "text": "bridge that was looked at, repaired, and nowhere near overloaded drop into a river",
-   "span_start": 14.381,
-   "span_end": 18.661,
-   "cue_start": 14.381,
-   "cue_end": 18.661
+   "span_start": 13.45,
+   "span_end": 18.195,
+   "cue_start": 13.45,
+   "cue_end": 18.195
   },
   {
    "id": "E03_S005",
    "para": "1",
    "beat": "1-hook",
    "text": "in about a minute? The answer is one steel bar, one joint,",
-   "span_start": 18.661,
-   "span_end": 23.895,
-   "cue_start": 18.661,
-   "cue_end": 23.895
+   "span_start": 18.195,
+   "span_end": 22.777,
+   "cue_start": 18.195,
+   "cue_end": 22.777
   },
   {
    "id": "E03_S006",
    "para": "2",
    "beat": "1-hook",
    "text": "and one crack about an eighth of an inch deep, in the one place no inspector",
-   "span_start": 23.895,
-   "span_end": 27.54,
-   "cue_start": 23.895,
-   "cue_end": 27.54
+   "span_start": 22.777,
+   "span_end": 27.086,
+   "cue_start": 22.777,
+   "cue_end": 27.086
   },
   {
    "id": "E03_S007",
    "para": "2",
    "beat": "1-hook",
    "text": "on Earth could see. This is the story of eyebar three thirty, and of a design",
-   "span_start": 27.54,
-   "span_end": 32.624,
-   "cue_start": 27.54,
-   "cue_end": 32.624
+   "span_start": 27.086,
+   "span_end": 31.85,
+   "cue_start": 27.086,
+   "cue_end": 31.85
   },
   {
    "id": "E03_S008",
    "para": "2",
    "beat": "1-hook",
    "text": "with no backup. Start with what this bridge actually was, because it was not built the",
-   "span_start": 32.624,
-   "span_end": 37.259,
-   "cue_start": 32.624,
-   "cue_end": 37.259
+   "span_start": 31.85,
+   "span_end": 37.268,
+   "cue_start": 31.85,
+   "cue_end": 37.268
   },
   {
    "id": "E03_S009",
    "para": "3",
    "beat": "2-chain",
    "text": "way you picture a suspension bridge. Most suspension bridges hang from cables, thousands of steel wires",
-   "span_start": 37.259,
-   "span_end": 42.96,
-   "cue_start": 37.259,
-   "cue_end": 42.96
+   "span_start": 37.268,
+   "span_end": 42.395,
+   "cue_start": 37.268,
+   "cue_end": 42.395
   },
   {
    "id": "E03_S010",
    "para": "3",
    "beat": "2-chain",
    "text": "twisted together, so if one wire breaks, thousands remain. The Silver Bridge, carrying U.S.",
-   "span_start": 42.96,
-   "span_end": 48.68,
-   "cue_start": 42.96,
-   "cue_end": 48.68
+   "span_start": 42.395,
+   "span_end": 47.705,
+   "cue_start": 42.395,
+   "cue_end": 47.705
   },
   {
    "id": "E03_S011",
    "para": "3",
    "beat": "2-chain",
    "text": "Route 35 over the Ohio River between Point Pleasant, West Virginia, and Kanauga, Ohio, hung from",
-   "span_start": 48.68,
-   "span_end": 53.801,
-   "cue_start": 48.68,
-   "cue_end": 53.801
+   "span_start": 47.705,
+   "span_end": 53.086,
+   "cue_start": 47.705,
+   "cue_end": 53.086
   },
   {
    "id": "E03_S012",
    "para": "3",
    "beat": "2-chain",
    "text": "chains. Giant flat steel bars, each with a ring, an eye, forged into both ends.",
-   "span_start": 53.801,
-   "span_end": 59.259,
-   "cue_start": 53.801,
-   "cue_end": 59.259
+   "span_start": 53.086,
+   "span_end": 59.632,
+   "cue_start": 53.086,
+   "cue_end": 59.632
   },
   {
    "id": "E03_S013",
    "para": "3",
    "beat": "2-chain",
    "text": "Pin the eyes together, bar after bar, tower to tower, and you have a suspension chain.",
-   "span_start": 59.259,
-   "span_end": 64.68,
-   "cue_start": 59.259,
-   "cue_end": 64.68
+   "span_start": 59.632,
+   "span_end": 64.686,
+   "cue_start": 59.632,
+   "cue_end": 64.686
   },
   {
    "id": "E03_S014",
    "para": "4",
    "beat": "2-chain",
    "text": "Each link was just two bars side by side. Each bar was two inches thick, twelve",
-   "span_start": 64.68,
-   "span_end": 69.839,
-   "cue_start": 64.68,
-   "cue_end": 69.839
+   "span_start": 64.686,
+   "span_end": 69.855,
+   "cue_start": 64.686,
+   "cue_end": 69.855
   },
   {
    "id": "E03_S015",
    "para": "4",
    "beat": "2-chain",
    "text": "inches wide, and forty-five to fifty-five feet long, joined to the next link by a steel",
-   "span_start": 69.839,
-   "span_end": 74.44,
-   "cue_start": 69.839,
-   "cue_end": 74.44
+   "span_start": 69.855,
+   "span_end": 74.528,
+   "cue_start": 69.855,
+   "cue_end": 74.528
   },
   {
    "id": "E03_S016",
    "para": "4",
    "beat": "2-chain",
    "text": "pin eleven inches across. Two chains, one on each side of the road, carried a seven-hundred-foot",
-   "span_start": 74.44,
-   "span_end": 79.636,
-   "cue_start": 74.44,
-   "cue_end": 79.636
+   "span_start": 74.528,
+   "span_end": 80.019,
+   "cue_start": 74.528,
+   "cue_end": 80.019
   },
   {
    "id": "E03_S017",
    "para": "4",
    "beat": "2-chain",
    "text": "center span and two three-hundred-eighty-foot side spans. Fourteen hundred sixty feet of suspended bridge, hanging on",
-   "span_start": 79.636,
-   "span_end": 86.141,
-   "cue_start": 79.636,
-   "cue_end": 86.141
+   "span_start": 80.019,
+   "span_end": 86.582,
+   "cue_start": 80.019,
+   "cue_end": 86.582
   },
   {
    "id": "E03_S018",
    "para": "4",
    "beat": "2-chain",
    "text": "pairs of bars. Here is the detail the whole disaster turns on. A cable has thousands",
-   "span_start": 86.141,
-   "span_end": 91.412,
-   "cue_start": 86.141,
-   "cue_end": 91.412
+   "span_start": 86.582,
+   "span_end": 91.946,
+   "cue_start": 86.582,
+   "cue_end": 91.946
   },
   {
    "id": "E03_S019",
    "para": "5",
    "beat": "2-chain",
    "text": "of wires. This chain had two bars per link. If one failed, the other held everything,",
-   "span_start": 91.412,
-   "span_end": 97.262,
-   "cue_start": 91.412,
-   "cue_end": 97.262
+   "span_start": 91.946,
+   "span_end": 97.691,
+   "cue_start": 91.946,
+   "cue_end": 97.691
   },
   {
    "id": "E03_S020",
    "para": "5",
    "beat": "2-chain",
    "text": "alone, on the same pin. No third bar. No alternate path for the load.",
-   "span_start": 97.262,
-   "span_end": 102.365,
-   "cue_start": 97.262,
-   "cue_end": 102.365
+   "span_start": 97.691,
+   "span_end": 102.419,
+   "cue_start": 97.691,
+   "cue_end": 102.419
   },
   {
    "id": "E03_S021",
    "para": "5",
    "beat": "2-chain",
    "text": "Engineers today call that fracture-critical: one part breaks, the structure falls. In nineteen twenty-seven, they called",
-   "span_start": 102.365,
-   "span_end": 109.767,
-   "cue_start": 102.365,
-   "cue_end": 109.767
+   "span_start": 102.419,
+   "span_end": 108.928,
+   "cue_start": 102.419,
+   "cue_end": 108.928
   },
   {
    "id": "E03_S022",
    "para": "5",
    "beat": "2-chain",
    "text": "it efficient. Because that is how the Silver Bridge got its chains. The J.E.",
-   "span_start": 109.767,
-   "span_end": 115.019,
-   "cue_start": 109.767,
-   "cue_end": 115.019
+   "span_start": 108.928,
+   "span_end": 113.255,
+   "cue_start": 108.928,
+   "cue_end": 113.255
   },
   {
    "id": "E03_S023",
    "para": "6",
    "beat": "3-alternate",
    "text": "Greiner Company designed it with conventional wire cables. But when the Gallia County Ohio River Bridge",
-   "span_start": 115.019,
-   "span_end": 120.608,
-   "cue_start": 115.019,
-   "cue_end": 120.608
+   "span_start": 113.255,
+   "span_end": 118.364,
+   "cue_start": 113.255,
+   "cue_end": 118.364
   },
   {
    "id": "E03_S024",
    "para": "6",
    "beat": "3-alternate",
    "text": "Company put the job out to bid, U.S. Steel's American Bridge Company offered an alternate: heat-treated",
-   "span_start": 120.608,
-   "span_end": 126.197,
-   "cue_start": 120.608,
-   "cue_end": 126.197
+   "span_start": 118.364,
+   "span_end": 123.746,
+   "cue_start": 118.364,
+   "cue_end": 123.746
   },
   {
    "id": "E03_S025",
    "para": "6",
    "beat": "3-alternate",
    "text": "eyebars instead of cable. It came in at a lower price, and it won.",
-   "span_start": 126.197,
-   "span_end": 130.01,
-   "cue_start": 126.197,
-   "cue_end": 130.01
+   "span_start": 123.746,
+   "span_end": 127.964,
+   "cue_start": 123.746,
+   "cue_end": 127.964
   },
   {
    "id": "E03_S026",
    "para": "6",
    "beat": "3-alternate",
    "text": "Built in about a year across nineteen twenty-seven and twenty-eight, it opened on Memorial Day, May thirtieth, nineteen twenty-eight, painted with aluminum paint that gave",
-   "span_start": 130.01,
-   "span_end": 138.87,
-   "cue_start": 130.01,
-   "cue_end": 138.87
+   "span_start": 127.964,
+   "span_end": 136.351,
+   "cue_start": 127.964,
+   "cue_end": 136.351
   },
   {
    "id": "E03_S027",
    "para": "6",
    "beat": "3-alternate",
    "text": "it its silver name. The steel was the selling point: heat-treated carbon steel, ultimate strength one",
-   "span_start": 138.87,
-   "span_end": 147.003,
-   "cue_start": 138.87,
-   "cue_end": 147.003
+   "span_start": 136.351,
+   "span_end": 143.333,
+   "cue_start": 136.351,
+   "cue_end": 143.333
   },
   {
    "id": "E03_S028",
    "para": "7",
    "beat": "3-alternate",
    "text": "hundred five thousand pounds per square inch, maximum working stress fifty thousand pounds per square inch. Stronger steel meant fewer",
-   "span_start": 147.003,
-   "span_end": 153.583,
-   "cue_start": 147.003,
-   "cue_end": 153.583
+   "span_start": 143.333,
+   "span_end": 149.624,
+   "cue_start": 143.333,
+   "cue_end": 149.624
   },
   {
    "id": "E03_S029",
    "para": "7",
    "beat": "3-alternate",
    "text": "bars could carry the load. In Pittsburgh, American Bridge's own Three Sisters eyebar bridges nested eight",
-   "span_start": 153.583,
-   "span_end": 158.985,
-   "cue_start": 153.583,
-   "cue_end": 158.985
+   "span_start": 149.624,
+   "span_end": 155.405,
+   "cue_start": 149.624,
+   "cue_end": 155.405
   },
   {
    "id": "E03_S030",
    "para": "7",
    "beat": "3-alternate",
    "text": "or nine bars into every link. At Point Pleasant, stronger steel justified just two.",
-   "span_start": 158.985,
-   "span_end": 164.499,
-   "cue_start": 158.985,
-   "cue_end": 164.499
+   "span_start": 155.405,
+   "span_end": 160.787,
+   "cue_start": 155.405,
+   "cue_end": 160.787
   },
   {
    "id": "E03_S031",
    "para": "7",
    "beat": "3-alternate",
    "text": "Strength was traded for redundancy, and on paper, the arithmetic worked. For almost forty years, it",
-   "span_start": 164.499,
-   "span_end": 171.321,
-   "cue_start": 164.499,
-   "cue_end": 171.321
+   "span_start": 160.787,
+   "span_end": 167.333,
+   "cue_start": 160.787,
+   "cue_end": 167.333
   },
   {
    "id": "E03_S032",
    "para": "8",
    "beat": "4-inspected",
    "text": "worked in fact. The state of West Virginia took the bridge over from its private owners,",
-   "span_start": 171.321,
-   "span_end": 175.583,
-   "cue_start": 171.321,
-   "cue_end": 175.583
+   "span_start": 167.333,
+   "span_end": 171.787,
+   "cue_start": 167.333,
+   "cue_end": 171.787
   },
   {
    "id": "E03_S033",
    "para": "8",
    "beat": "4-inspected",
    "text": "and the State Road Commission inspected it on the standards of the day: nineteen fifty-nine, nineteen",
-   "span_start": 175.583,
-   "span_end": 181.521,
-   "cue_start": 175.583,
-   "cue_end": 181.521
+   "span_start": 171.787,
+   "span_end": 177.855,
+   "cue_start": 171.787,
+   "cue_end": 177.855
   },
   {
    "id": "E03_S034",
    "para": "8",
    "beat": "4-inspected",
    "text": "sixty-three, nineteen sixty-four. After an inspection in nineteen sixty-five, about thirty thousand dollars of recommended repairs",
-   "span_start": 181.521,
-   "span_end": 186.891,
-   "cue_start": 181.521,
-   "cue_end": 186.891
+   "span_start": 177.855,
+   "span_end": 183.078,
+   "cue_start": 177.855,
+   "cue_end": 183.078
   },
   {
    "id": "E03_S035",
    "para": "8",
    "beat": "4-inspected",
    "text": "were completed. In the summer of nineteen sixty-seven, inspectors came twice more. And on December sixth,",
-   "span_start": 186.891,
-   "span_end": 192.947,
-   "cue_start": 186.891,
-   "cue_end": 192.947
+   "span_start": 183.078,
+   "span_end": 189.06,
+   "cue_start": 183.078,
+   "cue_end": 189.06
   },
   {
    "id": "E03_S036",
    "para": "8",
    "beat": "4-inspected",
    "text": "nineteen sixty-seven, the Commission's area maintenance engineer made a final visit. Nine days later, the bridge",
-   "span_start": 192.947,
-   "span_end": 199.396,
-   "cue_start": 192.947,
-   "cue_end": 199.396
+   "span_start": 189.06,
+   "span_end": 195.696,
+   "cue_start": 189.06,
+   "cue_end": 195.696
   },
   {
    "id": "E03_S037",
    "para": "8",
    "beat": "4-inspected",
    "text": "was in the river. Hold on to that, because it is the real mystery.",
-   "span_start": 199.396,
-   "span_end": 203.695,
-   "cue_start": 199.396,
-   "cue_end": 203.695
+   "span_start": 195.696,
+   "span_end": 199.769,
+   "cue_start": 195.696,
+   "cue_end": 199.769
   },
   {
    "id": "E03_S038",
    "para": "9",
    "beat": "4-inspected",
    "text": "This was not a bridge nobody looked at. Either the safety system failed, or it was",
-   "span_start": 203.695,
-   "span_end": 208.424,
-   "cue_start": 203.695,
-   "cue_end": 208.424
+   "span_start": 199.769,
+   "span_end": 204.811,
+   "cue_start": 199.769,
+   "cue_end": 204.811
   },
   {
    "id": "E03_S039",
    "para": "9",
    "beat": "4-inspected",
    "text": "never capable of seeing the thing that killed forty-six people. The federal investigation would say it",
-   "span_start": 208.424,
-   "span_end": 213.492,
-   "cue_start": 208.424,
-   "cue_end": 213.492
+   "span_start": 204.811,
+   "span_end": 209.901,
+   "cue_start": 204.811,
+   "cue_end": 209.901
   },
   {
    "id": "E03_S040",
    "para": "9",
    "beat": "4-inspected",
    "text": "was the second one, and that answer is more frightening. Friday, December fifteenth, nineteen sixty-seven, about five",
-   "span_start": 213.492,
-   "span_end": 220.333,
-   "cue_start": 213.492,
-   "cue_end": 220.333
+   "span_start": 209.901,
+   "span_end": 216.192,
+   "cue_start": 209.901,
+   "cue_end": 216.192
   },
   {
    "id": "E03_S041",
    "para": "10",
    "beat": "5-collapse",
    "text": "in the evening. Ten days before Christmas, rush hour, two lanes of cars and trucks over",
-   "span_start": 220.333,
-   "span_end": 225.586,
-   "cue_start": 220.333,
-   "cue_end": 225.586
+   "span_start": 216.192,
+   "span_end": 221.247,
+   "cue_start": 216.192,
+   "cue_end": 221.247
   },
   {
    "id": "E03_S042",
    "para": "10",
    "beat": "5-collapse",
    "text": "the Ohio River in the December dark. Thirty-seven vehicles were on the bridge.",
-   "span_start": 225.586,
-   "span_end": 231.174,
-   "cue_start": 225.586,
-   "cue_end": 231.174
+   "span_start": 221.247,
+   "span_end": 225.938,
+   "cue_start": 221.247,
+   "cue_end": 225.938
   },
   {
    "id": "E03_S043",
    "para": "10",
    "beat": "5-collapse",
    "text": "Eyewitnesses remembered a loud, gunshot-like noise, and the suspended span, in their words, folding like a",
-   "span_start": 231.174,
-   "span_end": 237.025,
-   "cue_start": 231.174,
-   "cue_end": 237.025
+   "span_start": 225.938,
+   "span_end": 232.247,
+   "cue_start": 225.938,
+   "cue_end": 232.247
   },
   {
    "id": "E03_S044",
    "para": "10",
    "beat": "5-collapse",
    "text": "deck of cards. The National Transportation Safety Board, an agency that had only begun operations that",
-   "span_start": 237.025,
-   "span_end": 242.857,
-   "cue_start": 237.025,
-   "cue_end": 242.857
+   "span_start": 232.247,
+   "span_end": 237.374,
+   "cue_start": 232.247,
+   "cue_end": 237.374
   },
   {
    "id": "E03_S045",
    "para": "10",
    "beat": "5-collapse",
    "text": "April, put the full sequence at about one minute: the Ohio side span first, the collapse",
-   "span_start": 242.857,
-   "span_end": 248.146,
-   "cue_start": 242.857,
-   "cue_end": 248.146
+   "span_start": 237.374,
+   "span_end": 242.974,
+   "cue_start": 237.374,
+   "cue_end": 242.974
   },
   {
    "id": "E03_S046",
    "para": "10",
    "beat": "5-collapse",
    "text": "moving eastward, the center span, the far side span, and both towers gone.",
-   "span_start": 248.146,
-   "span_end": 254.221,
-   "cue_start": 248.146,
-   "cue_end": 254.221
+   "span_start": 242.974,
+   "span_end": 247.92,
+   "cue_start": 242.974,
+   "cue_end": 247.92
   },
   {
    "id": "E03_S047",
    "para": "10",
    "beat": "5-collapse",
    "text": "Thirty-one of the thirty-seven vehicles fell with the bridge, twenty-four into the river and seven onto",
-   "span_start": 254.221,
-   "span_end": 258.614,
-   "cue_start": 254.221,
-   "cue_end": 258.614
+   "span_start": 247.92,
+   "span_end": 252.374,
+   "cue_start": 247.92,
+   "cue_end": 252.374
   },
   {
    "id": "E03_S048",
    "para": "10",
    "beat": "5-collapse",
    "text": "the Ohio shore. Forty-six people died. Nine were injured. Two of the dead were never found.",
-   "span_start": 258.614,
-   "span_end": 265.716,
-   "cue_start": 258.614,
-   "cue_end": 265.716
+   "span_start": 252.374,
+   "span_end": 258.265,
+   "cue_start": 252.374,
+   "cue_end": 258.265
   },
   {
    "id": "E03_S049",
    "para": "11",
    "beat": "5-collapse",
    "text": "You may know Point Pleasant for the Mothman reports of the year before, and legend later",
-   "span_start": 265.716,
-   "span_end": 269.772,
-   "cue_start": 265.716,
-   "cue_end": 269.772
+   "span_start": 258.265,
+   "span_end": 262.611,
+   "cue_start": 258.265,
+   "cue_end": 262.611
   },
   {
    "id": "E03_S050",
    "para": "11",
    "beat": "5-collapse",
    "text": "welded the two stories together. The investigators who rebuilt this bridge piece by piece on land",
-   "span_start": 269.772,
-   "span_end": 274.67,
-   "cue_start": 269.772,
-   "cue_end": 274.67
+   "span_start": 262.611,
+   "span_end": 267.465,
+   "cue_start": 262.611,
+   "cue_end": 267.465
   },
   {
    "id": "E03_S051",
    "para": "11",
    "beat": "5-collapse",
    "text": "found no omen. They found steel, and a specific piece of it.",
-   "span_start": 274.67,
-   "span_end": 278.645,
-   "cue_start": 274.67,
-   "cue_end": 278.645
+   "span_start": 267.465,
+   "span_end": 271.055,
+   "cue_start": 267.465,
+   "cue_end": 271.055
   },
   {
    "id": "E03_S052",
    "para": "12",
    "beat": "6-eyebar330",
    "text": "The Safety Board traced the first failure to a single joint: C13N, the first chain joint",
-   "span_start": 278.645,
-   "span_end": 286.831,
-   "cue_start": 280.245,
-   "cue_end": 286.831
+   "span_start": 271.055,
+   "span_end": 279.523,
+   "cue_start": 271.055,
+   "cue_end": 279.523
   },
   {
    "id": "E03_S053",
    "para": "12",
    "beat": "6-eyebar330",
    "text": "west of the Ohio tower, in the north chain, on the Ohio side span.",
-   "span_start": 286.831,
-   "span_end": 290.769,
-   "cue_start": 286.831,
-   "cue_end": 290.769
+   "span_start": 279.523,
+   "span_end": 283.664,
+   "cue_start": 279.523,
+   "cue_end": 283.664
   },
   {
    "id": "E03_S054",
    "para": "12",
    "beat": "6-eyebar330",
    "text": "Two bars met there on one pin. The southern bar was eyebar thirty-three.",
-   "span_start": 290.769,
-   "span_end": 295.243,
-   "cue_start": 290.769,
-   "cue_end": 295.243
+   "span_start": 283.664,
+   "span_end": 288.086,
+   "cue_start": 283.664,
+   "cue_end": 288.086
   },
   {
    "id": "E03_S055",
    "para": "12",
    "beat": "6-eyebar330",
    "text": "The northern bar was eyebar three thirty. And eyebar three thirty broke first.",
-   "span_start": 295.243,
-   "span_end": 300.121,
-   "cue_start": 295.243,
-   "cue_end": 300.121
+   "span_start": 288.086,
+   "span_end": 293.65,
+   "cue_start": 288.086,
+   "cue_end": 293.65
   },
   {
    "id": "E03_S056",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "Here is the sequence, exactly as the Board found it. The lower half of eyebar three",
-   "span_start": 300.121,
-   "span_end": 305.486,
-   "cue_start": 300.121,
-   "cue_end": 305.486
+   "span_start": 293.65,
+   "span_end": 299.814,
+   "cue_start": 293.65,
+   "cue_end": 299.814
   },
   {
    "id": "E03_S057",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "thirty's eye split in a cleavage fracture, a brittle snap, the way glass breaks, not the",
-   "span_start": 305.486,
-   "span_end": 310.439,
-   "cue_start": 305.486,
-   "cue_end": 310.439
+   "span_start": 299.814,
+   "span_end": 304.868,
+   "cue_start": 299.814,
+   "cue_end": 304.868
   },
   {
    "id": "E03_S058",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "way steel is supposed to bend and tear. Then the upper half tore.",
-   "span_start": 310.439,
-   "span_end": 314.495,
-   "cue_start": 310.439,
-   "cue_end": 314.495
+   "span_start": 304.868,
+   "span_end": 308.668,
+   "cue_start": 304.868,
+   "cue_end": 308.668
   },
   {
    "id": "E03_S059",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "The bar came free of the pin. And its partner, eyebar thirty-three, now alone on that",
-   "span_start": 314.495,
-   "span_end": 318.439,
-   "cue_start": 314.495,
-   "cue_end": 318.439
+   "span_start": 308.668,
+   "span_end": 314.232,
+   "cue_start": 308.668,
+   "cue_end": 314.232
   },
   {
    "id": "E03_S060",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "pin with the whole load of the north chain slamming into it from one side, slipped",
-   "span_start": 318.439,
-   "span_end": 322.246,
-   "cue_start": 318.439,
-   "cue_end": 322.246
+   "span_start": 314.232,
+   "span_end": 318.523,
+   "cue_start": 314.232,
+   "cue_end": 318.523
   },
   {
    "id": "E03_S061",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "off the end of the pin. The north chain was cut in two.",
-   "span_start": 322.246,
-   "span_end": 326.289,
-   "cue_start": 322.246,
-   "cue_end": 326.289
+   "span_start": 318.523,
+   "span_end": 322.777,
+   "cue_start": 318.523,
+   "cue_end": 322.777
   },
   {
    "id": "E03_S062",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "From that instant, the Board concluded, total collapse was inevitable. The towers even stood on rocker",
-   "span_start": 326.289,
-   "span_end": 331.841,
-   "cue_start": 326.289,
-   "cue_end": 331.841
+   "span_start": 322.777,
+   "span_end": 328.032,
+   "cue_start": 322.777,
+   "cue_end": 328.032
   },
   {
    "id": "E03_S063",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "bearings, designed to sway with shifting loads. With one chain severed, there was nothing left to",
-   "span_start": 331.841,
-   "span_end": 336.551,
-   "cue_start": 331.841,
-   "cue_end": 336.551
+   "span_start": 328.032,
+   "span_end": 332.977,
+   "cue_start": 328.032,
+   "cue_end": 332.977
   },
   {
    "id": "E03_S064",
    "para": "13",
    "beat": "6-eyebar330",
    "text": "hold the geometry together. But why did eyebar three thirty snap, that evening, under ordinary traffic?",
-   "span_start": 336.551,
-   "span_end": 341.841,
-   "cue_start": 336.551,
-   "cue_end": 341.841
+   "span_start": 332.977,
+   "span_end": 340.068,
+   "cue_start": 332.977,
+   "cue_end": 340.068
   },
   {
    "id": "E03_S065",
    "para": "14",
    "beat": "6-eyebar330",
    "text": "Remember the number from the opening. The bridge was carrying forty-one percent of its design live",
-   "span_start": 341.841,
-   "span_end": 347.112,
-   "cue_start": 341.841,
-   "cue_end": 347.112
+   "span_start": 340.068,
+   "span_end": 344.686,
+   "cue_start": 340.068,
+   "cue_end": 344.686
   },
   {
    "id": "E03_S066",
    "para": "14",
    "beat": "6-eyebar330",
    "text": "load, the traffic load it was built for, and it had carried far heavier traffic before.",
-   "span_start": 347.112,
-   "span_end": 351.0,
-   "cue_start": 347.112,
-   "cue_end": 351.0
+   "span_start": 344.686,
+   "span_end": 349.825,
+   "cue_start": 344.686,
+   "cue_end": 349.825
   },
   {
    "id": "E03_S067",
    "para": "14",
    "beat": "6-eyebar330",
    "text": "The cars were almost beside the point. Most of the force in those bars, every hour",
-   "span_start": 351.0,
-   "span_end": 356.542,
-   "cue_start": 351.0,
-   "cue_end": 356.542
+   "span_start": 349.825,
+   "span_end": 354.371,
+   "cue_start": 349.825,
+   "cue_end": 354.371
   },
   {
    "id": "E03_S068",
    "para": "14",
    "beat": "6-eyebar330",
    "text": "of every day for forty years, was the bridge's own weight. Eyebar three thirty did not",
-   "span_start": 356.542,
-   "span_end": 361.776,
-   "cue_start": 356.542,
-   "cue_end": 361.776
+   "span_start": 354.371,
+   "span_end": 359.535,
+   "cue_start": 354.371,
+   "cue_end": 359.535
   },
   {
    "id": "E03_S069",
    "para": "14",
    "beat": "6-eyebar330",
    "text": "need an overload. It needed only time. Inside the eye of that bar, on the inner",
-   "span_start": 361.776,
-   "span_end": 367.028,
-   "cue_start": 361.776,
-   "cue_end": 367.028
+   "span_start": 359.535,
+   "span_end": 364.862,
+   "cue_start": 359.535,
+   "cue_end": 364.862
   },
   {
    "id": "E03_S070",
    "para": "15",
    "beat": "7-crack",
    "text": "surface of the hole, where the eleven-inch pin pressed against the steel, a flaw had been",
-   "span_start": 367.028,
-   "span_end": 371.57,
-   "cue_start": 367.028,
-   "cue_end": 371.57
+   "span_start": 364.862,
+   "span_end": 370.135,
+   "cue_start": 364.862,
+   "cue_end": 370.135
   },
   {
    "id": "E03_S071",
    "para": "15",
    "beat": "7-crack",
    "text": "growing for the life of the bridge. The National Bureau of Standards found the origin on",
-   "span_start": 371.57,
-   "span_end": 375.907,
-   "cue_start": 371.57,
-   "cue_end": 375.907
+   "span_start": 370.135,
+   "span_end": 375.116,
+   "cue_start": 370.135,
+   "cue_end": 375.116
   },
   {
    "id": "E03_S072",
    "para": "15",
    "beat": "7-crack",
    "text": "the fracture face: a semicircular crack about an eighth of an inch deep, with a smaller",
-   "span_start": 375.907,
-   "span_end": 380.336,
-   "cue_start": 375.907,
-   "cue_end": 380.336
+   "span_start": 375.116,
+   "span_end": 379.953,
+   "cue_start": 375.116,
+   "cue_end": 379.953
   },
   {
    "id": "E03_S073",
    "para": "15",
    "beat": "7-crack",
    "text": "one beside it. The pin hole was the worst possible address. A hole concentrates stress at",
-   "span_start": 380.336,
-   "span_end": 386.224,
-   "cue_start": 380.336,
-   "cue_end": 386.224
+   "span_start": 379.953,
+   "span_end": 385.825,
+   "cue_start": 379.953,
+   "cue_end": 385.825
   },
   {
    "id": "E03_S074",
    "para": "15",
    "beat": "7-crack",
    "text": "its edge, rainwater could creep into the gap between pin and steel and sit there, and",
-   "span_start": 386.224,
-   "span_end": 390.785,
-   "cue_start": 386.224,
-   "cue_end": 390.785
+   "span_start": 385.825,
+   "span_end": 391.28,
+   "cue_start": 385.825,
+   "cue_end": 391.28
   },
   {
    "id": "E03_S075",
    "para": "15",
    "beat": "7-crack",
    "text": "hard heat-treated steel has little tolerance for a crack once one starts. The Board's cause, in",
-   "span_start": 390.785,
-   "span_end": 396.393,
-   "cue_start": 390.785,
-   "cue_end": 396.393
+   "span_start": 391.28,
+   "span_end": 397.407,
+   "cue_start": 391.28,
+   "cue_end": 397.407
   },
   {
    "id": "E03_S076",
    "para": "16",
    "beat": "7-crack",
    "text": "its own words, was a cleavage fracture in the lower limb of the eye of eyebar",
-   "span_start": 396.393,
-   "span_end": 400.336,
-   "cue_start": 396.393,
-   "cue_end": 400.336
+   "span_start": 397.407,
+   "span_end": 402.007,
+   "cue_start": 397.407,
+   "cue_end": 402.007
   },
   {
    "id": "E03_S077",
    "para": "16",
    "beat": "7-crack",
    "text": "three thirty at joint C13N, from a critical-size flaw that developed, quote, over the forty-year life",
-   "span_start": 400.336,
-   "span_end": 406.804,
-   "cue_start": 400.336,
-   "cue_end": 406.804
+   "span_start": 402.007,
+   "span_end": 408.171,
+   "cue_start": 402.007,
+   "cue_end": 408.171
   },
   {
    "id": "E03_S078",
    "para": "16",
    "beat": "7-crack",
    "text": "of the structure, through the joint action of stress corrosion and corrosion fatigue.",
-   "span_start": 406.804,
-   "span_end": 411.047,
-   "cue_start": 406.804,
-   "cue_end": 411.047
+   "span_start": 408.171,
+   "span_end": 412.207,
+   "cue_start": 408.171,
+   "cue_end": 412.207
   },
   {
    "id": "E03_S079",
    "para": "16",
    "beat": "7-crack",
    "text": "Stress corrosion: steel held in tension by dead weight, in a wet, contaminated crevice, cracking slowly inside the joint.",
-   "span_start": 411.047,
-   "span_end": 419.065,
-   "cue_start": 411.047,
-   "cue_end": 419.065
+   "span_start": 412.207,
+   "span_end": 420.116,
+   "cue_start": 412.207,
+   "cue_end": 420.116
   },
   {
    "id": "E03_S080",
    "para": "16",
    "beat": "7-crack",
    "text": "Corrosion fatigue: every passing truck flexing that crack a fraction further. Forty years of both, in",
-   "span_start": 419.065,
-   "span_end": 425.916,
-   "cue_start": 419.065,
-   "cue_end": 425.916
+   "span_start": 420.116,
+   "span_end": 427.837,
+   "cue_start": 420.116,
+   "cue_end": 427.837
   },
   {
    "id": "E03_S081",
    "para": "16",
    "beat": "7-crack",
    "text": "the dark, inside a joint. And now the inspection paradox resolves, in the worst way.",
-   "span_start": 425.916,
-   "span_end": 431.356,
-   "cue_start": 425.916,
-   "cue_end": 431.356
+   "span_start": 427.837,
+   "span_end": 434.528,
+   "cue_start": 427.837,
+   "cue_end": 434.528
   },
   {
    "id": "E03_S082",
    "para": "17",
    "beat": "8-paradox",
    "text": "The Board listed its contributing causes plainly. In nineteen twenty-seven, when the bridge was designed, stress",
-   "span_start": 431.356,
-   "span_end": 437.187,
-   "cue_start": 431.356,
-   "cue_end": 437.187
+   "span_start": 434.528,
+   "span_end": 440.51,
+   "cue_start": 434.528,
+   "cue_end": 440.51
   },
   {
    "id": "E03_S083",
    "para": "17",
    "beat": "8-paradox",
    "text": "corrosion and corrosion fatigue were not known to occur in these materials under rural conditions.",
-   "span_start": 437.187,
-   "span_end": 442.309,
-   "cue_start": 437.187,
-   "cue_end": 442.309
+   "span_start": 440.51,
+   "span_end": 445.128,
+   "cue_start": 440.51,
+   "cue_end": 445.128
   },
   {
    "id": "E03_S084",
    "para": "17",
    "beat": "8-paradox",
    "text": "The location of the flaw, quote, was inaccessible to visual inspection. And it could not have",
-   "span_start": 442.309,
-   "span_end": 447.206,
-   "cue_start": 442.309,
-   "cue_end": 447.206
+   "span_start": 445.128,
+   "span_end": 450.183,
+   "cue_start": 445.128,
+   "cue_end": 450.183
   },
   {
    "id": "E03_S085",
    "para": "17",
    "beat": "8-paradox",
    "text": "been detected by any inspection method then known, quote, without disassembly of the eyebar joint.",
-   "span_start": 447.206,
-   "span_end": 452.085,
-   "cue_start": 447.206,
-   "cue_end": 452.085
+   "span_start": 450.183,
+   "span_end": 455.528,
+   "cue_start": 450.183,
+   "cue_end": 455.528
   },
   {
    "id": "E03_S086",
    "para": "17",
    "beat": "8-paradox",
    "text": "Read that again. The summer inspections, the thirty thousand dollars of repairs, the engineer's visit nine",
-   "span_start": 452.085,
-   "span_end": 458.982,
-   "cue_start": 452.085,
-   "cue_end": 458.982
+   "span_start": 455.528,
+   "span_end": 462.31,
+   "cue_start": 455.528,
+   "cue_end": 462.31
   },
   {
    "id": "E03_S087",
    "para": "17",
    "beat": "8-paradox",
    "text": "days before: none of it could have found the crack, because finding it meant taking the",
-   "span_start": 458.982,
-   "span_end": 463.767,
-   "cue_start": 458.982,
-   "cue_end": 463.767
+   "span_start": 462.31,
+   "span_end": 466.783,
+   "cue_start": 462.31,
+   "cue_end": 466.783
   },
   {
    "id": "E03_S088",
    "para": "17",
    "beat": "8-paradox",
    "text": "chain apart, pin by pin, and nobody, anywhere, inspected bridges that way. The system did not",
-   "span_start": 463.767,
-   "span_end": 469.692,
-   "cue_start": 463.767,
-   "cue_end": 469.692
+   "span_start": 466.783,
+   "span_end": 473.346,
+   "cue_start": 466.783,
+   "cue_end": 473.346
   },
   {
    "id": "E03_S089",
    "para": "17",
    "beat": "8-paradox",
    "text": "miss the flaw. The flaw lived where the system could not look. That is why the",
-   "span_start": 469.692,
-   "span_end": 474.159,
-   "cue_start": 469.692,
-   "cue_end": 474.159
+   "span_start": 473.346,
+   "span_end": 478.401,
+   "cue_start": 473.346,
+   "cue_end": 478.401
   },
   {
    "id": "E03_S090",
    "para": "18",
    "beat": "8-paradox",
    "text": "twin bridge upstream at St. Marys, same design, was closed three days later, reopened, then closed again.",
-   "span_start": 474.159,
-   "span_end": 481.356,
-   "cue_start": 474.159,
-   "cue_end": 481.356
+   "span_start": 478.401,
+   "span_end": 484.583,
+   "cue_start": 478.401,
+   "cue_end": 484.583
   },
   {
    "id": "E03_S091",
    "para": "18",
    "beat": "8-paradox",
    "text": "Nobody had found anything wrong with it. That was precisely the problem: every eyebar joint on it was an unanswered question.",
-   "span_start": 481.356,
-   "span_end": 488.758,
-   "cue_start": 481.356,
-   "cue_end": 488.758
+   "span_start": 484.583,
+   "span_end": 491.692,
+   "cue_start": 484.583,
+   "cue_end": 491.692
   },
   {
    "id": "E03_S092",
    "para": "19",
    "beat": "9-ledger",
    "text": "So the ledger reads like this. A cheaper alternate design traded thousands of cable wires for",
-   "span_start": 488.758,
-   "span_end": 493.823,
-   "cue_start": 488.758,
-   "cue_end": 493.823
+   "span_start": 491.692,
+   "span_end": 497.795,
+   "cue_start": 491.692,
+   "cue_end": 497.795
   },
   {
    "id": "E03_S093",
    "para": "19",
    "beat": "9-ledger",
    "text": "two bars per link. Stronger steel made the arithmetic pass and quietly removed the backup.",
-   "span_start": 493.823,
-   "span_end": 499.272,
-   "cue_start": 493.823,
-   "cue_end": 499.272
+   "span_start": 497.795,
+   "span_end": 503.013,
+   "cue_start": 497.795,
+   "cue_end": 503.013
   },
   {
    "id": "E03_S094",
    "para": "19",
    "beat": "9-ledger",
    "text": "A crack grew for forty years in the one spot no inspection could reach.",
-   "span_start": 499.272,
-   "span_end": 504.244,
-   "cue_start": 499.272,
-   "cue_end": 504.244
+   "span_start": 503.013,
+   "span_end": 507.504,
+   "cue_start": 503.013,
+   "cue_end": 507.504
   },
   {
    "id": "E03_S095",
    "para": "19",
    "beat": "9-ledger",
    "text": "And forty-six people paid for a flaw that was, by the official finding, undetectable until it",
-   "span_start": 504.244,
-   "span_end": 509.739,
-   "cue_start": 504.244,
-   "cue_end": 509.739
+   "span_start": 507.504,
+   "span_end": 512.286,
+   "cue_start": 507.504,
+   "cue_end": 512.286
   },
   {
    "id": "E03_S096",
    "para": "19",
    "beat": "9-ledger",
    "text": "was fatal. What changed was the country. President Lyndon B. Johnson's Task Force on Bridge Safety,",
-   "span_start": 509.739,
-   "span_end": 516.02,
-   "cue_start": 509.739,
-   "cue_end": 516.02
+   "span_start": 512.286,
+   "span_end": 518.576,
+   "cue_start": 512.286,
+   "cue_end": 518.576
   },
   {
    "id": "E03_S097",
    "para": "20",
    "beat": "10-changed",
    "text": "headed by Federal Highway Administrator Lowell K. Bridwell, was established within days.",
-   "span_start": 516.02,
-   "span_end": 520.879,
-   "cue_start": 516.02,
-   "cue_end": 520.879
+   "span_start": 518.576,
+   "span_end": 523.013,
+   "cue_start": 518.576,
+   "cue_end": 523.013
   },
   {
    "id": "E03_S098",
    "para": "20",
    "beat": "10-changed",
    "text": "On August twenty-third, nineteen sixty-eight, Johnson signed the Federal-Aid Highway Act, ordering national bridge inspection standards",
-   "span_start": 520.879,
-   "span_end": 527.085,
-   "cue_start": 520.879,
-   "cue_end": 527.085
+   "span_start": 523.013,
+   "span_end": 529.813,
+   "cue_start": 523.013,
+   "cue_end": 529.813
   },
   {
    "id": "E03_S099",
    "para": "20",
    "beat": "10-changed",
    "text": "for the first time. On April twenty-seventh, nineteen seventy-one, those standards took effect: inspection at least",
-   "span_start": 527.085,
-   "span_end": 533.59,
-   "cue_start": 527.085,
-   "cue_end": 533.59
+   "span_start": 529.813,
+   "span_end": 536.34,
+   "cue_start": 529.813,
+   "cue_end": 536.34
   },
   {
    "id": "E03_S100",
    "para": "20",
    "beat": "10-changed",
    "text": "every two years, with a national inventory behind it. The replacement Silver Memorial Bridge had opened",
-   "span_start": 533.59,
-   "span_end": 538.861,
-   "cue_start": 533.59,
-   "cue_end": 538.861
+   "span_start": 536.34,
+   "span_end": 541.795,
+   "cue_start": 536.34,
+   "cue_end": 541.795
   },
   {
    "id": "E03_S101",
    "para": "20",
    "beat": "10-changed",
    "text": "on December fifteenth, nineteen sixty-nine, exactly two years after the collapse. The Silver Bridge did not",
-   "span_start": 538.861,
-   "span_end": 545.029,
-   "cue_start": 538.861,
-   "cue_end": 545.029
+   "span_start": 541.795,
+   "span_end": 547.867,
+   "cue_start": 541.795,
+   "cue_end": 547.867
   },
   {
    "id": "E03_S102",
    "para": "21",
    "beat": "10-changed",
    "text": "fall because it was overloaded, and it did not fall because nobody looked.",
-   "span_start": 545.029,
-   "span_end": 549.01,
-   "cue_start": 545.029,
-   "cue_end": 549.01
+   "span_start": 547.867,
+   "span_end": 551.213,
+   "cue_start": 547.867,
+   "cue_end": 551.213
   },
   {
    "id": "E03_S103",
    "para": "21",
    "beat": "10-changed",
    "text": "It fell at forty-one percent of its design traffic load, nine days after an engineer stood",
-   "span_start": 549.01,
-   "span_end": 553.721,
-   "cue_start": 549.01,
-   "cue_end": 553.721
+   "span_start": 551.213,
+   "span_end": 556.486,
+   "cue_start": 551.213,
+   "cue_end": 556.486
   },
   {
    "id": "E03_S104",
    "para": "21",
    "beat": "10-changed",
    "text": "on it, because one hidden crack met a chain with no backup. Every bridge inspection you",
-   "span_start": 553.721,
-   "span_end": 558.73,
-   "cue_start": 553.721,
-   "cue_end": 558.73
+   "span_start": 556.486,
+   "span_end": 561.831,
+   "cue_start": 556.486,
+   "cue_end": 561.831
   },
   {
    "id": "E03_S105",
    "para": "21",
    "beat": "10-changed",
    "text": "have ever driven past, the trucks, the platforms, the men under the deck, exists because of",
-   "span_start": 558.73,
-   "span_end": 563.814,
-   "cue_start": 558.73,
-   "cue_end": 563.814
+   "span_start": 561.831,
+   "span_end": 566.795,
+   "cue_start": 561.831,
+   "cue_end": 566.795
   },
   {
    "id": "E03_S106",
    "para": "21",
    "beat": "10-changed",
    "text": "that arithmetic: two bars, one crack, zero margin.",
-   "span_start": 563.814,
-   "span_end": 568.415,
-   "cue_start": 563.814,
-   "cue_end": 568.415
+   "span_start": 566.795,
+   "span_end": 571.363,
+   "cue_start": 566.795,
+   "cue_end": 571.363
   }
  ]
 }
