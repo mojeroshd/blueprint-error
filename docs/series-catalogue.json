@@ -1,12 +1,12 @@
 {
- "maintenance": "E4 Aloha 243 shotlist built 2026-12-27, stopped pre-review; E5 queue head not supplied.",
+ "maintenance": "E4 closed 2026-12-28; E5 proof card pending owner approval.",
  "published": [
   {
-   "n": 1,
    "card_title": "DEEPWATER HORIZON",
+   "n": 1,
+   "published": "2026-12-24",
    "topic": "Deepwater Horizon (BOP Miswiring)",
-   "video_id": "lr4J8vqgxd4",
-   "published": "2026-12-24"
+   "video_id": "lr4J8vqgxd4"
   }
  ],
  "queue": [],
@@ -14,22 +14,30 @@
  "recorded_defects": [],
  "scheduled": [
   {
-   "n": 2,
    "card_title": "CHALLENGER",
-   "topic": "Challenger (\"Take Off Your Engineering Hat\")",
-   "video_id": "SBu4PkQ3jHs",
+   "n": 2,
+   "scheduled_for": "2026-12-26T19:00:00-05:00",
    "title": "The 30-Minute Call That Overruled NASA's Engineers",
-   "scheduled_for": "2026-12-26T19:00:00-05:00"
+   "topic": "Challenger (\"Take Off Your Engineering Hat\")",
+   "video_id": "SBu4PkQ3jHs"
   },
   {
-   "n": 3,
    "card_title": "SILVER BRIDGE",
+   "n": 3,
+   "scheduled_for": "2026-12-28T19:00:00-05:00",
+   "title": "Silver Bridge Fell at 41% Load — One Hidden Crack",
    "topic": "Silver Bridge (1967)",
-   "video_id": "3UxuZDCPdp0",
-   "title": "Silver Bridge Fell at 41% Load \u2014 One Hidden Crack",
-   "scheduled_for": "2026-12-28T19:00:00-05:00"
+   "video_id": "3UxuZDCPdp0"
+  },
+  {
+   "card_title": "ALOHA 243",
+   "n": 4,
+   "scheduled_for": "2026-12-30T19:00:00-05:00",
+   "title": "Aloha 243: 90,000 Flights Tore the Roof Off",
+   "topic": "Aloha Airlines Flight 243 (1988)",
+   "video_id": "wsIP_z3oVDc"
   }
  ],
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "version": 1
 }
