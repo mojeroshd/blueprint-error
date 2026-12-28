@@ -1391,8 +1391,8 @@
   {
    "shot_id": "E04_018",
    "start": 112.319,
-   "end": 116.61,
-   "duration_s": 4.291,
+   "end": 116.32,
+   "duration_s": 4.001,
    "template": "PhotoFull",
    "chapter": "2-twelve-minutes",
    "line": "Both pilots put on oxygen masks. Because of the noise, they first communicated by hand signals.",
@@ -1416,13 +1416,13 @@
    "credit": "Aero Icarus / CC BY-SA 2.0",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.03,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -2,
+     "txTo": 2,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 2
     },
     "focal": {
      "x": 0.5,
@@ -1434,7 +1434,7 @@
       0.2,
       0.5
      ],
-     "out": 4.04
+     "out": 3.901
     },
     "band_none": "shown whole; no passage highlight applies",
     "diagram": {
@@ -1453,7 +1453,7 @@
       },
       {
        "text": "TOO LOUD",
-       "sub": "talk, noise"
+       "sub": "noise"
       }
      ],
      "edges": [
@@ -1487,15 +1487,15 @@
        "onset_s": 2.272
       }
      ],
-     "out": 4.04
+     "out": 4.001
     }
    }
   },
   {
    "shot_id": "E04_019",
-   "start": 116.61,
+   "start": 116.32,
    "end": 130.719,
-   "duration_s": 14.109,
+   "duration_s": 14.399,
    "template": "MapShot",
    "chapter": "2-twelve-minutes",
    "line": "He extended the speed brakes and descended at two hundred and eighty to two hundred and ninety knots. Tompkins saw a descent rate of four thousand one hundred feet per minute. She set the transponder to the emergency code and tried to tell controllers they were diverting to Maui.",
@@ -1537,7 +1537,7 @@
       0.35,
       0.75
      ],
-     "out": 13.759
+     "out": 14.049
     },
     "path": {
      "points": [
@@ -1558,14 +1558,14 @@
       0.5,
       1.6
      ],
-     "out": 13.759
+     "out": 14.049
     },
     "pathWindow": {
      "reveal": [
       0.5,
       1.6
      ],
-     "out": 13.759
+     "out": 14.049
     },
     "band_none": "dark basemap shown whole; traced route path carries the geography"
    }
@@ -3248,7 +3248,7 @@
        "onset_s": 3.345
       }
      ],
-     "out": 5.374
+     "out": 5.454
     }
    }
   },
@@ -4186,9 +4186,9 @@
      "y": 0.45
     },
     "value": {
-     "text": "87,056",
+     "text": "87056",
      "unit": "CYCLES",
-     "count": true,
+     "count": false,
      "reveal": [
       1.782,
       2.982
@@ -5072,7 +5072,7 @@
        "onset_s": 6.163
       }
      ],
-     "out": 7.847
+     "out": 7.927
     }
    }
   },

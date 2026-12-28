@@ -1,5 +1,5 @@
-[ WARN:0@0.268] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@111.997] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@92.382] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@183.984] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 21074ebaba87…)
 preflight: face stage enumerated 69 backing asset(s) before layout (16 face(s) recorded)
 preflight: validator PASS
@@ -14,7 +14,7 @@ preflight: photo motion gate: E04_009 path=0.210 scale_travel=0.130 (needs path 
 preflight: photo motion gate: E04_012 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E04_013 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E04_017 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
-preflight: photo motion gate: E04_018 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E04_018 path=0.170 scale_travel=0.110 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E04_020 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E04_025 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E04_027 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
@@ -64,4 +64,4 @@ preflight: zoom-framing PASS (1 engaged shot(s), 69 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 13 titled card(s))
 preflight: audio-denylist PASS (8 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (93 probes bound; shotlist 843b754cf734…)
+preflight record -> stage2/preflight-record.json (93 probes bound; shotlist 1bde2fab2c93…)

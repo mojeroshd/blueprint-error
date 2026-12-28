@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-27T17:11:21.138021+00:00",
+ "created": "2026-12-28T01:49:51.168132+00:00",
  "episode": 4,
- "shotlist_sha256": "843b754cf7343afc119fc08a70b0fdd7c55b38ca4dc0cfef0cf7ff950ff3ecc7",
- "data_sha256": "2e29a63e5f2e0bfaf5c2254ab5d825f8ad83ad2ab9b39935f6456048c1b29f3a",
- "pool_sha256": "2604191ea1d86ba781681c231565be2956db550a1302ee9005a4f685a44e46c6",
- "cues_sha256": "df243ed8ad0a34542f868b3a339376a03dd5cfab9b3cecd5d86fe9c270bd61b5",
- "manifest_sha256": "9e7e601bca05417c19b2b15bd77128d81a20895e6d801585d8920863f6dfe932",
- "manifest_540p_sha256": "ae01f548808d64569970f6af923f69029a040d58410a3b951e0bd33bc9707014",
- "pack_sha256": "be6d5db515fe6197ca03a43f93d25937f2331de831b1b92771e1d8d4bffd4b64",
+ "shotlist_sha256": "1bde2fab2c93b918a0508bd562ec4331f9b2cb43460c5b209ceee2fd6125d2b9",
+ "data_sha256": "c6d9003ff50c9586f4283ed331d8806820f23cd93809e9dccc52a316637ad10a",
+ "pool_sha256": "87d328de5089e098a75d8eb156be49956fe8e9a999351fc7619a4b0e47ab23b7",
+ "cues_sha256": "ae811af0a5a058f4e30819042bfc1951bba036589952ee4369239a13d3189e17",
+ "manifest_sha256": "7ab66d931df91077942e1c8f9b0d3e7b4148f32ed8d95cd0ea1cdfb8972df469",
+ "manifest_540p_sha256": "17c465e535c8ffa333f0e35ed948312f53644f96f09ab485ddd851176170e24e",
+ "pack_sha256": "c24d4ccd59c1b84c651ec1b6d7005f699a8ddac4c960d5c4053626359fd49312",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e04-aloha243/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e04-aloha243/stills",
  "fps": 30,
@@ -1375,7 +1375,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "67aea0cb51bac4ba14b35c9d768701d8b30d14a6ee2fbce502deae53bed36e73",
+  "records_sha256": "45968ae0631346814731a0bd999e8f0722d325d72aefe20b681991a7b48dffc4",
   "assets": [
    "aircraft-inspection-fuselage-2025.jpg",
    "aloha-737-gate-elevated-2008.jpg",
@@ -1643,15 +1643,15 @@
   {
    "shot_id": "E04_018",
    "key_still": "E04_018-final.png",
-   "key_still_sha256": "066bf5dd30730ddd37f843771acf6b303d338aaa8af778ce566446633330ee53",
-   "frame_in_shot": 128,
+   "key_still_sha256": "d10197829be580c783930798d7416e68b933b87356927ca9b7e0732ff1c00156",
+   "frame_in_shot": 119,
    "fps": 30
   },
   {
    "shot_id": "E04_019",
    "key_still": "E04_019-final.png",
-   "key_still_sha256": "464adbadf1f97a45b60021bf5719c8d5944c2b894e2760aea6817eee13976739",
-   "frame_in_shot": 422,
+   "key_still_sha256": "78389f88429056a9e75059e74ffc33e066c8f8860855c402f7b0336867147cad",
+   "frame_in_shot": 431,
    "fps": 30
   },
   {
@@ -2014,7 +2014,7 @@
   {
    "shot_id": "E04_070",
    "key_still": "E04_070-final.png",
-   "key_still_sha256": "6a770573a5626b85c652886e7921f6d961dd3533d5d54a32df85eb40f5f939bc",
+   "key_still_sha256": "496644a524a91b08d56119e8c15093140618d19e33ca161cae775e9e7f27b67f",
    "frame_in_shot": 237,
    "fps": 30
   },
@@ -6669,11 +6669,11 @@
       "rule": "unregistered-face",
       "frame": 119,
       "face": {
-       "x": 1349.968505859375,
-       "y": 440.3289794921875,
-       "w": 58.30653762817383,
-       "h": 74.49454498291016,
-       "score": 0.5242108702659607
+       "x": 1349.1407470703125,
+       "y": 439.77593994140625,
+       "w": 59.343849182128906,
+       "h": 75.41765594482422,
+       "score": 0.5182512998580933
       },
       "stills": 1,
       "corroborated": false,
@@ -14163,11 +14163,11 @@
     "rule": "unregistered-face",
     "frame": 119,
     "face": {
-     "x": 1349.968505859375,
-     "y": 440.3289794921875,
-     "w": 58.30653762817383,
-     "h": 74.49454498291016,
-     "score": 0.5242108702659607
+     "x": 1349.1407470703125,
+     "y": 439.77593994140625,
+     "w": 59.343849182128906,
+     "h": 75.41765594482422,
+     "score": 0.5182512998580933
     },
     "stills": 1,
     "corroborated": false,
@@ -14253,11 +14253,16 @@
   },
   "count_window": {
    "status": "pass",
-   "checked": 4,
+   "checked": 3,
    "skipped": [
     {
      "shot_id": "E04_050",
      "element": "E04_050:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E04_056",
+     "element": "E04_056:value",
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     }
    ],
@@ -14289,13 +14294,13 @@
   },
   "MAPS": {
    "shots": 2,
-   "seconds": 19.527,
-   "pct": 3.401
+   "seconds": 19.817,
+   "pct": 3.451
   },
   "OBJECTS_PLACES": {
    "shots": 45,
-   "seconds": 291.932,
-   "pct": 50.844
+   "seconds": 291.642,
+   "pct": 50.793
   },
   "GRAPHICS_ONLY": {
    "shots": 33,
@@ -14343,7 +14348,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e04-aloha243/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 279,
-  "fingerprint": "bfb1e960d370165f760bf3bdfaaf93f795ba58ca7b1562f8a954e7acb6959295",
+  "fingerprint": "7b3c4e5e4127f3045130a249774e1570393df1b3c588aff7ebfc7eb891a6a66e",
   "files": [
    {
     "name": "E04_001-final.png",
@@ -14551,27 +14556,27 @@
    },
    {
     "name": "E04_018-final.png",
-    "sha256": "066bf5dd30730ddd37f843771acf6b303d338aaa8af778ce566446633330ee53"
+    "sha256": "d10197829be580c783930798d7416e68b933b87356927ca9b7e0732ff1c00156"
    },
    {
     "name": "E04_018-mid.png",
-    "sha256": "ffd6bdbb4cb7fa838839d74101718b2928ee8c6d07c26397e0fd06dd0d2014a4"
+    "sha256": "93afb7b10cdbfacf9529e7d6394a142fe3219c52c262d0ace42d8b2957fc9e64"
    },
    {
     "name": "E04_018-start.png",
-    "sha256": "8715645ef9947597abaa43e7903501b284ae43c49061a0cd14f0c68db80232b6"
+    "sha256": "92eeeb18b147dd2a4b4ac6ecf1c8d1973da5f2f2a653222eea8bb97d883a622e"
    },
    {
     "name": "E04_019-final.png",
-    "sha256": "464adbadf1f97a45b60021bf5719c8d5944c2b894e2760aea6817eee13976739"
+    "sha256": "78389f88429056a9e75059e74ffc33e066c8f8860855c402f7b0336867147cad"
    },
    {
     "name": "E04_019-mid.png",
-    "sha256": "45fa19d821f9c33a46914b77b8f60a94ac7dba8aebb281f70e34a7a62dadbf60"
+    "sha256": "4047f7bab74cc4b6bea8eaaec4a70d236c939678d4b929448b6aab77d98c46cb"
    },
    {
     "name": "E04_019-start.png",
-    "sha256": "62339822a3a7bc89115071781a7937f0de51a30903a7d12ba3030201b46c3506"
+    "sha256": "b30b5677529a90ebf91d92f0d0be7bea13c3ab8daea0c87c8086a3e7937e7aa4"
    },
    {
     "name": "E04_020-final.png",
@@ -15011,7 +15016,7 @@
    },
    {
     "name": "E04_056-mid.png",
-    "sha256": "9f742fa8763bac462ba26b9fb894a1b9aafdf0192da848d037c674368c7bd70b"
+    "sha256": "0ee49dc31c8085cbafb4500da65a260cb98a4281af66f462e4fd86355ff3de59"
    },
    {
     "name": "E04_056-start.png",
@@ -15175,7 +15180,7 @@
    },
    {
     "name": "E04_070-final.png",
-    "sha256": "6a770573a5626b85c652886e7921f6d961dd3533d5d54a32df85eb40f5f939bc"
+    "sha256": "496644a524a91b08d56119e8c15093140618d19e33ca161cae775e9e7f27b67f"
    },
    {
     "name": "E04_070-mid.png",
@@ -15464,7 +15469,7 @@
   ]
  },
  "receipt": {
-  "run_id": "9b99cdf95313dd16",
+  "run_id": "2f8c1cf3784d0a32",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -15488,7 +15493,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "9b9985834716211fea8739ba7a9c9422557d8d7c",
+   "commit": "78f11b611d6e097fe4eeca11d03604aef12c5df0",
    "dirty": true
   },
   "exit_status": "complete"
@@ -15497,8 +15502,8 @@
  "banned_sha256": "cb32ce48631e7fcc28934255dd9465ad72c1182edeb81abf01bab5bacea70ec6",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "b789d9b38ff6233b25c91d83641d0c9c0c7d28090fba8372f4a0491251d192a3",
- "tool_commit": "9b9985834716211fea8739ba7a9c9422557d8d7c",
+ "inputs_sha256": "8ab717050e07267993298e7240da24e8801503639f6ac88cf1a420934743f146",
+ "tool_commit": "78f11b611d6e097fe4eeca11d03604aef12c5df0",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -15565,5 +15570,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "7ca4efa65c809019d58e30a76254c7d5548240ccd2de9070f1aca9160f6aa8d3"
+ "record_sha256": "c2f8fa3871fa562362b373fe15260646b629a3fd92b2f64b8b73c25c62884c75"
 }

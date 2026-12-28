@@ -82,7 +82,7 @@ put("controls at once.", ("chart","ShareDonut2","SERIOUS INJURIES, PEOPLE","NTSB
      "highlight":"PASSENGERS","total":{"label":"PEOPLE","value":8,"valueText":"8","claim":"C05"}}))
 put("controls felt loose.", ("photo","b737-200-inflight-2002","BOEING 737-200 IN FLIGHT — OTHER OPERATOR",{"camera":GENTLE}))
 put("by hand signals.", ("photo","aloha-737-n823al-hnl-2006","SISTER 737-200 2006",
-    {"diagram":("chain","flow",[("BOTH MASKED","both pilots","pilots"),("MASKS ON","oxygen masks","oxygen"),("TOO LOUD","talk, noise","noise")])}))
+    {"camera":{"name":"slow-push-in","scaleFrom":1.03,"scaleTo":1.14,"txFrom":-2,"txTo":2,"tyFrom":0,"tyTo":2},"diagram":("chain","flow",[("BOTH MASKED","both pilots","pilots"),("MASKS ON","oxygen masks","oxygen"),("TOO LOUD","noise","noise")])}))
 put("diverting to Maui.", ("map","map-hawaii-dark-basemap","DIVERTING TO KAHULUI, MAUI",["Hilo (ITO)","Kahului (OGG)"]))
 put("at Kahului Airport.", ("card","kahului-airport-diagram-faa","KAHULUI (OGG) DIAGRAM","Landed on runway 02, twelve minutes on",{"camera":GENTLE}))
 put("had survived.", ("chart","UnitGrid2","PEOPLE WHO SURVIVED","NTSB AAR-89/03",
@@ -154,7 +154,7 @@ put("in the FAA's order.", ("doc","ntsb-doc-findings-eddy","NTSB FINDINGS, ITEMS
 # 7 wrong clock
 put("inspect stringer four.", ("chart","UnitGrid2","INSPECTED: STRINGER 4 ONLY","NTSB AAR-89/03",
     {"highlighted":2,"total":16,"countText":"S-4L + S-4R","claim":"C20","syncword":"Aloha"}))
-put("right side, S-4R.", ("number","nasa-hawaiian-islands","87,056","CYCLES","C22","eighty-seven","CYCLES · NOVEMBER 1987","cycles"))
+put("right side, S-4R.", ("number","nasa-hawaiian-islands","87056","CYCLES","C22","eighty-seven","CYCLES · NOVEMBER 1987","cycles",{"count":False}))
 put("eddy-current inspection,", ("photo","b737-lufthansa-training-2010","737-200 MAINTENANCE TRAINING — 2010",{"camera":GENTLE}))
 put("actually been done.", ("photo","ndi-fluorescent-probe-2013","NO RECORD THE SCAN WAS DONE",
     {"camera":GENTLE,"diagram":("chain","flow",[("THE ELECTRONIC SCAN","meant to find rivet-hole cracks","electronic"),("AROUND THE RIVET HOLES","where the cracks hid","rivet"),("NO RECORD IT WAS DONE","required, but unproven","done")])}))
@@ -259,6 +259,9 @@ def build_cues():
     return spans
 
 cues = build_cues()
+# Render#4 boundary (see main): S018/S019 tile at 116.32, not 116.61.
+cues[17]["span_end"]=cues[17]["cue_end"]=116.32
+cues[18]["span_start"]=cues[18]["cue_start"]=116.32
 cue = {c["id"]: c for c in cues}
 
 def onset(shot_start, shot_end, word):
@@ -562,6 +565,13 @@ def main():
             shots.append(seam)
             main_shot = build_one(n,spec,start=SEAM_END,sid=f"E04_{n:03d}")
             shots.append(main_shot)
+        elif n==18:
+            # Render#4: end at "signals." onset so Section K settled frame
+            # (shot_last-6) lands before diagram fade-out at exact shot end;
+            # diagram.out=duration otherwise outlives next spoken word.
+            shots.append(build_one(n,spec,end=116.32))
+        elif n==19:
+            shots.append(build_one(n,spec,start=116.32))
         else:
             shots.append(build_one(n,spec))
     seen_ch=set(); first_ids=set()
@@ -596,6 +606,11 @@ def main():
             elif isinstance(o,list):
                 for v in o: _cap_out(v)
         _cap_out(_sh["props"])
+    # Render#4: diagram fade-out must not collide with Section K settled
+    # frame (shot_last-6); hold these three diagrams to exact shot end.
+    for _sh in shots:
+        if _sh["shot_id"] in ("E04_018","E04_042","E04_070"):
+            _sh["props"]["diagram"]["out"]=_sh["duration_s"]
     end = base_shot("E04_END",CUES_END,FILM_END,[],CHAPTERS[-1][0],"EndCard")
     end["asset"]=None; end["asset_id"]=None; end["credit"]=None
     end["visual_kind"]="generated-card"; end["timing_status"]="silent-endcard"
