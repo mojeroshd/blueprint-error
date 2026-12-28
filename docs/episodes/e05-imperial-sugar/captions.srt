@@ -1,0 +1,584 @@
+1
+00:00:00,000 --> 00:00:02,811
+They enclosed the conveyor to keep the sugar clean.
+
+2
+00:00:03,264 --> 00:00:06,604
+Less than a year later, that enclosure became the first bomb.
+
+3
+00:00:07,340 --> 00:00:10,887
+On the evening of February seventh, two thousand eight, at about seven
+
+4
+00:00:09,811 --> 00:00:14,604
+fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage
+
+5
+00:00:14,604 --> 00:00:17,698
+silos at the Imperial Sugar refinery in Port Wentworth, Georgia.
+
+6
+00:00:18,434 --> 00:00:20,943
+That first blast was not the one that did most of the
+
+7
+00:00:20,943 --> 00:00:24,642
+killing. It shook loose years of sugar dust spread through the packing
+
+8
+00:00:24,642 --> 00:00:27,604
+buildings, and the building itself became the fuel.
+
+9
+00:00:27,962 --> 00:00:32,057
+Fourteen workers died. Thirty-six others were treated for serious burns and injuries,
+
+10
+00:00:32,057 --> 00:00:35,925
+some of them permanent. This is not a story about a mysterious
+
+11
+00:00:35,925 --> 00:00:40,509
+ignition source. It is a story about a known fuel, left everywhere,
+
+12
+00:00:40,623 --> 00:00:44,358
+and a safety change that concentrated it in exactly the wrong place.
+
+13
+00:00:44,774 --> 00:00:48,717
+For decades, granulated sugar traveled on an open steel belt, about eighty
+
+14
+00:00:48,717 --> 00:00:51,038
+feet long, in a tunnel under silos one and two.
+
+15
+00:00:51,925 --> 00:00:55,226
+Above it stood three concrete silos, each about one hundred five feet
+
+16
+00:00:55,226 --> 00:00:59,283
+tall. Because the belt was open, debris could fall onto food.
+
+17
+00:00:59,623 --> 00:01:03,547
+In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless
+
+18
+00:01:03,547 --> 00:01:06,717
+steel top and side panels, to keep falling debris off the sugar
+
+19
+00:01:06,604 --> 00:01:11,868
+and reduce intentional contamination. As food protection, that sounds responsible.
+
+20
+00:01:11,038 --> 00:01:16,031
+As explosion protection, nobody had done the work.
+
+21
+00:01:16,031 --> 00:01:20,522
+Investigators found the company did not evaluate dust accumulating inside the enclosure.
+
+22
+00:01:20,522 --> 00:01:23,654
+There was no dust removal system, and no explosion vents to direct
+
+23
+00:01:23,654 --> 00:01:28,654
+pressure safely outside. A cover meant to keep contamination out also kept
+
+24
+00:01:28,654 --> 00:01:33,182
+fuel in. Sugar in a bowl does not explode.
+
+25
+00:01:33,182 --> 00:01:35,333
+Sugar dust in air can.
+
+26
+00:01:35,333 --> 00:01:40,673
+Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous
+
+27
+00:01:40,673 --> 00:01:45,107
+surface area. Suspend enough of those particles in air, confine them, and
+
+28
+00:01:45,107 --> 00:01:48,295
+add ignition, and the flame can travel through the cloud faster than
+
+29
+00:01:48,295 --> 00:01:51,786
+pressure can escape. Engineers call the lowest amount that can spread an
+
+30
+00:01:51,786 --> 00:01:54,239
+explosion the minimum explosible concentration.
+
+31
+00:01:55,522 --> 00:01:59,069
+Imperial Sugar's own safety data sheets warned that airborne sugar dust could
+
+32
+00:01:59,069 --> 00:02:03,163
+be explosive at concentrations of forty-five thousandths of a gram per liter
+
+33
+00:02:03,163 --> 00:02:06,654
+or higher, and gave an ignition temperature of three hundred seventy degrees
+
+34
+00:02:06,654 --> 00:02:11,125
+Celsius. That is the blueprint error in one sentence: the plant treated
+
+35
+00:02:11,125 --> 00:02:14,314
+sugar mainly as a product to keep clean, while the physics treated
+
+36
+00:02:14,314 --> 00:02:16,503
+it as a fuel to keep out of the air.
+
+37
+00:02:16,937 --> 00:02:19,144
+The enclosure changed the arithmetic of volume.
+
+38
+00:02:19,446 --> 00:02:22,597
+The open tunnel held about eight thousand seven hundred cubic feet.
+
+39
+00:02:22,710 --> 00:02:26,138
+The enclosed belt assembly held about eight hundred fifty cubic feet, roughly
+
+40
+00:02:26,138 --> 00:02:29,723
+one tenth as much. For more than eighty years, dust released from
+
+41
+00:02:29,723 --> 00:02:33,100
+the open belt diluted into the larger tunnel, and investigators concluded it
+
+42
+00:02:33,100 --> 00:02:35,459
+most likely never reached an explosive concentration there.
+
+43
+00:02:36,402 --> 00:02:39,383
+Put the same dust generation into a space one tenth the size,
+
+44
+00:02:39,364 --> 00:02:42,723
+with no ventilation and no dust removal, and the concentration can cross
+
+45
+00:02:42,723 --> 00:02:46,025
+the line. Sugar still flowed onto the belt.
+
+46
+00:02:46,157 --> 00:02:49,100
+Lumps could block outlets. Sugar could spill off the belt and release
+
+47
+00:02:49,100 --> 00:02:53,402
+dust. Bearings and other possible ignition sources remained inside.
+
+48
+00:02:53,647 --> 00:02:55,421
+The cover did not create the dust.
+
+49
+00:02:55,496 --> 00:02:59,251
+It created the confined, unventilated atmosphere where that dust could become a
+
+50
+00:02:59,251 --> 00:03:03,515
+bomb. But a primary explosion inside one conveyor should have been a
+
+51
+00:03:03,515 --> 00:03:08,855
+contained accident. It became a catastrophe because the plant was already loaded.
+
+52
+00:03:09,326 --> 00:03:14,043
+Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or
+
+53
+00:03:14,043 --> 00:03:17,553
+maintained, so sugar dust escaped again and again.
+
+54
+00:03:17,930 --> 00:03:23,874
+It settled on floors, equipment, conduit, piping, lights, beams, and every elevated
+
+55
+00:03:23,874 --> 00:03:28,402
+surface. Operators reported spilled sugar frequently as deep as two to three
+
+56
+00:03:28,402 --> 00:03:30,666
+feet, and knee deep in some areas.
+
+57
+00:03:30,779 --> 00:03:33,647
+One worker squeegeed a path through spilled powdered sugar to reach his
+
+58
+00:03:33,647 --> 00:03:39,358
+equipment. Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts
+
+59
+00:03:39,358 --> 00:03:42,301
+were partly or completely filled with sugar.
+
+60
+00:03:42,301 --> 00:03:44,848
+Compressed air cleaning lofted dust so it settled elsewhere.
+
+61
+00:03:44,848 --> 00:03:49,810
+Written cleaning schedules existed, but investigators found they were not effectively implemented,
+
+62
+00:03:49,810 --> 00:03:55,056
+especially on elevated surfaces, exactly where secondary explosion fuel waits.
+
+63
+00:03:55,056 --> 00:03:58,301
+At about seven fifteen that evening, a new chief executive touring the
+
+64
+00:03:58,301 --> 00:04:01,886
+plant heard something like a heavy roll of packing material dropped from
+
+65
+00:04:01,886 --> 00:04:05,735
+a forklift. Three to five seconds later, an explosion knocked the group
+
+66
+00:04:05,735 --> 00:04:10,999
+backward. Investigators determined the first explosion began inside the enclosed conveyor.
+
+67
+00:04:10,999 --> 00:04:14,414
+The most likely ignition source was an overheated bearing, although the exact
+
+68
+00:04:14,414 --> 00:04:18,150
+source was unknown and several possible sources existed inside.
+
+69
+00:04:18,150 --> 00:04:21,358
+Pressure traveled into the packing buildings and lofted accumulated dust into the
+
+70
+00:04:21,358 --> 00:04:24,659
+air. Now fuel was suspended across whole rooms.
+
+71
+00:04:25,792 --> 00:04:29,376
+Secondary explosions followed through the packing buildings, parts of the refinery, and
+
+72
+00:04:29,376 --> 00:04:33,924
+the bulk loading buildings. Three inch thick concrete floors heaved and buckled.
+
+73
+00:04:34,603 --> 00:04:36,565
+Brick walls collapsed and blocked exits.
+
+74
+00:04:36,659 --> 00:04:39,131
+Fireballs erupted for more than fifteen minutes.
+
+75
+00:04:39,452 --> 00:04:43,735
+Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers
+
+76
+00:04:43,735 --> 00:04:46,603
+escaped through smoke and darkness in buildings where the company had never
+
+77
+00:04:46,603 --> 00:04:52,326
+conducted evacuation drills. Eight workers died at the scene, including two who
+
+78
+00:04:52,326 --> 00:04:55,175
+had reentered the building to try to rescue coworkers.
+
+79
+00:04:55,515 --> 00:04:58,798
+Six more later died at a burn center in Augusta, the last
+
+80
+00:04:58,798 --> 00:05:00,666
+of them six months after the explosion.
+
+81
+00:05:01,421 --> 00:05:05,006
+Twelve were Imperial Sugar employees and two were contractors.
+
+82
+00:05:05,496 --> 00:05:09,572
+Thirty-six injured workers survived, some with permanent, life altering conditions.
+
+83
+00:05:10,666 --> 00:05:14,402
+Investigators concluded the fourteen fatalities were most likely the result of the
+
+84
+00:05:14,402 --> 00:05:18,968
+secondary explosions and fires. Read that again in plain language: the first
+
+85
+00:05:18,968 --> 00:05:21,628
+explosion was the match and the bellows.
+
+86
+00:05:21,666 --> 00:05:24,572
+The accumulated dust throughout the plant was the weapon.
+
+87
+00:05:24,742 --> 00:05:28,515
+If routine housekeeping had removed dust from overhead surfaces and cleared the
+
+88
+00:05:28,515 --> 00:05:33,591
+large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid
+
+89
+00:05:33,591 --> 00:05:37,006
+spread of fire, and the fatalities would likely not have occurred.
+
+90
+00:05:37,987 --> 00:05:39,930
+None of this required new science.
+
+91
+00:05:39,949 --> 00:05:43,308
+The industry had known about sugar dust hazards since at least nineteen
+
+92
+00:05:43,308 --> 00:05:47,704
+twenty-five, when a book warned that "sugar, dextrin, starch and cocoa are
+
+93
+00:05:47,704 --> 00:05:53,213
+the most dangerous, sugar exceptionally so." In September nineteen sixty-seven, a Port
+
+94
+00:05:53,213 --> 00:05:57,129
+Wentworth engineer wrote to the executive vice president about heavy dust accumulations:
+
+95
+00:05:57,978 --> 00:06:02,299
+"By removing these heavy accumulations of dust on beams, sills, and walls,
+
+96
+00:06:02,374 --> 00:06:06,846
+the fuel for a continuous explosion will be eliminated." He continued: "This
+
+97
+00:06:06,846 --> 00:06:10,582
+is the reason an explosion will travel from one area to another,
+
+98
+00:06:10,582 --> 00:06:13,965
+wrecking large sections of a plant." That is the two thousand eight
+
+99
+00:06:13,915 --> 00:06:16,884
+mechanism, described forty-one years earlier.
+
+100
+00:06:17,223 --> 00:06:20,884
+Small fires and explosions kept occurring, including a worker severely burned in
+
+101
+00:06:20,884 --> 00:06:25,431
+Texas in nineteen ninety-eight, a Baltimore sugar dust explosion in November two
+
+102
+00:06:25,431 --> 00:06:28,846
+thousand seven, and flames three feet high at Port Wentworth in January
+
+103
+00:06:28,846 --> 00:06:33,091
+two thousand eight. Because none became a catastrophe, the hazard was normalized.
+
+104
+00:06:34,167 --> 00:06:39,506
+Investigators called it normalization of deviance: unsafe conditions become the normal condition.
+
+105
+00:06:39,657 --> 00:06:43,506
+The audits did not save them either, because the audits were looking
+
+106
+00:06:43,506 --> 00:06:47,921
+for something else. In May two thousand seven, a food industry audit
+
+107
+00:06:47,921 --> 00:06:52,865
+awarded the facility a superior rating, but it considered sugar dust only
+
+108
+00:06:52,865 --> 00:06:57,167
+as a food quality issue, not as a workplace explosion hazard.
+
+109
+00:06:57,167 --> 00:07:01,751
+That same spring, the property insurer audited the plant and did not
+
+110
+00:07:01,751 --> 00:07:07,044
+adequately address combustible dust, even though dust accumulations most likely existed during
+
+111
+00:07:07,044 --> 00:07:11,007
+the visit. So the plant could pass a cleanliness audit for food,
+
+112
+00:07:11,007 --> 00:07:16,309
+pass an insurance visit, enclose a conveyor against contamination, and still be
+
+113
+00:07:16,309 --> 00:07:19,044
+building a dust bomb in plain sight.
+
+114
+00:07:19,044 --> 00:07:21,101
+Each system checked its own box.
+
+115
+00:07:21,101 --> 00:07:25,026
+Nobody owned the explosion hazard end to end.
+
+116
+00:07:25,026 --> 00:07:27,667
+Regulation left the same gap.
+
+117
+00:07:27,667 --> 00:07:30,478
+Grain handling had a specific federal dust standard.
+
+118
+00:07:30,724 --> 00:07:35,233
+Outside grain handling, the Occupational Safety and Health Administration had issued no
+
+119
+00:07:35,233 --> 00:07:38,931
+comprehensive combustible dust standard for general industry.
+
+120
+00:07:38,931 --> 00:07:42,233
+It relied on the general duty clause and related rules, plus a
+
+121
+00:07:42,233 --> 00:07:46,012
+national emphasis program launched in October two thousand seven.
+
+122
+00:07:45,962 --> 00:07:50,422
+Imperial managers reviewed and distributed that program, but did not promptly remove
+
+123
+00:07:50,422 --> 00:07:56,893
+the accumulations. National Fire Protection Association standards already described equipment design, dust
+
+124
+00:07:56,893 --> 00:08:02,573
+control, housekeeping, and venting, but they were guidance, not a federal rule.
+
+125
+00:08:02,573 --> 00:08:06,195
+Georgia issued an emergency dust regulation within about a month after the
+
+126
+00:08:06,195 --> 00:08:09,371
+disaster, and federal rulemaking was announced in two thousand nine.
+
+127
+00:08:10,101 --> 00:08:14,752
+Yet investigators were still calling for a comprehensive federal standard many years
+
+128
+00:08:14,752 --> 00:08:18,205
+later. So what should have happened is not complicated.
+
+129
+00:08:18,413 --> 00:08:21,696
+Before enclosing the conveyor, someone should have asked what the cover does
+
+130
+00:08:21,696 --> 00:08:24,998
+to dust concentration, ignition, and pressure relief.
+
+131
+00:08:25,111 --> 00:08:29,356
+It needed dust removal, ignition control, and venting, or it should not
+
+132
+00:08:29,356 --> 00:08:30,092
+have been built that way.
+
+133
+00:08:30,790 --> 00:08:33,017
+Equipment needed sealing and maintenance.
+
+134
+00:08:33,149 --> 00:08:36,432
+Housekeeping needed to clear elevated surfaces, not just floor paths.
+
+135
+00:08:36,734 --> 00:08:39,960
+Audits needed to score explosion fuel as a safety failure.
+
+136
+00:08:40,205 --> 00:08:42,205
+Workers needed alarms, lighting, and drills.
+
+137
+00:08:43,168 --> 00:08:47,715
+Regulators needed a mandatory standard before fourteen people died, not guidance that
+
+138
+00:08:47,715 --> 00:08:51,866
+could be deferred. They enclosed the conveyor to keep the sugar clean.
+
+139
+00:08:52,168 --> 00:08:55,866
+The cover kept debris out, and it kept explosive dust in.
+
+140
+00:08:55,469 --> 00:09:00,432
+Then one overheated bearing, most likely, lit a cloud that should never
+
+141
+00:09:00,432 --> 00:09:03,375
+have been allowed to form, and the blast found a plant already
+
+142
+00:09:03,375 --> 00:09:08,073
+coated with fuel. Fourteen workers did not die because sugar is mysterious.
+
+143
+00:09:08,375 --> 00:09:11,715
+They died because a warning written in nineteen sixty-seven was still true
+
+144
+00:09:11,715 --> 00:09:14,771
+in two thousand eight, and the systems around them kept grading the
+
+145
+00:09:14,771 --> 00:09:18,073
+plant on cleanliness while the building filled with the fuel for a
+
+146
+00:09:18,073 --> 00:09:19,262
+continuous explosion.
+

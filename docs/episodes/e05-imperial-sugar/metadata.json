@@ -1,0 +1,72 @@
+{
+ "title": "They Enclosed the Conveyor. Then Sugar Exploded",
+ "thumbnail_text": "DUST BOMB",
+ "category": "Science & Technology",
+ "audience": "not made for kids",
+ "language": "en-US",
+ "duration_seconds": 565.458,
+ "tags": [
+  "Imperial Sugar",
+  "Port Wentworth",
+  "sugar dust explosion",
+  "combustible dust",
+  "CSB",
+  "2008-05-I-GA",
+  "industrial accident",
+  "engineering failure",
+  "documentary",
+  "Blueprint Error"
+ ],
+ "chapters": [
+  {
+   "start": "00:00",
+   "title": "The Cover Became the Bomb"
+  },
+  {
+   "start": "00:44",
+   "title": "A Cover for Clean Sugar"
+  },
+  {
+   "start": "01:30",
+   "title": "Sugar Dust Is Fuel"
+  },
+  {
+   "start": "02:16",
+   "title": "One Tenth the Volume"
+  },
+  {
+   "start": "03:00",
+   "title": "The Plant Was Already Loaded"
+  },
+  {
+   "start": "03:55",
+   "title": "Primary, Then Secondary"
+  },
+  {
+   "start": "04:49",
+   "title": "The Secondary Explosions Killed"
+  },
+  {
+   "start": "05:37",
+   "title": "The 1967 Warning"
+  },
+  {
+   "start": "06:39",
+   "title": "Audits Looking the Wrong Way"
+  },
+  {
+   "start": "07:25",
+   "title": "No Federal Standard"
+  },
+  {
+   "start": "08:15",
+   "title": "What Should Have Happened"
+  },
+  {
+   "start": "08:49",
+   "title": "The Fuel for a Continuous Explosion"
+  }
+ ],
+ "thumbnail_status": "local proof package/thumbnail-proof.jpg (DUST BOMB, 1280x720); Flow final pending owner/review",
+ "endcard_status": "BLOCKER: E6 queue-head card_title not supplied; EndCard title is generic NEXT INVESTIGATION"
+}

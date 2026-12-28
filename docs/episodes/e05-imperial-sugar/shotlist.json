@@ -1,0 +1,6133 @@
+{
+ "episode": "E5",
+ "title": "They Enclosed the Conveyor. Then Sugar Exploded",
+ "version": "stage2-shotlist-2026-12-28",
+ "total_s": 565.458,
+ "narration_words": 1539,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-cover-bomb",
+   "title": "The Cover Became the Bomb",
+   "question": "How did a cover become a bomb?",
+   "hero_shot": "E05_001",
+   "hero_hold_s": 3.264
+  },
+  {
+   "id": "2-clean-sugar",
+   "title": "A Cover for Clean Sugar",
+   "question": "Why enclose the belt?",
+   "hero_shot": "E05_010",
+   "hero_hold_s": 3.321
+  },
+  {
+   "id": "3-dust-fuel",
+   "title": "Sugar Dust Is Fuel",
+   "question": "When does sugar explode?",
+   "hero_shot": "E05_015",
+   "hero_hold_s": 2.151
+  },
+  {
+   "id": "4-one-tenth",
+   "title": "One Tenth the Volume",
+   "question": "What did the cover change?",
+   "hero_shot": "E05_020",
+   "hero_hold_s": 2.509
+  },
+  {
+   "id": "5-plant-loaded",
+   "title": "The Plant Was Already Loaded",
+   "question": "Why was it a catastrophe?",
+   "hero_shot": "E05_030",
+   "hero_hold_s": 4.377
+  },
+  {
+   "id": "6-primary-secondary",
+   "title": "Primary, Then Secondary",
+   "question": "What happened at 7:15 PM?",
+   "hero_shot": "E05_039",
+   "hero_hold_s": 3.962
+  },
+  {
+   "id": "7-secondary-killed",
+   "title": "The Secondary Explosions Killed",
+   "question": "Which explosion killed?",
+   "hero_shot": "E05_049",
+   "hero_hold_s": 5.906
+  },
+  {
+   "id": "8-1967-warning",
+   "title": "The 1967 Warning",
+   "question": "Was this known?",
+   "hero_shot": "E05_058",
+   "hero_hold_s": 18.029
+  },
+  {
+   "id": "9-audits",
+   "title": "Audits Looking the Wrong Way",
+   "question": "Why did audits miss it?",
+   "hero_shot": "E05_065",
+   "hero_hold_s": 6.17
+  },
+  {
+   "id": "10-no-standard",
+   "title": "No Federal Standard",
+   "question": "What rule was missing?",
+   "hero_shot": "E05_070",
+   "hero_hold_s": 3.057
+  },
+  {
+   "id": "11-should-have",
+   "title": "What Should Have Happened",
+   "question": "What was required?",
+   "hero_shot": "E05_076",
+   "hero_hold_s": 2.604
+  },
+  {
+   "id": "12-continuous",
+   "title": "The Fuel for a Continuous Explosion",
+   "question": "What is the lesson?",
+   "hero_shot": "E05_085",
+   "hero_hold_s": 3.301
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-cover-bomb",
+    "title": "The Cover Became the Bomb",
+    "question": "How did a cover become a bomb?",
+    "hero_shot": "E05_001",
+    "hero_hold_s": 3.264
+   },
+   {
+    "id": "2-clean-sugar",
+    "title": "A Cover for Clean Sugar",
+    "question": "Why enclose the belt?",
+    "hero_shot": "E05_010",
+    "hero_hold_s": 3.321
+   },
+   {
+    "id": "3-dust-fuel",
+    "title": "Sugar Dust Is Fuel",
+    "question": "When does sugar explode?",
+    "hero_shot": "E05_015",
+    "hero_hold_s": 2.151
+   },
+   {
+    "id": "4-one-tenth",
+    "title": "One Tenth the Volume",
+    "question": "What did the cover change?",
+    "hero_shot": "E05_020",
+    "hero_hold_s": 2.509
+   },
+   {
+    "id": "5-plant-loaded",
+    "title": "The Plant Was Already Loaded",
+    "question": "Why was it a catastrophe?",
+    "hero_shot": "E05_030",
+    "hero_hold_s": 4.377
+   },
+   {
+    "id": "6-primary-secondary",
+    "title": "Primary, Then Secondary",
+    "question": "What happened at 7:15 PM?",
+    "hero_shot": "E05_039",
+    "hero_hold_s": 3.962
+   },
+   {
+    "id": "7-secondary-killed",
+    "title": "The Secondary Explosions Killed",
+    "question": "Which explosion killed?",
+    "hero_shot": "E05_049",
+    "hero_hold_s": 5.906
+   },
+   {
+    "id": "8-1967-warning",
+    "title": "The 1967 Warning",
+    "question": "Was this known?",
+    "hero_shot": "E05_058",
+    "hero_hold_s": 18.029
+   },
+   {
+    "id": "9-audits",
+    "title": "Audits Looking the Wrong Way",
+    "question": "Why did audits miss it?",
+    "hero_shot": "E05_065",
+    "hero_hold_s": 6.17
+   },
+   {
+    "id": "10-no-standard",
+    "title": "No Federal Standard",
+    "question": "What rule was missing?",
+    "hero_shot": "E05_070",
+    "hero_hold_s": 3.057
+   },
+   {
+    "id": "11-should-have",
+    "title": "What Should Have Happened",
+    "question": "What was required?",
+    "hero_shot": "E05_076",
+    "hero_hold_s": 2.604
+   },
+   {
+    "id": "12-continuous",
+    "title": "The Fuel for a Continuous Explosion",
+    "question": "What is the lesson?",
+    "hero_shot": "E05_085",
+    "hero_hold_s": 3.301
+   }
+  ],
+  "seam": {
+   "shot_id": "E05_051",
+   "hold_s": 1.493
+  },
+  "audio_seam": {
+   "shot_id": "E05_SEAM",
+   "start_s": 287.953,
+   "end_s": 289.553
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E05_001",
+   "start": 0.0,
+   "end": 3.264,
+   "duration_s": 3.264,
+   "template": "PhotoFull",
+   "chapter": "1-cover-bomb",
+   "line": "They enclosed the conveyor to keep the sugar clean.",
+   "narration": {
+    "text": "They enclosed the conveyor to keep the sugar clean.",
+    "word_count": 9,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S001"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Aerial view of destroyed Imperial Sugar Port Wentworth plant, smoke rising (CSB report cover)",
+   "asset": {
+    "file": "e05-001-csb-cover-aerial-destroyed-plant.jpg"
+   },
+   "asset_id": "e05-001-csb-cover-aerial-destroyed-plant.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PORT WENTWORTH AFTER THE EXPLOSIONS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.244
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.63,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 3.16,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E05_002",
+   "start": 3.264,
+   "end": 7.34,
+   "duration_s": 4.076,
+   "template": "KineticStatement",
+   "chapter": "1-cover-bomb",
+   "line": "Less than a year later, that enclosure became the first bomb.",
+   "narration": {
+    "text": "Less than a year later, that enclosure became the first bomb.",
+    "word_count": 11,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S002"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "FIRST BOMB",
+     "headline": true,
+     "groups": [
+      {
+       "text": "FIRST",
+       "at": 0.35
+      },
+      {
+       "text": "BOMB",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 3.726,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "LESS THAN A YEAR",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LESS THAN A YEAR",
+       "sub": "later"
+      },
+      {
+       "text": "THAT ENCLOSURE",
+       "sub": "enclosure"
+      },
+      {
+       "text": "FIRST BOMB",
+       "sub": "bomb"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.434,
+       "fray": 2.034
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.264,
+       "fray": 2.864
+      }
+     ],
+     "steps": [
+      0.378,
+      1.434,
+      2.264
+     ],
+     "step_anchors": [
+      {
+       "word": "year",
+       "onset_s": 0.378
+      },
+      {
+       "word": "enclosure",
+       "onset_s": 1.434
+      },
+      {
+       "word": "first",
+       "onset_s": 2.264
+      }
+     ],
+     "out": 3.996
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_003",
+   "start": 7.34,
+   "end": 21.755,
+   "duration_s": 14.415,
+   "template": "PhotoCard",
+   "chapter": "1-cover-bomb",
+   "line": "On the evening of February seventh, two thousand eight, at about seven fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage silos at the Imperial Sugar refinery in Port Wentworth, Georgia. That first blast was not the one that did most of the killing.",
+   "narration": {
+    "text": "On the evening of February seventh, two thousand eight, at about seven fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage silos at the Imperial Sugar refinery in Port Wentworth, Georgia. That first blast was not the one that did most of the killing.",
+    "word_count": 47,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S003"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 4: Imperial Sugar facility before explosion, aerial; silos/packing circled, raw sugar warehouses lower right",
+   "asset": {
+    "file": "e05-003-fig04-aerial-before-explosion.jpg"
+   },
+   "asset_id": "e05-003-fig04-aerial-before-explosion.jpg",
+   "credit": "Chatham County, GA GIS photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THE PLANT BEFORE \u2014 AERIAL",
+     "subline": "Silos and packing buildings circled",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 14.395
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_004",
+   "start": 21.755,
+   "end": 25.245,
+   "duration_s": 3.49,
+   "template": "PhotoFull",
+   "chapter": "1-cover-bomb",
+   "line": "It shook loose years of sugar dust spread through the packing buildings,",
+   "narration": {
+    "text": "It shook loose years of sugar dust spread through the packing buildings,",
+    "word_count": 12,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 16: Access port and steel rod inside pantleg room used to break sugar lumps",
+   "asset": {
+    "file": "e05-021-fig16-pantleg-room-access-port.jpg"
+   },
+   "asset_id": "e05-021-fig16-pantleg-room-access-port.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RUPTURED BINS AND SCREW CONVEYORS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.47
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_005",
+   "start": 25.245,
+   "end": 29.623,
+   "duration_s": 4.378,
+   "template": "ShareDonut2",
+   "chapter": "1-cover-bomb",
+   "line": "and the building itself became the fuel. Fourteen workers died.",
+   "narration": {
+    "text": "and the building itself became the fuel. Fourteen workers died.",
+    "word_count": 10,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S005"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KILLED AND INJURED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.228
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "segments": [
+      {
+       "label": "KILLED",
+       "value": 14,
+       "valueText": "14",
+       "claim": "C02"
+      },
+      {
+       "label": "INJURED",
+       "value": 36,
+       "valueText": "36",
+       "claim": "C03"
+      }
+     ],
+     "highlight": "KILLED",
+     "total": {
+      "label": "WORKERS",
+      "value": 50,
+      "valueText": "50",
+      "claim": "C42"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.228
+    }
+   }
+  },
+  {
+   "shot_id": "E05_006",
+   "start": 29.623,
+   "end": 33.962,
+   "duration_s": 4.339,
+   "template": "AreaCompare",
+   "chapter": "1-cover-bomb",
+   "line": "Thirty-six others were treated for serious burns and injuries, some of them permanent.",
+   "narration": {
+    "text": "Thirty-six others were treated for serious burns and injuries, some of them permanent.",
+    "word_count": 13,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S006"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "INJURED VS KILLED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.189
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "INJURED",
+      "value": 36,
+      "valueText": "36",
+      "claim": "C03"
+     },
+     "after": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.189
+    }
+   }
+  },
+  {
+   "shot_id": "E05_007",
+   "start": 33.962,
+   "end": 37.321,
+   "duration_s": 3.359,
+   "template": "NumberCard2",
+   "chapter": "1-cover-bomb",
+   "line": "This is not a story about a mysterious ignition source.",
+   "narration": {
+    "text": "This is not a story about a mysterious ignition source.",
+    "word_count": 10,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S007"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "STORY",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.309,
+     "claim": "C41",
+     "sync": {
+      "word": "This",
+      "cue": "E05_S007",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "NOT MYSTERIOUS",
+     "reveal": [
+      1.415,
+      1.715
+     ],
+     "out": 3.309
+    },
+    "title": {
+     "text": "NOT MYSTERIOUS",
+     "reveal": [
+      1.415,
+      1.715
+     ],
+     "out": 3.309
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_008",
+   "start": 37.321,
+   "end": 44.774,
+   "duration_s": 7.453,
+   "template": "AreaCompare",
+   "chapter": "1-cover-bomb",
+   "line": "It is a story about a known fuel, left everywhere, and a safety change that concentrated it in exactly the wrong place.",
+   "narration": {
+    "text": "It is a story about a known fuel, left everywhere, and a safety change that concentrated it in exactly the wrong place.",
+    "word_count": 22,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S008"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 3/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-010-fig10-fireball-frame3.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-010-fig10-fireball-frame3.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "VOLUME: TUNNEL VS ENCLOSURE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.303
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "OPEN TUNNEL",
+      "value": 8700,
+      "valueText": "8,700",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "ENCLOSED",
+      "value": 850,
+      "valueText": "850",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 7.303
+    }
+   }
+  },
+  {
+   "shot_id": "E05_009",
+   "start": 44.774,
+   "end": 56.302,
+   "duration_s": 11.528,
+   "template": "DocPage",
+   "chapter": "1-cover-bomb",
+   "line": "For decades, granulated sugar traveled on an open steel belt, about eighty feet long, in a tunnel under silos one and two. Above it stood three concrete silos, each about one hundred five feet tall.",
+   "narration": {
+    "text": "For decades, granulated sugar traveled on an open steel belt, about eighty feet long, in a tunnel under silos one and two. Above it stood three concrete silos, each about one hundred five feet tall.",
+    "word_count": 35,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S009"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 6: Silo tunnel and conveyor plan (cropped to silo/conveyor area)",
+   "asset": {
+    "file": "e05-004-fig06-silo-tunnel-conveyor-plan-crop.jpg"
+   },
+   "asset_id": "e05-004-fig06-silo-tunnel-conveyor-plan-crop.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB FIG. 6 \u2014 SILO TUNNEL AND CONVEYOR PLAN",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 11.428
+    },
+    "docAspect": 0.4476,
+    "camera_move": "pan-v",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_010",
+   "start": 56.302,
+   "end": 59.623,
+   "duration_s": 3.321,
+   "template": "PhotoCard",
+   "chapter": "2-clean-sugar",
+   "line": "Because the belt was open, debris could fall onto food.",
+   "narration": {
+    "text": "Because the belt was open, debris could fall onto food.",
+    "word_count": 10,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S010"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 1/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-008-fig10-fireball-frame1.jpg"
+   },
+   "asset_id": "e05-008-fig10-fireball-frame1.jpg",
+   "credit": "Georgia Ports Authority, via CSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "CSB FIG. 7 \u2014 SUGAR SUPPLY",
+     "subline": "Silos circled",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 3.301
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E05_011",
+   "start": 59.623,
+   "end": 80.522,
+   "duration_s": 20.899,
+   "template": "PhotoFull",
+   "chapter": "2-clean-sugar",
+   "line": "In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless steel top and side panels, to keep falling debris off the sugar and reduce intentional contamination. As food protection, that sounds responsible. As explosion protection, nobody had done the work. Investigators found the company did not evaluate dust accumulating inside the enclosure.",
+   "narration": {
+    "text": "In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless steel top and side panels, to keep falling debris off the sugar and reduce intentional contamination. As food protection, that sounds responsible. As explosion protection, nobody had done the work. Investigators found the company did not evaluate dust accumulating inside the enclosure.",
+    "word_count": 54,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S011"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 9: Silo tunnel steel conveyor belt removed after incident",
+   "asset": {
+    "file": "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg"
+   },
+   "asset_id": "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SILO TUNNEL BELT, REMOVED AFTERWARD \u2014 ENCLOSED 2007",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 20.879
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_012",
+   "start": 80.522,
+   "end": 85.635,
+   "duration_s": 5.113,
+   "template": "UnitGrid2",
+   "chapter": "2-clean-sugar",
+   "line": "There was no dust removal system, and no explosion vents to direct pressure safely outside.",
+   "narration": {
+    "text": "There was no dust removal system, and no explosion vents to direct pressure safely outside.",
+    "word_count": 15,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S012"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CONTROLS THAT WERE MISSING",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.963
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 2,
+     "total": 16,
+     "countText": "2 MISSING",
+     "value": 2,
+     "valueText": "2",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 4.963,
+     "sync": {
+      "word": "There",
+      "cue": "E05_S012",
+      "onset_s": 0.0
+     },
+     "claim": "C39"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_013",
+   "start": 85.635,
+   "end": 90.597,
+   "duration_s": 4.962,
+   "template": "NumberCard2",
+   "chapter": "2-clean-sugar",
+   "line": "A cover meant to keep contamination out also kept fuel in.",
+   "narration": {
+    "text": "A cover meant to keep contamination out also kept fuel in.",
+    "word_count": 11,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S013"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "COVER",
+     "count": true,
+     "reveal": [
+      0.113,
+      1.313
+     ],
+     "out": 4.912,
+     "claim": "C54",
+     "sync": {
+      "word": "cover",
+      "cue": "E05_S013",
+      "onset_s": 0.113
+     }
+    },
+    "label": {
+     "text": "COVER",
+     "reveal": [
+      0.113,
+      0.413
+     ],
+     "out": 4.912
+    },
+    "title": {
+     "text": "COVER",
+     "reveal": [
+      0.113,
+      0.413
+     ],
+     "out": 4.912
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_014",
+   "start": 90.597,
+   "end": 93.182,
+   "duration_s": 2.585,
+   "template": "NumberCard2",
+   "chapter": "2-clean-sugar",
+   "line": "Sugar in a bowl does not explode.",
+   "narration": {
+    "text": "Sugar in a bowl does not explode.",
+    "word_count": 7,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S014"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0.045",
+     "unit": "G/L",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.535,
+     "claim": "C17",
+     "sync": {
+      "word": "Sugar",
+      "cue": "E05_S014",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "IN A BOWL",
+     "reveal": [
+      0.472,
+      0.772
+     ],
+     "out": 2.535
+    },
+    "title": {
+     "text": "IN A BOWL",
+     "reveal": [
+      0.472,
+      0.772
+     ],
+     "out": 2.535
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_015",
+   "start": 93.182,
+   "end": 95.333,
+   "duration_s": 2.151,
+   "template": "UnitGrid2",
+   "chapter": "3-dust-fuel",
+   "line": "Sugar dust in air can.",
+   "narration": {
+    "text": "Sugar dust in air can.",
+    "word_count": 5,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S015"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DUST IN AIR",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.001
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 CLOUD",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.001,
+     "sync": {
+      "word": "Sugar",
+      "cue": "E05_S015",
+      "onset_s": 0.0
+     },
+     "claim": "C54"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_016",
+   "start": 95.333,
+   "end": 102.182,
+   "duration_s": 6.849,
+   "template": "AnimatedLineChart",
+   "chapter": "3-dust-fuel",
+   "line": "Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous surface area.",
+   "narration": {
+    "text": "Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous surface area.",
+    "word_count": 14,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S016"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WARNINGS KEPT GETTING CLOSER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 6.699
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "points": [
+      {
+       "label": "AT LEAST",
+       "x": 1925,
+       "value": 1925,
+       "valueText": "1,925",
+       "claim": "C27"
+      },
+      {
+       "label": "1967",
+       "x": 1967,
+       "value": 1967,
+       "valueText": "1,967",
+       "claim": "C28"
+      },
+      {
+       "label": "1998",
+       "x": 1998,
+       "value": 1998,
+       "valueText": "1,998",
+       "claim": "C30"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 6.699
+    }
+   }
+  },
+  {
+   "shot_id": "E05_017",
+   "start": 102.182,
+   "end": 115.522,
+   "duration_s": 13.34,
+   "template": "PhotoFull",
+   "chapter": "3-dust-fuel",
+   "line": "Suspend enough of those particles in air, confine them, and add ignition, and the flame can travel through the cloud faster than pressure can escape. Engineers call the lowest amount that can spread an explosion the minimum explosible concentration.",
+   "narration": {
+    "text": "Suspend enough of those particles in air, confine them, and add ignition, and the flame can travel through the cloud faster than pressure can escape. Engineers call the lowest amount that can spread an explosion the minimum explosible concentration.",
+    "word_count": 39,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S017"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 21 (left): Sugar dust accumulation on steel belt drive motor in silo tunnel, Oct 2006",
+   "asset": {
+    "file": "e05-027-fig21-dust-accumulations-left.jpg"
+   },
+   "asset_id": "e05-027-fig21-dust-accumulations-left.jpg",
+   "credit": "Imperial Sugar Co. photo (left), via CSB report",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SUGAR DUST ON A SCREW CONVEYOR",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 13.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "title": "SUSPEND PARTICLES",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SUSPEND PARTICLES",
+       "sub": "enough of them"
+      },
+      {
+       "text": "PARTICLES IN AIR",
+       "sub": "confine them"
+      },
+      {
+       "text": "PRESSURE ESCAPES",
+       "sub": "flame travels faster"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.906
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.113
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.2
+      }
+     ],
+     "steps": [
+      0.2,
+      0.906,
+      6.113
+     ],
+     "step_anchors": [
+      {
+       "word": "Suspend",
+       "onset_s": 0.0
+      },
+      {
+       "word": "particles",
+       "onset_s": 0.906
+      },
+      {
+       "word": "pressure",
+       "onset_s": 6.113
+      }
+     ],
+     "out": 13.26
+    }
+   }
+  },
+  {
+   "shot_id": "E05_018",
+   "start": 115.522,
+   "end": 128.107,
+   "duration_s": 12.585,
+   "template": "NumberCard2",
+   "chapter": "3-dust-fuel",
+   "line": "Imperial Sugar's own safety data sheets warned that airborne sugar dust could be explosive at concentrations of forty-five thousandths of a gram per liter or higher, and gave an ignition temperature of three hundred seventy degrees Celsius.",
+   "narration": {
+    "text": "Imperial Sugar's own safety data sheets warned that airborne sugar dust could be explosive at concentrations of forty-five thousandths of a gram per liter or higher, and gave an ignition temperature of three hundred seventy degrees Celsius.",
+    "word_count": 37,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S018"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 17: Limited clearance between sugar discharge chute and steel belt",
+   "asset": {
+    "file": "e05-022-fig17-discharge-chute-clearance.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-022-fig17-discharge-chute-clearance.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "370",
+     "unit": "\u00b0C",
+     "count": true,
+     "reveal": [
+      0.0,
+      1.2
+     ],
+     "out": 12.535,
+     "claim": "C17",
+     "sync": {
+      "word": "Imperial",
+      "cue": "E05_S018",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "IGNITION",
+     "reveal": [
+      9.283,
+      9.583
+     ],
+     "out": 12.535
+    },
+    "title": {
+     "text": "IGNITION",
+     "reveal": [
+      9.283,
+      9.583
+     ],
+     "out": 12.535
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_019",
+   "start": 128.107,
+   "end": 136.937,
+   "duration_s": 8.83,
+   "template": "SlopeChart2",
+   "chapter": "3-dust-fuel",
+   "line": "That is the blueprint error in one sentence: the plant treated sugar mainly as a product to keep clean, while the physics treated it as a fuel to keep out of the air.",
+   "narration": {
+    "text": "That is the blueprint error in one sentence: the plant treated sugar mainly as a product to keep clean, while the physics treated it as a fuel to keep out of the air.",
+    "word_count": 33,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S019"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 2/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-009-fig10-fireball-frame2.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-009-fig10-fireball-frame2.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ONE TENTH THE VOLUME",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 8.68
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "beforeLabel": "OPEN TUNNEL",
+     "afterLabel": "ENCLOSED",
+     "highlight": "VOLUME, CU FT",
+     "lines": [
+      {
+       "label": "VOLUME, CU FT",
+       "before": 8700,
+       "beforeText": "8,700",
+       "after": 850,
+       "afterText": "850",
+       "claim": "C14",
+       "value": 8700,
+       "valueText": "8,700"
+      },
+      {
+       "label": "BELT, FT",
+       "before": 80,
+       "beforeText": "80",
+       "after": 80,
+       "afterText": "80",
+       "claim": "C09",
+       "value": 80,
+       "valueText": "80"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 8.68
+    }
+   }
+  },
+  {
+   "shot_id": "E05_020",
+   "start": 136.937,
+   "end": 139.446,
+   "duration_s": 2.509,
+   "template": "WaterfallChart2",
+   "chapter": "4-one-tenth",
+   "line": "The enclosure changed the arithmetic of volume.",
+   "narration": {
+    "text": "The enclosure changed the arithmetic of volume.",
+    "word_count": 7,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S020"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "VOLUME REMOVED BY THE COVER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.359
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "TUNNEL",
+      "value": 8700,
+      "valueText": "8,700",
+      "claim": "C14"
+     },
+     "steps": [
+      {
+       "label": "REMOVED",
+       "value": -7850,
+       "valueText": "-7,850",
+       "claim": "C49"
+      }
+     ],
+     "total": {
+      "label": "ENCLOSURE",
+      "value": 850,
+      "valueText": "850",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 2.359
+    }
+   }
+  },
+  {
+   "shot_id": "E05_021",
+   "start": 139.446,
+   "end": 142.71,
+   "duration_s": 3.264,
+   "template": "NumberCard2",
+   "chapter": "4-one-tenth",
+   "line": "The open tunnel held about eight thousand seven hundred cubic feet.",
+   "narration": {
+    "text": "The open tunnel held about eight thousand seven hundred cubic feet.",
+    "word_count": 11,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S021"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "8,700",
+     "unit": "CU FT",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.214,
+     "claim": "C14",
+     "sync": {
+      "word": "The",
+      "cue": "E05_S021",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "OPEN TUNNEL",
+     "reveal": [
+      0.302,
+      0.602
+     ],
+     "out": 3.214
+    },
+    "title": {
+     "text": "OPEN TUNNEL",
+     "reveal": [
+      0.302,
+      0.602
+     ],
+     "out": 3.214
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_022",
+   "start": 142.71,
+   "end": 147.911,
+   "duration_s": 5.201,
+   "template": "NumberCard2",
+   "chapter": "4-one-tenth",
+   "line": "The enclosed belt assembly held about eight hundred fifty cubic feet, roughly one tenth as much.",
+   "narration": {
+    "text": "The enclosed belt assembly held about eight hundred fifty cubic feet, roughly one tenth as much.",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S022"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "850",
+     "unit": "CU FT",
+     "count": true,
+     "reveal": [
+      0.0,
+      1.2
+     ],
+     "out": 5.151,
+     "claim": "C14",
+     "sync": {
+      "word": "The",
+      "cue": "E05_S022",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "ENCLOSED BELT",
+     "reveal": [
+      0.17,
+      0.47
+     ],
+     "out": 5.151
+    },
+    "title": {
+     "text": "ENCLOSED BELT",
+     "reveal": [
+      0.17,
+      0.47
+     ],
+     "out": 5.151
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_023",
+   "start": 147.911,
+   "end": 156.402,
+   "duration_s": 8.491,
+   "template": "UnitGrid2",
+   "chapter": "4-one-tenth",
+   "line": "For more than eighty years, dust released from the open belt diluted into the larger tunnel, and investigators concluded it most likely never reached an explosive concentration there.",
+   "narration": {
+    "text": "For more than eighty years, dust released from the open belt diluted into the larger tunnel, and investigators concluded it most likely never reached an explosive concentration there.",
+    "word_count": 28,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S023"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 7: Granulated sugar supply and discharge through the silos diagram",
+   "asset": {
+    "file": "e05-005-fig07-sugar-supply-discharge-silos.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-005-fig07-sugar-supply-discharge-silos.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "OPEN BELT: MORE THAN 80 YEARS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 8.341
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 80,
+     "total": 81,
+     "label": "MORE THAN",
+     "countText": "MORE THAN 80",
+     "value": 80,
+     "valueText": "80",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 8.341,
+     "sync": {
+      "word": "For",
+      "cue": "E05_S023",
+      "onset_s": 0.0
+     },
+     "claim": "C15"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_024",
+   "start": 156.402,
+   "end": 167.572,
+   "duration_s": 11.17,
+   "template": "PhotoFull",
+   "chapter": "4-one-tenth",
+   "line": "Put the same dust generation into a space one tenth the size, with no ventilation and no dust removal, and the concentration can cross the line. Sugar still flowed onto the belt. Lumps could block outlets.",
+   "narration": {
+    "text": "Put the same dust generation into a space one tenth the size, with no ventilation and no dust removal, and the concentration can cross the line. Sugar still flowed onto the belt. Lumps could block outlets.",
+    "word_count": 36,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S024"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 8: Steel conveyor belts above silos c.1990, heavy dust on conduit, spilled sugar on floor",
+   "asset": {
+    "file": "e05-006-fig08-conveyors-above-silos-1990.jpg"
+   },
+   "asset_id": "e05-006-fig08-conveyors-above-silos-1990.jpg",
+   "credit": "Imperial Sugar photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CRUMPLED STEEL BELT COVERS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.15
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "SAME DUST",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SAME DUST",
+       "sub": "same generation"
+      },
+      {
+       "text": "ONE TENTH",
+       "sub": "no ventilation"
+      },
+      {
+       "text": "CROSSES THE LINE",
+       "sub": "above the minimum"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.717,
+       "fray": 2.317
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.453,
+       "fray": 7.053
+      }
+     ],
+     "steps": [
+      0.453,
+      1.717,
+      6.453
+     ],
+     "step_anchors": [
+      {
+       "word": "dust",
+       "onset_s": 0.453
+      },
+      {
+       "word": "tenth",
+       "onset_s": 1.717
+      },
+      {
+       "word": "line",
+       "onset_s": 6.453
+      }
+     ],
+     "out": 11.09
+    }
+   }
+  },
+  {
+   "shot_id": "E05_025",
+   "start": 167.572,
+   "end": 170.213,
+   "duration_s": 2.641,
+   "template": "UnitGrid2",
+   "chapter": "4-one-tenth",
+   "line": "Sugar could spill off the belt and release dust.",
+   "narration": {
+    "text": "Sugar could spill off the belt and release dust.",
+    "word_count": 9,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S025"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "SPILL RELEASES DUST",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.491
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 3,
+     "total": 16,
+     "countText": "3 FT DEEP",
+     "value": 3,
+     "valueText": "3",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.491,
+     "sync": {
+      "word": "Sugar",
+      "cue": "E05_S025",
+      "onset_s": 0.0
+     },
+     "claim": "C19"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_026",
+   "start": 170.213,
+   "end": 173.647,
+   "duration_s": 3.434,
+   "template": "NumberCard2",
+   "chapter": "4-one-tenth",
+   "line": "Bearings and other possible ignition sources remained inside.",
+   "narration": {
+    "text": "Bearings and other possible ignition sources remained inside.",
+    "word_count": 8,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S026"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "SOURCE",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.384,
+     "claim": "C41",
+     "sync": {
+      "word": "Bearings",
+      "cue": "E05_S026",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "BEARINGS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.384
+    },
+    "title": {
+     "text": "BEARINGS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.384
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_027",
+   "start": 173.647,
+   "end": 175.496,
+   "duration_s": 1.849,
+   "template": "NumberCard2",
+   "chapter": "4-one-tenth",
+   "line": "The cover did not create the dust.",
+   "narration": {
+    "text": "The cover did not create the dust.",
+    "word_count": 7,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S027"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "850",
+     "unit": "CU FT",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 1.799,
+     "claim": "C14",
+     "sync": {
+      "word": "The",
+      "cue": "E05_S027",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "COVER",
+     "reveal": [
+      0.113,
+      0.413
+     ],
+     "out": 1.799
+    },
+    "title": {
+     "text": "COVER",
+     "reveal": [
+      0.113,
+      0.413
+     ],
+     "out": 1.799
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_028",
+   "start": 175.496,
+   "end": 180.176,
+   "duration_s": 4.68,
+   "template": "PhotoFull",
+   "chapter": "4-one-tenth",
+   "line": "It created the confined, unventilated atmosphere where that dust could become a bomb.",
+   "narration": {
+    "text": "It created the confined, unventilated atmosphere where that dust could become a bomb.",
+    "word_count": 13,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S028"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 13 (right): Crumpled steel belt cover / steel frame structure",
+   "asset": {
+    "file": "e05-017-fig13-steel-belt-covers-crumpled-right.jpg"
+   },
+   "asset_id": "e05-017-fig13-steel-belt-covers-crumpled-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "caption": {
+     "text": "BELT COVER CRUMPLED FROM INSIDE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.66
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_029",
+   "start": 180.176,
+   "end": 184.949,
+   "duration_s": 4.773,
+   "template": "DocPage",
+   "chapter": "4-one-tenth",
+   "line": "But a primary explosion inside one conveyor should have been a contained accident.",
+   "narration": {
+    "text": "But a primary explosion inside one conveyor should have been a contained accident.",
+    "word_count": 13,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S029"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix B: Explosion progression in packing buildings diagram, silo/packing area crop (stage in sequence)",
+   "asset": {
+    "file": "e05-036-appendix-b-progression-1-crop.jpg"
+   },
+   "asset_id": "e05-036-appendix-b-progression-1-crop.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB APPENDIX B \u2014 EXPLOSION PROGRESSION",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 4.673
+    },
+    "docAspect": 0.9219,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_030",
+   "start": 184.949,
+   "end": 189.326,
+   "duration_s": 4.377,
+   "template": "UnitGrid2",
+   "chapter": "5-plant-loaded",
+   "line": "It became a catastrophe because the plant was already loaded.",
+   "narration": {
+    "text": "It became a catastrophe because the plant was already loaded.",
+    "word_count": 10,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S030"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "PLANT ALREADY LOADED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.227
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 14,
+     "total": 64,
+     "countText": "14 KILLED",
+     "value": 14,
+     "valueText": "14",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 4.227,
+     "sync": {
+      "word": "It",
+      "cue": "E05_S030",
+      "onset_s": 0.0
+     },
+     "claim": "C02"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_031",
+   "start": 189.326,
+   "end": 197.93,
+   "duration_s": 8.604,
+   "template": "PhotoFull",
+   "chapter": "5-plant-loaded",
+   "line": "Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or maintained, so sugar dust escaped again and again.",
+   "narration": {
+    "text": "Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or maintained, so sugar dust escaped again and again.",
+    "word_count": 20,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S031"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 24 (right): Sugar piles on equipment, shield above screw conveyor drive motor",
+   "asset": {
+    "file": "e05-033-fig24-deep-sugar-piles-right.jpg"
+   },
+   "asset_id": "e05-033-fig24-deep-sugar-piles-right.jpg",
+   "credit": "Imperial Sugar photos, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RUPTURED BULK SUGAR BIN",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.584
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_032",
+   "start": 197.93,
+   "end": 205.364,
+   "duration_s": 7.434,
+   "template": "PhotoFull",
+   "chapter": "5-plant-loaded",
+   "line": "It settled on floors, equipment, conduit, piping, lights, beams, and every elevated surface.",
+   "narration": {
+    "text": "It settled on floors, equipment, conduit, piping, lights, beams, and every elevated surface.",
+    "word_count": 13,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S032"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 13 (left and centre): Steel belt covers crumpled by initial dust explosion inside enclosure",
+   "asset": {
+    "file": "e05-016-fig13-steel-belt-covers-crumpled-left.jpg"
+   },
+   "asset_id": "e05-016-fig13-steel-belt-covers-crumpled-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "DEEP SUGAR PILES ON FLOORS AND EQUIPMENT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.414
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_033",
+   "start": 205.364,
+   "end": 210.779,
+   "duration_s": 5.415,
+   "template": "AreaCompare",
+   "chapter": "5-plant-loaded",
+   "line": "Operators reported spilled sugar frequently as deep as two to three feet, and knee deep in some areas.",
+   "narration": {
+    "text": "Operators reported spilled sugar frequently as deep as two to three feet, and knee deep in some areas.",
+    "word_count": 18,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S033"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "SPILLED SUGAR DEPTH, FEET",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.265
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "FREQUENTLY, FT",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C19"
+     },
+     "after": {
+      "label": "UP TO, FT",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C19"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.265
+    }
+   }
+  },
+  {
+   "shot_id": "E05_034",
+   "start": 210.779,
+   "end": 214.949,
+   "duration_s": 4.17,
+   "template": "NumberCard2",
+   "chapter": "5-plant-loaded",
+   "line": "One worker squeegeed a path through spilled powdered sugar to reach his equipment.",
+   "narration": {
+    "text": "One worker squeegeed a path through spilled powdered sugar to reach his equipment.",
+    "word_count": 13,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S034"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "unit": "FT",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 4.12,
+     "claim": "C19",
+     "sync": {
+      "word": "One",
+      "cue": "E05_S034",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "POWDERED SUGAR",
+     "reveal": [
+      1.849,
+      2.149
+     ],
+     "out": 4.12
+    },
+    "title": {
+     "text": "POWDERED SUGAR",
+     "reveal": [
+      1.849,
+      2.149
+     ],
+     "out": 4.12
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_035",
+   "start": 214.949,
+   "end": 222.301,
+   "duration_s": 7.352,
+   "template": "UnitGrid2",
+   "chapter": "5-plant-loaded",
+   "line": "Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts were partly or completely filled with sugar.",
+   "narration": {
+    "text": "Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts were partly or completely filled with sugar.",
+    "word_count": 18,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S035"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DUST COLLECTORS IN DISREPAIR",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.202
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 3,
+     "total": 16,
+     "countText": "3 FAILURES",
+     "value": 3,
+     "valueText": "3",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 7.202,
+     "sync": {
+      "word": "Dust",
+      "cue": "E05_S035",
+      "onset_s": 0.0
+     },
+     "claim": "C40"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_036",
+   "start": 222.301,
+   "end": 224.848,
+   "duration_s": 2.547,
+   "template": "AreaCompare",
+   "chapter": "5-plant-loaded",
+   "line": "Compressed air cleaning lofted dust so it settled elsewhere.",
+   "narration": {
+    "text": "Compressed air cleaning lofted dust so it settled elsewhere.",
+    "word_count": 9,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S036"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEEP SPILLS VS FLOOR SLAB",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.397
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "SPILLED SUGAR, FT",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C19"
+     },
+     "after": {
+      "label": "FLOOR SLAB, IN",
+      "value": 3,
+      "valueText": "3",
+      "claim": "C23"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 2.397
+    }
+   }
+  },
+  {
+   "shot_id": "E05_037",
+   "start": 224.848,
+   "end": 235.056,
+   "duration_s": 10.208,
+   "template": "KineticStatement",
+   "chapter": "5-plant-loaded",
+   "line": "Written cleaning schedules existed, but investigators found they were not effectively implemented, especially on elevated surfaces, exactly where secondary explosion fuel waits.",
+   "narration": {
+    "text": "Written cleaning schedules existed, but investigators found they were not effectively implemented, especially on elevated surfaces, exactly where secondary explosion fuel waits.",
+    "word_count": 22,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S037"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 15: South stairwell brick walls blown into packing building",
+   "asset": {
+    "file": "e05-020-fig15-stairwell-brick-walls-blown.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-020-fig15-stairwell-brick-walls-blown.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "FUEL WAITING OVERHEAD",
+     "headline": true,
+     "groups": [
+      {
+       "text": "FUEL",
+       "at": 0.35
+      },
+      {
+       "text": "WAITING",
+       "at": 0.63
+      },
+      {
+       "text": "OVERHEAD",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 9.858,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "SCHEDULES",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SCHEDULES",
+       "sub": "written, not implemented"
+      },
+      {
+       "text": "ELEVATED",
+       "sub": "seldom cleaned"
+      },
+      {
+       "text": "SECONDARY FUEL",
+       "sub": "waiting overhead"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.547,
+       "fray": 6.147
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.547,
+       "fray": 8.147
+      }
+     ],
+     "steps": [
+      1.019,
+      5.547,
+      7.547
+     ],
+     "step_anchors": [
+      {
+       "word": "schedules",
+       "onset_s": 1.019
+      },
+      {
+       "word": "elevated",
+       "onset_s": 5.547
+      },
+      {
+       "word": "secondary",
+       "onset_s": 7.547
+      }
+     ],
+     "out": 10.128
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_038",
+   "start": 235.056,
+   "end": 243.282,
+   "duration_s": 8.226,
+   "template": "NumberCard2",
+   "chapter": "5-plant-loaded",
+   "line": "At about seven fifteen that evening, a new chief executive touring the plant heard something like a heavy roll of packing material dropped from a forklift.",
+   "narration": {
+    "text": "At about seven fifteen that evening, a new chief executive touring the plant heard something like a heavy roll of packing material dropped from a forklift.",
+    "word_count": 26,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S038"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 23: Sugar and dust accumulation on screw conveyor, south packing 4th floor near silo 1",
+   "asset": {
+    "file": "e05-031-fig23-screw-conveyor-sugar-dust.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-031-fig23-screw-conveyor-sugar-dust.jpg",
+   "credit": "Imperial Sugar photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    },
+    "value": {
+     "text": "7",
+     "unit": "15 PM",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 8.176,
+     "claim": "C01",
+     "sync": {
+      "word": "At",
+      "cue": "E05_S038",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "SEVEN FIFTEEN",
+     "reveal": [
+      0.302,
+      0.602
+     ],
+     "out": 8.176
+    },
+    "title": {
+     "text": "SEVEN FIFTEEN",
+     "reveal": [
+      0.302,
+      0.602
+     ],
+     "out": 8.176
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_039",
+   "start": 243.282,
+   "end": 247.244,
+   "duration_s": 3.962,
+   "template": "NumberCard2",
+   "chapter": "6-primary-secondary",
+   "line": "Three to five seconds later, an explosion knocked the group backward.",
+   "narration": {
+    "text": "Three to five seconds later, an explosion knocked the group backward.",
+    "word_count": 11,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S039"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "5",
+     "unit": "SEC",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.912,
+     "claim": "C22",
+     "sync": {
+      "word": "Three",
+      "cue": "E05_S039",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "SECONDS LATER",
+     "reveal": [
+      0.377,
+      0.677
+     ],
+     "out": 3.912
+    },
+    "title": {
+     "text": "SECONDS LATER",
+     "reveal": [
+      0.377,
+      0.677
+     ],
+     "out": 3.912
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_040",
+   "start": 247.244,
+   "end": 250.999,
+   "duration_s": 3.755,
+   "template": "NumberCard2",
+   "chapter": "6-primary-secondary",
+   "line": "Investigators determined the first explosion began inside the enclosed conveyor.",
+   "narration": {
+    "text": "Investigators determined the first explosion began inside the enclosed conveyor.",
+    "word_count": 10,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S040"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "FIRST",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.705,
+     "claim": "C05",
+     "sync": {
+      "word": "Investigators",
+      "cue": "E05_S040",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "FIRST EXPLOSION",
+     "reveal": [
+      0.906,
+      1.206
+     ],
+     "out": 3.705
+    },
+    "title": {
+     "text": "FIRST EXPLOSION",
+     "reveal": [
+      0.906,
+      1.206
+     ],
+     "out": 3.705
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_041",
+   "start": 250.999,
+   "end": 258.15,
+   "duration_s": 7.151,
+   "template": "UnitGrid2",
+   "chapter": "6-primary-secondary",
+   "line": "The most likely ignition source was an overheated bearing, although the exact source was unknown and several possible sources existed inside.",
+   "narration": {
+    "text": "The most likely ignition source was an overheated bearing, although the exact source was unknown and several possible sources existed inside.",
+    "word_count": 21,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S041"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 20: Packaging equipment that hindered evacuation in darkened building",
+   "asset": {
+    "file": "e05-026-fig20-packaging-equipment-evacuation.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-026-fig20-packaging-equipment-evacuation.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "IGNITION: MOST LIKELY, NOT PROVEN",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.001
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 LIKELY",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 7.001,
+     "sync": {
+      "word": "The",
+      "cue": "E05_S041",
+      "onset_s": 0.0
+     },
+     "claim": "C41"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_042",
+   "start": 258.15,
+   "end": 265.792,
+   "duration_s": 7.642,
+   "template": "PhotoCard",
+   "chapter": "6-primary-secondary",
+   "line": "Pressure traveled into the packing buildings and lofted accumulated dust into the air. Now fuel was suspended across whole rooms.",
+   "narration": {
+    "text": "Pressure traveled into the packing buildings and lofted accumulated dust into the air. Now fuel was suspended across whole rooms.",
+    "word_count": 20,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S042"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix A: Incident event sequence chart (later page)",
+   "asset": {
+    "file": "e05-035-appendix-a-event-sequence-7.jpg"
+   },
+   "asset_id": "e05-035-appendix-a-event-sequence-7.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIREBALL \u2014 SECURITY VIDEO FRAME 2",
+     "subline": "Pressure lofted dust through the buildings",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.622
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_043",
+   "start": 265.792,
+   "end": 271.358,
+   "duration_s": 5.566,
+   "template": "SlopeChart2",
+   "chapter": "6-primary-secondary",
+   "line": "Secondary explosions followed through the packing buildings, parts of the refinery, and the bulk loading buildings.",
+   "narration": {
+    "text": "Secondary explosions followed through the packing buildings, parts of the refinery, and the bulk loading buildings.",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S043"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "SECONDARY EXPLOSIONS SPREAD",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.416
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "beforeLabel": "AT SCENE",
+     "afterLabel": "TOTAL",
+     "highlight": "KILLED",
+     "lines": [
+      {
+       "label": "KILLED",
+       "before": 8,
+       "beforeText": "8",
+       "after": 14,
+       "afterText": "14",
+       "claim": "C02",
+       "value": 8,
+       "valueText": "8"
+      },
+      {
+       "label": "INJURED",
+       "before": 36,
+       "beforeText": "36",
+       "after": 36,
+       "afterText": "36",
+       "claim": "C03",
+       "value": 36,
+       "valueText": "36"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.416
+    }
+   }
+  },
+  {
+   "shot_id": "E05_044",
+   "start": 271.358,
+   "end": 274.603,
+   "duration_s": 3.245,
+   "template": "NumberCard2",
+   "chapter": "6-primary-secondary",
+   "line": "Three inch thick concrete floors heaved and buckled.",
+   "narration": {
+    "text": "Three inch thick concrete floors heaved and buckled.",
+    "word_count": 8,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S044"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "unit": "IN",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.195,
+     "claim": "C23",
+     "sync": {
+      "word": "Three",
+      "cue": "E05_S044",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "INCH FLOORS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.195
+    },
+    "title": {
+     "text": "INCH FLOORS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.195
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_045",
+   "start": 274.603,
+   "end": 276.659,
+   "duration_s": 2.056,
+   "template": "NumberCard2",
+   "chapter": "6-primary-secondary",
+   "line": "Brick walls collapsed and blocked exits.",
+   "narration": {
+    "text": "Brick walls collapsed and blocked exits.",
+    "word_count": 6,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S045"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "unit": "IN",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.006,
+     "claim": "C23",
+     "sync": {
+      "word": "Brick",
+      "cue": "E05_S045",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "BRICK WALLS",
+     "reveal": [
+      0.056,
+      0.356
+     ],
+     "out": 2.006
+    },
+    "title": {
+     "text": "BRICK WALLS",
+     "reveal": [
+      0.056,
+      0.356
+     ],
+     "out": 2.006
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_046",
+   "start": 276.659,
+   "end": 279.452,
+   "duration_s": 2.793,
+   "template": "NumberCard2",
+   "chapter": "6-primary-secondary",
+   "line": "Fireballs erupted for more than fifteen minutes.",
+   "narration": {
+    "text": "Fireballs erupted for more than fifteen minutes.",
+    "word_count": 7,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S046"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "15",
+     "unit": "MIN",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.743,
+     "claim": "C24",
+     "sync": {
+      "word": "Fireballs",
+      "cue": "E05_S046",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "FIREBALLS, MORE THAN",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 2.743
+    },
+    "title": {
+     "text": "FIREBALLS, MORE THAN",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 2.743
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_047",
+   "start": 279.452,
+   "end": 287.953,
+   "duration_s": 8.501,
+   "template": "PhotoFull",
+   "chapter": "6-primary-secondary",
+   "line": "Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers escaped through smoke and darkness in buildings where the company had never conducted evacuation drills.",
+   "narration": {
+    "text": "Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers escaped through smoke and darkness in buildings where the company had never conducted evacuation drills.",
+    "word_count": 27,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S047"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 18 (left): 3-inch concrete floor slabs lifted off steel supports by explosion pressure",
+   "asset": {
+    "file": "e05-023-fig18-concrete-floor-slabs-lifted-left.jpg"
+   },
+   "asset_id": "e05-023-fig18-concrete-floor-slabs-lifted-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PACKAGING EQUIPMENT IN THE DARKENED BUILDING",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.481
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_SEAM",
+   "start": 287.953,
+   "end": 289.553,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "6-primary-secondary",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S048"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 1: West bucket elevator tower; silos 3, 2 and 1; south packing building destroyed by Feb 7 2008 explosions",
+   "asset": {
+    "file": "e05-002-fig01-silos-packing-destroyed.jpg"
+   },
+   "asset_id": "e05-002-fig01-silos-packing-destroyed.jpg",
+   "credit": "CSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SILOS DESTROYED",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_048",
+   "start": 289.553,
+   "end": 295.515,
+   "duration_s": 5.962,
+   "template": "UnitGrid2",
+   "chapter": "6-primary-secondary",
+   "line": "Eight workers died at the scene, including two who had reentered the building to try to rescue coworkers.",
+   "narration": {
+    "text": "Eight workers died at the scene, including two who had reentered the building to try to rescue coworkers.",
+    "word_count": 18,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S048"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 12 (left): Screw conveyors and ruptured steel bulk granulated sugar bins",
+   "asset": {
+    "file": "e05-014-fig12a-screw-conveyors-ruptured-bins.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-014-fig12a-screw-conveyors-ruptured-bins.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "REENTERED TO RESCUE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.812
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 2,
+     "total": 16,
+     "countText": "2 REENTERED",
+     "value": 2,
+     "valueText": "2",
+     "reveal": [
+      0.094,
+      0.594
+     ],
+     "out": 5.812,
+     "sync": {
+      "word": "Eight",
+      "cue": "E05_S048",
+      "onset_s": 0.094
+     },
+     "claim": "C04"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_049",
+   "start": 295.515,
+   "end": 301.421,
+   "duration_s": 5.906,
+   "template": "DualLineChart2",
+   "chapter": "7-secondary-killed",
+   "line": "Six more later died at a burn center in Augusta, the last of them six months after the explosion.",
+   "narration": {
+    "text": "Six more later died at a burn center in Augusta, the last of them six months after the explosion.",
+    "word_count": 19,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S049"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 12 (right): Ruptured steel bulk granulated sugar bin / conveyor damage",
+   "asset": {
+    "file": "e05-015-fig12b-ruptured-bulk-sugar-bin.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-015-fig12b-ruptured-bulk-sugar-bin.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEATHS ROSE AFTER FEBRUARY 7",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.756
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "series": [
+      {
+       "name": "KILLED",
+       "points": [
+        {
+         "label": "AT SCENE",
+         "value": 8,
+         "valueText": "8",
+         "claim": "C02"
+        },
+        {
+         "label": "TOTAL",
+         "value": 14,
+         "valueText": "14",
+         "claim": "C02"
+        }
+       ]
+      },
+      {
+       "name": "INJURED",
+       "points": [
+        {
+         "label": "AT SCENE",
+         "value": 36,
+         "valueText": "36",
+         "claim": "C03"
+        },
+        {
+         "label": "TOTAL",
+         "value": 36,
+         "valueText": "36",
+         "claim": "C03"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.756
+    }
+   }
+  },
+  {
+   "shot_id": "E05_050",
+   "start": 301.421,
+   "end": 303.553,
+   "duration_s": 2.132,
+   "template": "ShareDonut2",
+   "chapter": "7-secondary-killed",
+   "line": "Twelve were Imperial Sugar employees",
+   "narration": {
+    "text": "Twelve were Imperial Sugar employees",
+    "word_count": 5,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S050"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 22 (left): Non-dust-rated electrical control devices in silo tunnel",
+   "asset": {
+    "file": "e05-029-fig22-electrical-devices-silo-tunnel-left.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-029-fig22-electrical-devices-silo-tunnel-left.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHO THE 14 WERE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 1.982
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "segments": [
+      {
+       "label": "EMPLOYEES",
+       "value": 12,
+       "valueText": "12",
+       "claim": "C04"
+      },
+      {
+       "label": "CONTRACTORS",
+       "value": 2,
+       "valueText": "2",
+       "claim": "C04"
+      }
+     ],
+     "highlight": "EMPLOYEES",
+     "total": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.632
+     ],
+     "out": 1.982
+    }
+   }
+  },
+  {
+   "shot_id": "E05_051",
+   "start": 303.553,
+   "end": 306.723,
+   "duration_s": 3.17,
+   "template": "WaterfallChart2",
+   "chapter": "7-secondary-killed",
+   "line": "and two were contractors. Thirty-six injured workers",
+   "narration": {
+    "text": "and two were contractors. Thirty-six injured workers",
+    "word_count": 7,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S051"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix A: Incident event sequence chart (page 3 of sequence)",
+   "asset": {
+    "file": "e05-034-appendix-a-event-sequence-3.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-034-appendix-a-event-sequence-3.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KILLED PLUS INJURED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 3.02
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "steps": [
+      {
+       "label": "INJURED",
+       "value": 36,
+       "valueText": "+36",
+       "claim": "C03"
+      }
+     ],
+     "total": {
+      "label": "WORKERS",
+      "value": 50,
+      "valueText": "50",
+      "claim": "C42"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 3.02
+    }
+   }
+  },
+  {
+   "shot_id": "E05_052",
+   "start": 306.723,
+   "end": 310.666,
+   "duration_s": 3.943,
+   "template": "NumberCard2",
+   "chapter": "7-secondary-killed",
+   "line": "survived, some with permanent, life altering conditions.",
+   "narration": {
+    "text": "survived, some with permanent, life altering conditions.",
+    "word_count": 7,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S052"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "36",
+     "unit": "WORKERS",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.893,
+     "claim": "C03",
+     "sync": {
+      "word": "survived",
+      "cue": "E05_S052",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "SURVIVED",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.893
+    },
+    "title": {
+     "text": "SURVIVED",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.893
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_053",
+   "start": 310.666,
+   "end": 316.742,
+   "duration_s": 6.076,
+   "template": "AreaCompare",
+   "chapter": "7-secondary-killed",
+   "line": "Investigators concluded the fourteen fatalities were most likely the result of the secondary explosions and fires.",
+   "narration": {
+    "text": "Investigators concluded the fourteen fatalities were most likely the result of the secondary explosions and fires.",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S053"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHO THE 14 WERE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.926
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "EMPLOYEES",
+      "value": 12,
+      "valueText": "12",
+      "claim": "C04"
+     },
+     "after": {
+      "label": "CONTRACTORS",
+      "value": 2,
+      "valueText": "2",
+      "claim": "C04"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.926
+    }
+   }
+  },
+  {
+   "shot_id": "E05_054",
+   "start": 316.742,
+   "end": 321.666,
+   "duration_s": 4.924,
+   "template": "UnitGrid2",
+   "chapter": "7-secondary-killed",
+   "line": "Read that again in plain language: the first explosion was the match and the bellows.",
+   "narration": {
+    "text": "Read that again in plain language: the first explosion was the match and the bellows.",
+    "word_count": 15,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S054"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "MATCH AND BELLOWS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.774
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 2,
+     "total": 16,
+     "countText": "2 ROLES",
+     "value": 2,
+     "valueText": "2",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 4.774,
+     "sync": {
+      "word": "Read",
+      "cue": "E05_S054",
+      "onset_s": 0.0
+     },
+     "claim": "C55"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_055",
+   "start": 321.666,
+   "end": 324.742,
+   "duration_s": 3.076,
+   "template": "AreaCompare",
+   "chapter": "7-secondary-killed",
+   "line": "The accumulated dust throughout the plant was the weapon.",
+   "narration": {
+    "text": "The accumulated dust throughout the plant was the weapon.",
+    "word_count": 9,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S055"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEATHS: SCENE VS LATER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.926
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "AT SCENE",
+      "value": 8,
+      "valueText": "8",
+      "claim": "C02"
+     },
+     "after": {
+      "label": "LATER",
+      "value": 6,
+      "valueText": "6",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 2.926
+    }
+   }
+  },
+  {
+   "shot_id": "E05_056",
+   "start": 324.742,
+   "end": 337.987,
+   "duration_s": 13.245,
+   "template": "WaterfallChart2",
+   "chapter": "7-secondary-killed",
+   "line": "If routine housekeeping had removed dust from overhead surfaces and cleared the large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid spread of fire, and the fatalities would likely not have occurred.",
+   "narration": {
+    "text": "If routine housekeeping had removed dust from overhead surfaces and cleared the large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid spread of fire, and the fatalities would likely not have occurred.",
+    "word_count": 35,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S056"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 14 (right): Blown-out steel belt cover panel debris",
+   "asset": {
+    "file": "e05-019-fig14-cover-panels-blown-out-right.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-019-fig14-cover-panels-blown-out-right.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEATHS: SCENE, THEN LATER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 13.095
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "AT SCENE",
+      "value": 8,
+      "valueText": "8",
+      "claim": "C02"
+     },
+     "steps": [
+      {
+       "label": "LATER",
+       "value": 6,
+       "valueText": "+6",
+       "claim": "C02"
+      }
+     ],
+     "total": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 13.095
+    }
+   }
+  },
+  {
+   "shot_id": "E05_057",
+   "start": 337.987,
+   "end": 339.949,
+   "duration_s": 1.962,
+   "template": "NumberCard2",
+   "chapter": "7-secondary-killed",
+   "line": "None of this required new science.",
+   "narration": {
+    "text": "None of this required new science.",
+    "word_count": 6,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S057"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1925",
+     "unit": "YEAR",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 1.912,
+     "claim": "C27",
+     "sync": {
+      "word": "None",
+      "cue": "E05_S057",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "NONE, AT LEAST",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 1.912
+    },
+    "title": {
+     "text": "NONE, AT LEAST",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 1.912
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_058",
+   "start": 339.949,
+   "end": 357.978,
+   "duration_s": 18.029,
+   "template": "QuoteCard",
+   "chapter": "8-1967-warning",
+   "line": "The industry had known about sugar dust hazards since at least nineteen twenty-five, when a book warned that \"sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so.\" In September nineteen sixty-seven, a Port Wentworth engineer wrote to the executive vice president about heavy dust accumulations:",
+   "narration": {
+    "text": "The industry had known about sugar dust hazards since at least nineteen twenty-five, when a book warned that \"sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so.\" In September nineteen sixty-seven, a Port Wentworth engineer wrote to the executive vice president about heavy dust accumulations:",
+    "word_count": 48,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S058"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 19: Motor cooling fins and fan guard covered with sugar dust, sugar piles on floor",
+   "asset": {
+    "file": "e05-025-fig19-motor-covered-sugar-dust.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-025-fig19-motor-covered-sugar-dust.jpg",
+   "credit": "Imperial Sugar photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 17.979,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Gibbs, 1925, via CSB",
+     "reveal": [
+      0.5,
+      0.8
+     ],
+     "out": 17.979
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_059",
+   "start": 357.978,
+   "end": 365.751,
+   "duration_s": 7.773,
+   "template": "QuoteCard",
+   "chapter": "8-1967-warning",
+   "line": "\"By removing these heavy accumulations of dust on beams, sills, and walls, the fuel for a continuous explosion will be eliminated.\"",
+   "narration": {
+    "text": "\"By removing these heavy accumulations of dust on beams, sills, and walls, the fuel for a continuous explosion will be eliminated.\"",
+    "word_count": 21,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S059"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 1/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-011-fig11-fireball-15min-frame1.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-011-fig11-fireball-15min-frame1.jpg",
+   "credit": "PCS Phosphate security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "the fuel for a continuous explosion will be eliminated",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 7.723,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Engineer memo, 1967, via CSB",
+     "reveal": [
+      0.5,
+      0.8
+     ],
+     "out": 7.723
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_060",
+   "start": 365.751,
+   "end": 372.789,
+   "duration_s": 7.038,
+   "template": "QuoteCard",
+   "chapter": "8-1967-warning",
+   "line": "He continued: \"This is the reason an explosion will travel from one area to another, wrecking large sections of a plant.\"",
+   "narration": {
+    "text": "He continued: \"This is the reason an explosion will travel from one area to another, wrecking large sections of a plant.\"",
+    "word_count": 21,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S060"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 18 (right): Lifted/displaced concrete floor slab detail",
+   "asset": {
+    "file": "e05-024-fig18-concrete-floor-slabs-lifted-right.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-024-fig18-concrete-floor-slabs-lifted-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "an explosion will travel from one area to another",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 6.988,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Engineer memo, 1967, via CSB",
+     "reveal": [
+      0.5,
+      0.8
+     ],
+     "out": 6.988
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_061",
+   "start": 372.789,
+   "end": 377.223,
+   "duration_s": 4.434,
+   "template": "WaterfallChart2",
+   "chapter": "8-1967-warning",
+   "line": "That is the two thousand eight mechanism, described forty-one years earlier.",
+   "narration": {
+    "text": "That is the two thousand eight mechanism, described forty-one years earlier.",
+    "word_count": 11,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S061"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WARNING TO EXPLOSION, YEARS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.284
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "1925, AT LEAST",
+      "value": 1925,
+      "valueText": "1,925",
+      "claim": "C27"
+     },
+     "steps": [
+      {
+       "label": "TO 1967 MEMO",
+       "value": 42,
+       "valueText": "+42",
+       "claim": "C43"
+      },
+      {
+       "label": "TO 2008",
+       "value": 41,
+       "valueText": "+41",
+       "claim": "C29"
+      }
+     ],
+     "total": {
+      "label": "EXPLOSION",
+      "value": 2008,
+      "valueText": "2,008",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.284
+    }
+   }
+  },
+  {
+   "shot_id": "E05_062",
+   "start": 377.223,
+   "end": 382.733,
+   "duration_s": 5.51,
+   "template": "NumberCard2",
+   "chapter": "8-1967-warning",
+   "line": "Small fires and explosions kept occurring, including a worker severely burned in Texas in nineteen ninety-eight,",
+   "narration": {
+    "text": "Small fires and explosions kept occurring, including a worker severely burned in Texas in nineteen ninety-eight,",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S062"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1998",
+     "unit": "YEAR",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 5.46,
+     "claim": "C30",
+     "sync": {
+      "word": "Small",
+      "cue": "E05_S062",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "TEXAS",
+     "reveal": [
+      3.661,
+      3.961
+     ],
+     "out": 5.46
+    },
+    "title": {
+     "text": "TEXAS",
+     "reveal": [
+      3.661,
+      3.961
+     ],
+     "out": 5.46
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_063",
+   "start": 382.733,
+   "end": 394.167,
+   "duration_s": 11.434,
+   "template": "WaterfallChart2",
+   "chapter": "8-1967-warning",
+   "line": "a Baltimore sugar dust explosion in November two thousand seven, and flames three feet high at Port Wentworth in January two thousand eight. Because none became a catastrophe, the hazard was normalized.",
+   "narration": {
+    "text": "a Baltimore sugar dust explosion in November two thousand seven, and flames three feet high at Port Wentworth in January two thousand eight. Because none became a catastrophe, the hazard was normalized.",
+    "word_count": 32,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S063"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "NEAR MISSES BEFORE FEBRUARY 2008",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 11.284
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "TEXAS",
+      "value": 1998,
+      "valueText": "1,998",
+      "claim": "C30"
+     },
+     "steps": [
+      {
+       "label": "BALTIMORE",
+       "value": 9,
+       "valueText": "+9",
+       "claim": "C52"
+      },
+      {
+       "label": "FLAMES",
+       "value": 1,
+       "valueText": "+1",
+       "claim": "C53"
+      }
+     ],
+     "total": {
+      "label": "EXPLOSION",
+      "value": 2008,
+      "valueText": "2,008",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 11.284
+    }
+   }
+  },
+  {
+   "shot_id": "E05_064",
+   "start": 394.167,
+   "end": 404.355,
+   "duration_s": 10.188,
+   "template": "AreaCompare",
+   "chapter": "8-1967-warning",
+   "line": "Investigators called it normalization of deviance: unsafe conditions become the normal condition. The audits did not save them either, because the audits were looking for something else.",
+   "narration": {
+    "text": "Investigators called it normalization of deviance: unsafe conditions become the normal condition. The audits did not save them either, because the audits were looking for something else.",
+    "word_count": 27,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S064"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 24 (left): Deep piles of sugar accumulated on floors and equipment",
+   "asset": {
+    "file": "e05-032-fig24-deep-sugar-piles-left.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-032-fig24-deep-sugar-piles-left.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CSB STUDY: KILLED VS INJURED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 9.832
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "KILLED, 1980-2005",
+      "value": 119,
+      "valueText": "119",
+      "claim": "C38"
+     },
+     "after": {
+      "label": "INJURED, 1980-2005",
+      "value": 718,
+      "valueText": "718",
+      "claim": "C38"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 9.832
+    }
+   }
+  },
+  {
+   "shot_id": "E05_065",
+   "start": 404.355,
+   "end": 410.525,
+   "duration_s": 6.17,
+   "template": "UnitGrid2",
+   "chapter": "9-audits",
+   "line": "In May two thousand seven, a food industry audit awarded the facility a superior rating,",
+   "narration": {
+    "text": "In May two thousand seven, a food industry audit awarded the facility a superior rating,",
+    "word_count": 15,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S065"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 2/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-012-fig11-fireball-15min-frame2.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-012-fig11-fireball-15min-frame2.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "SUPERIOR RATING, WRONG QUESTION",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 6.02
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 AUDIT",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 6.02,
+     "sync": {
+      "word": "In",
+      "cue": "E05_S065",
+      "onset_s": 0.0
+     },
+     "claim": "C44"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_066",
+   "start": 410.525,
+   "end": 417.167,
+   "duration_s": 6.642,
+   "template": "NumberCard2",
+   "chapter": "9-audits",
+   "line": "but it considered sugar dust only as a food quality issue, not as a workplace explosion hazard.",
+   "narration": {
+    "text": "but it considered sugar dust only as a food quality issue, not as a workplace explosion hazard.",
+    "word_count": 17,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S066"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "AUDIT",
+     "count": true,
+     "reveal": [
+      0.0,
+      1.2
+     ],
+     "out": 6.592,
+     "claim": "C44",
+     "sync": {
+      "word": "but",
+      "cue": "E05_S066",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "FOOD",
+     "reveal": [
+      2.755,
+      3.055
+     ],
+     "out": 6.592
+    },
+    "title": {
+     "text": "FOOD",
+     "reveal": [
+      2.755,
+      3.055
+     ],
+     "out": 6.592
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_067",
+   "start": 417.167,
+   "end": 423.978,
+   "duration_s": 6.811,
+   "template": "WaterfallChart2",
+   "chapter": "9-audits",
+   "line": "That same spring, the property insurer audited the plant and did not adequately address combustible dust,",
+   "narration": {
+    "text": "That same spring, the property insurer audited the plant and did not adequately address combustible dust,",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S067"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 3/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-013-fig11-fireball-15min-frame3.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-013-fig11-fireball-15min-frame3.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "2007: AUDITS, ENCLOSURE, WARNINGS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 6.661
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "AUDITS",
+      "value": 2007,
+      "valueText": "2,007",
+      "claim": "C33"
+     },
+     "steps": [
+      {
+       "label": "ONE YEAR",
+       "value": 1,
+       "valueText": "+1",
+       "claim": "C53"
+      }
+     ],
+     "total": {
+      "label": "EXPLOSION",
+      "value": 2008,
+      "valueText": "2,008",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 6.661
+    }
+   }
+  },
+  {
+   "shot_id": "E05_068",
+   "start": 423.978,
+   "end": 428.139,
+   "duration_s": 4.161,
+   "template": "NumberCard2",
+   "chapter": "9-audits",
+   "line": "even though dust accumulations most likely existed during the visit.",
+   "narration": {
+    "text": "even though dust accumulations most likely existed during the visit.",
+    "word_count": 10,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S068"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "VISIT",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 4.111,
+     "claim": "C54",
+     "sync": {
+      "word": "even",
+      "cue": "E05_S068",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "DUST",
+     "reveal": [
+      0.358,
+      0.658
+     ],
+     "out": 4.111
+    },
+    "title": {
+     "text": "DUST",
+     "reveal": [
+      0.358,
+      0.658
+     ],
+     "out": 4.111
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_069",
+   "start": 428.139,
+   "end": 447.667,
+   "duration_s": 19.528,
+   "template": "PhotoFull",
+   "chapter": "9-audits",
+   "line": "So the plant could pass a cleanliness audit for food, pass an insurance visit, enclose a conveyor against contamination, and still be building a dust bomb in plain sight. Each system checked its own box. Nobody owned the explosion hazard end to end. Regulation left the same gap.",
+   "narration": {
+    "text": "So the plant could pass a cleanliness audit for food, pass an insurance visit, enclose a conveyor against contamination, and still be building a dust bomb in plain sight. Each system checked its own box. Nobody owned the explosion hazard end to end. Regulation left the same gap.",
+    "word_count": 48,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S069"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 21 (right): Cornstarch spilled under cornstarch silo, March 2008, depth measured (crop excludes worker torso)",
+   "asset": {
+    "file": "e05-028-fig21-dust-accumulations-right.jpg"
+   },
+   "asset_id": "e05-028-fig21-dust-accumulations-right.jpg",
+   "credit": "Imperial Sugar Co. photo (left), via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.3
+    },
+    "caption": {
+     "text": "COVER PANELS BLOWN INTO THE PACKING BUILDING",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 19.508
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_070",
+   "start": 447.667,
+   "end": 450.724,
+   "duration_s": 3.057,
+   "template": "SlopeChart2",
+   "chapter": "10-no-standard",
+   "line": "Grain handling had a specific federal dust standard.",
+   "narration": {
+    "text": "Grain handling had a specific federal dust standard.",
+    "word_count": 8,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S070"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KNOWN SINCE AT LEAST 1925",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.907
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "beforeLabel": "KNOWN",
+     "afterLabel": "EXPLOSION",
+     "highlight": "AT LEAST",
+     "lines": [
+      {
+       "label": "AT LEAST",
+       "before": 1925,
+       "beforeText": "1,925",
+       "after": 2008,
+       "afterText": "2,008",
+       "claim": "C27",
+       "value": 1925,
+       "valueText": "1,925"
+      },
+      {
+       "label": "GAP",
+       "before": 42,
+       "beforeText": "42",
+       "after": 41,
+       "afterText": "41",
+       "claim": "C43",
+       "value": 42,
+       "valueText": "42"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 2.907
+    }
+   }
+  },
+  {
+   "shot_id": "E05_071",
+   "start": 450.724,
+   "end": 458.931,
+   "duration_s": 8.207,
+   "template": "UnitGrid2",
+   "chapter": "10-no-standard",
+   "line": "Outside grain handling, the Occupational Safety and Health Administration had issued no comprehensive combustible dust standard for general industry.",
+   "narration": {
+    "text": "Outside grain handling, the Occupational Safety and Health Administration had issued no comprehensive combustible dust standard for general industry.",
+    "word_count": 19,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S071"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "NO COMPREHENSIVE STANDARD",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 8.057
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 GAP",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 8.057,
+     "sync": {
+      "word": "Outside",
+      "cue": "E05_S071",
+      "onset_s": 0.0
+     },
+     "claim": "C34"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_072",
+   "start": 458.931,
+   "end": 472.365,
+   "duration_s": 13.434,
+   "template": "NumberCard2",
+   "chapter": "10-no-standard",
+   "line": "It relied on the general duty clause and related rules, plus a national emphasis program launched in October two thousand seven. Imperial managers reviewed and distributed that program, but did not promptly remove the accumulations.",
+   "narration": {
+    "text": "It relied on the general duty clause and related rules, plus a national emphasis program launched in October two thousand seven. Imperial managers reviewed and distributed that program, but did not promptly remove the accumulations.",
+    "word_count": 35,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S072"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 14 (left): Stainless steel cover panels blown off belt enclosure into packing building, investigators for scale",
+   "asset": {
+    "file": "e05-018-fig14-cover-panels-blown-out-left.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-018-fig14-cover-panels-blown-out-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2007",
+     "unit": "YEAR",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 13.384,
+     "claim": "C35",
+     "sync": {
+      "word": "It",
+      "cue": "E05_S072",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "EMPHASIS PROGRAM",
+     "reveal": [
+      3.736,
+      4.036
+     ],
+     "out": 13.384
+    },
+    "title": {
+     "text": "EMPHASIS PROGRAM",
+     "reveal": [
+      3.736,
+      4.036
+     ],
+     "out": 13.384
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_073",
+   "start": 472.365,
+   "end": 482.573,
+   "duration_s": 10.208,
+   "template": "NumberCard2",
+   "chapter": "10-no-standard",
+   "line": "National Fire Protection Association standards already described equipment design, dust control, housekeeping, and venting, but they were guidance, not a federal rule.",
+   "narration": {
+    "text": "National Fire Protection Association standards already described equipment design, dust control, housekeeping, and venting, but they were guidance, not a federal rule.",
+    "word_count": 22,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S073"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 22 (right): Electrical device in silo tunnel, dust/rust detail",
+   "asset": {
+    "file": "e05-030-fig22-electrical-devices-silo-tunnel-right.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-030-fig22-electrical-devices-silo-tunnel-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2009",
+     "unit": "YEAR",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 10.158,
+     "claim": "C37",
+     "sync": {
+      "word": "National",
+      "cue": "E05_S073",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "HOUSEKEEPING",
+     "reveal": [
+      5.396,
+      5.696
+     ],
+     "out": 10.158
+    },
+    "title": {
+     "text": "HOUSEKEEPING",
+     "reveal": [
+      5.396,
+      5.696
+     ],
+     "out": 10.158
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_074",
+   "start": 482.573,
+   "end": 490.101,
+   "duration_s": 7.528,
+   "template": "NumberCard2",
+   "chapter": "10-no-standard",
+   "line": "Georgia issued an emergency dust regulation within about a month after the disaster, and federal rulemaking was announced in two thousand nine.",
+   "narration": {
+    "text": "Georgia issued an emergency dust regulation within about a month after the disaster, and federal rulemaking was announced in two thousand nine.",
+    "word_count": 22,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S074"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "MONTH",
+     "count": true,
+     "reveal": [
+      0.0,
+      1.2
+     ],
+     "out": 7.478,
+     "claim": "C36",
+     "sync": {
+      "word": "Georgia",
+      "cue": "E05_S074",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "GEORGIA RULE",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 7.478
+    },
+    "title": {
+     "text": "GEORGIA RULE",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 7.478
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_075",
+   "start": 490.101,
+   "end": 495.809,
+   "duration_s": 5.708,
+   "template": "AnimatedLineChart",
+   "chapter": "10-no-standard",
+   "line": "Yet investigators were still calling for a comprehensive federal standard many years later.",
+   "narration": {
+    "text": "Yet investigators were still calling for a comprehensive federal standard many years later.",
+    "word_count": 13,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S075"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "STILL CALLING FOR A STANDARD",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.558
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "points": [
+      {
+       "label": "2007",
+       "x": 2007,
+       "value": 2007,
+       "valueText": "2,007",
+       "claim": "C35"
+      },
+      {
+       "label": "2008",
+       "x": 2008,
+       "value": 2008,
+       "valueText": "2,008",
+       "claim": "C01"
+      },
+      {
+       "label": "2009",
+       "x": 2009,
+       "value": 2009,
+       "valueText": "2,009",
+       "claim": "C37"
+      },
+      {
+       "label": "2024",
+       "x": 2024,
+       "value": 2024,
+       "valueText": "2,024",
+       "claim": "C50"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.558
+    }
+   }
+  },
+  {
+   "shot_id": "E05_076",
+   "start": 495.809,
+   "end": 498.413,
+   "duration_s": 2.604,
+   "template": "UnitGrid2",
+   "chapter": "11-should-have",
+   "line": "So what should have happened is not complicated.",
+   "narration": {
+    "text": "So what should have happened is not complicated.",
+    "word_count": 8,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S076"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHAT SHOULD HAVE HAPPENED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.454
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 3,
+     "total": 16,
+     "countText": "3 QUESTIONS",
+     "value": 3,
+     "valueText": "3",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.454,
+     "sync": {
+      "word": "So",
+      "cue": "E05_S076",
+      "onset_s": 0.0
+     },
+     "claim": "C47"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_077",
+   "start": 498.413,
+   "end": 505.111,
+   "duration_s": 6.698,
+   "template": "UnitGrid2",
+   "chapter": "11-should-have",
+   "line": "Before enclosing the conveyor, someone should have asked what the cover does to dust concentration, ignition, and pressure relief.",
+   "narration": {
+    "text": "Before enclosing the conveyor, someone should have asked what the cover does to dust concentration, ignition, and pressure relief.",
+    "word_count": 19,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S077"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "THREE QUESTIONS BEFORE ENCLOSING",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 6.548
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 3,
+     "total": 16,
+     "countText": "3 QUESTIONS",
+     "value": 3,
+     "valueText": "3",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 6.548,
+     "sync": {
+      "word": "Before",
+      "cue": "E05_S077",
+      "onset_s": 0.0
+     },
+     "claim": "C47"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_078",
+   "start": 505.111,
+   "end": 510.79,
+   "duration_s": 5.679,
+   "template": "UnitGrid2",
+   "chapter": "11-should-have",
+   "line": "It needed dust removal, ignition control, and venting, or it should not have been built that way.",
+   "narration": {
+    "text": "It needed dust removal, ignition control, and venting, or it should not have been built that way.",
+    "word_count": 17,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S078"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "REMOVAL, CONTROL, VENTING",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.529
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 3,
+     "total": 16,
+     "countText": "3 CONTROLS",
+     "value": 3,
+     "valueText": "3",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 5.529,
+     "sync": {
+      "word": "It",
+      "cue": "E05_S078",
+      "onset_s": 0.0
+     },
+     "claim": "C48"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_079",
+   "start": 510.79,
+   "end": 513.149,
+   "duration_s": 2.359,
+   "template": "NumberCard2",
+   "chapter": "11-should-have",
+   "line": "Equipment needed sealing and maintenance.",
+   "narration": {
+    "text": "Equipment needed sealing and maintenance.",
+    "word_count": 5,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S079"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "80",
+     "unit": "FT",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.309,
+     "claim": "C09",
+     "sync": {
+      "word": "Equipment",
+      "cue": "E05_S079",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "EQUIPMENT",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 2.309
+    },
+    "title": {
+     "text": "EQUIPMENT",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 2.309
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_080",
+   "start": 513.149,
+   "end": 516.734,
+   "duration_s": 3.585,
+   "template": "WaterfallChart2",
+   "chapter": "11-should-have",
+   "line": "Housekeeping needed to clear elevated surfaces, not just floor paths.",
+   "narration": {
+    "text": "Housekeeping needed to clear elevated surfaces, not just floor paths.",
+    "word_count": 10,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S080"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ELEVATED SURFACES, NOT FLOORS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 3.435
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "BELT, FT",
+      "value": 80,
+      "valueText": "80",
+      "claim": "C09"
+     },
+     "steps": [
+      {
+       "label": "TO SILO TOP",
+       "value": 25,
+       "valueText": "+25",
+       "claim": "C56"
+      }
+     ],
+     "total": {
+      "label": "SILO, FT",
+      "value": 105,
+      "valueText": "105",
+      "claim": "C09"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 3.435
+    }
+   }
+  },
+  {
+   "shot_id": "E05_081",
+   "start": 516.734,
+   "end": 520.205,
+   "duration_s": 3.471,
+   "template": "NumberCard2",
+   "chapter": "11-should-have",
+   "line": "Audits needed to score explosion fuel as a safety failure.",
+   "narration": {
+    "text": "Audits needed to score explosion fuel as a safety failure.",
+    "word_count": 10,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S081"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "14",
+     "unit": "WORKERS",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.421,
+     "claim": "C02",
+     "sync": {
+      "word": "Audits",
+      "cue": "E05_S081",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "AUDITS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.421
+    },
+    "title": {
+     "text": "AUDITS",
+     "reveal": [
+      0.0,
+      0.3
+     ],
+     "out": 3.421
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_082",
+   "start": 520.205,
+   "end": 523.168,
+   "duration_s": 2.963,
+   "template": "UnitGrid2",
+   "chapter": "11-should-have",
+   "line": "Workers needed alarms, lighting, and drills.",
+   "narration": {
+    "text": "Workers needed alarms, lighting, and drills.",
+    "word_count": 6,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S082"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ALARMS, LIGHTING, DRILLS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.813
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 36,
+     "total": 64,
+     "countText": "36 INJURED",
+     "value": 36,
+     "valueText": "36",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.813,
+     "sync": {
+      "word": "Workers",
+      "cue": "E05_S082",
+      "onset_s": 0.0
+     },
+     "claim": "C03"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_083",
+   "start": 523.168,
+   "end": 529.451,
+   "duration_s": 6.283,
+   "template": "AreaCompare",
+   "chapter": "11-should-have",
+   "line": "Regulators needed a mandatory standard before fourteen people died, not guidance that could be deferred.",
+   "narration": {
+    "text": "Regulators needed a mandatory standard before fourteen people died, not guidance that could be deferred.",
+    "word_count": 15,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S083"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WARNING TO DISASTER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 6.133
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "before": {
+      "label": "WARNING",
+      "value": 41,
+      "valueText": "41",
+      "claim": "C29"
+     },
+     "after": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 6.133
+    }
+   }
+  },
+  {
+   "shot_id": "E05_084",
+   "start": 529.451,
+   "end": 532.168,
+   "duration_s": 2.717,
+   "template": "UnitGrid2",
+   "chapter": "11-should-have",
+   "line": "They enclosed the conveyor to keep the sugar clean.",
+   "narration": {
+    "text": "They enclosed the conveyor to keep the sugar clean.",
+    "word_count": 9,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S084"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "ONE COVER, AGAIN",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.567
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 COVER",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 2.567,
+     "sync": {
+      "word": "They",
+      "cue": "E05_S084",
+      "onset_s": 0.0
+     },
+     "claim": "C54"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_085",
+   "start": 532.168,
+   "end": 535.469,
+   "duration_s": 3.301,
+   "template": "UnitGrid2",
+   "chapter": "12-continuous",
+   "line": "The cover kept debris out, and it kept explosive dust in.",
+   "narration": {
+    "text": "The cover kept debris out, and it kept explosive dust in.",
+    "word_count": 11,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S085"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DUST KEPT IN",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 3.021
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "highlighted": 1,
+     "total": 16,
+     "countText": "1 COVER",
+     "value": 1,
+     "valueText": "1",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.021,
+     "sync": {
+      "word": "The",
+      "cue": "E05_S085",
+      "onset_s": 0.0
+     },
+     "claim": "C54"
+    }
+   }
+  },
+  {
+   "shot_id": "E05_086",
+   "start": 535.469,
+   "end": 545.167,
+   "duration_s": 9.698,
+   "template": "SlopeChart2",
+   "chapter": "12-continuous",
+   "line": "Then one overheated bearing, most likely, lit a cloud that should never have been allowed to form, and the blast found a plant already coated with fuel.",
+   "narration": {
+    "text": "Then one overheated bearing, most likely, lit a cloud that should never have been allowed to form, and the blast found a plant already coated with fuel.",
+    "word_count": 27,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S086"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEATHS: SCENE TO TOTAL",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 9.548
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "beforeLabel": "AT SCENE",
+     "afterLabel": "TOTAL",
+     "highlight": "KILLED",
+     "lines": [
+      {
+       "label": "KILLED",
+       "before": 8,
+       "beforeText": "8",
+       "after": 14,
+       "afterText": "14",
+       "claim": "C02",
+       "value": 8,
+       "valueText": "8"
+      },
+      {
+       "label": "INJURED",
+       "before": 36,
+       "beforeText": "36",
+       "after": 36,
+       "afterText": "36",
+       "claim": "C03",
+       "value": 36,
+       "valueText": "36"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 9.548
+    }
+   }
+  },
+  {
+   "shot_id": "E05_087",
+   "start": 545.167,
+   "end": 548.375,
+   "duration_s": 3.208,
+   "template": "NumberCard2",
+   "chapter": "12-continuous",
+   "line": "Fourteen workers did not die because sugar is mysterious.",
+   "narration": {
+    "text": "Fourteen workers did not die because sugar is mysterious.",
+    "word_count": 9,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S087"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "14",
+     "unit": "WORKERS",
+     "count": false,
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.158,
+     "claim": "C02",
+     "sync": {
+      "word": "Fourteen",
+      "cue": "E05_S087",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "WORKERS",
+     "reveal": [
+      0.321,
+      0.621
+     ],
+     "out": 3.158
+    },
+    "title": {
+     "text": "WORKERS",
+     "reveal": [
+      0.321,
+      0.621
+     ],
+     "out": 3.158
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_088",
+   "start": 548.375,
+   "end": 553.048,
+   "duration_s": 4.673,
+   "template": "WaterfallChart2",
+   "chapter": "12-continuous",
+   "line": "They died because a warning written in nineteen sixty-seven was still true in two thousand eight,",
+   "narration": {
+    "text": "They died because a warning written in nineteen sixty-seven was still true in two thousand eight,",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S088"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "1967 WARNING, 2008 EXPLOSION",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.523
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "MEMO",
+      "value": 1967,
+      "valueText": "1,967",
+      "claim": "C28"
+     },
+     "steps": [
+      {
+       "label": "YEARS",
+       "value": 41,
+       "valueText": "+41",
+       "claim": "C29"
+      }
+     ],
+     "total": {
+      "label": "EXPLOSION",
+      "value": 2008,
+      "valueText": "2,008",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.523
+    }
+   }
+  },
+  {
+   "shot_id": "E05_089",
+   "start": 553.048,
+   "end": 560.262,
+   "duration_s": 7.214,
+   "template": "SlopeChart2",
+   "chapter": "12-continuous",
+   "line": "and the systems around them kept grading the plant on cleanliness while the building filled with the fuel for a continuous explosion.",
+   "narration": {
+    "text": "and the systems around them kept grading the plant on cleanliness while the building filled with the fuel for a continuous explosion.",
+    "word_count": 22,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S089"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "GRADED ON CLEANLINESS, AT LEAST",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.064
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "beforeLabel": "KNOWN",
+     "afterLabel": "EXPLOSION",
+     "highlight": "AT LEAST",
+     "lines": [
+      {
+       "label": "AT LEAST",
+       "before": 1925,
+       "beforeText": "1,925",
+       "after": 2008,
+       "afterText": "2,008",
+       "claim": "C27",
+       "value": 1925,
+       "valueText": "1,925"
+      },
+      {
+       "label": "MEMO",
+       "before": 1967,
+       "beforeText": "1,967",
+       "after": 2008,
+       "afterText": "2,008",
+       "claim": "C28",
+       "value": 1967,
+       "valueText": "1,967"
+      }
+     ],
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 7.064
+    }
+   }
+  },
+  {
+   "shot_id": "E05_END",
+   "start": 560.262,
+   "end": 565.458,
+   "duration_s": 5.196,
+   "template": "EndCard",
+   "chapter": "12-continuous",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "BLOCKER: E6 queue-head topic/card_title not supplied; generic title only",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT INVESTIGATION",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}

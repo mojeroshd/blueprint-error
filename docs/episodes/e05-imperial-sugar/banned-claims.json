@@ -1,0 +1,35 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "38 injured",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "bearing caused",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "FDA required the enclosure",
+   "negated_by": []
+  },
+  {
+   "id": "B04",
+   "match": "13 killed",
+   "negated_by": []
+  },
+  {
+   "id": "B05",
+   "match": "no OSHA rules applied",
+   "negated_by": []
+  },
+  {
+   "id": "B06",
+   "match": "sanitary enclosure was ordered",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

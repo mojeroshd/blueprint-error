@@ -1,0 +1,894 @@
+{
+ "spans": [
+  {
+   "id": "E05_S001",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "They enclosed the conveyor to keep the sugar clean.",
+   "span_start": 0.0,
+   "span_end": 3.264,
+   "cue_start": 0.0,
+   "cue_end": 3.264
+  },
+  {
+   "id": "E05_S002",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "Less than a year later, that enclosure became the first bomb.",
+   "span_start": 3.264,
+   "span_end": 7.34,
+   "cue_start": 3.264,
+   "cue_end": 7.34
+  },
+  {
+   "id": "E05_S003",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "On the evening of February seventh, two thousand eight, at about seven fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage silos at the Imperial Sugar refinery in Port Wentworth, Georgia. That first blast was not the one that did most of the killing.",
+   "span_start": 7.34,
+   "span_end": 21.755,
+   "cue_start": 7.34,
+   "cue_end": 21.755
+  },
+  {
+   "id": "E05_S004",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "It shook loose years of sugar dust spread through the packing buildings,",
+   "span_start": 21.755,
+   "span_end": 25.245,
+   "cue_start": 21.755,
+   "cue_end": 25.245
+  },
+  {
+   "id": "E05_S005",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "and the building itself became the fuel. Fourteen workers died.",
+   "span_start": 25.245,
+   "span_end": 29.623,
+   "cue_start": 25.245,
+   "cue_end": 29.623
+  },
+  {
+   "id": "E05_S006",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "Thirty-six others were treated for serious burns and injuries, some of them permanent.",
+   "span_start": 29.623,
+   "span_end": 33.962,
+   "cue_start": 29.623,
+   "cue_end": 33.962
+  },
+  {
+   "id": "E05_S007",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "This is not a story about a mysterious ignition source.",
+   "span_start": 33.962,
+   "span_end": 37.321,
+   "cue_start": 33.962,
+   "cue_end": 37.321
+  },
+  {
+   "id": "E05_S008",
+   "para": "1",
+   "beat": "1-cover-bomb",
+   "text": "It is a story about a known fuel, left everywhere, and a safety change that concentrated it in exactly the wrong place.",
+   "span_start": 37.321,
+   "span_end": 44.774,
+   "cue_start": 37.321,
+   "cue_end": 44.774
+  },
+  {
+   "id": "E05_S009",
+   "para": "2",
+   "beat": "1-cover-bomb",
+   "text": "For decades, granulated sugar traveled on an open steel belt, about eighty feet long, in a tunnel under silos one and two. Above it stood three concrete silos, each about one hundred five feet tall.",
+   "span_start": 44.774,
+   "span_end": 56.302,
+   "cue_start": 44.774,
+   "cue_end": 56.302
+  },
+  {
+   "id": "E05_S010",
+   "para": "2",
+   "beat": "2-clean-sugar",
+   "text": "Because the belt was open, debris could fall onto food.",
+   "span_start": 56.302,
+   "span_end": 59.623,
+   "cue_start": 56.302,
+   "cue_end": 59.623
+  },
+  {
+   "id": "E05_S011",
+   "para": "2",
+   "beat": "2-clean-sugar",
+   "text": "In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless steel top and side panels, to keep falling debris off the sugar and reduce intentional contamination. As food protection, that sounds responsible. As explosion protection, nobody had done the work. Investigators found the company did not evaluate dust accumulating inside the enclosure.",
+   "span_start": 59.623,
+   "span_end": 80.522,
+   "cue_start": 59.623,
+   "cue_end": 80.522
+  },
+  {
+   "id": "E05_S012",
+   "para": "2",
+   "beat": "2-clean-sugar",
+   "text": "There was no dust removal system, and no explosion vents to direct pressure safely outside.",
+   "span_start": 80.522,
+   "span_end": 85.635,
+   "cue_start": 80.522,
+   "cue_end": 85.635
+  },
+  {
+   "id": "E05_S013",
+   "para": "2",
+   "beat": "2-clean-sugar",
+   "text": "A cover meant to keep contamination out also kept fuel in.",
+   "span_start": 85.635,
+   "span_end": 90.597,
+   "cue_start": 85.635,
+   "cue_end": 90.597
+  },
+  {
+   "id": "E05_S014",
+   "para": "3",
+   "beat": "2-clean-sugar",
+   "text": "Sugar in a bowl does not explode.",
+   "span_start": 90.597,
+   "span_end": 93.182,
+   "cue_start": 90.597,
+   "cue_end": 93.182
+  },
+  {
+   "id": "E05_S015",
+   "para": "3",
+   "beat": "3-dust-fuel",
+   "text": "Sugar dust in air can.",
+   "span_start": 93.182,
+   "span_end": 95.333,
+   "cue_start": 93.182,
+   "cue_end": 95.333
+  },
+  {
+   "id": "E05_S016",
+   "para": "3",
+   "beat": "3-dust-fuel",
+   "text": "Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous surface area.",
+   "span_start": 95.333,
+   "span_end": 102.182,
+   "cue_start": 95.333,
+   "cue_end": 102.182
+  },
+  {
+   "id": "E05_S017",
+   "para": "3",
+   "beat": "3-dust-fuel",
+   "text": "Suspend enough of those particles in air, confine them, and add ignition, and the flame can travel through the cloud faster than pressure can escape. Engineers call the lowest amount that can spread an explosion the minimum explosible concentration.",
+   "span_start": 102.182,
+   "span_end": 115.522,
+   "cue_start": 102.182,
+   "cue_end": 115.522
+  },
+  {
+   "id": "E05_S018",
+   "para": "3",
+   "beat": "3-dust-fuel",
+   "text": "Imperial Sugar's own safety data sheets warned that airborne sugar dust could be explosive at concentrations of forty-five thousandths of a gram per liter or higher, and gave an ignition temperature of three hundred seventy degrees Celsius.",
+   "span_start": 115.522,
+   "span_end": 128.107,
+   "cue_start": 115.522,
+   "cue_end": 128.107
+  },
+  {
+   "id": "E05_S019",
+   "para": "3",
+   "beat": "3-dust-fuel",
+   "text": "That is the blueprint error in one sentence: the plant treated sugar mainly as a product to keep clean, while the physics treated it as a fuel to keep out of the air.",
+   "span_start": 128.107,
+   "span_end": 136.937,
+   "cue_start": 128.107,
+   "cue_end": 136.937
+  },
+  {
+   "id": "E05_S020",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "The enclosure changed the arithmetic of volume.",
+   "span_start": 136.937,
+   "span_end": 139.446,
+   "cue_start": 136.937,
+   "cue_end": 139.446
+  },
+  {
+   "id": "E05_S021",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "The open tunnel held about eight thousand seven hundred cubic feet.",
+   "span_start": 139.446,
+   "span_end": 142.71,
+   "cue_start": 139.446,
+   "cue_end": 142.71
+  },
+  {
+   "id": "E05_S022",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "The enclosed belt assembly held about eight hundred fifty cubic feet, roughly one tenth as much.",
+   "span_start": 142.71,
+   "span_end": 147.911,
+   "cue_start": 142.71,
+   "cue_end": 147.911
+  },
+  {
+   "id": "E05_S023",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "For more than eighty years, dust released from the open belt diluted into the larger tunnel, and investigators concluded it most likely never reached an explosive concentration there.",
+   "span_start": 147.911,
+   "span_end": 156.402,
+   "cue_start": 147.911,
+   "cue_end": 156.402
+  },
+  {
+   "id": "E05_S024",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "Put the same dust generation into a space one tenth the size, with no ventilation and no dust removal, and the concentration can cross the line. Sugar still flowed onto the belt. Lumps could block outlets.",
+   "span_start": 156.402,
+   "span_end": 167.572,
+   "cue_start": 156.402,
+   "cue_end": 167.572
+  },
+  {
+   "id": "E05_S025",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "Sugar could spill off the belt and release dust.",
+   "span_start": 167.572,
+   "span_end": 170.213,
+   "cue_start": 167.572,
+   "cue_end": 170.213
+  },
+  {
+   "id": "E05_S026",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "Bearings and other possible ignition sources remained inside.",
+   "span_start": 170.213,
+   "span_end": 173.647,
+   "cue_start": 170.213,
+   "cue_end": 173.647
+  },
+  {
+   "id": "E05_S027",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "The cover did not create the dust.",
+   "span_start": 173.647,
+   "span_end": 175.496,
+   "cue_start": 173.647,
+   "cue_end": 175.496
+  },
+  {
+   "id": "E05_S028",
+   "para": "4",
+   "beat": "4-one-tenth",
+   "text": "It created the confined, unventilated atmosphere where that dust could become a bomb.",
+   "span_start": 175.496,
+   "span_end": 180.176,
+   "cue_start": 175.496,
+   "cue_end": 180.176
+  },
+  {
+   "id": "E05_S029",
+   "para": "5",
+   "beat": "4-one-tenth",
+   "text": "But a primary explosion inside one conveyor should have been a contained accident.",
+   "span_start": 180.176,
+   "span_end": 184.949,
+   "cue_start": 180.176,
+   "cue_end": 184.949
+  },
+  {
+   "id": "E05_S030",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "It became a catastrophe because the plant was already loaded.",
+   "span_start": 184.949,
+   "span_end": 189.326,
+   "cue_start": 184.949,
+   "cue_end": 189.326
+  },
+  {
+   "id": "E05_S031",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or maintained, so sugar dust escaped again and again.",
+   "span_start": 189.326,
+   "span_end": 197.93,
+   "cue_start": 189.326,
+   "cue_end": 197.93
+  },
+  {
+   "id": "E05_S032",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "It settled on floors, equipment, conduit, piping, lights, beams, and every elevated surface.",
+   "span_start": 197.93,
+   "span_end": 205.364,
+   "cue_start": 197.93,
+   "cue_end": 205.364
+  },
+  {
+   "id": "E05_S033",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "Operators reported spilled sugar frequently as deep as two to three feet, and knee deep in some areas.",
+   "span_start": 205.364,
+   "span_end": 210.779,
+   "cue_start": 205.364,
+   "cue_end": 210.779
+  },
+  {
+   "id": "E05_S034",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "One worker squeegeed a path through spilled powdered sugar to reach his equipment.",
+   "span_start": 210.779,
+   "span_end": 214.949,
+   "cue_start": 210.779,
+   "cue_end": 214.949
+  },
+  {
+   "id": "E05_S035",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts were partly or completely filled with sugar.",
+   "span_start": 214.949,
+   "span_end": 222.301,
+   "cue_start": 214.949,
+   "cue_end": 222.301
+  },
+  {
+   "id": "E05_S036",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "Compressed air cleaning lofted dust so it settled elsewhere.",
+   "span_start": 222.301,
+   "span_end": 224.848,
+   "cue_start": 222.301,
+   "cue_end": 224.848
+  },
+  {
+   "id": "E05_S037",
+   "para": "5",
+   "beat": "5-plant-loaded",
+   "text": "Written cleaning schedules existed, but investigators found they were not effectively implemented, especially on elevated surfaces, exactly where secondary explosion fuel waits.",
+   "span_start": 224.848,
+   "span_end": 235.056,
+   "cue_start": 224.848,
+   "cue_end": 235.056
+  },
+  {
+   "id": "E05_S038",
+   "para": "6",
+   "beat": "5-plant-loaded",
+   "text": "At about seven fifteen that evening, a new chief executive touring the plant heard something like a heavy roll of packing material dropped from a forklift.",
+   "span_start": 235.056,
+   "span_end": 243.282,
+   "cue_start": 235.056,
+   "cue_end": 243.282
+  },
+  {
+   "id": "E05_S039",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Three to five seconds later, an explosion knocked the group backward.",
+   "span_start": 243.282,
+   "span_end": 247.244,
+   "cue_start": 243.282,
+   "cue_end": 247.244
+  },
+  {
+   "id": "E05_S040",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Investigators determined the first explosion began inside the enclosed conveyor.",
+   "span_start": 247.244,
+   "span_end": 250.999,
+   "cue_start": 247.244,
+   "cue_end": 250.999
+  },
+  {
+   "id": "E05_S041",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "The most likely ignition source was an overheated bearing, although the exact source was unknown and several possible sources existed inside.",
+   "span_start": 250.999,
+   "span_end": 258.15,
+   "cue_start": 250.999,
+   "cue_end": 258.15
+  },
+  {
+   "id": "E05_S042",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Pressure traveled into the packing buildings and lofted accumulated dust into the air. Now fuel was suspended across whole rooms.",
+   "span_start": 258.15,
+   "span_end": 265.792,
+   "cue_start": 258.15,
+   "cue_end": 265.792
+  },
+  {
+   "id": "E05_S043",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Secondary explosions followed through the packing buildings, parts of the refinery, and the bulk loading buildings.",
+   "span_start": 265.792,
+   "span_end": 271.358,
+   "cue_start": 265.792,
+   "cue_end": 271.358
+  },
+  {
+   "id": "E05_S044",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Three inch thick concrete floors heaved and buckled.",
+   "span_start": 271.358,
+   "span_end": 274.603,
+   "cue_start": 271.358,
+   "cue_end": 274.603
+  },
+  {
+   "id": "E05_S045",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Brick walls collapsed and blocked exits.",
+   "span_start": 274.603,
+   "span_end": 276.659,
+   "cue_start": 274.603,
+   "cue_end": 276.659
+  },
+  {
+   "id": "E05_S046",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Fireballs erupted for more than fifteen minutes.",
+   "span_start": 276.659,
+   "span_end": 279.452,
+   "cue_start": 276.659,
+   "cue_end": 279.452
+  },
+  {
+   "id": "E05_S047",
+   "para": "6",
+   "beat": "6-primary-secondary",
+   "text": "Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers escaped through smoke and darkness in buildings where the company had never conducted evacuation drills.",
+   "span_start": 279.452,
+   "span_end": 287.953,
+   "cue_start": 279.452,
+   "cue_end": 287.953
+  },
+  {
+   "id": "E05_S048",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "Eight workers died at the scene, including two who had reentered the building to try to rescue coworkers.",
+   "span_start": 287.953,
+   "span_end": 295.515,
+   "cue_start": 287.953,
+   "cue_end": 295.515
+  },
+  {
+   "id": "E05_S049",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "Six more later died at a burn center in Augusta, the last of them six months after the explosion.",
+   "span_start": 295.515,
+   "span_end": 301.421,
+   "cue_start": 295.515,
+   "cue_end": 301.421
+  },
+  {
+   "id": "E05_S050",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "Twelve were Imperial Sugar employees",
+   "span_start": 301.421,
+   "span_end": 303.553,
+   "cue_start": 301.421,
+   "cue_end": 303.553
+  },
+  {
+   "id": "E05_S051",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "and two were contractors. Thirty-six injured workers",
+   "span_start": 303.553,
+   "span_end": 306.723,
+   "cue_start": 303.553,
+   "cue_end": 306.723
+  },
+  {
+   "id": "E05_S052",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "survived, some with permanent, life altering conditions.",
+   "span_start": 306.723,
+   "span_end": 310.666,
+   "cue_start": 306.723,
+   "cue_end": 310.666
+  },
+  {
+   "id": "E05_S053",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "Investigators concluded the fourteen fatalities were most likely the result of the secondary explosions and fires.",
+   "span_start": 310.666,
+   "span_end": 316.742,
+   "cue_start": 310.666,
+   "cue_end": 316.742
+  },
+  {
+   "id": "E05_S054",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "Read that again in plain language: the first explosion was the match and the bellows.",
+   "span_start": 316.742,
+   "span_end": 321.666,
+   "cue_start": 316.742,
+   "cue_end": 321.666
+  },
+  {
+   "id": "E05_S055",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "The accumulated dust throughout the plant was the weapon.",
+   "span_start": 321.666,
+   "span_end": 324.742,
+   "cue_start": 321.666,
+   "cue_end": 324.742
+  },
+  {
+   "id": "E05_S056",
+   "para": "7",
+   "beat": "7-secondary-killed",
+   "text": "If routine housekeeping had removed dust from overhead surfaces and cleared the large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid spread of fire, and the fatalities would likely not have occurred.",
+   "span_start": 324.742,
+   "span_end": 337.987,
+   "cue_start": 324.742,
+   "cue_end": 337.987
+  },
+  {
+   "id": "E05_S057",
+   "para": "8",
+   "beat": "7-secondary-killed",
+   "text": "None of this required new science.",
+   "span_start": 337.987,
+   "span_end": 339.949,
+   "cue_start": 337.987,
+   "cue_end": 339.949
+  },
+  {
+   "id": "E05_S058",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "The industry had known about sugar dust hazards since at least nineteen twenty-five, when a book warned that \"sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so.\" In September nineteen sixty-seven, a Port Wentworth engineer wrote to the executive vice president about heavy dust accumulations:",
+   "span_start": 339.949,
+   "span_end": 357.978,
+   "cue_start": 339.949,
+   "cue_end": 357.978
+  },
+  {
+   "id": "E05_S059",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "\"By removing these heavy accumulations of dust on beams, sills, and walls, the fuel for a continuous explosion will be eliminated.\"",
+   "span_start": 357.978,
+   "span_end": 365.751,
+   "cue_start": 357.978,
+   "cue_end": 365.751
+  },
+  {
+   "id": "E05_S060",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "He continued: \"This is the reason an explosion will travel from one area to another, wrecking large sections of a plant.\"",
+   "span_start": 365.751,
+   "span_end": 372.789,
+   "cue_start": 365.751,
+   "cue_end": 372.789
+  },
+  {
+   "id": "E05_S061",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "That is the two thousand eight mechanism, described forty-one years earlier.",
+   "span_start": 372.789,
+   "span_end": 377.223,
+   "cue_start": 372.789,
+   "cue_end": 377.223
+  },
+  {
+   "id": "E05_S062",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "Small fires and explosions kept occurring, including a worker severely burned in Texas in nineteen ninety-eight,",
+   "span_start": 377.223,
+   "span_end": 382.733,
+   "cue_start": 377.223,
+   "cue_end": 382.733
+  },
+  {
+   "id": "E05_S063",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "a Baltimore sugar dust explosion in November two thousand seven, and flames three feet high at Port Wentworth in January two thousand eight. Because none became a catastrophe, the hazard was normalized.",
+   "span_start": 382.733,
+   "span_end": 394.167,
+   "cue_start": 382.733,
+   "cue_end": 394.167
+  },
+  {
+   "id": "E05_S064",
+   "para": "8",
+   "beat": "8-1967-warning",
+   "text": "Investigators called it normalization of deviance: unsafe conditions become the normal condition. The audits did not save them either, because the audits were looking for something else.",
+   "span_start": 394.167,
+   "span_end": 404.355,
+   "cue_start": 394.167,
+   "cue_end": 404.355
+  },
+  {
+   "id": "E05_S065",
+   "para": "9",
+   "beat": "9-audits",
+   "text": "In May two thousand seven, a food industry audit awarded the facility a superior rating,",
+   "span_start": 404.355,
+   "span_end": 410.525,
+   "cue_start": 404.355,
+   "cue_end": 410.525
+  },
+  {
+   "id": "E05_S066",
+   "para": "9",
+   "beat": "9-audits",
+   "text": "but it considered sugar dust only as a food quality issue, not as a workplace explosion hazard.",
+   "span_start": 410.525,
+   "span_end": 417.167,
+   "cue_start": 410.525,
+   "cue_end": 417.167
+  },
+  {
+   "id": "E05_S067",
+   "para": "9",
+   "beat": "9-audits",
+   "text": "That same spring, the property insurer audited the plant and did not adequately address combustible dust,",
+   "span_start": 417.167,
+   "span_end": 423.978,
+   "cue_start": 417.167,
+   "cue_end": 423.978
+  },
+  {
+   "id": "E05_S068",
+   "para": "9",
+   "beat": "9-audits",
+   "text": "even though dust accumulations most likely existed during the visit.",
+   "span_start": 423.978,
+   "span_end": 428.139,
+   "cue_start": 423.978,
+   "cue_end": 428.139
+  },
+  {
+   "id": "E05_S069",
+   "para": "9",
+   "beat": "9-audits",
+   "text": "So the plant could pass a cleanliness audit for food, pass an insurance visit, enclose a conveyor against contamination, and still be building a dust bomb in plain sight. Each system checked its own box. Nobody owned the explosion hazard end to end. Regulation left the same gap.",
+   "span_start": 428.139,
+   "span_end": 447.667,
+   "cue_start": 428.139,
+   "cue_end": 447.667
+  },
+  {
+   "id": "E05_S070",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "Grain handling had a specific federal dust standard.",
+   "span_start": 447.667,
+   "span_end": 450.724,
+   "cue_start": 447.667,
+   "cue_end": 450.724
+  },
+  {
+   "id": "E05_S071",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "Outside grain handling, the Occupational Safety and Health Administration had issued no comprehensive combustible dust standard for general industry.",
+   "span_start": 450.724,
+   "span_end": 458.931,
+   "cue_start": 450.724,
+   "cue_end": 458.931
+  },
+  {
+   "id": "E05_S072",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "It relied on the general duty clause and related rules, plus a national emphasis program launched in October two thousand seven. Imperial managers reviewed and distributed that program, but did not promptly remove the accumulations.",
+   "span_start": 458.931,
+   "span_end": 472.365,
+   "cue_start": 458.931,
+   "cue_end": 472.365
+  },
+  {
+   "id": "E05_S073",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "National Fire Protection Association standards already described equipment design, dust control, housekeeping, and venting, but they were guidance, not a federal rule.",
+   "span_start": 472.365,
+   "span_end": 482.573,
+   "cue_start": 472.365,
+   "cue_end": 482.573
+  },
+  {
+   "id": "E05_S074",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "Georgia issued an emergency dust regulation within about a month after the disaster, and federal rulemaking was announced in two thousand nine.",
+   "span_start": 482.573,
+   "span_end": 490.101,
+   "cue_start": 482.573,
+   "cue_end": 490.101
+  },
+  {
+   "id": "E05_S075",
+   "para": "10",
+   "beat": "10-no-standard",
+   "text": "Yet investigators were still calling for a comprehensive federal standard many years later.",
+   "span_start": 490.101,
+   "span_end": 495.809,
+   "cue_start": 490.101,
+   "cue_end": 495.809
+  },
+  {
+   "id": "E05_S076",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "So what should have happened is not complicated.",
+   "span_start": 495.809,
+   "span_end": 498.413,
+   "cue_start": 495.809,
+   "cue_end": 498.413
+  },
+  {
+   "id": "E05_S077",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Before enclosing the conveyor, someone should have asked what the cover does to dust concentration, ignition, and pressure relief.",
+   "span_start": 498.413,
+   "span_end": 505.111,
+   "cue_start": 498.413,
+   "cue_end": 505.111
+  },
+  {
+   "id": "E05_S078",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "It needed dust removal, ignition control, and venting, or it should not have been built that way.",
+   "span_start": 505.111,
+   "span_end": 510.79,
+   "cue_start": 505.111,
+   "cue_end": 510.79
+  },
+  {
+   "id": "E05_S079",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Equipment needed sealing and maintenance.",
+   "span_start": 510.79,
+   "span_end": 513.149,
+   "cue_start": 510.79,
+   "cue_end": 513.149
+  },
+  {
+   "id": "E05_S080",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Housekeeping needed to clear elevated surfaces, not just floor paths.",
+   "span_start": 513.149,
+   "span_end": 516.734,
+   "cue_start": 513.149,
+   "cue_end": 516.734
+  },
+  {
+   "id": "E05_S081",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Audits needed to score explosion fuel as a safety failure.",
+   "span_start": 516.734,
+   "span_end": 520.205,
+   "cue_start": 516.734,
+   "cue_end": 520.205
+  },
+  {
+   "id": "E05_S082",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Workers needed alarms, lighting, and drills.",
+   "span_start": 520.205,
+   "span_end": 523.168,
+   "cue_start": 520.205,
+   "cue_end": 523.168
+  },
+  {
+   "id": "E05_S083",
+   "para": "11",
+   "beat": "11-should-have",
+   "text": "Regulators needed a mandatory standard before fourteen people died, not guidance that could be deferred.",
+   "span_start": 523.168,
+   "span_end": 529.451,
+   "cue_start": 523.168,
+   "cue_end": 529.451
+  },
+  {
+   "id": "E05_S084",
+   "para": "12",
+   "beat": "11-should-have",
+   "text": "They enclosed the conveyor to keep the sugar clean.",
+   "span_start": 529.451,
+   "span_end": 532.168,
+   "cue_start": 529.451,
+   "cue_end": 532.168
+  },
+  {
+   "id": "E05_S085",
+   "para": "12",
+   "beat": "12-continuous",
+   "text": "The cover kept debris out, and it kept explosive dust in.",
+   "span_start": 532.168,
+   "span_end": 535.469,
+   "cue_start": 532.168,
+   "cue_end": 535.469
+  },
+  {
+   "id": "E05_S086",
+   "para": "12",
+   "beat": "12-continuous",
+   "text": "Then one overheated bearing, most likely, lit a cloud that should never have been allowed to form, and the blast found a plant already coated with fuel.",
+   "span_start": 535.469,
+   "span_end": 545.167,
+   "cue_start": 535.469,
+   "cue_end": 545.167
+  },
+  {
+   "id": "E05_S087",
+   "para": "12",
+   "beat": "12-continuous",
+   "text": "Fourteen workers did not die because sugar is mysterious.",
+   "span_start": 545.167,
+   "span_end": 548.375,
+   "cue_start": 545.167,
+   "cue_end": 548.375
+  },
+  {
+   "id": "E05_S088",
+   "para": "12",
+   "beat": "12-continuous",
+   "text": "They died because a warning written in nineteen sixty-seven was still true in two thousand eight,",
+   "span_start": 548.375,
+   "span_end": 553.048,
+   "cue_start": 548.375,
+   "cue_end": 553.048
+  },
+  {
+   "id": "E05_S089",
+   "para": "12",
+   "beat": "12-continuous",
+   "text": "and the systems around them kept grading the plant on cleanliness while the building filled with the fuel for a continuous explosion.",
+   "span_start": 553.048,
+   "span_end": 560.262,
+   "cue_start": 553.048,
+   "cue_end": 560.262
+  }
+ ]
+}
