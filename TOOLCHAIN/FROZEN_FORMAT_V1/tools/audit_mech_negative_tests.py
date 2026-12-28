@@ -101,6 +101,41 @@ check("no diagram nodes -> no synthesized record",
       cr.diagram_mech_record(
           [{"id": "S1:plate", "kind": "plate"}]) is None)
 
+# Regression 2026-12-27: a node whose hold ends before the shot
+# (diagram.out 0.08s early: to = shot_last - 2) fades out over
+# [to - 5, to]; the settled sample must stay before that fade
+# (it was capped at shot_last - 6 only -> false section-K FAIL).
+_SL = 60
+_early = cr.diagram_mech_record(
+    [dict(_node[0], frames={"from": 30, "to": _SL - 2})])
+check("diagram record carries the node hold end (frames.to)",
+      _early["elements"][0].get("hold_end_frame") == _SL - 2,
+      str(_early["elements"][0]))
+_sf = cr.mech_settled_frame(39, _SL, 30, hold_end_frame=_SL - 2)
+check("settled capped at hold_end - 6, before the to - 5 fade",
+      _sf == _SL - 8 and _sf < (_SL - 2) - 5, str(_sf))
+check("settled cap unchanged without a hold end",
+      cr.mech_settled_frame(39, _SL, 30) == _SL - 6)
+
+
+def _provider_fadeout(to):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if i >= 30:
+            a = 1.0 if i >= 35 else (i - 30) / 5
+            if i >= to - 5:
+                a *= max(0.0, (to - i) / 5)
+            fr[100:200, 100:300] = 30 + a * 170
+        return fr
+    return f
+
+
+_st = [(o["check"], o["status"]) for o in cr.evaluate_mech_shot(
+    "S1", _early, _provider_fadeout(_SL - 2), fps=30,
+    shot_last_frame=_SL, env_w=640, env_h=360)]
+check("node ending at shot_last - 2 PASSes (no fade-out sample)",
+      _st == [("region", "PASS"), ("progression", "PASS")], str(_st))
+
 # ---------- 2. counter pre-onset ink proof ----------
 def _font(size=130):
     from PIL import ImageFont
