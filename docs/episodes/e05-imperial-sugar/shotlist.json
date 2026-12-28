@@ -1,0 +1,3477 @@
+{
+ "episode": "E5",
+ "title": "They Enclosed the Conveyor. Then Sugar Exploded",
+ "version": "stage2-shotlist-2026-12-28",
+ "total_s": 565.458,
+ "narration_words": 1539,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-cover-bomb",
+   "title": "The Cover Became the Bomb",
+   "question": "How did a cover become a bomb?",
+   "hero_shot": "E05_001",
+   "hero_hold_s": 3.264
+  },
+  {
+   "id": "2-clean-sugar",
+   "title": "A Cover for Clean Sugar",
+   "question": "Why enclose the belt?",
+   "hero_shot": "E05_008",
+   "hero_hold_s": 3.321
+  },
+  {
+   "id": "3-dust-fuel",
+   "title": "Sugar Dust Is Fuel",
+   "question": "When does sugar explode?",
+   "hero_shot": "E05_011",
+   "hero_hold_s": 13.34
+  },
+  {
+   "id": "4-one-tenth",
+   "title": "One Tenth the Volume",
+   "question": "What did the cover change?",
+   "hero_shot": "E05_014",
+   "hero_hold_s": 10.974
+  },
+  {
+   "id": "5-plant-loaded",
+   "title": "The Plant Was Already Loaded",
+   "question": "Why was it a catastrophe?",
+   "hero_shot": "E05_020",
+   "hero_hold_s": 20.415
+  },
+  {
+   "id": "6-primary-secondary",
+   "title": "Primary, Then Secondary",
+   "question": "What happened at 7:15 PM?",
+   "hero_shot": "E05_024",
+   "hero_hold_s": 7.151
+  },
+  {
+   "id": "7-secondary-killed",
+   "title": "The Secondary Explosions Killed",
+   "question": "Which explosion killed?",
+   "hero_shot": "E05_029",
+   "hero_hold_s": 5.302
+  },
+  {
+   "id": "8-1967-warning",
+   "title": "The 1967 Warning",
+   "question": "Was this known?",
+   "hero_shot": "E05_033",
+   "hero_hold_s": 7.773
+  },
+  {
+   "id": "9-audits",
+   "title": "Audits Looking the Wrong Way",
+   "question": "Why did audits miss it?",
+   "hero_shot": "E05_036",
+   "hero_hold_s": 12.812
+  },
+  {
+   "id": "10-no-standard",
+   "title": "No Federal Standard",
+   "question": "What rule was missing?",
+   "hero_shot": "E05_039",
+   "hero_hold_s": 24.698
+  },
+  {
+   "id": "11-should-have",
+   "title": "What Should Have Happened",
+   "question": "What was required?",
+   "hero_shot": "E05_042",
+   "hero_hold_s": 27.359
+  },
+  {
+   "id": "12-continuous",
+   "title": "The Fuel for a Continuous Explosion",
+   "question": "What is the lesson?",
+   "hero_shot": "E05_044",
+   "hero_hold_s": 15.095
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-cover-bomb",
+    "title": "The Cover Became the Bomb",
+    "question": "How did a cover become a bomb?",
+    "hero_shot": "E05_001",
+    "hero_hold_s": 3.264
+   },
+   {
+    "id": "2-clean-sugar",
+    "title": "A Cover for Clean Sugar",
+    "question": "Why enclose the belt?",
+    "hero_shot": "E05_008",
+    "hero_hold_s": 3.321
+   },
+   {
+    "id": "3-dust-fuel",
+    "title": "Sugar Dust Is Fuel",
+    "question": "When does sugar explode?",
+    "hero_shot": "E05_011",
+    "hero_hold_s": 13.34
+   },
+   {
+    "id": "4-one-tenth",
+    "title": "One Tenth the Volume",
+    "question": "What did the cover change?",
+    "hero_shot": "E05_014",
+    "hero_hold_s": 10.974
+   },
+   {
+    "id": "5-plant-loaded",
+    "title": "The Plant Was Already Loaded",
+    "question": "Why was it a catastrophe?",
+    "hero_shot": "E05_020",
+    "hero_hold_s": 20.415
+   },
+   {
+    "id": "6-primary-secondary",
+    "title": "Primary, Then Secondary",
+    "question": "What happened at 7:15 PM?",
+    "hero_shot": "E05_024",
+    "hero_hold_s": 7.151
+   },
+   {
+    "id": "7-secondary-killed",
+    "title": "The Secondary Explosions Killed",
+    "question": "Which explosion killed?",
+    "hero_shot": "E05_029",
+    "hero_hold_s": 5.302
+   },
+   {
+    "id": "8-1967-warning",
+    "title": "The 1967 Warning",
+    "question": "Was this known?",
+    "hero_shot": "E05_033",
+    "hero_hold_s": 7.773
+   },
+   {
+    "id": "9-audits",
+    "title": "Audits Looking the Wrong Way",
+    "question": "Why did audits miss it?",
+    "hero_shot": "E05_036",
+    "hero_hold_s": 12.812
+   },
+   {
+    "id": "10-no-standard",
+    "title": "No Federal Standard",
+    "question": "What rule was missing?",
+    "hero_shot": "E05_039",
+    "hero_hold_s": 24.698
+   },
+   {
+    "id": "11-should-have",
+    "title": "What Should Have Happened",
+    "question": "What was required?",
+    "hero_shot": "E05_042",
+    "hero_hold_s": 27.359
+   },
+   {
+    "id": "12-continuous",
+    "title": "The Fuel for a Continuous Explosion",
+    "question": "What is the lesson?",
+    "hero_shot": "E05_044",
+    "hero_hold_s": 15.095
+   }
+  ],
+  "seam": {
+   "shot_id": "E05_029",
+   "hold_s": 1.493
+  },
+  "audio_seam": {
+   "shot_id": "E05_SEAM",
+   "start_s": 287.953,
+   "end_s": 289.553
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E05_001",
+   "start": 0.0,
+   "end": 3.264,
+   "duration_s": 3.264,
+   "template": "PhotoFull",
+   "chapter": "1-cover-bomb",
+   "line": "They enclosed the conveyor to keep the sugar clean.",
+   "narration": {
+    "text": "They enclosed the conveyor to keep the sugar clean.",
+    "word_count": 9,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S001"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Aerial view of destroyed Imperial Sugar Port Wentworth plant, smoke rising (CSB report cover)",
+   "asset": {
+    "file": "e05-001-csb-cover-aerial-destroyed-plant.jpg"
+   },
+   "asset_id": "e05-001-csb-cover-aerial-destroyed-plant.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PORT WENTWORTH AFTER THE EXPLOSIONS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.244
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.63,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 3.16,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E05_002",
+   "start": 3.264,
+   "end": 7.34,
+   "duration_s": 4.076,
+   "template": "KineticStatement",
+   "chapter": "1-cover-bomb",
+   "line": "Less than a year later, that enclosure became the first bomb.",
+   "narration": {
+    "text": "Less than a year later, that enclosure became the first bomb.",
+    "word_count": 11,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S002"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "FIRST BOMB",
+     "headline": true,
+     "groups": [
+      {
+       "text": "FIRST",
+       "at": 0.35
+      },
+      {
+       "text": "BOMB",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 3.726,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "FIRST BOMB",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LESS THAN A YEAR"
+      },
+      {
+       "text": "THAT ENCLOSURE"
+      },
+      {
+       "text": "FIRST BOMB"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.434,
+       "fray": 2.034
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.264,
+       "fray": 2.864
+      }
+     ],
+     "steps": [
+      0.378,
+      1.434,
+      2.264
+     ],
+     "step_anchors": [
+      {
+       "word": "year",
+       "onset_s": 0.378
+      },
+      {
+       "word": "enclosure",
+       "onset_s": 1.434
+      },
+      {
+       "word": "first",
+       "onset_s": 2.264
+      }
+     ],
+     "out": 4.056
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_003",
+   "start": 7.34,
+   "end": 21.755,
+   "duration_s": 14.415,
+   "template": "PhotoCard",
+   "chapter": "1-cover-bomb",
+   "line": "On the evening of February seventh, two thousand eight, at about seven fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage silos at the Imperial Sugar refinery in Port Wentworth, Georgia. That first blast was not the one that did most of the killing.",
+   "narration": {
+    "text": "On the evening of February seventh, two thousand eight, at about seven fifteen, sugar dust exploded inside a covered steel conveyor beneath two storage silos at the Imperial Sugar refinery in Port Wentworth, Georgia. That first blast was not the one that did most of the killing.",
+    "word_count": 47,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S003"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 4: Imperial Sugar facility before explosion, aerial; silos/packing circled, raw sugar warehouses lower right",
+   "asset": {
+    "file": "e05-003-fig04-aerial-before-explosion.jpg"
+   },
+   "asset_id": "e05-003-fig04-aerial-before-explosion.jpg",
+   "credit": "Chatham County, GA GIS photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THE PLANT BEFORE \u2014 AERIAL",
+     "subline": "Silos and packing buildings circled",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 14.395
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_004",
+   "start": 21.755,
+   "end": 29.623,
+   "duration_s": 7.868,
+   "template": "PhotoFull",
+   "chapter": "1-cover-bomb",
+   "line": "It shook loose years of sugar dust spread through the packing buildings, and the building itself became the fuel. Fourteen workers died.",
+   "narration": {
+    "text": "It shook loose years of sugar dust spread through the packing buildings, and the building itself became the fuel. Fourteen workers died.",
+    "word_count": 22,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S004",
+     "E05_S005"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 12 (left): Screw conveyors and ruptured steel bulk granulated sugar bins",
+   "asset": {
+    "file": "e05-014-fig12a-screw-conveyors-ruptured-bins.jpg"
+   },
+   "asset_id": "e05-014-fig12a-screw-conveyors-ruptured-bins.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RUPTURED BINS AND SCREW CONVEYORS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.848
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_005",
+   "start": 29.623,
+   "end": 33.962,
+   "duration_s": 4.339,
+   "template": "ShareDonut2",
+   "chapter": "1-cover-bomb",
+   "line": "Thirty-six others were treated for serious burns and injuries, some of them permanent.",
+   "narration": {
+    "text": "Thirty-six others were treated for serious burns and injuries, some of them permanent.",
+    "word_count": 13,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S006"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KILLED AND INJURED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.189
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "segments": [
+      {
+       "label": "KILLED",
+       "value": 14,
+       "valueText": "14",
+       "claim": "C02"
+      },
+      {
+       "label": "INJURED",
+       "value": 36,
+       "valueText": "36",
+       "claim": "C03"
+      }
+     ],
+     "highlight": "INJURED",
+     "total": {
+      "label": "WORKERS",
+      "value": 50,
+      "valueText": "50",
+      "claim": "C42"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.189
+    }
+   }
+  },
+  {
+   "shot_id": "E05_006",
+   "start": 33.962,
+   "end": 44.774,
+   "duration_s": 10.812,
+   "template": "PhotoFull",
+   "chapter": "1-cover-bomb",
+   "line": "This is not a story about a mysterious ignition source. It is a story about a known fuel, left everywhere, and a safety change that concentrated it in exactly the wrong place.",
+   "narration": {
+    "text": "This is not a story about a mysterious ignition source. It is a story about a known fuel, left everywhere, and a safety change that concentrated it in exactly the wrong place.",
+    "word_count": 32,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E05_S007",
+     "E05_S008"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 13 (left and centre): Steel belt covers crumpled by initial dust explosion inside enclosure",
+   "asset": {
+    "file": "e05-016-fig13-steel-belt-covers-crumpled-left.jpg"
+   },
+   "asset_id": "e05-016-fig13-steel-belt-covers-crumpled-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STEEL BELT COVERS CRUMPLED",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 10.792
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_007",
+   "start": 44.774,
+   "end": 56.302,
+   "duration_s": 11.528,
+   "template": "DocPage",
+   "chapter": "1-cover-bomb",
+   "line": "For decades, granulated sugar traveled on an open steel belt, about eighty feet long, in a tunnel under silos one and two. Above it stood three concrete silos, each about one hundred five feet tall.",
+   "narration": {
+    "text": "For decades, granulated sugar traveled on an open steel belt, about eighty feet long, in a tunnel under silos one and two. Above it stood three concrete silos, each about one hundred five feet tall.",
+    "word_count": 35,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S009"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 6: Silo tunnel and conveyor plan (cropped to silo/conveyor area)",
+   "asset": {
+    "file": "e05-004-fig06-silo-tunnel-conveyor-plan-crop.jpg"
+   },
+   "asset_id": "e05-004-fig06-silo-tunnel-conveyor-plan-crop.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB FIG. 6 \u2014 SILO TUNNEL AND CONVEYOR PLAN",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 11.428
+    },
+    "docAspect": 2.2344,
+    "camera_move": "pan-h",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_008",
+   "start": 56.302,
+   "end": 59.623,
+   "duration_s": 3.321,
+   "template": "PhotoFull",
+   "chapter": "2-clean-sugar",
+   "line": "Because the belt was open, debris could fall onto food.",
+   "narration": {
+    "text": "Because the belt was open, debris could fall onto food.",
+    "word_count": 10,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S010"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 23: Sugar and dust accumulation on screw conveyor, south packing 4th floor near silo 1",
+   "asset": {
+    "file": "e05-031-fig23-screw-conveyor-sugar-dust.jpg"
+   },
+   "asset_id": "e05-031-fig23-screw-conveyor-sugar-dust.jpg",
+   "credit": "Imperial Sugar photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SCREW CONVEYOR DUST",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 3.301
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E05_009",
+   "start": 59.623,
+   "end": 90.597,
+   "duration_s": 30.974,
+   "template": "PhotoFull",
+   "chapter": "2-clean-sugar",
+   "line": "In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless steel top and side panels, to keep falling debris off the sugar and reduce intentional contamination. As food protection, that sounds responsible. As explosion protection, nobody had done the work. Investigators found the company did not evaluate dust accumulating inside the enclosure. There was no dust removal system, and no explosion vents to direct pressure safely outside. A cover meant to keep contamination out also kept fuel in.",
+   "narration": {
+    "text": "In two thousand seven, Imperial Sugar enclosed the belt assemblies with stainless steel top and side panels, to keep falling debris off the sugar and reduce intentional contamination. As food protection, that sounds responsible. As explosion protection, nobody had done the work. Investigators found the company did not evaluate dust accumulating inside the enclosure. There was no dust removal system, and no explosion vents to direct pressure safely outside. A cover meant to keep contamination out also kept fuel in.",
+    "word_count": 80,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E05_S011",
+     "E05_S012",
+     "E05_S013"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 9: Silo tunnel steel conveyor belt removed after incident",
+   "asset": {
+    "file": "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg"
+   },
+   "asset_id": "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SILO TUNNEL BELT, REMOVED AFTERWARD",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 30.954
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_010",
+   "start": 90.597,
+   "end": 102.182,
+   "duration_s": 11.585,
+   "template": "PhotoCard",
+   "chapter": "2-clean-sugar",
+   "line": "Sugar in a bowl does not explode. Sugar dust in air can. Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous surface area.",
+   "narration": {
+    "text": "Sugar in a bowl does not explode. Sugar dust in air can. Grinding, conveying, spilling, and packaging break sugar into fine particles with enormous surface area.",
+    "word_count": 26,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S014",
+     "E05_S015",
+     "E05_S016"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 19: Motor cooling fins and fan guard covered with sugar dust, sugar piles on floor",
+   "asset": {
+    "file": "e05-025-fig19-motor-covered-sugar-dust.jpg"
+   },
+   "asset_id": "e05-025-fig19-motor-covered-sugar-dust.jpg",
+   "credit": "Imperial Sugar photo, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.68,
+     "y": 0.5
+    },
+    "card": {
+     "title": "MOTOR COVERED IN SUGAR DUST",
+     "subline": "Dust on the cooling fins and fan guard",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.565
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_011",
+   "start": 102.182,
+   "end": 115.522,
+   "duration_s": 13.34,
+   "template": "PhotoFull",
+   "chapter": "3-dust-fuel",
+   "line": "Suspend enough of those particles in air, confine them, and add ignition, and the flame can travel through the cloud faster than pressure can escape. Engineers call the lowest amount that can spread an explosion the minimum explosible concentration.",
+   "narration": {
+    "text": "Suspend enough of those particles in air, confine them, and add ignition, and the flame can travel through the cloud faster than pressure can escape. Engineers call the lowest amount that can spread an explosion the minimum explosible concentration.",
+    "word_count": 39,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S017"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 21 (left): Sugar dust accumulation on steel belt drive motor in silo tunnel, Oct 2006",
+   "asset": {
+    "file": "e05-027-fig21-dust-accumulations-left.jpg"
+   },
+   "asset_id": "e05-027-fig21-dust-accumulations-left.jpg",
+   "credit": "Imperial Sugar Co. photo (left), via CSB report",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "DUST ON THE BELT DRIVE MOTOR, 2006",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 13.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "title": "DUST IN AIR",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PARTICLES"
+      },
+      {
+       "text": "CONFINE THEM"
+      },
+      {
+       "text": "ADD IGNITION"
+      },
+      {
+       "text": "FLAME"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.094
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.113
+      },
+      {
+       "from": 2,
+       "to": 3,
+       "at": 4.132
+      },
+      {
+       "from": 3,
+       "to": 0,
+       "at": 0.906
+      }
+     ],
+     "steps": [
+      0.906,
+      2.094,
+      3.113,
+      4.132
+     ],
+     "step_anchors": [
+      {
+       "word": "particles",
+       "onset_s": 0.906
+      },
+      {
+       "word": "confine",
+       "onset_s": 2.094
+      },
+      {
+       "word": "ignition",
+       "onset_s": 3.113
+      },
+      {
+       "word": "flame",
+       "onset_s": 4.132
+      }
+     ],
+     "out": 13.32
+    }
+   }
+  },
+  {
+   "shot_id": "E05_012",
+   "start": 115.522,
+   "end": 128.107,
+   "duration_s": 12.585,
+   "template": "NumberCard2",
+   "chapter": "3-dust-fuel",
+   "line": "Imperial Sugar's own safety data sheets warned that airborne sugar dust could be explosive at concentrations of forty-five thousandths of a gram per liter or higher, and gave an ignition temperature of three hundred seventy degrees Celsius.",
+   "narration": {
+    "text": "Imperial Sugar's own safety data sheets warned that airborne sugar dust could be explosive at concentrations of forty-five thousandths of a gram per liter or higher, and gave an ignition temperature of three hundred seventy degrees Celsius.",
+    "word_count": 37,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S018"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 17: Limited clearance between sugar discharge chute and steel belt",
+   "asset": {
+    "file": "e05-022-fig17-discharge-chute-clearance.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-022-fig17-discharge-chute-clearance.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0.045",
+     "unit": "G/L",
+     "reveal": [
+      4.434,
+      4.934
+     ],
+     "out": 12.535,
+     "claim": "C17",
+     "sync": {
+      "word": "concentrations",
+      "cue": "E05_S018",
+      "onset_s": 4.434
+     }
+    },
+    "label": {
+     "text": "GRAMS PER LITER \u2014 EXPLOSIVE OR HIGHER",
+     "reveal": [
+      8.075,
+      8.375
+     ],
+     "out": 12.535
+    },
+    "title": {
+     "text": "GRAMS PER LITER \u2014 EXPLOSIVE OR HIGHER",
+     "reveal": [
+      8.075,
+      8.375
+     ],
+     "out": 12.535
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_013",
+   "start": 128.107,
+   "end": 136.937,
+   "duration_s": 8.83,
+   "template": "DocPage",
+   "chapter": "3-dust-fuel",
+   "line": "That is the blueprint error in one sentence: the plant treated sugar mainly as a product to keep clean, while the physics treated it as a fuel to keep out of the air.",
+   "narration": {
+    "text": "That is the blueprint error in one sentence: the plant treated sugar mainly as a product to keep clean, while the physics treated it as a fuel to keep out of the air.",
+    "word_count": 33,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E05_S019"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 7: Granulated sugar supply and discharge through the silos diagram",
+   "asset": {
+    "file": "e05-005-fig07-sugar-supply-discharge-silos.jpg"
+   },
+   "asset_id": "e05-005-fig07-sugar-supply-discharge-silos.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB FIG. 7 \u2014 SUGAR SUPPLY THROUGH THE SILOS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 8.73
+    },
+    "docAspect": 1.1329,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_014",
+   "start": 136.937,
+   "end": 147.911,
+   "duration_s": 10.974,
+   "template": "WaterfallChart2",
+   "chapter": "4-one-tenth",
+   "line": "The enclosure changed the arithmetic of volume. The open tunnel held about eight thousand seven hundred cubic feet. The enclosed belt assembly held about eight hundred fifty cubic feet, roughly one tenth as much.",
+   "narration": {
+    "text": "The enclosure changed the arithmetic of volume. The open tunnel held about eight thousand seven hundred cubic feet. The enclosed belt assembly held about eight hundred fifty cubic feet, roughly one tenth as much.",
+    "word_count": 34,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S020",
+     "E05_S021",
+     "E05_S022"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "VOLUME: TUNNEL TO ENCLOSURE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 10.824
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "OPEN TUNNEL",
+      "value": 8700,
+      "valueText": "8,700",
+      "claim": "C14"
+     },
+     "steps": [
+      {
+       "label": "REMOVED",
+       "value": -7850,
+       "valueText": "-7,850",
+       "claim": "C49"
+      }
+     ],
+     "total": {
+      "label": "ENCLOSED",
+      "value": 850,
+      "valueText": "850",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 10.824
+    }
+   }
+  },
+  {
+   "shot_id": "E05_015",
+   "start": 147.911,
+   "end": 156.402,
+   "duration_s": 8.491,
+   "template": "NumberCard2",
+   "chapter": "4-one-tenth",
+   "line": "For more than eighty years, dust released from the open belt diluted into the larger tunnel, and investigators concluded it most likely never reached an explosive concentration there.",
+   "narration": {
+    "text": "For more than eighty years, dust released from the open belt diluted into the larger tunnel, and investigators concluded it most likely never reached an explosive concentration there.",
+    "word_count": 28,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S023"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "80",
+     "unit": "YEARS",
+     "reveal": [
+      0.397,
+      0.897
+     ],
+     "out": 8.441,
+     "claim": "C15",
+     "sync": {
+      "word": "eighty",
+      "cue": "E05_S023",
+      "onset_s": 0.397
+     }
+    },
+    "label": {
+     "text": "MORE THAN 80 YEARS \u2014 OPEN BELT DILUTED",
+     "reveal": [
+      2.34,
+      2.64
+     ],
+     "out": 8.441
+    },
+    "title": {
+     "text": "MORE THAN 80 YEARS \u2014 OPEN BELT DILUTED",
+     "reveal": [
+      2.34,
+      2.64
+     ],
+     "out": 8.441
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_016",
+   "start": 156.402,
+   "end": 167.572,
+   "duration_s": 11.17,
+   "template": "PhotoFull",
+   "chapter": "4-one-tenth",
+   "line": "Put the same dust generation into a space one tenth the size, with no ventilation and no dust removal, and the concentration can cross the line. Sugar still flowed onto the belt. Lumps could block outlets.",
+   "narration": {
+    "text": "Put the same dust generation into a space one tenth the size, with no ventilation and no dust removal, and the concentration can cross the line. Sugar still flowed onto the belt. Lumps could block outlets.",
+    "word_count": 36,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S024"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 13 (right): Crumpled steel belt cover / steel frame structure",
+   "asset": {
+    "file": "e05-017-fig13-steel-belt-covers-crumpled-right.jpg"
+   },
+   "asset_id": "e05-017-fig13-steel-belt-covers-crumpled-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "caption": {
+     "text": "BELT COVER CRUMPLED FROM INSIDE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.15
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_017",
+   "start": 167.572,
+   "end": 175.496,
+   "duration_s": 7.924,
+   "template": "PhotoFull",
+   "chapter": "4-one-tenth",
+   "line": "Sugar could spill off the belt and release dust. Bearings and other possible ignition sources remained inside. The cover did not create the dust.",
+   "narration": {
+    "text": "Sugar could spill off the belt and release dust. Bearings and other possible ignition sources remained inside. The cover did not create the dust.",
+    "word_count": 24,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S025",
+     "E05_S026",
+     "E05_S027"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 16: Access port and steel rod inside pantleg room used to break sugar lumps",
+   "asset": {
+    "file": "e05-021-fig16-pantleg-room-access-port.jpg"
+   },
+   "asset_id": "e05-021-fig16-pantleg-room-access-port.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PANTLEG ROOM ACCESS PORT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.904
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_018",
+   "start": 175.496,
+   "end": 180.176,
+   "duration_s": 4.68,
+   "template": "PhotoFull",
+   "chapter": "4-one-tenth",
+   "line": "It created the confined, unventilated atmosphere where that dust could become a bomb.",
+   "narration": {
+    "text": "It created the confined, unventilated atmosphere where that dust could become a bomb.",
+    "word_count": 13,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E05_S028"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 14 (left): Stainless steel cover panels blown off belt enclosure into packing building, investigators for scale",
+   "asset": {
+    "file": "e05-018-fig14-cover-panels-blown-out-left.jpg"
+   },
+   "asset_id": "e05-018-fig14-cover-panels-blown-out-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.03,
+     "scaleTo": 1.15,
+     "txFrom": -1.5,
+     "txTo": -2,
+     "tyFrom": 2,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.11
+    },
+    "caption": {
+     "text": "COVER PANELS BLOWN INTO THE PACKING BUILDING",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.66
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_019",
+   "start": 180.176,
+   "end": 184.949,
+   "duration_s": 4.773,
+   "template": "DocPage",
+   "chapter": "4-one-tenth",
+   "line": "But a primary explosion inside one conveyor should have been a contained accident.",
+   "narration": {
+    "text": "But a primary explosion inside one conveyor should have been a contained accident.",
+    "word_count": 13,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S029"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix B: Explosion progression in packing buildings diagram, silo/packing area crop (stage in sequence)",
+   "asset": {
+    "file": "e05-036-appendix-b-progression-1-crop.jpg"
+   },
+   "asset_id": "e05-036-appendix-b-progression-1-crop.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB APPENDIX B \u2014 EXPLOSION PROGRESSION",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 4.673
+    },
+    "docAspect": 1.0847,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_020",
+   "start": 184.949,
+   "end": 205.364,
+   "duration_s": 20.415,
+   "template": "PhotoFull",
+   "chapter": "5-plant-loaded",
+   "line": "It became a catastrophe because the plant was already loaded. Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or maintained, so sugar dust escaped again and again. It settled on floors, equipment, conduit, piping, lights, beams, and every elevated surface.",
+   "narration": {
+    "text": "It became a catastrophe because the plant was already loaded. Conveyors, bucket elevators, hoppers, and packaging equipment were not adequately sealed or maintained, so sugar dust escaped again and again. It settled on floors, equipment, conduit, piping, lights, beams, and every elevated surface.",
+    "word_count": 43,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S030",
+     "E05_S031",
+     "E05_S032"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 24 (right): Sugar piles on equipment, shield above screw conveyor drive motor",
+   "asset": {
+    "file": "e05-033-fig24-deep-sugar-piles-right.jpg"
+   },
+   "asset_id": "e05-033-fig24-deep-sugar-piles-right.jpg",
+   "credit": "Imperial Sugar photos, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SUGAR PILES ON EQUIPMENT",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 20.395
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E05_021",
+   "start": 205.364,
+   "end": 214.949,
+   "duration_s": 9.585,
+   "template": "NumberCard2",
+   "chapter": "5-plant-loaded",
+   "line": "Operators reported spilled sugar frequently as deep as two to three feet, and knee deep in some areas. One worker squeegeed a path through spilled powdered sugar to reach his equipment.",
+   "narration": {
+    "text": "Operators reported spilled sugar frequently as deep as two to three feet, and knee deep in some areas. One worker squeegeed a path through spilled powdered sugar to reach his equipment.",
+    "word_count": 31,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S033",
+     "E05_S034"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 24 (left): Deep piles of sugar accumulated on floors and equipment",
+   "asset": {
+    "file": "e05-032-fig24-deep-sugar-piles-left.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-032-fig24-deep-sugar-piles-left.jpg",
+   "credit": "Imperial Sugar photos, via CSB report",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "unit": "FT",
+     "reveal": [
+      2.812,
+      3.312
+     ],
+     "out": 9.535,
+     "claim": "C19",
+     "sync": {
+      "word": "three",
+      "cue": "E05_S033",
+      "onset_s": 2.812
+     }
+    },
+    "label": {
+     "text": "FEET DEEP \u2014 SPILLED SUGAR, KNEE DEEP",
+     "reveal": [
+      3.83,
+      4.13
+     ],
+     "out": 9.535
+    },
+    "title": {
+     "text": "FEET DEEP \u2014 SPILLED SUGAR, KNEE DEEP",
+     "reveal": [
+      3.83,
+      4.13
+     ],
+     "out": 9.535
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_022",
+   "start": 214.949,
+   "end": 235.056,
+   "duration_s": 20.107,
+   "template": "PhotoFull",
+   "chapter": "5-plant-loaded",
+   "line": "Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts were partly or completely filled with sugar. Compressed air cleaning lofted dust so it settled elsewhere. Written cleaning schedules existed, but investigators found they were not effectively implemented, especially on elevated surfaces, exactly where secondary explosion fuel waits.",
+   "narration": {
+    "text": "Dust collectors were in disrepair, undersized, or incorrectly installed; some ducts were partly or completely filled with sugar. Compressed air cleaning lofted dust so it settled elsewhere. Written cleaning schedules existed, but investigators found they were not effectively implemented, especially on elevated surfaces, exactly where secondary explosion fuel waits.",
+    "word_count": 49,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E05_S035",
+     "E05_S036",
+     "E05_S037"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 15: South stairwell brick walls blown into packing building",
+   "asset": {
+    "file": "e05-020-fig15-stairwell-brick-walls-blown.jpg"
+   },
+   "asset_id": "e05-020-fig15-stairwell-brick-walls-blown.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STAIRWELL BRICK WALLS BLOWN OUT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 20.087
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "SECONDARY FUEL",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "FAILED",
+       "sub": "COLLECTORS"
+      },
+      {
+       "text": "CLOGGED DUCTS"
+      },
+      {
+       "text": "MISSED",
+       "sub": "CLEANING"
+      },
+      {
+       "text": "SECONDARY FUEL"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.163,
+       "fray": 4.763
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 7.748,
+       "fray": 8.348
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 17.446,
+       "fray": 18.046
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.748,
+       "fray": 8.348
+      }
+     ],
+     "steps": [
+      0.2,
+      4.163,
+      7.748,
+      17.446
+     ],
+     "step_anchors": [
+      {
+       "word": "collectors",
+       "onset_s": 0.132
+      },
+      {
+       "word": "ducts",
+       "onset_s": 4.163
+      },
+      {
+       "word": "cleaning",
+       "onset_s": 7.748
+      },
+      {
+       "word": "secondary",
+       "onset_s": 17.446
+      }
+     ],
+     "out": 20.087
+    }
+   }
+  },
+  {
+   "shot_id": "E05_023",
+   "start": 235.056,
+   "end": 250.999,
+   "duration_s": 15.943,
+   "template": "PhotoFull",
+   "chapter": "5-plant-loaded",
+   "line": "At about seven fifteen that evening, a new chief executive touring the plant heard something like a heavy roll of packing material dropped from a forklift. Three to five seconds later, an explosion knocked the group backward. Investigators determined the first explosion began inside the enclosed conveyor.",
+   "narration": {
+    "text": "At about seven fifteen that evening, a new chief executive touring the plant heard something like a heavy roll of packing material dropped from a forklift. Three to five seconds later, an explosion knocked the group backward. Investigators determined the first explosion began inside the enclosed conveyor.",
+    "word_count": 47,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S038",
+     "E05_S039",
+     "E05_S040"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 1/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-008-fig10-fireball-frame1.jpg"
+   },
+   "asset_id": "e05-008-fig10-fireball-frame1.jpg",
+   "credit": "Georgia Ports Authority, via CSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIREBALL \u2014 SECURITY VIDEO, 7:15 PM",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.923
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_024",
+   "start": 250.999,
+   "end": 258.15,
+   "duration_s": 7.151,
+   "template": "PhotoCard",
+   "chapter": "6-primary-secondary",
+   "line": "The most likely ignition source was an overheated bearing, although the exact source was unknown and several possible sources existed inside.",
+   "narration": {
+    "text": "The most likely ignition source was an overheated bearing, although the exact source was unknown and several possible sources existed inside.",
+    "word_count": 21,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S041"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 22 (right): Electrical device in silo tunnel, dust/rust detail",
+   "asset": {
+    "file": "e05-030-fig22-electrical-devices-silo-tunnel-right.jpg"
+   },
+   "asset_id": "e05-030-fig22-electrical-devices-silo-tunnel-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ELECTRICAL DEVICE IN THE SILO TUNNEL",
+     "subline": "Possible ignition sources remained inside",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 7.131
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E05_025",
+   "start": 258.15,
+   "end": 271.358,
+   "duration_s": 13.208,
+   "template": "PhotoFull",
+   "chapter": "6-primary-secondary",
+   "line": "Pressure traveled into the packing buildings and lofted accumulated dust into the air. Now fuel was suspended across whole rooms. Secondary explosions followed through the packing buildings, parts of the refinery, and the bulk loading buildings.",
+   "narration": {
+    "text": "Pressure traveled into the packing buildings and lofted accumulated dust into the air. Now fuel was suspended across whole rooms. Secondary explosions followed through the packing buildings, parts of the refinery, and the bulk loading buildings.",
+    "word_count": 36,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S042",
+     "E05_S043"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 2/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-009-fig10-fireball-frame2.jpg"
+   },
+   "asset_id": "e05-009-fig10-fireball-frame2.jpg",
+   "credit": "Georgia Ports Authority security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIREBALL \u2014 SECURITY VIDEO FRAME 2",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 13.188
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "PRIMARY TO SECONDARY",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PRESSURE"
+      },
+      {
+       "text": "LOFTED DUST"
+      },
+      {
+       "text": "SUSPENDED FUEL"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.774,
+       "fray": 2.374
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.887,
+       "fray": 5.487
+      }
+     ],
+     "steps": [
+      0.2,
+      1.774,
+      4.887
+     ],
+     "step_anchors": [
+      {
+       "word": "Pressure",
+       "onset_s": 0.0
+      },
+      {
+       "word": "lofted",
+       "onset_s": 1.774
+      },
+      {
+       "word": "suspended",
+       "onset_s": 4.887
+      }
+     ],
+     "out": 13.188
+    }
+   }
+  },
+  {
+   "shot_id": "E05_026",
+   "start": 271.358,
+   "end": 279.452,
+   "duration_s": 8.094,
+   "template": "PhotoFull",
+   "chapter": "6-primary-secondary",
+   "line": "Three inch thick concrete floors heaved and buckled. Brick walls collapsed and blocked exits. Fireballs erupted for more than fifteen minutes.",
+   "narration": {
+    "text": "Three inch thick concrete floors heaved and buckled. Brick walls collapsed and blocked exits. Fireballs erupted for more than fifteen minutes.",
+    "word_count": 21,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S044",
+     "E05_S045",
+     "E05_S046"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 18 (left): 3-inch concrete floor slabs lifted off steel supports by explosion pressure",
+   "asset": {
+    "file": "e05-023-fig18-concrete-floor-slabs-lifted-left.jpg"
+   },
+   "asset_id": "e05-023-fig18-concrete-floor-slabs-lifted-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FLOOR SLABS LIFTED",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.074
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_027",
+   "start": 279.452,
+   "end": 287.953,
+   "duration_s": 8.501,
+   "template": "PhotoCard",
+   "chapter": "6-primary-secondary",
+   "line": "Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers escaped through smoke and darkness in buildings where the company had never conducted evacuation drills.",
+   "narration": {
+    "text": "Sprinklers failed when pipes ruptured, emergency lighting was largely disabled, and workers escaped through smoke and darkness in buildings where the company had never conducted evacuation drills.",
+    "word_count": 27,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E05_S047"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 20: Packaging equipment that hindered evacuation in darkened building",
+   "asset": {
+    "file": "e05-026-fig20-packaging-equipment-evacuation.jpg"
+   },
+   "asset_id": "e05-026-fig20-packaging-equipment-evacuation.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "PACKAGING EQUIPMENT",
+     "subline": "Hindered evacuation in the darkened building",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.481
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_SEAM",
+   "start": 287.953,
+   "end": 289.553,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "6-primary-secondary",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S048"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 1: West bucket elevator tower; silos 3, 2 and 1; south packing building destroyed by Feb 7 2008 explosions",
+   "asset": {
+    "file": "e05-002-fig01-silos-packing-destroyed.jpg"
+   },
+   "asset_id": "e05-002-fig01-silos-packing-destroyed.jpg",
+   "credit": "CSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SILOS DESTROYED",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_028",
+   "start": 289.553,
+   "end": 301.421,
+   "duration_s": 11.868,
+   "template": "WaterfallChart2",
+   "chapter": "6-primary-secondary",
+   "line": "Eight workers died at the scene, including two who had reentered the building to try to rescue coworkers. Six more later died at a burn center in Augusta, the last of them six months after the explosion.",
+   "narration": {
+    "text": "Eight workers died at the scene, including two who had reentered the building to try to rescue coworkers. Six more later died at a burn center in Augusta, the last of them six months after the explosion.",
+    "word_count": 37,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S048",
+     "E05_S049"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "DEATHS: SCENE, THEN LATER",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 11.718
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "start": {
+      "label": "AT SCENE",
+      "value": 8,
+      "valueText": "8",
+      "claim": "C02"
+     },
+     "steps": [
+      {
+       "label": "LATER",
+       "value": 6,
+       "valueText": "+6",
+       "claim": "C02"
+      }
+     ],
+     "total": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 11.718
+    }
+   }
+  },
+  {
+   "shot_id": "E05_029",
+   "start": 301.421,
+   "end": 306.723,
+   "duration_s": 5.302,
+   "template": "ShareDonut2",
+   "chapter": "7-secondary-killed",
+   "line": "Twelve were Imperial Sugar employees and two were contractors. Thirty-six injured workers",
+   "narration": {
+    "text": "Twelve were Imperial Sugar employees and two were contractors. Thirty-six injured workers",
+    "word_count": 12,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S050",
+     "E05_S051"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 18 (right): Lifted/displaced concrete floor slab detail",
+   "asset": {
+    "file": "e05-024-fig18-concrete-floor-slabs-lifted-right.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-024-fig18-concrete-floor-slabs-lifted-right.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHO THE 14 WERE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.152
+    },
+    "source": "CSB 2008-05-I-GA",
+    "chart": {
+     "segments": [
+      {
+       "label": "EMPLOYEES",
+       "value": 12,
+       "valueText": "12",
+       "claim": "C04"
+      },
+      {
+       "label": "CONTRACTORS",
+       "value": 2,
+       "valueText": "2",
+       "claim": "C04"
+      }
+     ],
+     "highlight": "EMPLOYEES",
+     "total": {
+      "label": "KILLED",
+      "value": 14,
+      "valueText": "14",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 5.152
+    }
+   }
+  },
+  {
+   "shot_id": "E05_030",
+   "start": 306.723,
+   "end": 310.666,
+   "duration_s": 3.943,
+   "template": "NumberCard2",
+   "chapter": "7-secondary-killed",
+   "line": "survived, some with permanent, life altering conditions.",
+   "narration": {
+    "text": "survived, some with permanent, life altering conditions.",
+    "word_count": 7,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S052"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "36",
+     "unit": "WORKERS",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 3.893,
+     "claim": "C03",
+     "sync": {
+      "word": "survived",
+      "cue": "E05_S052",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "WORKERS INJURED \u2014 SOME PERMANENT",
+     "reveal": [
+      1.188,
+      1.488
+     ],
+     "out": 3.893
+    },
+    "title": {
+     "text": "WORKERS INJURED \u2014 SOME PERMANENT",
+     "reveal": [
+      1.188,
+      1.488
+     ],
+     "out": 3.893
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_031",
+   "start": 310.666,
+   "end": 337.987,
+   "duration_s": 27.321,
+   "template": "PhotoFull",
+   "chapter": "7-secondary-killed",
+   "line": "Investigators concluded the fourteen fatalities were most likely the result of the secondary explosions and fires. Read that again in plain language: the first explosion was the match and the bellows. The accumulated dust throughout the plant was the weapon. If routine housekeeping had removed dust from overhead surfaces and cleared the large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid spread of fire, and the fatalities would likely not have occurred.",
+   "narration": {
+    "text": "Investigators concluded the fourteen fatalities were most likely the result of the secondary explosions and fires. Read that again in plain language: the first explosion was the match and the bellows. The accumulated dust throughout the plant was the weapon. If routine housekeeping had removed dust from overhead surfaces and cleared the large accumulations of spilled sugar, investigators said, the secondary explosions, the rapid spread of fire, and the fatalities would likely not have occurred.",
+    "word_count": 75,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E05_S053",
+     "E05_S054",
+     "E05_S055",
+     "E05_S056"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 14 (right): Blown-out steel belt cover panel debris",
+   "asset": {
+    "file": "e05-019-fig14-cover-panels-blown-out-right.jpg"
+   },
+   "asset_id": "e05-019-fig14-cover-panels-blown-out-right.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BLOWN-OUT COVER PANEL DEBRIS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 27.301
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "MATCH AND BELLOWS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "THE MATCH"
+      },
+      {
+       "text": "THE BELLOWS"
+      },
+      {
+       "text": "THE WEAPON"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 10.076,
+       "fray": 10.676
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 13.151,
+       "fray": 13.751
+      }
+     ],
+     "steps": [
+      9.377,
+      10.076,
+      13.151
+     ],
+     "step_anchors": [
+      {
+       "word": "match",
+       "onset_s": 9.377
+      },
+      {
+       "word": "bellows",
+       "onset_s": 10.076
+      },
+      {
+       "word": "weapon",
+       "onset_s": 13.151
+      }
+     ],
+     "out": 27.301
+    }
+   }
+  },
+  {
+   "shot_id": "E05_032",
+   "start": 337.987,
+   "end": 357.978,
+   "duration_s": 19.991,
+   "template": "QuoteCard",
+   "chapter": "7-secondary-killed",
+   "line": "None of this required new science. The industry had known about sugar dust hazards since at least nineteen twenty-five, when a book warned that \"sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so.\" In September nineteen sixty-seven, a Port Wentworth engineer wrote to the executive vice president about heavy dust accumulations:",
+   "narration": {
+    "text": "None of this required new science. The industry had known about sugar dust hazards since at least nineteen twenty-five, when a book warned that \"sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so.\" In September nineteen sixty-seven, a Port Wentworth engineer wrote to the executive vice president about heavy dust accumulations:",
+    "word_count": 54,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S057",
+     "E05_S058"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10 frame 3/3: Violent fireball erupting from facility, security video sequence",
+   "asset": {
+    "file": "e05-010-fig10-fireball-frame3.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-010-fig10-fireball-frame3.jpg",
+   "credit": "Georgia Ports Authority security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 19.941,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Gibbs, 1925, via CSB",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 19.941
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_033",
+   "start": 357.978,
+   "end": 365.751,
+   "duration_s": 7.773,
+   "template": "QuoteCard",
+   "chapter": "8-1967-warning",
+   "line": "\"By removing these heavy accumulations of dust on beams, sills, and walls, the fuel for a continuous explosion will be eliminated.\"",
+   "narration": {
+    "text": "\"By removing these heavy accumulations of dust on beams, sills, and walls, the fuel for a continuous explosion will be eliminated.\"",
+    "word_count": 21,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S059"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 1/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-011-fig11-fireball-15min-frame1.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-011-fig11-fireball-15min-frame1.jpg",
+   "credit": "PCS Phosphate security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "the fuel for a continuous explosion will be eliminated",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 7.723,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Engineer memo, 1967, via CSB",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 7.723
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_034",
+   "start": 365.751,
+   "end": 372.789,
+   "duration_s": 7.038,
+   "template": "QuoteCard",
+   "chapter": "8-1967-warning",
+   "line": "He continued: \"This is the reason an explosion will travel from one area to another, wrecking large sections of a plant.\"",
+   "narration": {
+    "text": "He continued: \"This is the reason an explosion will travel from one area to another, wrecking large sections of a plant.\"",
+    "word_count": 21,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S060"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 12 (right): Ruptured steel bulk granulated sugar bin / conveyor damage",
+   "asset": {
+    "file": "e05-015-fig12b-ruptured-bulk-sugar-bin.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e05-015-fig12b-ruptured-bulk-sugar-bin.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "an explosion will travel from one area to another",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 6.988,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Engineer memo, 1967, via CSB",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 6.988
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E05_035",
+   "start": 372.789,
+   "end": 404.355,
+   "duration_s": 31.566,
+   "template": "DocPage",
+   "chapter": "8-1967-warning",
+   "line": "That is the two thousand eight mechanism, described forty-one years earlier. Small fires and explosions kept occurring, including a worker severely burned in Texas in nineteen ninety-eight, a Baltimore sugar dust explosion in November two thousand seven, and flames three feet high at Port Wentworth in January two thousand eight. Because none became a catastrophe, the hazard was normalized. Investigators called it normalization of deviance: unsafe conditions become the normal condition. The audits did not save them either, because the audits were looking for something else.",
+   "narration": {
+    "text": "That is the two thousand eight mechanism, described forty-one years earlier. Small fires and explosions kept occurring, including a worker severely burned in Texas in nineteen ninety-eight, a Baltimore sugar dust explosion in November two thousand seven, and flames three feet high at Port Wentworth in January two thousand eight. Because none became a catastrophe, the hazard was normalized. Investigators called it normalization of deviance: unsafe conditions become the normal condition. The audits did not save them either, because the audits were looking for something else.",
+    "word_count": 86,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E05_S061",
+     "E05_S062",
+     "E05_S063",
+     "E05_S064"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix A: Incident event sequence chart (page 3 of sequence)",
+   "asset": {
+    "file": "e05-034-appendix-a-event-sequence-3.jpg"
+   },
+   "asset_id": "e05-034-appendix-a-event-sequence-3.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB APPENDIX A \u2014 EVENT SEQUENCE",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 31.21
+    },
+    "docAspect": 1.2439,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_036",
+   "start": 404.355,
+   "end": 417.167,
+   "duration_s": 12.812,
+   "template": "NumberCard2",
+   "chapter": "9-audits",
+   "line": "In May two thousand seven, a food industry audit awarded the facility a superior rating, but it considered sugar dust only as a food quality issue, not as a workplace explosion hazard.",
+   "narration": {
+    "text": "In May two thousand seven, a food industry audit awarded the facility a superior rating, but it considered sugar dust only as a food quality issue, not as a workplace explosion hazard.",
+    "word_count": 32,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S065",
+     "E05_S066"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2007",
+     "unit": "YEAR",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 12.762,
+     "claim": "C32",
+     "sync": {
+      "word": "In",
+      "cue": "E05_S065",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "MAY 2007 \u2014 SUPERIOR RATING, FOOD ONLY",
+     "reveal": [
+      0.849,
+      1.149
+     ],
+     "out": 12.762
+    },
+    "title": {
+     "text": "MAY 2007 \u2014 SUPERIOR RATING, FOOD ONLY",
+     "reveal": [
+      0.849,
+      1.149
+     ],
+     "out": 12.762
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_037",
+   "start": 417.167,
+   "end": 428.139,
+   "duration_s": 10.972,
+   "template": "DocPage",
+   "chapter": "9-audits",
+   "line": "That same spring, the property insurer audited the plant and did not adequately address combustible dust, even though dust accumulations most likely existed during the visit.",
+   "narration": {
+    "text": "That same spring, the property insurer audited the plant and did not adequately address combustible dust, even though dust accumulations most likely existed during the visit.",
+    "word_count": 26,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S067",
+     "E05_S068"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix A: Incident event sequence chart (later page)",
+   "asset": {
+    "file": "e05-035-appendix-a-event-sequence-7.jpg"
+   },
+   "asset_id": "e05-035-appendix-a-event-sequence-7.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CSB APPENDIX A \u2014 EVENT SEQUENCE, CONTINUED",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 10.872
+    },
+    "docAspect": 1.3164,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E05_038",
+   "start": 428.139,
+   "end": 447.667,
+   "duration_s": 19.528,
+   "template": "PhotoFull",
+   "chapter": "9-audits",
+   "line": "So the plant could pass a cleanliness audit for food, pass an insurance visit, enclose a conveyor against contamination, and still be building a dust bomb in plain sight. Each system checked its own box. Nobody owned the explosion hazard end to end. Regulation left the same gap.",
+   "narration": {
+    "text": "So the plant could pass a cleanliness audit for food, pass an insurance visit, enclose a conveyor against contamination, and still be building a dust bomb in plain sight. Each system checked its own box. Nobody owned the explosion hazard end to end. Regulation left the same gap.",
+    "word_count": 48,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E05_S069"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 3/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-013-fig11-fireball-15min-frame3.jpg"
+   },
+   "asset_id": "e05-013-fig11-fireball-15min-frame3.jpg",
+   "credit": "PCS Phosphate security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIREBALL 15 MINUTES AFTER THE FIRST BLAST",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 19.508
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "DUST BOMB",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "FOOD AUDIT",
+       "sub": "PASSED"
+      },
+      {
+       "text": "INSURANCE",
+       "sub": "PASSED"
+      },
+      {
+       "text": "DUST BOMB BUILT"
+      },
+      {
+       "text": "NO SINGLE",
+       "sub": "OWNER: NOBODY"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.17,
+       "fray": 3.77
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 9.075,
+       "fray": 9.675
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 12.962,
+       "fray": 13.562
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.075,
+       "fray": 9.675
+      }
+     ],
+     "steps": [
+      1.528,
+      3.17,
+      9.075,
+      12.962
+     ],
+     "step_anchors": [
+      {
+       "word": "audit",
+       "onset_s": 1.528
+      },
+      {
+       "word": "insurance",
+       "onset_s": 3.17
+      },
+      {
+       "word": "bomb",
+       "onset_s": 9.075
+      },
+      {
+       "word": "Nobody",
+       "onset_s": 12.962
+      }
+     ],
+     "out": 19.508
+    }
+   }
+  },
+  {
+   "shot_id": "E05_039",
+   "start": 447.667,
+   "end": 472.365,
+   "duration_s": 24.698,
+   "template": "KineticStatement",
+   "chapter": "10-no-standard",
+   "line": "Grain handling had a specific federal dust standard. Outside grain handling, the Occupational Safety and Health Administration had issued no comprehensive combustible dust standard for general industry. It relied on the general duty clause and related rules, plus a national emphasis program launched in October two thousand seven. Imperial managers reviewed and distributed that program, but did not promptly remove the accumulations.",
+   "narration": {
+    "text": "Grain handling had a specific federal dust standard. Outside grain handling, the Occupational Safety and Health Administration had issued no comprehensive combustible dust standard for general industry. It relied on the general duty clause and related rules, plus a national emphasis program launched in October two thousand seven. Imperial managers reviewed and distributed that program, but did not promptly remove the accumulations.",
+    "word_count": 62,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S070",
+     "E05_S071",
+     "E05_S072"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NO FEDERAL STANDARD",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO",
+       "at": 0.35
+      },
+      {
+       "text": "FEDERAL",
+       "at": 0.63
+      },
+      {
+       "text": "STANDARD",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 24.348,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "NO FEDERAL STANDARD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "GRAIN STANDARD"
+      },
+      {
+       "text": "NO GENERAL RULE"
+      },
+      {
+       "text": "EMPHASIS PROGRAM"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 9.774,
+       "fray": 10.374
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 15.0,
+       "fray": 15.6
+      }
+     ],
+     "steps": [
+      0.2,
+      9.774,
+      15.0
+     ],
+     "step_anchors": [
+      {
+       "word": "Grain",
+       "onset_s": 0.0
+      },
+      {
+       "word": "general",
+       "onset_s": 9.774
+      },
+      {
+       "word": "emphasis",
+       "onset_s": 15.0
+      }
+     ],
+     "out": 24.678
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_040",
+   "start": 472.365,
+   "end": 482.573,
+   "duration_s": 10.208,
+   "template": "PhotoFull",
+   "chapter": "10-no-standard",
+   "line": "National Fire Protection Association standards already described equipment design, dust control, housekeeping, and venting, but they were guidance, not a federal rule.",
+   "narration": {
+    "text": "National Fire Protection Association standards already described equipment design, dust control, housekeeping, and venting, but they were guidance, not a federal rule.",
+    "word_count": 22,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S073"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 22 (left): Non-dust-rated electrical control devices in silo tunnel",
+   "asset": {
+    "file": "e05-029-fig22-electrical-devices-silo-tunnel-left.jpg"
+   },
+   "asset_id": "e05-029-fig22-electrical-devices-silo-tunnel-left.jpg",
+   "credit": "U.S. Chemical Safety Board",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NON-DUST-RATED ELECTRICAL DEVICES",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 10.188
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E05_041",
+   "start": 482.573,
+   "end": 495.809,
+   "duration_s": 13.236,
+   "template": "NumberCard2",
+   "chapter": "10-no-standard",
+   "line": "Georgia issued an emergency dust regulation within about a month after the disaster, and federal rulemaking was announced in two thousand nine. Yet investigators were still calling for a comprehensive federal standard many years later.",
+   "narration": {
+    "text": "Georgia issued an emergency dust regulation within about a month after the disaster, and federal rulemaking was announced in two thousand nine. Yet investigators were still calling for a comprehensive federal standard many years later.",
+    "word_count": 35,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E05_S074",
+     "E05_S075"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2009",
+     "unit": "YEAR",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 13.186,
+     "claim": "C37",
+     "sync": {
+      "word": "Georgia",
+      "cue": "E05_S074",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "FEDERAL RULEMAKING ANNOUNCED",
+     "reveal": [
+      5.037,
+      5.337
+     ],
+     "out": 13.186
+    },
+    "title": {
+     "text": "FEDERAL RULEMAKING ANNOUNCED",
+     "reveal": [
+      5.037,
+      5.337
+     ],
+     "out": 13.186
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_042",
+   "start": 495.809,
+   "end": 523.168,
+   "duration_s": 27.359,
+   "template": "PhotoFull",
+   "chapter": "11-should-have",
+   "line": "So what should have happened is not complicated. Before enclosing the conveyor, someone should have asked what the cover does to dust concentration, ignition, and pressure relief. It needed dust removal, ignition control, and venting, or it should not have been built that way. Equipment needed sealing and maintenance. Housekeeping needed to clear elevated surfaces, not just floor paths. Audits needed to score explosion fuel as a safety failure. Workers needed alarms, lighting, and drills.",
+   "narration": {
+    "text": "So what should have happened is not complicated. Before enclosing the conveyor, someone should have asked what the cover does to dust concentration, ignition, and pressure relief. It needed dust removal, ignition control, and venting, or it should not have been built that way. Equipment needed sealing and maintenance. Housekeeping needed to clear elevated surfaces, not just floor paths. Audits needed to score explosion fuel as a safety failure. Workers needed alarms, lighting, and drills.",
+    "word_count": 75,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E05_S076",
+     "E05_S077",
+     "E05_S078",
+     "E05_S079",
+     "E05_S080",
+     "E05_S081",
+     "E05_S082"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 11 frame 2/3: Large fireball/burning debris from packing buildings 15 min after first explosion",
+   "asset": {
+    "file": "e05-012-fig11-fireball-15min-frame2.jpg"
+   },
+   "asset_id": "e05-012-fig11-fireball-15min-frame2.jpg",
+   "credit": "PCS Phosphate security video, via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIREBALL 15 MINUTES AFTER THE FIRST BLAST",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 27.339
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "WHAT WAS NEEDED",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "DUST REMOVAL"
+      },
+      {
+       "text": "BLAST VENTING"
+      },
+      {
+       "text": "HIGH CLEANING",
+       "sub": "ELEVATED"
+      },
+      {
+       "text": "HAZARD AUDITS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 12.038,
+       "fray": 12.638
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 18.283,
+       "fray": 18.883
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 20.925,
+       "fray": 21.525
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 18.283,
+       "fray": 18.883
+      }
+     ],
+     "steps": [
+      9.943,
+      12.038,
+      18.283,
+      20.925
+     ],
+     "step_anchors": [
+      {
+       "word": "removal",
+       "onset_s": 9.943
+      },
+      {
+       "word": "venting",
+       "onset_s": 12.038
+      },
+      {
+       "word": "elevated",
+       "onset_s": 18.283
+      },
+      {
+       "word": "Audits",
+       "onset_s": 20.925
+      }
+     ],
+     "out": 27.339
+    }
+   }
+  },
+  {
+   "shot_id": "E05_043",
+   "start": 523.168,
+   "end": 545.167,
+   "duration_s": 21.999,
+   "template": "KineticStatement",
+   "chapter": "11-should-have",
+   "line": "Regulators needed a mandatory standard before fourteen people died, not guidance that could be deferred. They enclosed the conveyor to keep the sugar clean. The cover kept debris out, and it kept explosive dust in. Then one overheated bearing, most likely, lit a cloud that should never have been allowed to form, and the blast found a plant already coated with fuel.",
+   "narration": {
+    "text": "Regulators needed a mandatory standard before fourteen people died, not guidance that could be deferred. They enclosed the conveyor to keep the sugar clean. The cover kept debris out, and it kept explosive dust in. Then one overheated bearing, most likely, lit a cloud that should never have been allowed to form, and the blast found a plant already coated with fuel.",
+    "word_count": 62,
+    "paragraph_ids": [
+     11,
+     12
+    ],
+    "cue_ids": [
+     "E05_S083",
+     "E05_S084",
+     "E05_S085",
+     "E05_S086"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "KEPT EXPLOSIVE DUST IN",
+     "headline": true,
+     "groups": [
+      {
+       "text": "KEPT",
+       "at": 0.35
+      },
+      {
+       "text": "EXPLOSIVE",
+       "at": 0.63
+      },
+      {
+       "text": "DUST",
+       "at": 0.91
+      },
+      {
+       "text": "IN",
+       "at": 1.19
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.47
+     ],
+     "out": 21.649,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "KEPT DUST IN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "14 WORKERS",
+       "sub": "KILLED: FOURTEEN"
+      },
+      {
+       "text": "TRAPPED DUST"
+      },
+      {
+       "text": "OVERHEATED",
+       "sub": "BEARING"
+      },
+      {
+       "text": "COATED PLANT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 11.698,
+       "fray": 12.298
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 13.773,
+       "fray": 14.373
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 20.207,
+       "fray": 20.807
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 13.773,
+       "fray": 14.373
+      }
+     ],
+     "steps": [
+      2.132,
+      11.698,
+      13.773,
+      20.207
+     ],
+     "step_anchors": [
+      {
+       "word": "fourteen",
+       "onset_s": 2.132
+      },
+      {
+       "word": "dust",
+       "onset_s": 11.698
+      },
+      {
+       "word": "overheated",
+       "onset_s": 13.773
+      },
+      {
+       "word": "coated",
+       "onset_s": 20.207
+      }
+     ],
+     "out": 21.979
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E05_044",
+   "start": 545.167,
+   "end": 560.262,
+   "duration_s": 15.095,
+   "template": "PhotoFull",
+   "chapter": "12-continuous",
+   "line": "Fourteen workers did not die because sugar is mysterious. They died because a warning written in nineteen sixty-seven was still true in two thousand eight, and the systems around them kept grading the plant on cleanliness while the building filled with the fuel for a continuous explosion.",
+   "narration": {
+    "text": "Fourteen workers did not die because sugar is mysterious. They died because a warning written in nineteen sixty-seven was still true in two thousand eight, and the systems around them kept grading the plant on cleanliness while the building filled with the fuel for a continuous explosion.",
+    "word_count": 47,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E05_S087",
+     "E05_S088",
+     "E05_S089"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 21 (right): Cornstarch spilled under cornstarch silo, March 2008, depth measured (crop excludes worker torso)",
+   "asset": {
+    "file": "e05-028-fig21-dust-accumulations-right.jpg"
+   },
+   "asset_id": "e05-028-fig21-dust-accumulations-right.jpg",
+   "credit": "Imperial Sugar Co. photo (left), via CSB report",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.3
+    },
+    "caption": {
+     "text": "CORNSTARCH PILES UNDER SILO, 2008",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 15.075
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E05_END",
+   "start": 560.262,
+   "end": 565.458,
+   "duration_s": 5.196,
+   "template": "EndCard",
+   "chapter": "12-continuous",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "BLOCKER: E6 queue-head topic/card_title not supplied; generic title only",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT INVESTIGATION",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}

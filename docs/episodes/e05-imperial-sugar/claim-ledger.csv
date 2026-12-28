@@ -1,0 +1,57 @@
+claim_id,claim,status,source,claim_value
+C01,Explosion Port Wentworth Georgia February 7 2008 about 7:15 p.m.,confirmed,CSB 2008-05-I-GA cover and executive summary,2008;7;15
+C02,14 fatalities 8 at scene 6 later at Augusta burn center last six months after,confirmed,CSB 2008-05-I-GA executive summary and 2.2,14;8;6;6
+C03,36 workers treated for serious burns and injuries some permanent,confirmed,CSB 2008-05-I-GA cover and executive summary,36
+C04,12 Imperial employees and 2 contractors fatally injured 2 reentered to rescue,confirmed,CSB 2008-05-I-GA 2.2,12;2;2
+C05,Primary explosion inside enclosed steel belt conveyor below silos 1 and 2,confirmed,CSB 2008-05-I-GA executive summary and 3.3.3,1;2
+C06,Overheated bearing most likely ignited primary exact source unknown,confirmed,CSB 2008-05-I-GA cause 4 and 3.4.2,4
+C07,Secondary explosions through packing refinery and bulk loading buildings,confirmed,CSB 2008-05-I-GA executive summary and 3.3.5,0;1
+C08,14 fatalities most likely result of secondary explosions and fires,confirmed,CSB 2008-05-I-GA cause 6,14;6
+C09,Steel belt about 80 feet long silos about 105 feet tall three silos,confirmed,CSB 2008-05-I-GA 1.4.1 and 1.4.2,80;105;3
+C10,Enclosure installed 2007 less than a year before explosion,confirmed,CSB 2008-05-I-GA 1.4.2 and 3.3.2,2007;1
+C11,Enclosure purpose protect sugar from falling debris and intentional contamination,confirmed,CSB 2008-05-I-GA 1.4.2,0;1
+C12,Company did not evaluate combustible dust hazard inside new enclosure,confirmed,CSB 2008-05-I-GA 3.3.2,0;1
+C13,Enclosure had no dust removal system and no explosion vents,confirmed,CSB 2008-05-I-GA 1.4.2 and key findings 5-6,0;0;5;6
+C14,Tunnel about 8700 cubic feet enclosure about 850 cubic feet about one tenth,confirmed,CSB 2008-05-I-GA 1.4.2,8700;850;10
+C15,Open belt operated more than 80 years dust most likely never above MEC in tunnel,confirmed,CSB 2008-05-I-GA 1.4.2 and 3.3.3,80
+C16,Dust inside enclosure accumulated above minimum explosible concentration,confirmed,CSB 2008-05-I-GA cause 3,3
+C17,MSDS airborne sugar dust explosive at 0.045 grams per liter or higher ignition 370 Celsius,confirmed,CSB 2008-05-I-GA 3.7.1,0.045;370
+C18,Equipment not sealed or maintained sugar dust escaped into work areas,confirmed,CSB 2008-05-I-GA cause 1 and 1.4.5,1
+C19,Spilled sugar frequently 2 to 3 feet deep and knee deep in some areas,confirmed,CSB 2008-05-I-GA 3.6.4 and 3.3.1,2;3
+C20,Dust collection in disrepair undersized or incorrect ducts partly or completely filled,confirmed,CSB 2008-05-I-GA 1.4.5,0;1;2
+C21,Compressed air cleaning lofted dust written schedules not effectively implemented,confirmed,CSB 2008-05-I-GA 3.6.4,0;1
+C22,CEO tour heard thump explosion 3 to 5 seconds later,confirmed,CSB 2008-05-I-GA 2.1,3;5
+C23,Three inch concrete floors heaved brick walls collapsed exits blocked,confirmed,CSB 2008-05-I-GA 2.1,3
+C24,Fireballs erupted more than 15 minutes sprinklers failed pipes ruptured,confirmed,CSB 2008-05-I-GA 2.1,15
+C25,No evacuation drills emergency notification inadequate,confirmed,CSB 2008-05-I-GA cause 7,7;0
+C26,Secondary explosions and fatalities likely avoided with routine housekeeping,confirmed,CSB 2008-05-I-GA key finding 8,8
+C27,Sugar dust hazard known since at least 1925 Gibbs quote,confirmed,CSB 2008-05-I-GA 3.1 and key finding 1,1925;1
+C28,September 1967 engineer memo beams sills walls continuous explosion quote,confirmed,CSB 2008-05-I-GA 3.7.1,1967
+C29,1967 warning 41 years before 2008 derived,confirmed,CSB 2008-05-I-GA derived,1967;2008;41
+C30,1998 Texas worker severely burned November 2007 Baltimore explosion January 2008 flames 3 feet high,confirmed,CSB 2008-05-I-GA 3.7.1,1998;2007;2008;3
+C31,Normalization of deviance applied by CSB to Imperial,confirmed,CSB 2008-05-I-GA 3.7.1,0;1
+C32,May 2007 AIB superior rating food quality only not workplace dust hazard,confirmed,CSB 2008-05-I-GA 6.1,2007
+C33,Spring 2007 Zurich property audit did not adequately address combustible dust,confirmed,CSB 2008-05-I-GA 3.7.2 and key finding 9,2007;9
+C34,No comprehensive OSHA combustible dust standard outside grain handling,confirmed,CSB 2008-05-I-GA 4.2,0;1
+C35,OSHA national emphasis program October 2007 reviewed but accumulations not promptly removed,confirmed,CSB 2008-05-I-GA 4.2 and key finding 7,2007;7
+C36,Georgia emergency combustible dust regulation about one month after disaster,confirmed,CSB 2008-05-I-GA 4.1,1
+C37,Federal rulemaking announced 2009 comprehensive standard still called for years later,confirmed,CSB 2008-05-I-GA 4.2 and CSB 2024-2026 statements,2009
+C38,CSB 2006 study 281 incidents 1980 to 2005 119 killed 718 injured not in narration,confirmed,CSB 2008-05-I-GA 7.0,281;1980;2005;119;718
+C39,No dust removal and no explosion vents: 2 missing controls derived,confirmed,CSB 2008-05-I-GA derived,2
+C40,Dust collectors disrepair undersized incorrect: 3 failures derived,confirmed,CSB 2008-05-I-GA derived,3
+C41,One most likely ignition source overheated bearing derived,confirmed,CSB 2008-05-I-GA derived,1
+C42,14 killed plus 36 injured equals 50 workers derived,confirmed,CSB 2008-05-I-GA derived,50;14;36
+C43,1925 to 1967 equals 42 years derived,confirmed,CSB 2008-05-I-GA derived,42;1925;1967
+C44,One superior food audit May 2007 derived,confirmed,CSB 2008-05-I-GA derived,1;2007
+C45,Food audit insurer audit enclosure: 3 systems derived,confirmed,CSB 2008-05-I-GA derived,3
+C46,October 2007 to February 2008 about 4 months derived,confirmed,CSB 2008-05-I-GA derived,4;2007;2008
+C47,Concentration ignition pressure relief: 3 questions derived,confirmed,CSB 2008-05-I-GA derived,3
+C48,Dust removal ignition control venting: 3 controls derived,confirmed,CSB 2008-05-I-GA derived,3
+C49,8700 minus 850 equals 7850 cubic feet removed derived,confirmed,CSB 2008-05-I-GA derived,-7850;8700;850
+C50,CSB still calling for standard in 2024,confirmed,CSB 2008-05-I-GA derived,2024
+C51,1967 to 1998 equals 31 years derived,confirmed,CSB 2008-05-I-GA derived,31
+C52,1998 to 2007 equals 9 years derived,confirmed,CSB 2008-05-I-GA derived,9
+C53,2007 to 2008 equals 1 year derived,confirmed,CSB 2008-05-I-GA derived,1
+C54,One enclosure cover cloud or rule derived count,confirmed,CSB 2008-05-I-GA derived,1
+C55,Match and bellows two roles derived,confirmed,CSB 2008-05-I-GA derived,2
+C56,105 minus 80 equals 25 feet derived,confirmed,CSB 2008-05-I-GA derived,25;105;80

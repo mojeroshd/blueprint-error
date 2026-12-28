@@ -1,0 +1,31 @@
+{
+ "film_s": 565.458,
+ "narration_stem_s": 561.458,
+ "last_word_end_s": 559.262,
+ "seam_s": 289.553,
+ "seam_bridge_start_s": 287.953,
+ "bridge_s": 1.6,
+ "tail_s": 2.0,
+ "tempo_uniform": 1.06,
+ "words": 1539,
+ "caption_cues": 146,
+ "music_tracks": [
+  "LITE-BRITE-Density-and-Time.mp3"
+ ],
+ "bed_gain_db": "time-varying curve stage2/bed-gain-knots.json (30s knots, target raw REL -23.8)",
+ "stem_trim_db": -1.0,
+ "rel_mix_db": -21.16,
+ "rel_raw_stems_db": -23.94,
+ "small_speaker_pass": true,
+ "master_lufs_measured": -14.5,
+ "master_tp_db": -1.79,
+ "integrated_lufs": -14.5,
+ "true_peak_dbtp": -1.79,
+ "note": "Charon main+main whole parts same key/style, no splice; tempo 1.06; mono premaster +8.5dB, alimiter 0.70 attack1/release10, +0.07dB = -14.50 LUFS/-1.79 TP. Bed gain curve holds mix REL -21.16.",
+ "takes": "part1 main (305.23s) + part2 main (286.10s), both gemini-alt-api-gemini-txt, Charon, Investigative conversational; hygiene CLEAN both; parity -5.04% PASS",
+ "narration_stem_sha256": "c6af697a7cb086f130ffff72a0970e18cdbf1f5d74f8abc4a0fbbea2c805fc74",
+ "audio_master_sha256": "28468b2707bf98929f7736fb5cbd4004213e76a0372ab06f546934dbf871123c",
+ "bed_sha256": "054f59ac646e18d825aea6c9d3f6fff45516d8b7f7a5f2ec7a0a3d223bf27bfc",
+ "review_audio_s": 565.458,
+ "audio_master_s": 565.458
+}

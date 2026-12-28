@@ -1,5 +1,5 @@
 {
- "maintenance": "E4 closed 2026-12-28; E5 proof card pending owner approval.",
+ "maintenance": "E5 closed 2026-12-28; E6 proof card pending owner approval.",
  "published": [
   {
    "card_title": "DEEPWATER HORIZON",
@@ -36,6 +36,14 @@
    "title": "Aloha 243: 90,000 Flights Tore the Roof Off",
    "topic": "Aloha Airlines Flight 243 (1988)",
    "video_id": "wsIP_z3oVDc"
+  },
+  {
+   "card_title": "IMPERIAL SUGAR",
+   "n": 5,
+   "scheduled_for": "2027-01-01T19:00:00-05:00",
+   "title": "They Enclosed the Conveyor. Then Sugar Exploded",
+   "topic": "Imperial Sugar dust explosion (2008)",
+   "video_id": "wUW8g3u-JM8"
   }
  ],
  "updated": "2026-12-28",
