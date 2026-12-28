@@ -1,4 +1,5 @@
-[ WARN:0@26.425] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@26.288] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@27.156] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 347351793f00…)
 preflight: face stage enumerated 35 backing asset(s) before layout (10 face(s) recorded)
 preflight: validator PASS
@@ -14,7 +15,7 @@ preflight: photo motion gate: E05_010 path=0.200 scale_travel=0.120 (needs path 
 preflight: photo motion gate: E05_011 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E05_016 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E05_017 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
-preflight: photo motion gate: E05_018 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E05_018 path=0.145 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E05_020 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E05_022 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E05_023 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
@@ -33,14 +34,14 @@ preflight: face adjudications bound (35 row(s), sha256 2ab41ff19435…)
 preflight: acoustic onsets bound (master narration-stem.wav, 245 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
-preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=pass, first_reveal=pass)
+preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=not_applicable, first_reveal=pass)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
 preflight: spec-parity PASS (312 field(s)/element(s) judged, no divergence)
 preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 0.0%)
 preflight: stills pack PASS
-preflight: face-overlap PASS (35 backed shot(s), 19 protected face(s), 0 adjudicated, 111 review record(s), 1 glance record(s))
+preflight: face-overlap PASS (35 backed shot(s), 18 protected face(s), 0 adjudicated, 108 review record(s), 1 glance record(s))
 preflight: zoom-framing PASS (3 engaged shot(s), 35 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 5 titled card(s))
 preflight: audio-denylist PASS (8 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (46 probes bound; shotlist b3b47dbd87e0…)
+preflight record -> stage2/preflight-record.json (46 probes bound; shotlist d5322374591b…)

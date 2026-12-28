@@ -96,10 +96,10 @@ G(20,22,chart("WaterfallChart2","VOLUME: TUNNEL TO ENCLOSURE",
     {"start":{"label":"OPEN TUNNEL","value":8700,"valueText":"8,700","claim":"C14"},
      "steps":[{"label":"REMOVED","value":-7850,"valueText":"-7,850","claim":"C49"}],
      "total":{"label":"ENCLOSED","value":850,"valueText":"850","claim":"C14"}}))
-G(23,23,number("80","YEARS","C15","eighty","MORE THAN 80 YEARS \u2014 OPEN BELT DILUTED","diluted"))
+G(23,23,number("80","YEARS","C15","eighty","MORE THAN 80 YEARS \u2014 OPEN BELT DILUTED","diluted",count=False))
 G(24,24,photo(17,"BELT COVER CRUMPLED FROM INSIDE",camera={"name":"pull-out-tilt-down","scaleFrom":1.16,"scaleTo":1.03,"txFrom":-3,"txTo":3,"tyFrom":4,"tyTo":0},focal={"x":0.5,"y":0.5}))
 G(25,27,photo(21,"PANTLEG ROOM ACCESS PORT",camera=GENTLE))
-G(28,28,photo(18,"COVER PANELS BLOWN INTO THE PACKING BUILDING",camera=GENTLE))
+G(28,28,photo(18,"COVER PANELS BLOWN INTO THE PACKING BUILDING",camera={"name":"slow-push-in","scaleFrom":1.03,"scaleTo":1.15,"txFrom":-1.5,"txTo":-2,"tyFrom":2,"tyTo":0},focal={"x":0.5,"y":0.11}))
 G(29,29,doc(36,"CSB APPENDIX B \u2014 EXPLOSION PROGRESSION","push-in"))
 G(30,32,photo(33,"SUGAR PILES ON EQUIPMENT",camera=GENTLE))
 G(33,34,number("3","FT","C19","three","FEET DEEP \u2014 SPILLED SUGAR, KNEE DEEP","knee",asset=32,count=False))
@@ -366,7 +366,10 @@ def build_one(n,spec,start=None,end=None,sid=None,cue_ids=None):
         shot["visual_kind"]="generated-card"
         at=onset(start,end,syncword); lat=onset(start,end,labelword)
         _count=opts.get("count",dur>=4.2)
-        props["value"]={"text":value,"unit":unit,"count":_count,
+        # static values omit "count" entirely: count:false still counts as a
+        # count_window subject in window_gates, so an all-static episode
+        # reads INCOMPLETE (measured nothing) instead of not_applicable.
+        props["value"]={"text":value,"unit":unit,**({"count":True} if _count else {}),
                         "reveal":[at,round(at+(1.2 if _count else 0.5),3)],"out":round(dur-0.05,3),"claim":claim,
                         "sync":{"word":syncword,"cue":cue_at(start+at),"onset_s":at}}
         props["label"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.05,3)}

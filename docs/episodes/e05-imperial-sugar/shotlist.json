@@ -983,7 +983,6 @@
     "value": {
      "text": "0.045",
      "unit": "G/L",
-     "count": false,
      "reveal": [
       4.434,
       4.934
@@ -1180,10 +1179,9 @@
     "value": {
      "text": "80",
      "unit": "YEARS",
-     "count": true,
      "reveal": [
       0.397,
-      1.597
+      0.897
      ],
      "out": 8.441,
      "claim": "C15",
@@ -1345,16 +1343,16 @@
    "props": {
     "camera": {
      "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.14,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
+     "scaleFrom": 1.03,
+     "scaleTo": 1.15,
+     "txFrom": -1.5,
+     "txTo": -2,
+     "tyFrom": 2,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.11
     },
     "caption": {
      "text": "COVER PANELS BLOWN INTO THE PACKING BUILDING",
@@ -1528,7 +1526,6 @@
     "value": {
      "text": "3",
      "unit": "FT",
-     "count": false,
      "reveal": [
       2.812,
       3.312
@@ -2219,7 +2216,6 @@
     "value": {
      "text": "36",
      "unit": "WORKERS",
-     "count": false,
      "reveal": [
       0.0,
       0.5
@@ -2644,7 +2640,6 @@
     "value": {
      "text": "2007",
      "unit": "YEAR",
-     "count": false,
      "reveal": [
       0.0,
       0.5
@@ -3063,7 +3058,6 @@
     "value": {
      "text": "2009",
      "unit": "YEAR",
-     "count": false,
      "reveal": [
       0.0,
       0.5
