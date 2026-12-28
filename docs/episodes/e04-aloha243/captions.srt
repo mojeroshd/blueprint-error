@@ -1,0 +1,608 @@
+1
+00:00:00,000 --> 00:00:02,473
+At twenty-four thousand feet, the roof came off.
+
+2
+00:00:03,000 --> 00:00:04,527
+Not a panel. Not a window.
+
+3
+00:00:05,309 --> 00:00:09,800
+Approximately eighteen feet of cabin skin and structure, above the passengers' heads,
+
+4
+00:00:09,800 --> 00:00:12,345
+separated from a Boeing 737 in flight.
+
+5
+00:00:13,218 --> 00:00:16,709
+Captain Robert Schornstheimer turned around and saw, in the words recorded by
+
+6
+00:00:16,709 --> 00:00:21,691
+investigators, "there was blue sky where the first-class ceiling had been." Below
+
+7
+00:00:21,691 --> 00:00:25,436
+that open sky, eighty-nine passengers were still strapped in their seats.
+
+8
+00:00:25,691 --> 00:00:27,255
+One flight attendant was gone.
+
+9
+00:00:27,673 --> 00:00:30,400
+And the airplane, impossibly, was still flying.
+
+10
+00:00:31,273 --> 00:00:35,127
+This is Aloha Airlines Flight 243, on April 28, 1988.
+
+11
+00:00:36,255 --> 00:00:39,855
+The question is how an airliner was allowed to get that tired,
+
+12
+00:00:39,891 --> 00:00:43,618
+one short island flight at a time, while every inspection system said
+
+13
+00:00:43,618 --> 00:00:47,945
+it was safe. Flight 243 left Hilo, Hawaii, at 1:25 in the
+
+14
+00:00:47,945 --> 00:00:53,400
+afternoon, bound for Honolulu. First Officer Madeline Tompkins was flying the climb.
+
+15
+00:00:53,673 --> 00:00:55,927
+Captain Schornstheimer handled the other cockpit duties.
+
+16
+00:00:56,927 --> 00:01:00,673
+In the cabin, chief flight attendant Clarabelle Lansing, fifty-eight years old and
+
+17
+00:01:00,673 --> 00:01:05,073
+with Aloha since 1951, was working the aisle with Jane Sato-Tomita and
+
+18
+00:01:05,073 --> 00:01:09,945
+Michelle Honda. At 1:46, as the jet levelled at twenty-four thousand feet,
+
+19
+00:01:10,046 --> 00:01:14,355
+both pilots heard a loud clap, or whoosh, and then wind.
+
+20
+00:01:14,355 --> 00:01:16,355
+Tompkins' head was jerked backward.
+
+21
+00:01:16,355 --> 00:01:18,519
+Insulation floated in the cockpit.
+
+22
+00:01:18,519 --> 00:01:20,628
+The cockpit door was missing.
+
+23
+00:01:20,628 --> 00:01:24,246
+Years later Schornstheimer told The Maui News it "sounded like really heavy
+
+24
+00:01:23,864 --> 00:01:29,791
+canvas ripping rapidly." He added: "It happened almost instantaneously." "There was no
+
+25
+00:01:29,791 --> 00:01:33,482
+warning." Lansing had been standing at row five.
+
+26
+00:01:33,773 --> 00:01:36,246
+Passengers saw her swept out through the hole in the left side
+
+27
+00:01:36,246 --> 00:01:39,337
+of the fuselage. She was the only person killed.
+
+28
+00:01:39,646 --> 00:01:42,519
+Another flight attendant, at row two, was struck by debris and seriously
+
+29
+00:01:42,519 --> 00:01:45,646
+injured. Seven passengers were also seriously injured.
+
+30
+00:01:46,119 --> 00:01:48,046
+Schornstheimer took the controls at once.
+
+31
+00:01:47,410 --> 00:01:50,573
+The airplane rolled slightly left and right, and he said the flight
+
+32
+00:01:50,573 --> 00:01:54,391
+controls felt loose. Both pilots put on oxygen masks.
+
+33
+00:01:54,300 --> 00:01:57,046
+Because of the noise, they first communicated by hand signals.
+
+34
+00:01:56,610 --> 00:02:00,841
+He extended the speed brakes and descended at two hundred and eighty
+
+35
+00:02:00,841 --> 00:02:01,628
+to two hundred and ninety knots.
+
+36
+00:02:01,791 --> 00:02:04,537
+Tompkins saw a descent rate of four thousand one hundred feet per
+
+37
+00:02:04,537 --> 00:02:08,046
+minute. She set the transponder to the emergency code and tried to
+
+38
+00:02:08,046 --> 00:02:09,810
+tell controllers they were diverting to Maui.
+
+39
+00:02:10,719 --> 00:02:14,973
+At 1:58, twelve minutes after the roof tore away, Flight 243 landed
+
+40
+00:02:14,973 --> 00:02:17,537
+on runway two at Kahului Airport.
+
+41
+00:02:17,664 --> 00:02:20,837
+Ninety-four of the ninety-five people aboard had survived.
+
+42
+00:02:21,000 --> 00:02:23,160
+So what had failed? Not an engine.
+
+43
+00:02:23,160 --> 00:02:25,140
+Not a bomb. A seam.
+
+44
+00:02:26,019 --> 00:02:31,746
+The airplane was Boeing 737-200 registration N73711, delivered to Aloha on May
+
+45
+00:02:31,746 --> 00:02:37,424
+10, 1969. By April 1988 it had flown thirty-five thousand four hundred
+
+46
+00:02:37,424 --> 00:02:40,037
+and ninety-six hours. That does not sound extreme.
+
+47
+00:02:40,037 --> 00:02:43,165
+But it had made eighty-nine thousand six hundred and eighty flight cycles,
+
+48
+00:02:43,165 --> 00:02:46,546
+meaning takeoffs and landings. That was the second-highest cycle count in the
+
+49
+00:02:46,546 --> 00:02:51,201
+worldwide 737 fleet. For a pressurized fuselage, cycles are the real clock.
+
+50
+00:02:51,365 --> 00:02:53,637
+Every flight, the cabin inflates like a balloon.
+
+51
+00:02:53,655 --> 00:02:57,455
+Every landing, it relaxes. Aloha's island routes were so short that the
+
+52
+00:02:57,455 --> 00:03:00,183
+airplane piled up cycles far faster than hours.
+
+53
+00:03:00,474 --> 00:03:03,928
+On some short routes it never reached maximum pressure difference, so equivalent
+
+54
+00:03:03,928 --> 00:03:06,474
+full pressurization cycles were significantly fewer.
+
+55
+00:03:06,765 --> 00:03:09,946
+Even so, Boeing had designed the 737 for an economic life goal
+
+56
+00:03:09,946 --> 00:03:13,765
+of seventy-five thousand cycles. This jet had passed that number, and kept
+
+57
+00:03:13,765 --> 00:03:18,074
+flying. To understand the tear, picture how the fuselage skin was joined.
+
+58
+00:03:18,292 --> 00:03:21,765
+Adjacent panels overlapped by about three inches, in what engineers call a
+
+59
+00:03:21,765 --> 00:03:23,819
+lap joint, fastened by three rows of rivets.
+
+60
+00:03:24,565 --> 00:03:28,201
+On early 737s, through production line number two hundred and ninety-one, that
+
+61
+00:03:28,201 --> 00:03:31,847
+overlap was also glued. Boeing called it cold bonding.
+
+62
+00:03:31,883 --> 00:03:35,865
+An epoxy-impregnated woven cloth, the scrim, was stored at dry-ice temperature because
+
+63
+00:03:35,865 --> 00:03:39,865
+it reacted at room temperature, then warmed, installed, and cured in place.
+
+64
+00:03:40,138 --> 00:03:42,665
+Pressurization pulls the skin around its circumference.
+
+65
+00:03:42,701 --> 00:03:45,101
+Those hoop loads were meant to travel through the bond, not the
+
+66
+00:03:45,101 --> 00:03:47,392
+rivets, allowing thinner, lighter skin.
+
+67
+00:03:47,756 --> 00:03:51,051
+N73711 was line number one hundred and fifty-two.
+
+68
+00:03:51,001 --> 00:03:53,956
+It had the glued joint, and skin only thirty-six thousandths of an
+
+69
+00:03:53,956 --> 00:03:56,501
+inch thick. The glue was the weak promise.
+
+70
+00:03:57,301 --> 00:04:00,556
+Production cleaning and etching did not always give a consistent surface for
+
+71
+00:04:00,556 --> 00:04:03,901
+bonding. Condensation could contaminate the cloth.
+
+72
+00:04:04,392 --> 00:04:07,320
+Left warm too long, it could begin curing before installation.
+
+73
+00:04:08,320 --> 00:04:13,247
+The result, investigators found, was random: some bonds with low durability, some
+
+74
+00:04:13,247 --> 00:04:14,610
+areas that never bonded at all.
+
+75
+00:04:14,610 --> 00:04:18,283
+Boeing discontinued the cold-bond process in 1972.
+
+76
+00:04:18,283 --> 00:04:22,538
+Later 737s got a riveted, sealed joint with extra thickness.
+
+77
+00:04:23,429 --> 00:04:27,374
+But early airplanes stayed in service, their joint quality varying place to
+
+78
+00:04:27,374 --> 00:04:29,610
+place, hidden under paint in salt air.
+
+79
+00:04:30,738 --> 00:04:34,574
+Moisture entering a disbonded area started corrosion, which pried the joint further
+
+80
+00:04:34,574 --> 00:04:38,465
+apart. When the bond let go, the load moved into the rivets.
+
+81
+00:04:40,164 --> 00:04:44,582
+The rivets were countersunk flush, cutting through the entire outer skin sheet
+
+82
+00:04:44,582 --> 00:04:48,309
+and leaving a knife edge at each hole, where stress concentrated.
+
+83
+00:04:48,491 --> 00:04:52,455
+With the glue gone, every cycle pulled on those edges, hardest along
+
+84
+00:04:52,455 --> 00:04:56,291
+the upper rivet row. Tiny fatigue cracks began at hole after hole.
+
+85
+00:04:57,055 --> 00:05:01,382
+This is the failure mode Aloha forced aviation to confront: multiple site
+
+86
+00:05:01,382 --> 00:05:04,618
+damage. The National Transportation Safety Board defined it plainly.
+
+87
+00:05:05,309 --> 00:05:10,255
+"Multiple site damage (MSD) describes multiple fatigue cracks along a rivet line."
+
+88
+00:05:10,455 --> 00:05:12,655
+Not one big crack you can find and fix.
+
+89
+00:05:12,836 --> 00:05:17,273
+Dozens of small cracks, growing together, each too small to alarm anyone,
+
+90
+00:05:17,273 --> 00:05:20,964
+until together they are one long fracture waiting for the next pressurization.
+
+91
+00:05:21,800 --> 00:05:23,309
+None of this was unknown.
+
+92
+00:05:23,491 --> 00:05:27,945
+In 1972 Boeing issued a service bulletin on lap-joint corrosion and repair.
+
+93
+00:05:28,273 --> 00:05:33,345
+Its February 1974 revision reported disbonding and corrosion on thirty airplanes, and
+
+94
+00:05:33,345 --> 00:05:37,927
+warned, in words quoted by investigators, that "prolonged operation with large areas
+
+95
+00:05:37,927 --> 00:05:42,745
+of delamination will eventually result in fatigue cracking." But compliance was not
+
+96
+00:05:42,745 --> 00:05:47,455
+made mandatory. In August 1987, after multiple fatigue cracks were reported at
+
+97
+00:05:47,455 --> 00:05:51,255
+several lap joints, including stringer ten on the right side, Boeing raised
+
+98
+00:05:51,255 --> 00:05:53,244
+that bulletin to alert status.
+
+99
+00:05:53,244 --> 00:05:57,662
+It covered joints at stringers four, ten, fourteen, nineteen, twenty, and twenty-four,
+
+100
+00:05:57,662 --> 00:06:04,880
+on both sides. Then the Federal Aviation Administration issued Airworthiness Directive 87-21-08,
+
+101
+00:06:04,880 --> 00:06:10,153
+effective November 2, 1987. It made inspection mandatory only at stringer four,
+
+102
+00:06:10,153 --> 00:06:13,353
+left and right. The joint that would fail five months later, stringer
+
+103
+00:06:13,353 --> 00:06:16,735
+ten left, known as S-10L, was in Boeing's bulletin.
+
+104
+00:06:16,735 --> 00:06:19,025
+It was not in the FAA's order.
+
+105
+00:06:19,025 --> 00:06:21,171
+Aloha did inspect stringer four.
+
+106
+00:06:21,171 --> 00:06:26,225
+In November 1987, at eighty-seven thousand and fifty-six cycles, mechanics found and
+
+107
+00:06:26,062 --> 00:06:29,135
+repaired cracks on the right side, S-4R.
+
+108
+00:06:29,135 --> 00:06:34,244
+But investigators found no record proving the required eddy-current inspection, the electronic
+
+109
+00:06:34,244 --> 00:06:37,480
+scan meant to find cracks around the rivet holes, had actually been
+
+110
+00:06:37,480 --> 00:06:41,298
+done. They could not determine whether it was skipped or done ineffectively.
+
+111
+00:06:41,516 --> 00:06:45,335
+A properly conducted scan, they concluded, would have found more cracks there.
+
+112
+00:06:45,844 --> 00:06:49,880
+Meanwhile, the airline's heavy structural check, the D-check, ran on the wrong
+
+113
+00:06:49,880 --> 00:06:53,880
+clock. It was set at fifteen thousand flight hours, which looked conservative
+
+114
+00:06:53,880 --> 00:06:59,171
+beside Boeing's twenty-thousand-hour recommendation. But Aloha accumulated cycles at roughly twice the
+
+115
+00:06:59,171 --> 00:07:03,153
+assumed rate, and fatigue follows cycles, not hours.
+
+116
+00:07:03,153 --> 00:07:07,233
+Worse, the D-check was split into fifty-two blocks in overnight segments.
+
+117
+00:07:07,233 --> 00:07:10,524
+The interior was never completely removed at once for one deep structural
+
+118
+00:07:10,524 --> 00:07:15,524
+inspection. On April 28, the cracks along S-10L linked up.
+
+119
+00:07:15,524 --> 00:07:17,742
+The tear straps that were supposed to stop a rip and allow
+
+120
+00:07:17,742 --> 00:07:22,796
+a controlled decompression were themselves disbonded, so the fail-safe design was negated.
+
+121
+00:07:22,796 --> 00:07:25,269
+The upper lobe of the fuselage separated.
+
+122
+00:07:25,269 --> 00:07:28,578
+The section that tore away was never recovered, so investigators reconstructed the
+
+123
+00:07:28,578 --> 00:07:32,996
+origin from the remaining structure, from sister airplanes in Aloha's fleet, and
+
+124
+00:07:32,996 --> 00:07:34,851
+from the known history of the joint.
+
+125
+00:07:35,142 --> 00:07:39,033
+Their probable cause was blunt: "the failure of the Aloha Airlines maintenance
+
+126
+00:07:39,033 --> 00:07:43,374
+program to detect the presence of significant disbonding and fatigue damage which
+
+127
+00:07:43,360 --> 00:07:46,760
+ultimately led to failure of the lap joint at S-10L and the
+
+128
+00:07:46,760 --> 00:07:51,433
+separation of the fuselage upper lobe." They also faulted Aloha supervision, FAA
+
+129
+00:07:51,433 --> 00:07:55,505
+oversight, the narrowed inspection order, and the absence of a complete cold-bond
+
+130
+00:07:55,505 --> 00:08:00,524
+fix. Aloha 243 changed what "old airplane" means.
+
+131
+00:08:00,451 --> 00:08:04,996
+Congress passed the Aging Aircraft Safety Act of 1991, requiring the FAA
+
+132
+00:08:04,996 --> 00:08:09,978
+to ensure the continuing airworthiness of aging aircraft, with inspections and records
+
+133
+00:08:09,978 --> 00:08:14,033
+reviews at heavy checks after the fourteenth year in service.
+
+134
+00:08:13,142 --> 00:08:17,858
+Structural service bulletins that had once been advice became mandatory.
+
+135
+00:08:18,222 --> 00:08:21,822
+Corrosion prevention programs became required, not optional.
+
+136
+00:08:21,822 --> 00:08:26,495
+And over the following decades, regulators formalized widespread fatigue damage, with a
+
+137
+00:08:26,495 --> 00:08:30,113
+limit of validity: a number of cycles or hours beyond which an
+
+138
+00:08:30,113 --> 00:08:33,767
+inspection program can no longer be assumed to catch fatigue damage before
+
+139
+00:08:33,822 --> 00:08:37,931
+it becomes dangerous. An airplane does not fly forever because it passed
+
+140
+00:08:37,931 --> 00:08:43,313
+yesterday's inspection. Beyond its validated life, the burden of proof changes.
+
+141
+00:08:43,313 --> 00:08:47,222
+Clarabelle Lansing had flown for Aloha for nearly thirty-seven years.
+
+142
+00:08:47,222 --> 00:08:50,731
+She died because a glued seam, made before some of her passengers
+
+143
+00:08:50,731 --> 00:08:55,385
+were born, quietly handed its load to rivets, and the rivets quietly
+
+144
+00:08:55,385 --> 00:08:59,095
+cracked, and the system meant to catch that cracking was looking at
+
+145
+00:08:59,095 --> 00:09:03,058
+the wrong joint, on the wrong clock, in pieces.
+
+146
+00:09:03,058 --> 00:09:06,258
+Eighty-nine thousand six hundred and eighty flights did not tear the roof
+
+147
+00:09:06,258 --> 00:09:09,435
+off in one moment. They tore it off a fraction at a
+
+148
+00:09:09,422 --> 00:09:15,367
+time, invisibly, until one ordinary afternoon the metal simply finished the job.
+
+149
+00:09:15,367 --> 00:09:19,240
+The miracle of Flight 243 is that ninety-four people lived.
+
+150
+00:09:19,240 --> 00:09:23,331
+The lesson is harder: fatigue does not announce itself.
+
+151
+00:09:23,331 --> 00:09:26,895
+You either go looking for it, everywhere it can hide, or one
+
+152
+00:09:26,895 --> 00:09:28,095
+day it shows you the sky.
+
