@@ -110,9 +110,9 @@
    "content_class": "diagram",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 512,
-   "height": 1144,
-   "sha256": "dddb106e74186915f3eab9faadda9c0f5c4f34dd2b826afa636eb6fe4bddcf36",
+   "width": 3432,
+   "height": 1536,
+   "sha256": "d5fb3501ade1e04aa37028c6443f7fe40d9a8ed80d14fb0241ca82088b49b277",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -126,7 +126,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "rotated 90 CW 2026-12-28 render#3 surgical visual fix (text upright)"
   },
   "e05-005-fig07-sugar-supply-discharge-silos.jpg": {
    "file": "e05-005-fig07-sugar-supply-discharge-silos.jpg",
@@ -1077,9 +1078,9 @@
    "content_class": "diagram",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 734,
-   "height": 913,
-   "sha256": "6c104d02b9e7b2ce5c3f5944f66843c798b2419fcf1c412610e722aa590b098f",
+   "width": 2739,
+   "height": 2202,
+   "sha256": "bb635cd275c8e2cf523428c03722b500589a0d23d810a4f559860e767657bdbc",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -1093,7 +1094,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "rotated 90 CW 2026-12-28 render#3 surgical visual fix (text upright)"
   },
   "e05-035-appendix-a-event-sequence-7.jpg": {
    "file": "e05-035-appendix-a-event-sequence-7.jpg",
@@ -1109,9 +1111,9 @@
    "content_class": "diagram",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 708,
-   "height": 932,
-   "sha256": "0412b54de0fed4cce5ba2a32fc4024c599d2c39b88cc4d580ec023f4aad87455",
+   "width": 2796,
+   "height": 2124,
+   "sha256": "ba4c10bbb73352adb02c08fa33e5771e758c74bbef6e7f700d8975eadfccadce",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -1125,7 +1127,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "rotated 90 CW 2026-12-28 render#3 surgical visual fix (text upright)"
   },
   "e05-036-appendix-b-progression-1-crop.jpg": {
    "file": "e05-036-appendix-b-progression-1-crop.jpg",
@@ -1141,9 +1144,9 @@
    "content_class": "diagram",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 661,
-   "height": 717,
-   "sha256": "9090cb93e69a3d4fbe73c545b86b38bc2a41602f0e2804ee5946551b813f0a5f",
+   "width": 2151,
+   "height": 1983,
+   "sha256": "23d27f5bf25ec5d013814e86086fb5403d4e9cb4434314e8e7737194d1e6867a",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -1157,7 +1160,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "rotated 90 CW 2026-12-28 render#3 surgical visual fix (text upright)"
   }
  }
 }

@@ -648,8 +648,8 @@
      ],
      "out": 11.428
     },
-    "docAspect": 0.4476,
-    "camera_move": "pan-v",
+    "docAspect": 2.2344,
+    "camera_move": "pan-h",
     "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
      "x0": 0.05,
@@ -1413,7 +1413,7 @@
      ],
      "out": 4.673
     },
-    "docAspect": 0.9219,
+    "docAspect": 1.0847,
     "camera_move": "push-in",
     "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
@@ -1609,48 +1609,56 @@
     },
     "band_none": "shown whole; no passage highlight applies",
     "diagram": {
-     "layout": "chain",
+     "layout": "web",
      "purpose": "flow",
      "title": "SECONDARY FUEL",
      "titleAt": 0.1,
      "nodes": [
       {
-       "text": "COLLECTORS"
+       "text": "FAILED",
+       "sub": "COLLECTORS"
       },
       {
-       "text": "DUCTS FILLED"
+       "text": "CLOGGED DUCTS"
       },
       {
-       "text": "SCHEDULES"
+       "text": "MISSED",
+       "sub": "CLEANING"
       },
       {
-       "text": "SECONDARY"
+       "text": "SECONDARY FUEL"
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 5.56,
-       "fray": 6.16
+       "at": 4.163,
+       "fray": 4.763
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 7.748,
+       "fray": 8.348
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 17.446,
+       "fray": 18.046
       },
       {
        "from": 1,
        "to": 2,
-       "at": 10.918,
-       "fray": 11.518
-      },
-      {
-       "from": 2,
-       "to": 3,
-       "at": 17.446,
-       "fray": 18.046
+       "at": 7.748,
+       "fray": 8.348
       }
      ],
      "steps": [
       0.2,
-      5.56,
-      10.918,
+      4.163,
+      7.748,
       17.446
      ],
      "step_anchors": [
@@ -1659,12 +1667,12 @@
        "onset_s": 0.132
       },
       {
-       "word": "filled",
-       "onset_s": 5.56
+       "word": "ducts",
+       "onset_s": 4.163
       },
       {
-       "word": "schedules",
-       "onset_s": 10.918
+       "word": "cleaning",
+       "onset_s": 7.748
       },
       {
        "word": "secondary",
@@ -2587,8 +2595,8 @@
      ],
      "out": 31.21
     },
-    "docAspect": 0.8039,
-    "camera_move": "pan-v",
+    "docAspect": 1.2439,
+    "camera_move": "push-in",
     "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
      "x0": 0.05,
@@ -2720,8 +2728,8 @@
      ],
      "out": 10.872
     },
-    "docAspect": 0.7597,
-    "camera_move": "pan-v",
+    "docAspect": 1.3164,
+    "camera_move": "push-in",
     "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
     "focus": {
      "x0": 0.05,
@@ -2781,22 +2789,25 @@
     },
     "band_none": "shown whole; no passage highlight applies",
     "diagram": {
-     "layout": "chain",
+     "layout": "web",
      "purpose": "flow",
      "title": "DUST BOMB",
      "titleAt": 0.1,
      "nodes": [
       {
-       "text": "CLEANLINESS"
+       "text": "FOOD AUDIT",
+       "sub": "PASSED"
       },
       {
-       "text": "INSURANCE"
+       "text": "INSURANCE",
+       "sub": "PASSED"
       },
       {
-       "text": "A DUST BOMB"
+       "text": "DUST BOMB BUILT"
       },
       {
-       "text": "NOBODY"
+       "text": "NO SINGLE",
+       "sub": "OWNER: NOBODY"
       }
      ],
      "edges": [
@@ -2807,28 +2818,34 @@
        "fray": 3.77
       },
       {
-       "from": 1,
+       "from": 0,
        "to": 2,
        "at": 9.075,
        "fray": 9.675
       },
       {
-       "from": 2,
+       "from": 0,
        "to": 3,
        "at": 12.962,
        "fray": 13.562
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.075,
+       "fray": 9.675
       }
      ],
      "steps": [
-      1.132,
+      1.528,
       3.17,
       9.075,
       12.962
      ],
      "step_anchors": [
       {
-       "word": "cleanliness",
-       "onset_s": 1.132
+       "word": "audit",
+       "onset_s": 1.528
       },
       {
        "word": "insurance",
@@ -2921,7 +2938,7 @@
        "text": "GRAIN STANDARD"
       },
       {
-       "text": "COMPREHENSIVE"
+       "text": "NO GENERAL RULE"
       },
       {
        "text": "EMPHASIS PROGRAM"
@@ -2931,8 +2948,8 @@
       {
        "from": 0,
        "to": 1,
-       "at": 7.566,
-       "fray": 8.166
+       "at": 9.774,
+       "fray": 10.374
       },
       {
        "from": 1,
@@ -2943,7 +2960,7 @@
      ],
      "steps": [
       0.2,
-      7.566,
+      9.774,
       15.0
      ],
      "step_anchors": [
@@ -2952,8 +2969,8 @@
        "onset_s": 0.0
       },
       {
-       "word": "comprehensive",
-       "onset_s": 7.566
+       "word": "general",
+       "onset_s": 9.774
       },
       {
        "word": "emphasis",
@@ -3145,22 +3162,23 @@
     },
     "band_none": "shown whole; no passage highlight applies",
     "diagram": {
-     "layout": "chain",
+     "layout": "web",
      "purpose": "flow",
      "title": "WHAT WAS NEEDED",
      "titleAt": 0.1,
      "nodes": [
       {
-       "text": "REMOVAL"
+       "text": "DUST REMOVAL"
       },
       {
-       "text": "VENTING"
+       "text": "BLAST VENTING"
       },
       {
-       "text": "ELEVATED"
+       "text": "HIGH CLEANING",
+       "sub": "ELEVATED"
       },
       {
-       "text": "AUDITS"
+       "text": "HAZARD AUDITS"
       }
      ],
      "edges": [
@@ -3171,16 +3189,22 @@
        "fray": 12.638
       },
       {
-       "from": 1,
+       "from": 0,
        "to": 2,
        "at": 18.283,
        "fray": 18.883
       },
       {
-       "from": 2,
+       "from": 0,
        "to": 3,
        "at": 20.925,
        "fray": 21.525
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 18.283,
+       "fray": 18.883
       }
      ],
      "steps": [
@@ -3282,47 +3306,55 @@
      "zone": "center"
     },
     "diagram": {
-     "layout": "chain",
+     "layout": "web",
      "purpose": "flow",
      "title": "KEPT DUST IN",
      "titleAt": 0.1,
      "nodes": [
       {
-       "text": "FOURTEEN"
+       "text": "14 WORKERS",
+       "sub": "KILLED: FOURTEEN"
       },
       {
-       "text": "EXPLOSIVE"
+       "text": "TRAPPED DUST"
       },
       {
-       "text": "OVERHEATED"
+       "text": "OVERHEATED",
+       "sub": "BEARING"
       },
       {
-       "text": "COATED"
+       "text": "COATED PLANT"
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 11.207,
-       "fray": 11.807
+       "at": 11.698,
+       "fray": 12.298
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 13.773,
+       "fray": 14.373
+      },
+      {
+       "from": 0,
+       "to": 3,
+       "at": 20.207,
+       "fray": 20.807
       },
       {
        "from": 1,
        "to": 2,
        "at": 13.773,
        "fray": 14.373
-      },
-      {
-       "from": 2,
-       "to": 3,
-       "at": 20.207,
-       "fray": 20.807
       }
      ],
      "steps": [
       2.132,
-      11.207,
+      11.698,
       13.773,
       20.207
      ],
@@ -3332,8 +3364,8 @@
        "onset_s": 2.132
       },
       {
-       "word": "explosive",
-       "onset_s": 11.207
+       "word": "dust",
+       "onset_s": 11.698
       },
       {
        "word": "overheated",

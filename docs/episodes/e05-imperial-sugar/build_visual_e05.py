@@ -67,7 +67,7 @@ def number(value,unit,claim,syncword,label,labelword,asset=None,**opts):
     return ("number",F(asset) if asset else None,value,unit,claim,syncword,label,labelword,opts)
 def chart(tpl,title,chartdict,asset=None):
     return ("chart",tpl,title,SRC,chartdict,F(asset)) if asset else ("chart",tpl,title,SRC,chartdict)
-def dg(layout,*nodes): return (layout,"flow",[(t,None,w) for t,w in nodes])
+def dg(layout,*nodes): return (layout,"flow",[(n[0],n[1] if len(n)>2 else None,n[-1]) for n in nodes])
 GROUPS=[]
 def G(a,b,spec): GROUPS.append((a,b,spec))
 # Pre-render consensus rebuild 2026-12-28: captions match the asset shown;
@@ -83,7 +83,7 @@ G(6,6,chart("ShareDonut2","KILLED AND INJURED",
                  {"label":"INJURED","value":36,"valueText":"36","claim":"C03"}],
      "highlight":"INJURED","total":{"label":"WORKERS","value":50,"valueText":"50","claim":"C42"}}))
 G(7,8,photo(16,"STEEL BELT COVERS CRUMPLED",camera=GENTLE))
-G(9,9,doc(4,"CSB FIG. 6 \u2014 SILO TUNNEL AND CONVEYOR PLAN","pan-v"))
+G(9,9,doc(4,"CSB FIG. 6 \u2014 SILO TUNNEL AND CONVEYOR PLAN","pan-h"))
 G(10,10,photo(31,"SCREW CONVEYOR DUST",camera=GENTLE))
 G(11,13,photo(7,"SILO TUNNEL BELT, REMOVED AFTERWARD",camera=GENTLE))
 G(14,16,card(25,"MOTOR COVERED IN SUGAR DUST","Dust on the cooling fins and fan guard",camera=GENTLE,focal={"x":0.68,"y":0.5}))
@@ -103,9 +103,9 @@ G(28,28,photo(18,"COVER PANELS BLOWN INTO THE PACKING BUILDING",camera={"name":"
 G(29,29,doc(36,"CSB APPENDIX B \u2014 EXPLOSION PROGRESSION","push-in"))
 G(30,32,photo(33,"SUGAR PILES ON EQUIPMENT",camera=GENTLE))
 G(33,34,number("3","FT","C19","three","FEET DEEP \u2014 SPILLED SUGAR, KNEE DEEP","knee",asset=32,count=False))
-G(35,37,photo(20,"STAIRWELL BRICK WALLS BLOWN OUT",dg("chain+fray",
-    ("COLLECTORS","collectors"),("DUCTS FILLED","filled"),
-    ("SCHEDULES","schedules"),("SECONDARY","secondary"))))
+G(35,37,photo(20,"STAIRWELL BRICK WALLS BLOWN OUT",dg("web+fray",
+    ("FAILED","COLLECTORS","collectors"),("CLOGGED DUCTS","ducts"),
+    ("MISSED","CLEANING","cleaning"),("SECONDARY FUEL","secondary"))))
 G(38,40,photo(8,"FIREBALL \u2014 SECURITY VIDEO, 7:15 PM",camera=GENTLE))
 G(41,41,card(30,"ELECTRICAL DEVICE IN THE SILO TUNNEL","Possible ignition sources remained inside",camera=GENTLE))
 G(42,43,photo(9,"FIREBALL \u2014 SECURITY VIDEO FRAME 2",dg("chain+fray",
@@ -127,23 +127,23 @@ G(53,56,photo(19,"BLOWN-OUT COVER PANEL DEBRIS",dg("chain+fray",
 G(57,58,quote("sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so","Gibbs, 1925, via CSB",10))
 G(59,59,quote("the fuel for a continuous explosion will be eliminated","Engineer memo, 1967, via CSB",11))
 G(60,60,quote("an explosion will travel from one area to another","Engineer memo, 1967, via CSB",15))
-G(61,64,doc(34,"CSB APPENDIX A \u2014 EVENT SEQUENCE","pan-v"))
+G(61,64,doc(34,"CSB APPENDIX A \u2014 EVENT SEQUENCE","push-in"))
 G(65,66,number("2007","YEAR","C32","In","MAY 2007 \u2014 SUPERIOR RATING, FOOD ONLY","May",count=False))
-G(67,68,doc(35,"CSB APPENDIX A \u2014 EVENT SEQUENCE, CONTINUED","pan-v"))
-G(69,69,photo(13,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("chain+fray",
-    ("CLEANLINESS","cleanliness"),("INSURANCE","insurance"),
-    ("A DUST BOMB","bomb"),("NOBODY","Nobody"))))
+G(67,68,doc(35,"CSB APPENDIX A \u2014 EVENT SEQUENCE, CONTINUED","push-in"))
+G(69,69,photo(13,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("web+fray",
+    ("FOOD AUDIT","PASSED","audit"),("INSURANCE","PASSED","insurance"),
+    ("DUST BOMB BUILT","bomb"),("NO SINGLE","OWNER: NOBODY","Nobody"))))
 G(70,72,kinetic(None,"NO FEDERAL STANDARD",dg("chain+fray",
-    ("GRAIN STANDARD","Grain"),("COMPREHENSIVE","comprehensive"),
+    ("GRAIN STANDARD","Grain"),("NO GENERAL RULE","general"),
     ("EMPHASIS PROGRAM","emphasis"))))
 G(73,73,photo(29,"NON-DUST-RATED ELECTRICAL DEVICES",camera=GENTLE))
 G(74,75,number("2009","YEAR","C37","Georgia","FEDERAL RULEMAKING ANNOUNCED","rulemaking",count=False))
-G(76,82,photo(12,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("chain+fray",
-    ("REMOVAL","removal"),("VENTING","venting"),
-    ("ELEVATED","elevated"),("AUDITS","Audits"))))
-G(83,86,kinetic(None,"KEPT EXPLOSIVE DUST IN",dg("chain+fray",
-    ("FOURTEEN","fourteen"),("EXPLOSIVE","explosive"),
-    ("OVERHEATED","overheated"),("COATED","coated"))))
+G(76,82,photo(12,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("web+fray",
+    ("DUST REMOVAL","removal"),("BLAST VENTING","venting"),
+    ("HIGH CLEANING","ELEVATED","elevated"),("HAZARD AUDITS","Audits"))))
+G(83,86,kinetic(None,"KEPT EXPLOSIVE DUST IN",dg("web+fray",
+    ("14 WORKERS","KILLED: FOURTEEN","fourteen"),("TRAPPED DUST","dust"),
+    ("OVERHEATED","BEARING","overheated"),("COATED PLANT","coated"))))
 G(87,89,photo(28,"CORNSTARCH PILES UNDER SILO, 2008",camera=GENTLE,focal={"x":0.45,"y":0.3}))
 assert [x for a,b,_ in GROUPS for x in range(a,b+1)]==list(range(1,90)), "groups must tile cues 1-89"
 
