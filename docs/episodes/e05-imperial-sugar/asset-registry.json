@@ -174,9 +174,9 @@
    "content_class": "photograph",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 627,
-   "height": 398,
-   "sha256": "c28c2547a93b4720147e5aab0bea101d89fe6c1fa3e7a9c17c89e94db23be7dc",
+   "width": 1881,
+   "height": 693,
+   "sha256": "1fda47b7c52d8376774aa35cb4d20e0fdf57c9207b0b8f7f2e5cf623df172864",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -190,7 +190,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "re-crop (0, 0.28, 1, 1) 2026-12-28 consensus-fix false-face re-treat; re-crop (0,0.42,1,1) belt foreground, worker excluded, 2026-12-28"
   },
   "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg": {
    "file": "e05-007-fig09-silo-tunnel-steel-belt-removed.jpg",
@@ -528,9 +529,9 @@
    "content_class": "photograph",
    "source": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
    "source_url": "https://www.csb.gov/assets/1/20/imperial_sugar_report_final_updated.pdf",
-   "width": 398,
-   "height": 336,
-   "sha256": "9df3a80412ec25f732130941c38a622db48be32fd4e5cca9cb28d723fe1ea986",
+   "width": 1194,
+   "height": 1008,
+   "sha256": "ef04ceb027b62fd9ca0ab7075c46512d3fbae0b999c8f024c18c4e1ddaf7711c",
    "arkivism_searched": "N",
    "arkivism_reason": "licence bound to original source page (CSB report PDF)",
    "inspected": "contact-sheet.jpg 2026-12-28",
@@ -544,7 +545,8 @@
     "identity_audit_ref": "stage2/contact-sheet-e05.jpg",
     "checked_by": "e05-builder",
     "checked_on": "2026-12-28"
-   }
+   },
+   "note": "re-crop (0, 0, 0.55, 1) 2026-12-28 consensus-fix false-face re-treat"
   },
   "e05-018-fig14-cover-panels-blown-out-left.jpg": {
    "file": "e05-018-fig14-cover-panels-blown-out-left.jpg",

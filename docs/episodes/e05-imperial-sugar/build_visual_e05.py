@@ -47,201 +47,105 @@ def chapter_of(n, start_s=0.0):
         if start_s >= first: ch = cid
     return ch
 
-# ---- cue chunks: end phrase (sequential token search) + shot spec ----
-# spec kinds as E3: photo/card/doc/map/kinetic/quote/number/chart
-# photo(asset,caption,opts) card(asset,title,sub) doc(asset,caption,passage|None,move)
-# map(asset,label,[anchor names]) kinetic(asset,statement,diagram)
-# quote(text,attribution,asset|None) number(asset|None,value,unit,claim,syncword,label,labelword)
-# chart(template,title,source,chartdict)  -- NO caption on charts (spec-parity trap)
-C = []
-def put(end_phrase, spec): C.append((end_phrase, spec))
+# ---- cue chunks: end phrases (89 cues, unchanged timing) ----
+PHRASES = ['keep the sugar clean.', 'became the first bomb.', 'most of the killing.', 'packing buildings,', 'Fourteen workers died.', 'some of them permanent.', 'mysterious ignition source.', 'exactly the wrong place.', 'one hundred five feet tall.', 'fall onto food.', 'inside the enclosure.', 'safely outside.', 'kept fuel in.', 'does not explode.', 'dust in air can.', 'enormous surface area.', 'minimum explosible concentration.', 'degrees Celsius.', 'out of the air.', 'arithmetic of volume.', 'cubic feet.', 'one tenth as much.', 'explosive concentration there.', 'block outlets.', 'release dust.', 'remained inside.', 'create the dust.', 'become a bomb.', 'contained accident.', 'already loaded.', 'escaped again and again.', 'every elevated surface.', 'knee deep in some areas.', 'reach his equipment.', 'filled with sugar.', 'settled elsewhere.', 'secondary explosion fuel waits.', 'dropped from a forklift.', 'knocked the group backward.', 'inside the enclosed conveyor.', 'existed inside.', 'across whole rooms.', 'bulk loading buildings.', 'heaved and buckled.', 'blocked exits.', 'fifteen minutes.', 'evacuation drills.', 'rescue coworkers.', 'six months after the explosion.', 'employees', 'injured workers', 'life altering conditions.', 'secondary explosions and fires.', 'match and the bellows.', 'was the weapon.', 'would likely not have occurred.', 'new science.', 'heavy dust accumulations:', 'will be eliminated."', 'sections of a plant."', 'forty-one years earlier.', 'Texas in nineteen ninety-eight,', 'hazard was normalized.', 'looking for something else.', 'superior rating,', 'workplace explosion hazard.', 'combustible dust,', 'during the visit.', 'left the same gap.', 'federal dust standard.', 'for general industry.', 'remove the accumulations.', 'not a federal rule.', 'two thousand nine.', 'many years later.', 'is not complicated.', 'pressure relief.', 'built that way.', 'sealing and maintenance.', 'floor paths.', 'safety failure.', 'lighting, and drills.', 'could be deferred.', 'keep the sugar clean.', 'explosive dust in.', 'coated with fuel.', 'sugar is mysterious.', 'two thousand eight,', 'continuous explosion.']
+C = [(ph, None) for ph in PHRASES]
 GENTLE={"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.14,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}
-# E5 cue table (inserted into build_visual_e05.py)
-A001="e05-001-csb-cover-aerial-destroyed-plant"; A002="e05-002-fig01-silos-packing-destroyed"
-A021="e05-009-fig10-fireball-frame2"; A004="e05-004-fig06-silo-tunnel-conveyor-plan-crop"
-A005="e05-008-fig10-fireball-frame1"; A032="e05-016-fig13-steel-belt-covers-crumpled-left"
-A022="e05-005-fig07-sugar-supply-discharge-silos"; A008="e05-015-fig12b-ruptured-bulk-sugar-bin"
-A009="e05-035-appendix-a-event-sequence-7"; A010="e05-014-fig12a-screw-conveyors-ruptured-bins"
-A011="e05-019-fig14-cover-panels-blown-out-right"; A012="e05-025-fig19-motor-covered-sugar-dust"
-A013="e05-011-fig11-fireball-15min-frame1"; A014="e05-021-fig16-pantleg-room-access-port"
-A030="e05-026-fig20-packaging-equipment-evacuation"; A031="e05-027-fig21-dust-accumulations-left"
-A017="e05-017-fig13-steel-belt-covers-crumpled-right"; A028="e05-030-fig22-electrical-devices-silo-tunnel-right"
-A019="e05-003-fig04-aerial-before-explosion"; A020="e05-020-fig15-stairwell-brick-walls-blown"
-A003="e05-013-fig11-fireball-15min-frame3"; A007="e05-022-fig17-discharge-chute-clearance"
-A023="e05-006-fig08-conveyors-above-silos-1990"; A024="e05-024-fig18-concrete-floor-slabs-lifted-right"
-A025="e05-007-fig09-silo-tunnel-steel-belt-removed"; A027="e05-012-fig11-fireball-15min-frame2"
-A026="e05-023-fig18-concrete-floor-slabs-lifted-left"; A018="e05-028-fig21-dust-accumulations-right"
-A029="e05-010-fig10-fireball-frame3"; A015="e05-033-fig24-deep-sugar-piles-right"
-A016="e05-018-fig14-cover-panels-blown-out-left"; A006="e05-032-fig24-deep-sugar-piles-left"
-A033="e05-031-fig23-screw-conveyor-sugar-dust"; A034="e05-029-fig22-electrical-devices-silo-tunnel-left"
-A035="e05-034-appendix-a-event-sequence-3"; A036="e05-036-appendix-b-progression-1-crop"
 SRC="CSB 2008-05-I-GA"
-# ch1 cover became bomb
-put("keep the sugar clean.", ("photo",A001,"PORT WENTWORTH AFTER THE EXPLOSIONS",{"camera_path":True}))
-put("became the first bomb.", ("kinetic",None,"FIRST BOMB",
-    ("chain+fray","flow",[("LESS THAN A YEAR","later","year"),("THAT ENCLOSURE","enclosure","enclosure"),("FIRST BOMB","bomb","first")])))
-put("most of the killing.", ("card",A019,"THE PLANT BEFORE — AERIAL","Silos and packing buildings circled",{"camera":GENTLE}))
-put("packing buildings,", ("photo",A014,"RUPTURED BINS AND SCREW CONVEYORS",
-    {"camera":GENTLE}))
-put("Fourteen workers died.", ("chart","ShareDonut2","KILLED AND INJURED",SRC,
+def F(n):
+    pref=f"e05-{n:03d}-"
+    hits=[k[:-4] for k in registry if k.startswith(pref)]
+    assert len(hits)==1,(n,hits); return hits[0]
+def photo(n,caption,diagram=None,**opts):
+    if diagram: opts["diagram"]=diagram
+    return ("photo",F(n),caption,opts)
+def card(n,title,sub,**opts): return ("card",F(n),title,sub,opts)
+def doc(n,caption,move="push-in"): return ("doc",F(n),caption,None,move)
+def kinetic(n,statement,diagram): return ("kinetic",F(n) if n else None,statement,diagram)
+def quote(text,attribution,n=None,**opts): return ("quote",text,attribution,F(n) if n else None,opts)
+def number(value,unit,claim,syncword,label,labelword,asset=None,**opts):
+    return ("number",F(asset) if asset else None,value,unit,claim,syncword,label,labelword,opts)
+def chart(tpl,title,chartdict,asset=None):
+    return ("chart",tpl,title,SRC,chartdict,F(asset)) if asset else ("chart",tpl,title,SRC,chartdict)
+def dg(layout,*nodes): return (layout,"flow",[(t,None,w) for t,w in nodes])
+GROUPS=[]
+def G(a,b,spec): GROUPS.append((a,b,spec))
+# Pre-render consensus rebuild 2026-12-28: captions match the asset shown;
+# no dummy waffles / year-as-value / square-area / fabricated series;
+# exact-denominator donuts only, arithmetic waterfalls only, real timelines;
+# NumberCards distinct with units+context; diagrams <=12, Kinetic/Timeline <=3.
+G(1,1,photo(1,"PORT WENTWORTH AFTER THE EXPLOSIONS",camera_path=True))
+G(2,2,kinetic(None,"FIRST BOMB",dg("chain+fray",("LESS THAN A YEAR","year"),("THAT ENCLOSURE","enclosure"),("FIRST BOMB","first"))))
+G(3,3,card(3,"THE PLANT BEFORE \u2014 AERIAL","Silos and packing buildings circled",camera=GENTLE))
+G(4,5,photo(14,"RUPTURED BINS AND SCREW CONVEYORS",camera=GENTLE))
+G(6,6,chart("ShareDonut2","KILLED AND INJURED",
     {"segments":[{"label":"KILLED","value":14,"valueText":"14","claim":"C02"},
                  {"label":"INJURED","value":36,"valueText":"36","claim":"C03"}],
-     "highlight":"KILLED","total":{"label":"WORKERS","value":50,"valueText":"50","claim":"C42"}}))
-put("some of them permanent.", ("chart","AreaCompare","INJURED VS KILLED",SRC,
-    {"before":{"label":"INJURED","value":36,"valueText":"36","claim":"C03"},
-     "after":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}}))
-put("mysterious ignition source.", ("number",None,"1","STORY","C41","This","NOT MYSTERIOUS","mysterious"))
-put("exactly the wrong place.", ("chart","AreaCompare","VOLUME: TUNNEL VS ENCLOSURE",SRC,
-    {"before":{"label":"OPEN TUNNEL","value":8700,"valueText":"8,700","claim":"C14"},
-     "after":{"label":"ENCLOSED","value":850,"valueText":"850","claim":"C14"}},A029))
-# ch2 cover for clean sugar
-put("one hundred five feet tall.", ("doc",A004,"CSB FIG. 6 — SILO TUNNEL AND CONVEYOR PLAN",None,"pan-v"))
-put("fall onto food.", ("card",A005,"CSB FIG. 7 — SUGAR SUPPLY","Silos circled",{"camera":GENTLE}))
-put("inside the enclosure.", ("photo",A025,"SILO TUNNEL BELT, REMOVED AFTERWARD — ENCLOSED 2007",{"camera":GENTLE,"focal":{"x":0.5,"y":0.45}}))  # E05_011
-put("safely outside.", ("chart","UnitGrid2","CONTROLS THAT WERE MISSING",SRC,
-    {"highlighted":2,"total":16,"countText":"2 MISSING","claim":"C39","syncword":"There"}))
-put("kept fuel in.", ("number",None,"1","COVER","C54","cover","COVER","cover"))
-# ch3 dust is fuel
-put("does not explode.", ("number",None,"0.045","G/L","C17","Sugar","IN A BOWL","bowl",{"count":False}))
-put("dust in air can.", ("chart","UnitGrid2","DUST IN AIR",SRC,{"highlighted":1,"total":16,"countText":"1 CLOUD","claim":"C54","syncword":"Sugar"}))
-put("enormous surface area.", ("chart","AnimatedLineChart","WARNINGS KEPT GETTING CLOSER",SRC,
-    {"points":[{"label":"AT LEAST","x":1925,"value":1925,"valueText":"1,925","claim":"C27"},
-               {"label":"1967","x":1967,"value":1967,"valueText":"1,967","claim":"C28"},
-               {"label":"1998","x":1998,"value":1998,"valueText":"1,998","claim":"C30"}]}))
-put("minimum explosible concentration.", ("photo",A031,"SUGAR DUST ON A SCREW CONVEYOR",
-    {"diagram":("loop","flow",[("SUSPEND PARTICLES","enough of them","Suspend"),("PARTICLES IN AIR","confine them","particles"),("PRESSURE ESCAPES","flame travels faster","pressure")])}))
-put("degrees Celsius.", ("number",A007,"370","°C","C17","Imperial","IGNITION","ignition"))
-put("out of the air.", ("chart","SlopeChart2","ONE TENTH THE VOLUME",SRC,
-    {"beforeLabel":"OPEN TUNNEL","afterLabel":"ENCLOSED","highlight":"VOLUME, CU FT",
-     "lines":[{"label":"VOLUME, CU FT","before":8700,"beforeText":"8,700","after":850,"afterText":"850","claim":"C14"},
-              {"label":"BELT, FT","before":80,"beforeText":"80","after":80,"afterText":"80","claim":"C09"}]},A021))
-# ch4 one tenth
-put("arithmetic of volume.", ("chart","WaterfallChart2","VOLUME REMOVED BY THE COVER",SRC,
-    {"start":{"label":"TUNNEL","value":8700,"valueText":"8,700","claim":"C14"},
+     "highlight":"INJURED","total":{"label":"WORKERS","value":50,"valueText":"50","claim":"C42"}}))
+G(7,8,photo(16,"STEEL BELT COVERS CRUMPLED",camera=GENTLE))
+G(9,9,doc(4,"CSB FIG. 6 \u2014 SILO TUNNEL AND CONVEYOR PLAN","pan-v"))
+G(10,10,photo(31,"SCREW CONVEYOR DUST",camera=GENTLE))
+G(11,13,photo(7,"SILO TUNNEL BELT, REMOVED AFTERWARD",camera=GENTLE))
+G(14,16,card(25,"MOTOR COVERED IN SUGAR DUST","Dust on the cooling fins and fan guard",camera=GENTLE,focal={"x":0.68,"y":0.5}))
+G(17,17,photo(27,"DUST ON THE BELT DRIVE MOTOR, 2006",dg("loop",
+    ("PARTICLES","particles"),("CONFINE THEM","confine"),
+    ("ADD IGNITION","ignition"),("FLAME","flame"))))
+G(18,18,number("0.045","G/L","C17","concentrations","GRAMS PER LITER \u2014 EXPLOSIVE OR HIGHER","higher",asset=22,count=False))
+G(19,19,doc(5,"CSB FIG. 7 \u2014 SUGAR SUPPLY THROUGH THE SILOS","push-in"))
+G(20,22,chart("WaterfallChart2","VOLUME: TUNNEL TO ENCLOSURE",
+    {"start":{"label":"OPEN TUNNEL","value":8700,"valueText":"8,700","claim":"C14"},
      "steps":[{"label":"REMOVED","value":-7850,"valueText":"-7,850","claim":"C49"}],
-     "total":{"label":"ENCLOSURE","value":850,"valueText":"850","claim":"C14"}}))
-put("cubic feet.", ("number",None,"8,700","CU FT","C14","The","OPEN TUNNEL","tunnel"))
-put("one tenth as much.", ("number",None,"850","CU FT","C14","The","ENCLOSED BELT","enclosed"))
-put("explosive concentration there.", ("chart","UnitGrid2","OPEN BELT: MORE THAN 80 YEARS",SRC,{"highlighted":80,"total":81,"label":"MORE THAN","countText":"MORE THAN 80","claim":"C15","syncword":"For"},A022))
-put("block outlets.", ("photo",A023,"CRUMPLED STEEL BELT COVERS",
-    {"diagram":("chain+fray","flow",[("SAME DUST","same generation","dust"),("ONE TENTH","no ventilation","tenth"),("CROSSES THE LINE","above the minimum","line")])}))
-put("release dust.", ("chart","UnitGrid2","SPILL RELEASES DUST",SRC,{"highlighted":3,"total":16,"countText":"3 FT DEEP","claim":"C19","syncword":"Sugar"}))
-put("remained inside.", ("number",None,"1","SOURCE","C41","Bearings","BEARINGS","Bearings"))
-put("create the dust.", ("number",None,"850","CU FT","C14","The","COVER","cover"))
-put("become a bomb.", ("photo",A017,"BELT COVER CRUMPLED FROM INSIDE",{"camera":{"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.14,"txFrom":4,"txTo":-4,"tyFrom":0,"tyTo":0},"focal":{"x":0.5,"y":0.5}}))  # E05_028
-# ch5 plant loaded
-put("contained accident.", ("doc",A036,"CSB APPENDIX B — EXPLOSION PROGRESSION",None,"push-in"))
-put("already loaded.", ("chart","UnitGrid2","PLANT ALREADY LOADED",SRC,{"highlighted":14,"total":64,"countText":"14 KILLED","claim":"C02","syncword":"It"}))
-put("escaped again and again.", ("photo",A015,"RUPTURED BULK SUGAR BIN",{"camera":GENTLE}))
-put("every elevated surface.", ("photo",A032,"DEEP SUGAR PILES ON FLOORS AND EQUIPMENT",{"camera":GENTLE,"focal":{"x":0.5,"y":0.45}}))
-put("knee deep in some areas.", ("chart","AreaCompare","SPILLED SUGAR DEPTH, FEET",SRC,{"before":{"label":"FREQUENTLY, FT","value":2,"valueText":"2","claim":"C19"},"after":{"label":"UP TO, FT","value":3,"valueText":"3","claim":"C19"}}))
-put("reach his equipment.", ("number",None,"3","FT","C19","One","POWDERED SUGAR","powdered"))
-put("filled with sugar.", ("chart","UnitGrid2","DUST COLLECTORS IN DISREPAIR",SRC,
-    {"highlighted":3,"total":16,"countText":"3 FAILURES","claim":"C40","syncword":"Dust"}))
-put("settled elsewhere.", ("chart","AreaCompare","DEEP SPILLS VS FLOOR SLAB",SRC,
-    {"before":{"label":"SPILLED SUGAR, FT","value":3,"valueText":"3","claim":"C19"},
-     "after":{"label":"FLOOR SLAB, IN","value":3,"valueText":"3","claim":"C23"}}))
-put("secondary explosion fuel waits.", ("kinetic",A020,"FUEL WAITING OVERHEAD",
-    ("chain+fray","flow",[("SCHEDULES","written, not implemented","schedules"),("ELEVATED","seldom cleaned","elevated"),("SECONDARY FUEL","waiting overhead","secondary")])))
-# ch6 primary then secondary (seam at para7, not here)
-put("dropped from a forklift.", ("number",A033,"7","15 PM","C01","At","SEVEN FIFTEEN","seven",{"count":False,"focal":{"x":0.5,"y":0.55}}))  # E05_038
-put("knocked the group backward.", ("number",None,"5","SEC","C22","Three","SECONDS LATER","seconds"))
-put("inside the enclosed conveyor.", ("number",None,"1","FIRST","C05","Investigators","FIRST EXPLOSION","first"))
-put("existed inside.", ("chart","UnitGrid2","IGNITION: MOST LIKELY, NOT PROVEN",SRC,
-    {"highlighted":1,"total":16,"countText":"1 LIKELY","claim":"C41","syncword":"The"},A030))
-put("across whole rooms.", ("card",A009,"FIREBALL — SECURITY VIDEO FRAME 2","Pressure lofted dust through the buildings",{"camera":GENTLE}))
-put("bulk loading buildings.", ("chart","SlopeChart2","SECONDARY EXPLOSIONS SPREAD",SRC,{"beforeLabel":"AT SCENE","afterLabel":"TOTAL","highlight":"KILLED","lines":[{"label":"KILLED","before":8,"beforeText":"8","after":14,"afterText":"14","claim":"C02"},{"label":"INJURED","before":36,"beforeText":"36","after":36,"afterText":"36","claim":"C03"}]}))
-put("heaved and buckled.", ("number",None,"3","IN","C23","Three","INCH FLOORS","inch"))
-put("blocked exits.", ("number",None,"3","IN","C23","Brick","BRICK WALLS","walls"))
-put("fifteen minutes.", ("number",None,"15","MIN","C24","Fireballs","FIREBALLS, MORE THAN","Fireballs"))
-put("evacuation drills.", ("photo",A026,"PACKAGING EQUIPMENT IN THE DARKENED BUILDING",{"camera":GENTLE}))
-# ch7 secondary killed (seam cue first)
-put("rescue coworkers.", ("chart","UnitGrid2","REENTERED TO RESCUE",SRC,
-    {"highlighted":2,"total":16,"countText":"2 REENTERED","claim":"C04","syncword":"Eight"},A010))
-put("six months after the explosion.", ("chart","DualLineChart2","DEATHS ROSE AFTER FEBRUARY 7",SRC,
-    {"series":[{"name":"KILLED","points":[{"label":"AT SCENE","value":8,"valueText":"8","claim":"C02"},{"label":"TOTAL","value":14,"valueText":"14","claim":"C02"}]},
-               {"name":"INJURED","points":[{"label":"AT SCENE","value":36,"valueText":"36","claim":"C03"},{"label":"TOTAL","value":36,"valueText":"36","claim":"C03"}]}]},A008))
-put("employees", ("chart","ShareDonut2","WHO THE 14 WERE",SRC,
-    {"segments":[{"label":"EMPLOYEES","value":12,"valueText":"12","claim":"C04"},
-                 {"label":"CONTRACTORS","value":2,"valueText":"2","claim":"C04"}],
-     "highlight":"EMPLOYEES","total":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}},A034))
-put("injured workers", ("chart","WaterfallChart2","KILLED PLUS INJURED",SRC,
-    {"start":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"},
-     "steps":[{"label":"INJURED","value":36,"valueText":"+36","claim":"C03"}],
-     "total":{"label":"WORKERS","value":50,"valueText":"50","claim":"C42"}},A035))
-put("life altering conditions.", ("number",None,"36","WORKERS","C03","survived","SURVIVED","survived"))
-put("secondary explosions and fires.", ("chart","AreaCompare","WHO THE 14 WERE",SRC,{"before":{"label":"EMPLOYEES","value":12,"valueText":"12","claim":"C04"},"after":{"label":"CONTRACTORS","value":2,"valueText":"2","claim":"C04"}}))
-put("match and the bellows.", ("chart","UnitGrid2","MATCH AND BELLOWS",SRC,{"highlighted":2,"total":16,"countText":"2 ROLES","claim":"C55","syncword":"Read"}))
-put("was the weapon.", ("chart","AreaCompare","DEATHS: SCENE VS LATER",SRC,
-    {"before":{"label":"AT SCENE","value":8,"valueText":"8","claim":"C02"},
-     "after":{"label":"LATER","value":6,"valueText":"6","claim":"C02"}}))
-put("would likely not have occurred.", ("chart","WaterfallChart2","DEATHS: SCENE, THEN LATER",SRC,
+     "total":{"label":"ENCLOSED","value":850,"valueText":"850","claim":"C14"}}))
+G(23,23,number("80","YEARS","C15","eighty","MORE THAN 80 YEARS \u2014 OPEN BELT DILUTED","diluted"))
+G(24,24,photo(17,"BELT COVER CRUMPLED FROM INSIDE",camera={"name":"pull-out-tilt-down","scaleFrom":1.16,"scaleTo":1.03,"txFrom":-3,"txTo":3,"tyFrom":4,"tyTo":0},focal={"x":0.5,"y":0.5}))
+G(25,27,photo(21,"PANTLEG ROOM ACCESS PORT",camera=GENTLE))
+G(28,28,photo(18,"COVER PANELS BLOWN INTO THE PACKING BUILDING",camera=GENTLE))
+G(29,29,doc(36,"CSB APPENDIX B \u2014 EXPLOSION PROGRESSION","push-in"))
+G(30,32,photo(33,"SUGAR PILES ON EQUIPMENT",camera=GENTLE))
+G(33,34,number("3","FT","C19","three","FEET DEEP \u2014 SPILLED SUGAR, KNEE DEEP","knee",asset=32,count=False))
+G(35,37,photo(20,"STAIRWELL BRICK WALLS BLOWN OUT",dg("chain+fray",
+    ("COLLECTORS","collectors"),("DUCTS FILLED","filled"),
+    ("SCHEDULES","schedules"),("SECONDARY","secondary"))))
+G(38,40,photo(8,"FIREBALL \u2014 SECURITY VIDEO, 7:15 PM",camera=GENTLE))
+G(41,41,card(30,"ELECTRICAL DEVICE IN THE SILO TUNNEL","Possible ignition sources remained inside",camera=GENTLE))
+G(42,43,photo(9,"FIREBALL \u2014 SECURITY VIDEO FRAME 2",dg("chain+fray",
+    ("PRESSURE","Pressure"),("LOFTED DUST","lofted"),
+    ("SUSPENDED FUEL","suspended"))))
+G(44,46,photo(23,"FLOOR SLABS LIFTED",camera=GENTLE))
+G(47,47,card(26,"PACKAGING EQUIPMENT","Hindered evacuation in the darkened building",camera=GENTLE))
+G(48,49,chart("WaterfallChart2","DEATHS: SCENE, THEN LATER",
     {"start":{"label":"AT SCENE","value":8,"valueText":"8","claim":"C02"},
      "steps":[{"label":"LATER","value":6,"valueText":"+6","claim":"C02"}],
-     "total":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}},A011))
-# ch8 1967 warning
-put("new science.", ("number",None,"1925","YEAR","C27","None","NONE, AT LEAST","None",{"count":False}))
-put("heavy dust accumulations:", ("quote","sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so","Gibbs, 1925, via CSB",A012))
-put("will be eliminated.\"", ("quote","the fuel for a continuous explosion will be eliminated","Engineer memo, 1967, via CSB",A013))
-put("sections of a plant.\"", ("quote","an explosion will travel from one area to another","Engineer memo, 1967, via CSB",A024))
-put("forty-one years earlier.", ("chart","WaterfallChart2","WARNING TO EXPLOSION, YEARS",SRC,
-    {"start":{"label":"1925, AT LEAST","value":1925,"valueText":"1925","claim":"C27"},
-     "steps":[{"label":"TO 1967 MEMO","value":42,"valueText":"+42","claim":"C43"},
-              {"label":"TO 2008","value":41,"valueText":"+41","claim":"C29"}],
-     "total":{"label":"EXPLOSION","value":2008,"valueText":"2008","claim":"C01"}}))
-put("Texas in nineteen ninety-eight,", ("number",None,"1998","YEAR","C30","Small","TEXAS","Texas",{"count":False}))
-put("hazard was normalized.", ("chart","WaterfallChart2","NEAR MISSES BEFORE FEBRUARY 2008",SRC,{"start":{"label":"TEXAS","value":1998,"valueText":"1,998","claim":"C30"},"steps":[{"label":"BALTIMORE","value":9,"valueText":"+9","claim":"C52"},{"label":"FLAMES","value":1,"valueText":"+1","claim":"C53"}],"total":{"label":"EXPLOSION","value":2008,"valueText":"2,008","claim":"C01"}}))
-put("looking for something else.", ("chart","AreaCompare","CSB STUDY: KILLED VS INJURED",SRC,
-    {"before":{"label":"KILLED, 1980-2005","value":119,"valueText":"119","claim":"C38"},
-     "after":{"label":"INJURED, 1980-2005","value":718,"valueText":"718","claim":"C38"}},A006))
-# ch9 audits
-put("superior rating,", ("chart","UnitGrid2","SUPERIOR RATING, WRONG QUESTION",SRC,
-    {"highlighted":1,"total":16,"countText":"1 AUDIT","claim":"C44","syncword":"In"},A027))
-put("workplace explosion hazard.", ("number",None,"1","AUDIT","C44","but","FOOD","food"))
-put("combustible dust,", ("chart","WaterfallChart2","2007: AUDITS, ENCLOSURE, WARNINGS",SRC,{"start":{"label":"AUDITS","value":2007,"valueText":"2,007","claim":"C33"},"steps":[{"label":"ONE YEAR","value":1,"valueText":"+1","claim":"C53"}],"total":{"label":"EXPLOSION","value":2008,"valueText":"2,008","claim":"C01"}},A003))
-put("during the visit.", ("number",None,"1","VISIT","C54","even","DUST","dust"))
-put("left the same gap.", ("photo",A018,"COVER PANELS BLOWN INTO THE PACKING BUILDING",{"camera":GENTLE,"focal":{"x":0.45,"y":0.3}}))  # E05_069
-# ch10 no federal standard
-put("federal dust standard.", ("chart","SlopeChart2","KNOWN SINCE AT LEAST 1925",SRC,{"beforeLabel":"KNOWN","afterLabel":"EXPLOSION","highlight":"AT LEAST","lines":[{"label":"AT LEAST","before":1925,"beforeText":"1,925","after":2008,"afterText":"2,008","claim":"C27"},{"label":"GAP","before":42,"beforeText":"42","after":41,"afterText":"41","claim":"C43"}]}))
-put("for general industry.", ("chart","UnitGrid2","NO COMPREHENSIVE STANDARD",SRC,
-    {"highlighted":1,"total":16,"countText":"1 GAP","claim":"C34","syncword":"Outside"}))
-put("remove the accumulations.", ("number",A016,"2007","YEAR","C35","It","EMPHASIS PROGRAM","emphasis",{"count":False}))
-put("not a federal rule.", ("number",A028,"2009","YEAR","C37","National","HOUSEKEEPING","housekeeping",{"count":False}))
-put("two thousand nine.", ("number",None,"1","MONTH","C36","Georgia","GEORGIA RULE","Georgia"))
-put("many years later.", ("chart","AnimatedLineChart","STILL CALLING FOR A STANDARD",SRC,
-    {"points":[{"label":"2007","x":2007,"value":2007,"valueText":"2,007","claim":"C35"},
-               {"label":"2008","x":2008,"value":2008,"valueText":"2,008","claim":"C01"},
-               {"label":"2009","x":2009,"value":2009,"valueText":"2,009","claim":"C37"},
-               {"label":"2024","x":2024,"value":2024,"valueText":"2,024","claim":"C50"}]}))
-# ch11 what should have happened
-put("is not complicated.", ("chart","UnitGrid2","WHAT SHOULD HAVE HAPPENED",SRC,
-    {"highlighted":3,"total":16,"countText":"3 QUESTIONS","claim":"C47","syncword":"So"}))
-put("pressure relief.", ("chart","UnitGrid2","THREE QUESTIONS BEFORE ENCLOSING",SRC,
-    {"highlighted":3,"total":16,"countText":"3 QUESTIONS","claim":"C47","syncword":"Before"}))
-put("built that way.", ("chart","UnitGrid2","REMOVAL, CONTROL, VENTING",SRC,
-    {"highlighted":3,"total":16,"countText":"3 CONTROLS","claim":"C48","syncword":"It"}))
-put("sealing and maintenance.", ("number",None,"80","FT","C09","Equipment","EQUIPMENT","Equipment"))
-put("floor paths.", ("chart","WaterfallChart2","ELEVATED SURFACES, NOT FLOORS",SRC,
-    {"start":{"label":"BELT, FT","value":80,"valueText":"80","claim":"C09"},
-     "steps":[{"label":"TO SILO TOP","value":25,"valueText":"+25","claim":"C56"}],
-     "total":{"label":"SILO, FT","value":105,"valueText":"105","claim":"C09"}}))
-put("safety failure.", ("number",None,"14","WORKERS","C02","Audits","AUDITS","Audits"))
-put("lighting, and drills.", ("chart","UnitGrid2","ALARMS, LIGHTING, DRILLS",SRC,
-    {"highlighted":36,"total":64,"countText":"36 INJURED","claim":"C03","syncword":"Workers"}))
-put("could be deferred.", ("chart","AreaCompare","WARNING TO DISASTER",SRC,{"before":{"label":"WARNING","value":41,"valueText":"41","claim":"C29"},"after":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}}))
-# ch12 close
-put("keep the sugar clean.", ("chart","UnitGrid2","ONE COVER, AGAIN",SRC,{"highlighted":1,"total":16,"countText":"1 COVER","claim":"C54","syncword":"They"}))
-put("explosive dust in.", ("chart","UnitGrid2","DUST KEPT IN",SRC,{"highlighted":1,"total":16,"countText":"1 COVER","claim":"C54","syncword":"The"}))
-put("coated with fuel.", ("chart","SlopeChart2","DEATHS: SCENE TO TOTAL",SRC,
-    {"beforeLabel":"AT SCENE","afterLabel":"TOTAL","highlight":"KILLED",
-     "lines":[{"label":"KILLED","before":8,"beforeText":"8","after":14,"afterText":"14","claim":"C02"},
-              {"label":"INJURED","before":36,"beforeText":"36","after":36,"afterText":"36","claim":"C03"}]}))
-put("sugar is mysterious.", ("number",None,"14","WORKERS","C02","Fourteen","WORKERS","workers"))
-put("two thousand eight,", ("chart","WaterfallChart2","1967 WARNING, 2008 EXPLOSION",SRC,
-    {"start":{"label":"MEMO","value":1967,"valueText":"1967","claim":"C28"},
-     "steps":[{"label":"YEARS","value":41,"valueText":"+41","claim":"C29"}],
-     "total":{"label":"EXPLOSION","value":2008,"valueText":"2008","claim":"C01"}}))
-put("continuous explosion.", ("chart","SlopeChart2","GRADED ON CLEANLINESS, AT LEAST",SRC,{"beforeLabel":"KNOWN","afterLabel":"EXPLOSION","highlight":"AT LEAST","lines":[{"label":"AT LEAST","before":1925,"beforeText":"1,925","after":2008,"afterText":"2,008","claim":"C27"},{"label":"MEMO","before":1967,"beforeText":"1,967","after":2008,"afterText":"2,008","claim":"C28"}]}))
+     "total":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}}))
+G(50,51,chart("ShareDonut2","WHO THE 14 WERE",
+    {"segments":[{"label":"EMPLOYEES","value":12,"valueText":"12","claim":"C04"},
+                 {"label":"CONTRACTORS","value":2,"valueText":"2","claim":"C04"}],
+     "highlight":"EMPLOYEES","total":{"label":"KILLED","value":14,"valueText":"14","claim":"C02"}},asset=24))
+G(52,52,number("36","WORKERS","C03","survived","WORKERS INJURED \u2014 SOME PERMANENT","permanent"))
+G(53,56,photo(19,"BLOWN-OUT COVER PANEL DEBRIS",dg("chain+fray",
+    ("THE MATCH","match"),("THE BELLOWS","bellows"),("THE WEAPON","weapon"))))
+G(57,58,quote("sugar, dextrin, starch and cocoa are the most dangerous, sugar exceptionally so","Gibbs, 1925, via CSB",10))
+G(59,59,quote("the fuel for a continuous explosion will be eliminated","Engineer memo, 1967, via CSB",11))
+G(60,60,quote("an explosion will travel from one area to another","Engineer memo, 1967, via CSB",15))
+G(61,64,doc(34,"CSB APPENDIX A \u2014 EVENT SEQUENCE","pan-v"))
+G(65,66,number("2007","YEAR","C32","In","MAY 2007 \u2014 SUPERIOR RATING, FOOD ONLY","May",count=False))
+G(67,68,doc(35,"CSB APPENDIX A \u2014 EVENT SEQUENCE, CONTINUED","pan-v"))
+G(69,69,photo(13,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("chain+fray",
+    ("CLEANLINESS","cleanliness"),("INSURANCE","insurance"),
+    ("A DUST BOMB","bomb"),("NOBODY","Nobody"))))
+G(70,72,kinetic(None,"NO FEDERAL STANDARD",dg("chain+fray",
+    ("GRAIN STANDARD","Grain"),("COMPREHENSIVE","comprehensive"),
+    ("EMPHASIS PROGRAM","emphasis"))))
+G(73,73,photo(29,"NON-DUST-RATED ELECTRICAL DEVICES",camera=GENTLE))
+G(74,75,number("2009","YEAR","C37","Georgia","FEDERAL RULEMAKING ANNOUNCED","rulemaking",count=False))
+G(76,82,photo(12,"FIREBALL 15 MINUTES AFTER THE FIRST BLAST",dg("chain+fray",
+    ("REMOVAL","removal"),("VENTING","venting"),
+    ("ELEVATED","elevated"),("AUDITS","Audits"))))
+G(83,86,kinetic(None,"KEPT EXPLOSIVE DUST IN",dg("chain+fray",
+    ("FOURTEEN","fourteen"),("EXPLOSIVE","explosive"),
+    ("OVERHEATED","overheated"),("COATED","coated"))))
+G(87,89,photo(28,"CORNSTARCH PILES UNDER SILO, 2008",camera=GENTLE,focal={"x":0.45,"y":0.3}))
+assert [x for a,b,_ in GROUPS for x in range(a,b+1)]==list(range(1,90)), "groups must tile cues 1-89"
 
 def build_cues():
     toks = [w["word"] for w in words]
@@ -292,7 +196,9 @@ CAMERAS = [
  {"name":"push-in-tilt-up","scaleFrom":1.0,"scaleTo":1.14,"txFrom":3,"txTo":-3,"tyFrom":0,"tyTo":4},
  {"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.15,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0},
 ]
-DIAGRAM_TITLES={}
+DIAGRAM_TITLES={2:"FIRST BOMB",11:"THE ENCLOSURE",17:"DUST IN AIR",24:"ONE TENTH THE VOLUME",
+35:"SECONDARY FUEL",42:"PRIMARY TO SECONDARY",53:"MATCH AND BELLOWS",69:"DUST BOMB",
+70:"NO FEDERAL STANDARD",76:"WHAT WAS NEEDED",83:"KEPT DUST IN"}
 def diagram_prop(start,end,spec,title=None):
     layout,purpose,nodes = spec
     steps=[]; anchors=[]; out_nodes=[]
@@ -305,18 +211,18 @@ def diagram_prop(start,end,spec,title=None):
     fray = layout.endswith("+fray"); layout = layout.replace("+fray","")
     if layout=="chain":
         edges=[{"from":i,"to":i+1,"at":steps[i+1]} for i in range(len(nodes)-1)]
-        if fray:
-            for e in edges:
-                fa=round(e["at"]+0.6,3)
-                if round(end-start-0.08,3)-fa>=0.3: e["fray"]=fa
     elif layout=="loop":
         edges=[{"from":i,"to":(i+1)%len(nodes),"at":steps[(i+1)%len(nodes)]} for i in range(len(nodes))]
     else:  # web: centre node 0 linked to all, plus 1-2
         edges=[{"from":0,"to":i,"at":steps[i]} for i in range(1,len(nodes))]
         if len(nodes)>2: edges.append({"from":1,"to":2,"at":steps[2]})
+    if fray:
+        for e in edges:
+            fa=round(e["at"]+0.6,3)
+            if round(end-start-0.02,3)-fa>=0.3: e["fray"]=fa
     return {"layout":layout,"purpose":purpose,"title":title or out_nodes[0]["text"],"titleAt":0.1,"nodes":out_nodes,
             "edges":edges,"steps":steps,"step_anchors":anchors,
-            "out":round(end-start-0.08,3)}
+            "out":round(end-start-0.02,3)}
 
 def base_shot(sid,start,end,cue_ids,chapter,template):
     text = " ".join(cue[c]["text"] for c in cue_ids)
@@ -324,7 +230,7 @@ def base_shot(sid,start,end,cue_ids,chapter,template):
             "duration_s":round(end-start,3),"template":template,"chapter":chapter,
             "line":text,
             "narration":{"text":text,"word_count":len(text.split()),
-                         "paragraph_ids":[int(cue[cue_ids[0]]["para"])] if cue_ids else [],
+                         "paragraph_ids":sorted({int(cue[x]["para"]) for x in cue_ids}) if cue_ids else [],
                          "cue_ids":cue_ids},
             "visual_kind":"photo","timing_status":"cues-from-words-2026-12-28","notes":""}
 
@@ -361,15 +267,20 @@ def asset_fields(shot,key,dimmed=False):
     shot["asset"]={"file":fn,**({"backing_dimmed":True} if dimmed else {})}
     shot["asset_id"]=fn; shot["credit"]=short_credit(reg["credit"]); shot["notes"]=reg["identity"]
 
-def build_one(n,spec,start=None,end=None,sid=None):
+def cue_at(t):
+    for c in cues:
+        if c["span_start"]-0.02 <= t < c["span_end"]: return c["id"]
+    return min(cues,key=lambda c:abs(c["span_start"]-t))["id"]
+def build_one(n,spec,start=None,end=None,sid=None,cue_ids=None):
     c = cue[f"E05_S{n:03d}"]
     start = c["span_start"] if start is None else start
     end = c["span_end"] if end is None else end
+    cue_ids = cue_ids or [c["id"]]
     dur = end-start; out = round(dur-0.35,3); kind = spec[0]
     tpl = {"photo":"PhotoFull","card":"PhotoCard","doc":"DocPage","map":"MapShot",
            "kinetic":"KineticStatement","quote":"QuoteCard","number":"NumberCard2"}.get(kind)
     if kind=="chart": tpl = spec[1]
-    shot = base_shot(sid or f"E05_{n:03d}",start,end,[c["id"]],chapter_of(n,start),tpl)
+    shot = base_shot(sid or f"E05_{n:03d}",start,end,cue_ids,chapter_of(n,start),tpl)
     props = {"camera":CAMERAS[n%len(CAMERAS)],"focal":{"x":0.5,"y":0.45}}
     _key = spec[1] if kind in ("photo","card","doc","map","kinetic","number") else None
     _FOCAL_OVERRIDE={}
@@ -439,8 +350,10 @@ def build_one(n,spec,start=None,end=None,sid=None):
         shot["visual_kind"]="generated-card"
         # layout.mjs (e5be2cc) reads sibling props.attribution {text,reveal,out};
         # E3 wrote props.quote.attribution and lost the line. Emit the read shape.
-        props["quote"]={"text":text,"reveal":[0.2,0.6],"out":round(dur-0.05,3),"zone":"lower"}
-        props["attribution"]={"text":attribution,"reveal":[0.5,0.8],"out":round(dur-0.05,3)}
+        _rw=opts.get("reveal_word")
+        _at=onset(start,end,_rw) if _rw else 0.2
+        props["quote"]={"text":text,"reveal":[_at,round(_at+0.6,3)],"out":round(dur-0.05,3),"zone":"lower"}
+        props["attribution"]={"text":attribution,"reveal":[round(_at+0.3,3),round(_at+0.9,3)],"out":round(dur-0.05,3)}
         if key: props["band_none"]="dimmed real photo backing; quote is the evidence"
         if opts.get("diagram"): props["diagram"]=diagram_prop(start,end,opts["diagram"],DIAGRAM_TITLES.get(n))
     elif kind=="number":
@@ -455,7 +368,7 @@ def build_one(n,spec,start=None,end=None,sid=None):
         _count=opts.get("count",dur>=4.2)
         props["value"]={"text":value,"unit":unit,"count":_count,
                         "reveal":[at,round(at+(1.2 if _count else 0.5),3)],"out":round(dur-0.05,3),"claim":claim,
-                        "sync":{"word":syncword,"cue":c["id"],"onset_s":at}}
+                        "sync":{"word":syncword,"cue":cue_at(start+at),"onset_s":at}}
         props["label"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.05,3)}
         props["title"]={"text":label,"reveal":[lat,round(lat+0.3,3)],"out":round(dur-0.05,3)}
         props["band_none"]="number plate; no document passage"
@@ -467,6 +380,8 @@ def build_one(n,spec,start=None,end=None,sid=None):
         shot["visual_kind"]="generated-card"
         chart=json.loads(json.dumps(chart))
         def _fmt(v):
+            if isinstance(v,(int,float)) and 1900<=abs(v)<=2100 and float(v).is_integer():
+                return str(int(v))
             return f"{v:,}" if isinstance(v,(int,float)) and abs(v)>=1000 else str(v)
         def _fix(el):
             if isinstance(el,dict):
@@ -488,16 +403,15 @@ def build_one(n,spec,start=None,end=None,sid=None):
             word=chart.pop("syncword"); claim=chart.pop("claim",None)
             at=onset(start,end,word)
             chart["reveal"]=[at,round(at+0.5,3)]; chart["out"]=chart_out
-            chart["sync"]={"word":word,"cue":c["id"],"onset_s":at}
+            chart["sync"]={"word":word,"cue":cue_at(start+at),"onset_s":at}
             if claim: chart["claim"]=claim
         elif tpl=="TimelineChart2":
             for el in chart.get("events",[])+chart.get("milestones",[]):
                 _sw=el.pop("syncword",None)
-                yr=int(str(el.get("from") or el.get("at"))[:4]); el["value"]=yr; el["valueText"]=_fmt(yr)
+                el.pop("value",None); el.pop("valueText",None)
                 if _sw:
                     _at=onset(start,end,_sw)
-                    el["sync"]={"word":_sw,"cue":c["id"],"onset_s":_at}
-                    el["cue"]=c["id"]; el["anchor"]=_sw; el["anchor_onset_s"]=_at
+                    el["sync"]={"word":_sw,"cue":cue_at(start+_at),"onset_s":_at}
                     el["reveal"]=[_at,round(_at+0.5,3)]; el["out"]=chart_out
             chart["reveal"]=chart_rev; chart["out"]=chart_out
         else:
@@ -519,33 +433,30 @@ def main():
     # salt-air cue uses spreckelsville coast is taken; use kahului terminal there
     # (see printed unused/dup guard below; specs are edited until clean)
     used=[]
-    for i,(ph,spec) in enumerate(C,1):
-        if spec[0] in ("photo","card","doc","map","kinetic","number") and spec[1]: used.append((spec[1],i))
-        elif spec[0]=="quote" and spec[3]: used.append((spec[3],i))
-        elif spec[0]=="chart" and len(spec)>5 and spec[5]: used.append((spec[5],i))
+    for a,b,spec in GROUPS:
+        if spec[0] in ("photo","card","doc","map","kinetic","number") and spec[1]: used.append((spec[1],a))
+        elif spec[0]=="quote" and spec[3]: used.append((spec[3],a))
+        elif spec[0]=="chart" and len(spec)>5 and spec[5]: used.append((spec[5],a))
+    used.append((F(2),48))
     dup=[k for k,v in Counter(k for k,_ in used).items() if v>1]
-    unused=sorted(set(k[:-4] for k in registry)-set(k for k,_ in used)-{A002})
-    print("cues",len(cues),"used assets",len(used),"distinct",len(set(k for k,_ in used)),"dups",dup)
+    unused=sorted(set(k[:-4] for k in registry)-set(k for k,_ in used))
+    print("cues",len(cues),"groups",len(GROUPS),"used assets",len(used),"distinct",len(set(k for k,_ in used)),"dups",dup)
     print("unused registry",unused)
-    for c in cues:
-        print(c["id"],c["span_start"],c["span_end"],round(c["span_end"]-c["span_start"],2),c["text"][:80])
     if dup:
         print("ASSET GUARD: duplicate assets, fix specs"); return 2
-    seam_n = next(i for i,c in enumerate(cues,1) if c["span_start"]==SEAM_START)
-    shots=[]
-    for n,(ph,spec) in enumerate(C,1):
-        if n==seam_n:
-            seam = build_one(n,("photo",A002,"SILOS AND PACKING BUILDING DESTROYED",{}),
-                             start=SEAM_START,end=SEAM_END,sid="E05_SEAM")
-            # seam asset is the same fig6 as main cue card -> replace main below
-            seam["chapter"]=chapter_of(n,SEAM_START); seam["line"]=""
-            seam["narration"]={"text":"","word_count":0,"paragraph_ids":[7],"cue_ids":[cue[f"E05_S{n:03d}"]["id"]]}
+    shots=[]; seq=0
+    for a,b,spec in GROUPS:
+        seq+=1; sid=f"E05_{seq:03d}"
+        start=cue[f"E05_S{a:03d}"]["span_start"]; end=cue[f"E05_S{b:03d}"]["span_end"]
+        cue_ids=[f"E05_S{i:03d}" for i in range(a,b+1)]
+        if a==48:
+            seam = build_one(48,("photo",F(2),"SILOS AND PACKING BUILDING DESTROYED",{}),
+                             start=SEAM_START,end=SEAM_END,sid="E05_SEAM",cue_ids=["E05_S048"])
+            seam["chapter"]=chapter_of(48,SEAM_START); seam["line"]=""
+            seam["narration"]={"text":"","word_count":0,"paragraph_ids":[7],"cue_ids":["E05_S048"]}
             seam["props"]["caption"]={"text":"SILOS DESTROYED","reveal":[0.05,0.2],"out":1.58}; seam["credit"]="CSB"
-            shots.append(seam)
-            main_shot = build_one(n,spec,start=SEAM_END,sid=f"E05_{n:03d}")
-            shots.append(main_shot)
-        else:
-            shots.append(build_one(n,spec))
+            shots.append(seam); start=SEAM_END
+        shots.append(build_one(a,spec,start=start,end=end,sid=sid,cue_ids=cue_ids))
     seen_ch=set(); first_ids=set()
     for sh in shots:
         if sh["chapter"] not in seen_ch:
@@ -553,10 +464,11 @@ def main():
     for sh in shots:
         sid=sh["shot_id"]
         n=int(sid.split("_")[1]) if sid.split("_")[1].isdigit() else None
-        if sid in first_ids and sh["start"]>0 and sh["template"] in ("PhotoFull","PhotoCard","MapShot"):
+        if sid in first_ids and sh["start"]>0 and sh["template"] in ("PhotoFull","PhotoCard","MapShot") and not sh["props"].get("diagram"):
             sh["transition_in"]={"kind":"dissolve","dur_s":0.5}
             def _delay(o):
                 if isinstance(o,dict):
+                    if isinstance(o.get("titleAt"),(int,float)) and o["titleAt"]<0.75: o["titleAt"]=0.75
                     r=o.get("reveal")
                     if isinstance(r,list) and r and isinstance(r[0],(int,float)) and r[0]<0.75:
                         o["reveal"]=[0.75,max(1.05,r[1] if len(r)>1 else 0.85)]
@@ -682,7 +594,7 @@ def main():
     rs=rs.replace("e03-silver-bridge","e05-imperial-sugar").replace("E03","E05")
     (P/"render_stills.mjs").write_text(rs)
     print(Counter(s["template"] for s in shots))
-    print("shots",len(shots),"pool",len(pool),"seam cue",seam_n)
+    print("shots",len(shots),"pool",len(pool))
     return 0
 
 if __name__=="__main__":

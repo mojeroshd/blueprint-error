@@ -1,10 +1,8 @@
-# E5 Imperial Sugar — pre-render review packet (STOPPED pre-review)
+# E5 Imperial Sugar — pre-render consensus fix (Render #1)
 Title: They Enclosed the Conveyor. Then Sugar Exploded | Thumbnail text: DUST BOMB
-Film 565.458s (9:25.5), 91 shots, 89 cues + seam + EndCard, 36 CSB assets single-use.
-Audio: Charon main+main same key, tempo 1.06, seam 289.553s, REL mix -21.16 dB, master -14.50 LUFS / -1.79 dBTP, captions exact 146 cues.
-Validator PASS (91 shots, 89 cues once, 36 assets, D6 holds). still_preflight PASS all layers except EndCard INCOMPLETE advisory (catalogue queue empty, generic NEXT INVESTIGATION; E6 queue-head not supplied).
-Preflight fix 2026-12-28: zoom_framing false faces on CSB machinery re-treated by honest re-crops (e05-007/016/025/028/030; e05-016 was horizontally squashed), focal/camera E05_028/032/038/069, no_face rows E05_059/060, bogus manual/false_face rows removed, E05_010 credit hold now passes (window_gates text_hold PASS, min margin 0.059s).
-Review files: stage2/review-audio.mp3, stage2/contact-sheet-stills-1..4.jpg, stage2/validator.txt, stage2/preflight.txt, stage2/preflight-record.json, stage2/script-locked.md, metadata.json, description.txt, package/thumbnail-proof.jpg.
-Blockers: EndCard generic NEXT INVESTIGATION (E6 queue-head not supplied); human listen pending; Flow thumbnail final pending; third-party-credited photos embedded in CSB report licensed as public domain per task instruction, credits preserved on screen.
-KNOWN DEFECT CLASS (flagged 2026-12-28, not fixed in preflight pass): several PhotoFull/PhotoCard captions do not match the asset shown (E05_004, E05_010, E05_017, E05_024, E05_031, E05_032, E05_042, E05_047, E05_069) — asset assignment vs caption mismatch, needs owner/parent decision before render.
-No render dispatched. No upload. Awaiting 4-account pre-render review.
+Film 565.458s (9:25.5), 46 shots, 89 cues + seam + EndCard, 35 CSB assets single-use (fig.8 conveyors dropped: false-face gate).
+Audio unchanged: Charon main+main, tempo 1.06, seam 287.953-289.553s, REL mix -21.16 dB.
+Consensus fix 2026-12-28: captions re-bound to the asset shown (sweep incl. flagged E05_004/010/017/024/031/032/042/047/069 classes); dummy 16-square waffles, year-as-value waterfalls/slopes, square-area compares and fabricated series removed; only exact-denominator donuts (14/36 of 50; 12/2 of 14), arithmetic waterfalls (8,700-7,850=850 cu ft; 8+6=14 deaths), 6 distinct NumberCards with units in label (0.045 g/L, 80 years, 3 ft, 36 workers, 2007, 2009), 9 mechanism diagrams (chain+fray primary->secondary, loop dust-in-air), Kinetic 3, Timeline 0. US spelling (PROGRAM), commas (8,700), years plain.
+Validator PASS (46 shots, 89 cues once, 35 assets, 0 violations). still_preflight PASS all layers except EndCard INCOMPLETE advisory (generic NEXT INVESTIGATION; E6 queue-head not supplied).
+Thumbnail: package/thumbnail.jpg 1280x720, Flow DUST BOMB exact (verified visually).
+Render: #1 only under hard cap max2; stop after, green or red.
