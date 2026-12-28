@@ -873,15 +873,24 @@ def edge_flash_verdict(prev_mean, mid_mean, next_mean,
     return "ok"
 
 
-def mech_settled_frame(post_f, shot_last_frame, fps):
+def mech_settled_frame(post_f, shot_last_frame, fps,
+                       hold_end_frame=None):
     """Settled-sample frame for the A8 region proof: post + 1s,
     capped before the element's 5-frame fade-out
     (templates.tsx elOpacity) — sampling the shot's last frame
     measures the transition, not element motion (a milestone
     arriving 0.4s before the cut read post->settled MAD 70,
     E21 round 3). None when no frame remains after post: no
-    settled hold exists to judge (INCOMPLETE, never a pass)."""
+    settled hold exists to judge (INCOMPLETE, never a pass).
+    hold_end_frame (a diagram node's manifest frames.to) caps
+    the sample before THAT element's own fade-out too:
+    elOpacity fades over [to - 5, to], so when the element
+    ends before the shot (diagram.out 0.08s early: to =
+    shot_last - 2) shot_last - 6 sat inside the fade and
+    raised false section-K FAILs (2026-12-27)."""
     settled = min(shot_last_frame - 6, post_f + int(round(fps)))
+    if hold_end_frame is not None:
+        settled = min(settled, int(hold_end_frame) - 6)
     return settled if settled > post_f else None
 
 def mech_region_verdict(pre_post_mad, post_settled_mad,
@@ -1223,8 +1232,12 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                      f"samplable post frame [{base}]")
                 region_state = "incomplete"
             else:
+                _holds = [int(e["hold_end_frame"]) for e in group
+                          if e.get("hold_end_frame") is not None]
                 settled_f = mech_settled_frame(
-                    post_f, shot_last_frame, fps)
+                    post_f, shot_last_frame, fps,
+                    hold_end_frame=min(_holds) if _holds
+                    else None)
                 pre_fr = frame_provider(pre_f)
                 post_fr = frame_provider(post_f)
                 settled_fr = frame_provider(settled_f) \
@@ -1383,8 +1396,9 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
         if el.get("value") is not None and el.get("axis"):
             axis = el["axis"]
             _, e_end = _mech_window(el)
-            s_f = mech_settled_frame(e_end, shot_last_frame,
-                                     fps)
+            s_f = mech_settled_frame(
+                e_end, shot_last_frame, fps,
+                hold_end_frame=el.get("hold_end_frame"))
             if s_f is None and e_end <= shot_last_frame:
                 # No settled hold exists before fade-out: the
                 # magnitude cannot be judged. INCOMPLETE
@@ -1493,6 +1507,11 @@ def diagram_mech_record(elements):
             # not the midpoint of the hero settle window (node
             # already final there, E21 r5 32 progression FAILs).
             "progression_frame": start + 4,
+            # The node's hold end (manifest frames.to): the
+            # settled sample stays before its own fade-out.
+            "hold_end_frame": (int(fr["to"])
+                               if fr.get("to") is not None
+                               else None),
             "bbox": bbox, "value": None, "axis": None,
             "require_pre": True})
     return {"elements": els} if els else None
