@@ -14,7 +14,7 @@
  ],
  "bed_gain_db": "time-varying curve stage2/bed-gain-knots.json (range -24.78..-6.52 dB, 30s knots, target raw REL -23.81)",
  "stem_trim_db": -1.0,
- "rel_mix_db": -20.97,
+ "rel_mix_db": -20.98,
  "rel_raw_stems_db": -23.86,
  "rel_per_minute_mix_db": [
   -21.2,
@@ -45,11 +45,11 @@
  "master_tp_db": -1.79,
  "integrated_lufs": -14.5,
  "true_peak_dbtp": -1.79,
- "note": "Charon main+main whole parts same key/style, no splice; tempo 1.10; mono premaster +8.5dB, alimiter 0.70 attack1/release10, +0.16dB = -14.50 LUFS/-1.79 TP. Bed gain curve holds canonical per-minute mix REL -21.20..-20.70.",
- "takes": "part1 main (306.42s) + part2 main (316.81s), both gemini-alt-api-gemini-txt, Charon, Investigative conversational; hygiene CLEAN both; parity -5.39% PASS",
- "narration_stem_sha256": "5802ccfaedd680854bc79dd3e1bf3ba1e231a4785895222e2221584967628657",
- "audio_master_sha256": "4ded0deb1d26c4cd06b122a4956295bc68dbb016b44c9e79eff64e952d398eb6",
- "bed_sha256": "816fecb3ea95c14c173dc15c1b34b12134d8b808f2b40f6f9b4625e150134736",
+ "note": "Charon main+main whole parts same key/style, no splice; tempo 1.10; mono premaster +8.5dB, alimiter 0.70 attack1/release10, +0.16dB = -14.50 LUFS/-1.79 TP. Bed gain curve holds canonical per-minute mix REL -21.20..-20.70. Render#5: E04_022 segment re-synthesized Charon same model/style, tempo 1.10, spliced 140.95-145.30s only; ASR context verifies 'So what had failed? Not an engine, not a bomb, a seam.'; bed re-curved target raw -23.81, remix +8.5/alimiter/+0.16 = -14.50 LUFS/-1.79 TP.",
+ "takes": "part1 main (306.42s) + part2 main (316.81s), both gemini-alt-api-gemini-txt, Charon, Investigative conversational; hygiene CLEAN both; parity -5.39% PASS; render5 segment repair E04_022 only",
+ "narration_stem_sha256": "86b5a0d44b72d06121553574ac0fa5fbe51d84cf23dbafdb1c50f38e6f23f476",
+ "audio_master_sha256": "2423ffa592327bcb60df0412cac7e5f15dd1167f4a5abe37b19fd8dca5eddf22",
+ "bed_sha256": "122fc956f9ffbe521304459e5ed61a683c0fa6cd8325d61f9c96ef9d4fcf12c6",
  "review_audio_s": 574.173,
  "audio_master_s": 574.173
 }

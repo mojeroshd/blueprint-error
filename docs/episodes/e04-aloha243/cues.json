@@ -206,18 +206,18 @@
    "beat": "2-twelve-minutes",
    "text": "Ninety-four of the ninety-five people aboard had survived.",
    "span_start": 137.664,
-   "span_end": 140.837,
+   "span_end": 141.0,
    "cue_start": 137.664,
-   "cue_end": 140.837
+   "cue_end": 141.0
   },
   {
    "id": "E04_S022",
    "para": "4",
    "beat": "3-real-clock",
    "text": "So what had failed? Not an engine. Not a bomb. A seam.",
-   "span_start": 140.837,
+   "span_start": 141.0,
    "span_end": 146.019,
-   "cue_start": 140.837,
+   "cue_start": 141.0,
    "cue_end": 146.019
   },
   {

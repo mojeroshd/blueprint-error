@@ -163,11 +163,11 @@ on runway two at Kahului Airport.
 Ninety-four of the ninety-five people aboard had survived.
 
 42
-00:02:20,837 --> 00:02:23,637
+00:02:21,000 --> 00:02:23,160
 So what had failed? Not an engine.
 
 43
-00:02:23,637 --> 00:02:26,019
+00:02:23,160 --> 00:02:25,140
 Not a bomb. A seam.
 
 44

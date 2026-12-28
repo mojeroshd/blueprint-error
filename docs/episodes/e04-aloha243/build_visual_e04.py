@@ -74,8 +74,7 @@ put("no warning.\"", ("photo","aloha-737-gate-side-2008","SISTER ALOHA 737-200 �
     {"diagram":("web","flow",[("HEAVY CANVAS","ripping, captain said","canvas"),("RIPPING RAPIDLY","his exact words","ripping"),("INSTANTANEOUSLY","almost, no warning","instantaneously")])}))
 put("side of the fuselage.", ("chart","UnitGrid2","LANSING AT ROW FIVE","NTSB AAR-89/03",
     {"highlighted":1,"total":16,"countText":"ROW 5","claim":"C39","syncword":"Lansing"}))
-put("only person killed.", ("chart","UnitGrid2","ONE PERSON KILLED","NTSB AAR-89/03",
-    {"highlighted":1,"total":100,"countText":"1 OF 95","claim":"C02","syncword":"she"}))
+put("only person killed.", ("number",None,"1","OF 95","C02","only","ONLY PERSON KILLED","only",{"count":False}))
 put("controls at once.", ("chart","ShareDonut2","SERIOUS INJURIES, PEOPLE","NTSB AAR-89/03",
     {"segments":[{"label":"PASSENGERS","value":7,"valueText":"7","claim":"C05"},
                  {"label":"FLIGHT ATTENDANT","value":1,"valueText":"1","claim":"C05"}],
@@ -85,8 +84,10 @@ put("by hand signals.", ("photo","aloha-737-n823al-hnl-2006","SISTER 737-200 200
     {"camera":{"name":"slow-push-in","scaleFrom":1.03,"scaleTo":1.14,"txFrom":-2,"txTo":2,"tyFrom":0,"tyTo":2},"diagram":("chain","flow",[("BOTH MASKED","both pilots","pilots"),("MASKS ON","oxygen masks","oxygen"),("TOO LOUD","noise","noise")])}))
 put("diverting to Maui.", ("map","map-hawaii-dark-basemap","DIVERTING TO KAHULUI, MAUI",["Hilo (ITO)","Kahului (OGG)"]))
 put("at Kahului Airport.", ("card","kahului-airport-diagram-faa","KAHULUI (OGG) DIAGRAM","Landed on runway 02, twelve minutes on",{"camera":GENTLE}))
-put("had survived.", ("chart","UnitGrid2","PEOPLE WHO SURVIVED","NTSB AAR-89/03",
-    {"highlighted":94,"total":100,"countText":"94 OF 95","claim":"C02","syncword":"ninety-four"}))
+put("had survived.", ("chart","ShareDonut2","PEOPLE ABOARD: SURVIVED","NTSB AAR-89/03",
+    {"segments":[{"label":"SURVIVED","value":94,"valueText":"94","claim":"C02"},
+                 {"label":"KILLED","value":1,"valueText":"1","claim":"C02"}],
+     "highlight":"SURVIVED","total":{"label":"PEOPLE","value":95,"valueText":"95","claim":"C02"}}))
 # 3 real clock
 put("A seam.", ("kinetic","diagram-cold-bonded-lap-joint","NOT AN ENGINE. A SEAM.",None,{"camera":GENTLE}))
 put("ninety-six hours.", ("doc","ntsb-doc-airplane-info","NTSB §1.6 — AIRPLANE INFORMATION",[14,16],"push-in"))
@@ -210,9 +211,9 @@ put("burden of proof changes.", ("card","maui-hana-coast-2004","BEYOND VALIDITY:
     {"diagram":("chain","flow",[("WITHIN VALIDATED LIFE","inspection is assumed to work","validated"),("BEYOND THAT LIFE","the assumption ends","Beyond"),("BURDEN OF PROOF CHANGES","prove it is still safe","burden")])}))
 # 10 the sky
 put("thirty-seven years.", ("number","aloha-737-n807al-hnl-2006","37","YEARS","C03","Clarabelle","NEARLY 37 YEARS WITH ALOHA","Aloha"))
-put("passengers were born,", ("chart","AreaCompare","YEARS: SEAM VS SERVICE","NTSB AAR-89/03",
+put("passengers were born,", ("chart","AreaCompare","SEAM VS NEARLY 37 YEARS","NTSB AAR-89/03",
     {"before":{"label":"SEAM AGE, YEARS","value":19,"valueText":"19","claim":"C35"},
-     "after":{"label":"NEARLY, AT ALOHA YRS","value":37,"valueText":"37","claim":"C03"}}))
+     "after":{"label":"NEARLY AT ALOHA, YRS","value":37,"valueText":"37","claim":"C03"}}))
 put("quietly cracked,", ("chart","DualLineChart2","CYCLES VS 75,000 GOAL","NTSB AAR-89/03",
     {"series":[{"name":"CYCLES","points":[{"label":"1969","value":0,"valueText":"0","claim":"C15"},{"label":"1988","value":89680,"valueText":"89,680","claim":"C08"}]},
                {"name":"GOAL","points":[{"label":"1969","value":75000,"valueText":"75,000","claim":"C09"},{"label":"1988","value":75000,"valueText":"75,000","claim":"C09"}]}]}))
@@ -611,6 +612,12 @@ def main():
     for _sh in shots:
         if _sh["shot_id"] in ("E04_018","E04_042","E04_070"):
             _sh["props"]["diagram"]["out"]=_sh["duration_s"]
+        if _sh["shot_id"]=="E04_015":
+            # Render#5: 2.15s NumberCard2 (was 100-square UnitGrid2);
+            # short reveal so value+label hold >=1.2s to fade.
+            for _k in ("value","label","title"):
+                _sh["props"][_k]["reveal"]=[0.25,0.55]
+                _sh["props"][_k]["out"]=round(_sh["duration_s"]-0.05,3)
     end = base_shot("E04_END",CUES_END,FILM_END,[],CHAPTERS[-1][0],"EndCard")
     end["asset"]=None; end["asset_id"]=None; end["credit"]=None
     end["visual_kind"]="generated-card"; end["timing_status"]="silent-endcard"

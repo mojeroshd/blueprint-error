@@ -31,7 +31,7 @@
    "title": "Cycles Are the Real Clock",
    "question": "Why were hours the wrong measure?",
    "hero_shot": "E04_022",
-   "hero_hold_s": 5.182
+   "hero_hold_s": 5.019
   },
   {
    "id": "4-glued-seam",
@@ -104,7 +104,7 @@
     "title": "Cycles Are the Real Clock",
     "question": "Why were hours the wrong measure?",
     "hero_shot": "E04_022",
-    "hero_hold_s": 5.182
+    "hero_hold_s": 5.019
    },
    {
     "id": "4-glued-seam",
@@ -1224,7 +1224,7 @@
    "start": 97.5,
    "end": 99.646,
    "duration_s": 2.146,
-   "template": "UnitGrid2",
+   "template": "NumberCard2",
    "chapter": "2-twelve-minutes",
    "line": "She was the only person killed.",
    "narration": {
@@ -1244,33 +1244,52 @@
    "asset_id": null,
    "credit": null,
    "props": {
-    "title": {
-     "text": "ONE PERSON KILLED",
-     "reveal": [
-      0.05,
-      0.35
-     ],
-     "out": 1.996
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "source": "NTSB AAR-89/03",
-    "chart": {
-     "highlighted": 1,
-     "total": 100,
-     "countText": "1 OF 95",
-     "value": 1,
-     "valueText": "1",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "unit": "OF 95",
+     "count": false,
      "reveal": [
-      0.0,
-      0.5
+      0.25,
+      0.55
      ],
-     "out": 1.996,
+     "out": 2.096,
+     "claim": "C02",
      "sync": {
-      "word": "she",
+      "word": "only",
       "cue": "E04_S015",
-      "onset_s": 0.0
-     },
-     "claim": "C02"
-    }
+      "onset_s": 0.273
+     }
+    },
+    "label": {
+     "text": "ONLY PERSON KILLED",
+     "reveal": [
+      0.25,
+      0.55
+     ],
+     "out": 2.096
+    },
+    "title": {
+     "text": "ONLY PERSON KILLED",
+     "reveal": [
+      0.25,
+      0.55
+     ],
+     "out": 2.096
+    },
+    "band_none": "number plate; no document passage"
    }
   },
   {
@@ -1625,9 +1644,9 @@
   {
    "shot_id": "E04_021",
    "start": 137.664,
-   "end": 140.837,
-   "duration_s": 3.173,
-   "template": "UnitGrid2",
+   "end": 141.0,
+   "duration_s": 3.336,
+   "template": "ShareDonut2",
    "chapter": "2-twelve-minutes",
    "line": "Ninety-four of the ninety-five people aboard had survived.",
    "narration": {
@@ -1648,39 +1667,49 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "PEOPLE WHO SURVIVED",
+     "text": "PEOPLE ABOARD: SURVIVED",
      "reveal": [
       0.25,
       0.65
      ],
-     "out": 3.023
+     "out": 3.186
     },
     "source": "NTSB AAR-89/03",
     "chart": {
-     "highlighted": 94,
-     "total": 100,
-     "countText": "94 OF 95",
-     "value": 94,
-     "valueText": "94",
-     "reveal": [
-      0.0,
-      0.5
+     "segments": [
+      {
+       "label": "SURVIVED",
+       "value": 94,
+       "valueText": "94",
+       "claim": "C02"
+      },
+      {
+       "label": "KILLED",
+       "value": 1,
+       "valueText": "1",
+       "claim": "C02"
+      }
      ],
-     "out": 3.023,
-     "sync": {
-      "word": "ninety-four",
-      "cue": "E04_S021",
-      "onset_s": 0.0
+     "highlight": "SURVIVED",
+     "total": {
+      "label": "PEOPLE",
+      "value": 95,
+      "valueText": "95",
+      "claim": "C02"
      },
-     "claim": "C02"
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 3.186
     }
    }
   },
   {
    "shot_id": "E04_022",
-   "start": 140.837,
+   "start": 141.0,
    "end": 146.019,
-   "duration_s": 5.182,
+   "duration_s": 5.019,
    "template": "KineticStatement",
    "chapter": "3-real-clock",
    "line": "So what had failed? Not an engine. Not a bomb. A seam.",
@@ -1746,7 +1775,7 @@
       0.35,
       1.75
      ],
-     "out": 4.832,
+     "out": 4.669,
      "zone": "center"
     },
     "band_none": "statement and diagram carry the mechanism; no document passage"
@@ -5901,7 +5930,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "YEARS: SEAM VS SERVICE",
+     "text": "SEAM VS NEARLY 37 YEARS",
      "reveal": [
       0.25,
       0.65
@@ -5917,7 +5946,7 @@
       "claim": "C35"
      },
      "after": {
-      "label": "NEARLY, AT ALOHA YRS",
+      "label": "NEARLY AT ALOHA, YRS",
       "value": 37,
       "valueText": "37",
       "claim": "C03"
