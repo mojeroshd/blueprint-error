@@ -1,0 +1,20 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "144 generators were empty",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "intentionally labeled",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "no caps existed",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

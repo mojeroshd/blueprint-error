@@ -1,0 +1,23 @@
+Five cardboard boxes went under 110 people. The ticket said empty. Inside were live chemical oxygen generators with no safety caps on their firing mechanisms, in a cargo hold with no smoke detector and no fire suppression — because the rules required neither.
+
+On May 11, 1996, ValuJet Flight 592 crashed in the Everglades about ten minutes after takeoff from Miami, killing all 105 passengers and 5 crew members. This episode follows the NTSB record: expired generators removed from two MD-80s, green "repairable" tags on parts that could never be repaired, safety caps that were never installed, boxes sealed and labeled as aircraft parts, and a Class D cargo hold designed to starve a fire that made its own oxygen. It also follows the warning from Nashville in 1988 that the FAA studied, priced at more than $350 million, and set aside.
+
+Chapters:
+00:00 The Ticket Said Empty
+00:32 Ten Minutes
+01:19 What a Generator Does
+02:03 The Twelve-Year Limit
+02:51 The Green Tag
+03:28 The Missing Caps
+04:10 Sealed and Labeled Empty
+05:01 The Class D Paradox
+05:53 The 1988 Warning
+06:37 The No-Carry Airline
+07:24 Three Failures
+08:14 A Safer Name
+
+Sources:
+- National Transportation Safety Board, Aircraft Accident Report: In-Flight Fire and Impact With Terrain, ValuJet Airlines Flight 592, DC-9-32, N904VJ, Everglades, Near Miami, Florida, May 11, 1996, Report No. NTSB/AAR-97/06, adopted August 19, 1997 — all figures, findings, probable causes, and quotations in this episode are grounded in this report.
+- Archival document and diagram images: NTSB/AAR-97/06 (public domain). Representative aircraft and Everglades photographs via Wikimedia Commons, credited on screen.
+
+Blueprint Error investigates the paperwork, design assumptions, and missing safeguards behind engineering failures.

@@ -1,0 +1,604 @@
+1
+00:00:00,020 --> 00:00:03,140
+Five cardboard boxes went under one hundred ten people.
+
+2
+00:00:03,240 --> 00:00:08,220
+The ticket said empty. Inside were live chemical oxygen generators, removed from
+
+3
+00:00:08,220 --> 00:00:11,100
+other airplanes, with no safety caps on their firing mechanisms.
+
+4
+00:00:12,000 --> 00:00:14,680
+They sat in a hold with no smoke detector and no fire
+
+5
+00:00:14,680 --> 00:00:17,480
+suppression, because the rules required neither.
+
+6
+00:00:17,880 --> 00:00:20,880
+About ten minutes after takeoff, the airplane was gone.
+
+7
+00:00:21,340 --> 00:00:23,580
+This is not a story about a mysterious fire.
+
+8
+00:00:22,780 --> 00:00:26,620
+It is a story about paperwork that turned a hazardous material into
+
+9
+00:00:26,620 --> 00:00:30,100
+aircraft parts, and a hold designed to starve a fire that was
+
+10
+00:00:30,100 --> 00:00:31,700
+carrying its own oxygen supply.
+
+11
+00:00:32,720 --> 00:00:38,340
+On May eleventh, nineteen ninety-six, ValuJet flight five ninety-two, a Douglas DC-nine,
+
+12
+00:00:38,380 --> 00:00:41,740
+was flying from Miami to Atlanta with one hundred five passengers and
+
+13
+00:00:41,740 --> 00:00:46,480
+five crew members. The forward cargo compartment held baggage, mail, three aircraft
+
+14
+00:00:46,480 --> 00:00:51,020
+tires, and the five boxes, described on the shipping ticket as oxy
+
+15
+00:00:51,020 --> 00:00:53,980
+canisters, empty. The flight took off at about two oh three in
+
+16
+00:00:53,980 --> 00:00:58,160
+the afternoon. Six minutes later, the cockpit voice recorder caught an unidentified
+
+17
+00:00:58,160 --> 00:01:02,721
+sound, and the captain asked, "What was that?" Within seconds she reported
+
+18
+00:01:02,721 --> 00:01:06,901
+an electrical problem. Then voices in the cabin were shouting fire.
+
+19
+00:01:06,901 --> 00:01:09,721
+The crew asked to return to Miami immediately.
+
+20
+00:01:09,721 --> 00:01:13,381
+At two thirteen, about ten minutes after takeoff, the airplane crashed into
+
+21
+00:01:13,381 --> 00:01:16,841
+the Everglades, about seventeen miles northwest of the airport.
+
+22
+00:01:16,841 --> 00:01:18,621
+All one hundred ten people aboard were killed.
+
+23
+00:01:19,201 --> 00:01:22,821
+To understand the boxes, you have to understand what a chemical oxygen
+
+24
+00:01:22,821 --> 00:01:26,121
+generator is. It is not a bottle of compressed oxygen.
+
+25
+00:01:26,121 --> 00:01:29,941
+It is a sealed metal canister with a chemical core, mostly sodium
+
+26
+00:01:29,901 --> 00:01:34,161
+chlorate. When a passenger pulls an oxygen mask, a lanyard pulls a
+
+27
+00:01:34,161 --> 00:01:38,801
+retaining pin. A spring-loaded mechanism strikes a percussion cap, the cap ignites
+
+28
+00:01:38,801 --> 00:01:41,941
+the core, and the reaction releases oxygen for the masks.
+
+29
+00:01:41,941 --> 00:01:44,401
+That reaction also releases heat.
+
+30
+00:01:44,401 --> 00:01:47,441
+The outside of the canister can reach four hundred fifty to five
+
+31
+00:01:47,441 --> 00:01:51,601
+hundred degrees Fahrenheit. A two-mask generator can produce at least forty-two liters
+
+32
+00:01:51,601 --> 00:01:55,561
+of oxygen. A three-mask generator can produce at least sixty-two liters.
+
+33
+00:01:55,561 --> 00:02:00,021
+In a cardboard box, stacked against other generators, with the pin exposed,
+
+34
+00:02:00,021 --> 00:02:03,801
+it is an ignition source that manufactures its own oxidizer.
+
+35
+00:02:03,801 --> 00:02:07,672
+The generators in the boxes had not come from flight five ninety-two.
+
+36
+00:02:07,822 --> 00:02:11,462
+They had been removed from two McDonnell Douglas MD-eighty airplanes that ValuJet
+
+37
+00:02:11,462 --> 00:02:14,822
+had just bought and sent to SabreTech, a contract maintenance company in
+
+38
+00:02:14,822 --> 00:02:18,962
+Miami. The generators had a twelve-year service life.
+
+39
+00:02:19,102 --> 00:02:22,102
+Most of the ones on those two airplanes were past expiration, and
+
+40
+00:02:22,102 --> 00:02:25,482
+the rest were close, so ValuJet told SabreTech to replace them all.
+
+41
+00:02:26,302 --> 00:02:28,942
+About one hundred forty-four generators were removed.
+
+42
+00:02:28,842 --> 00:02:31,062
+About six were reported expended.
+
+43
+00:02:31,062 --> 00:02:33,722
+There is no record that the remaining roughly one hundred thirty-eight were
+
+44
+00:02:33,722 --> 00:02:37,562
+ever expended. Expired did not mean inert.
+
+45
+00:02:37,562 --> 00:02:40,902
+It meant the manufacturer no longer guaranteed the core would work reliably
+
+46
+00:02:40,902 --> 00:02:44,882
+in an emergency. The chemistry inside was still live, and the maintenance
+
+47
+00:02:44,882 --> 00:02:48,142
+manual said plainly what to do: if the generator has not been
+
+48
+00:02:48,142 --> 00:02:51,302
+expended, install a safety cap over the primer.
+
+49
+00:02:51,302 --> 00:02:54,522
+Instead, the removed generators got green tags.
+
+50
+00:02:54,522 --> 00:02:56,562
+A green SabreTech tag meant repairable.
+
+51
+00:02:57,382 --> 00:03:02,062
+Mechanics wrote out dated, out of date, or expired in the reason-for-removal
+
+52
+00:03:02,062 --> 00:03:06,022
+block, wrapped or cut some lanyards, and placed the canisters in cardboard
+
+53
+00:03:06,022 --> 00:03:09,503
+boxes, mostly lying on their sides, one on top of another, with
+
+54
+00:03:09,503 --> 00:03:11,143
+no packaging material between them.
+
+55
+00:03:11,863 --> 00:03:15,603
+The correct tag was a red condemned-parts tag, because these generators could
+
+56
+00:03:15,603 --> 00:03:18,283
+not be repaired and returned to service.
+
+57
+00:03:18,283 --> 00:03:21,103
+Every later handler who saw a green tag saw a part in
+
+58
+00:03:21,103 --> 00:03:24,163
+the normal return stream, not a hazardous material that had to be
+
+59
+00:03:24,163 --> 00:03:28,083
+discharged, capped, and kept off a passenger airplane.
+
+60
+00:03:28,083 --> 00:03:30,223
+The safety caps were the missing hardware.
+
+61
+00:03:30,223 --> 00:03:33,263
+New generators arrived with caps, but those caps had to stay on
+
+62
+00:03:33,263 --> 00:03:35,403
+until the final mask-drop check.
+
+63
+00:03:35,403 --> 00:03:38,063
+SabreTech did not stock spare caps, because this was the first time
+
+64
+00:03:38,063 --> 00:03:41,043
+its Miami facility had performed the task.
+
+65
+00:03:41,043 --> 00:03:45,103
+Under the maintenance agreement, the caps were peculiar expendables that ValuJet was
+
+66
+00:03:45,103 --> 00:03:48,183
+to supply. Mechanics raised the need for caps.
+
+67
+00:03:48,183 --> 00:03:51,443
+An inspector who knew caps were needed signed anyway, after being told
+
+68
+00:03:51,443 --> 00:03:53,963
+it would be taken care of in stores.
+
+69
+00:03:53,963 --> 00:03:57,903
+A ValuJet technical representative saw uncapped generators on a rack, warned that
+
+70
+00:03:57,903 --> 00:04:00,283
+they were hazardous when set off, and asked for the box to
+
+71
+00:04:00,283 --> 00:04:02,483
+be moved and disposed of as hazardous waste.
+
+72
+00:04:03,303 --> 00:04:06,743
+The work cards were signed as complete, even though step two, install
+
+73
+00:04:06,743 --> 00:04:08,643
+the cap, had never been done.
+
+74
+00:04:09,982 --> 00:04:12,642
+By the first week of May, most of the generators sat in
+
+75
+00:04:12,642 --> 00:04:16,302
+five cardboard boxes in the shipping and receiving hold area.
+
+76
+00:04:16,502 --> 00:04:19,702
+No formal procedure required the person who left them there to tell
+
+77
+00:04:19,702 --> 00:04:22,782
+anyone what they were, or that they were hazardous.
+
+78
+00:04:23,302 --> 00:04:26,522
+On May seventh or eighth, a director ordered the area cleaned up
+
+79
+00:04:26,522 --> 00:04:28,702
+before a potential customer audit.
+
+80
+00:04:28,862 --> 00:04:31,742
+A stock clerk who did not know what the canisters were saw
+
+81
+00:04:31,742 --> 00:04:35,702
+the green tags, assumed they meant empty, repacked the boxes with bubble
+
+82
+00:04:35,702 --> 00:04:39,962
+wrap only on top, sealed them, and labeled them aircraft parts.
+
+83
+00:04:40,182 --> 00:04:43,422
+He had a receiving clerk prepare a shipping ticket that said oxygen
+
+84
+00:04:43,422 --> 00:04:47,082
+canisters, empty. Each box weighed forty-five to fifty pounds.
+
+85
+00:04:48,142 --> 00:04:51,362
+On May eleventh, the boxes and three tires were delivered to the
+
+86
+00:04:51,362 --> 00:04:55,902
+ValuJet ramp and loaded into the forward cargo compartment, stacked on and
+
+87
+00:04:55,902 --> 00:04:59,822
+around the tires, not secured, because the compartment had no means to
+
+88
+00:04:59,822 --> 00:05:05,362
+secure cargo. That compartment was a class D cargo hold, about five
+
+89
+00:05:05,362 --> 00:05:08,922
+hundred sixty cubic feet. Class D was built on an assumption: limit
+
+90
+00:05:08,922 --> 00:05:12,442
+the ventilation, confine the fire, and let it starve for oxygen before
+
+91
+00:05:12,442 --> 00:05:15,802
+it endangers the airplane. So class D holds were not required to
+
+92
+00:05:15,802 --> 00:05:17,942
+have smoke detection or fire suppression.
+
+93
+00:05:18,542 --> 00:05:20,422
+Read that assumption against the cargo.
+
+94
+00:05:20,635 --> 00:05:24,035
+A chemical oxygen generator does not need the hold's air.
+
+95
+00:05:24,035 --> 00:05:28,135
+It produces oxygen as it burns, and each generator that activates can
+
+96
+00:05:28,135 --> 00:05:31,795
+feed heat and oxygen to the next one, to cardboard, to bubble
+
+97
+00:05:31,575 --> 00:05:37,275
+wrap, and to tires. Investigators concluded that one or more generators activated,
+
+98
+00:05:37,275 --> 00:05:41,075
+likely after loading began and possibly as late as the takeoff roll.
+
+99
+00:05:41,075 --> 00:05:44,435
+The fire burned through the cargo ceiling into the cabin.
+
+100
+00:05:44,435 --> 00:05:47,075
+The crew's first real warning was not an alarm.
+
+101
+00:05:47,075 --> 00:05:51,475
+It was smoke, shouting, and failing electrical systems, six minutes into the
+
+102
+00:05:51,475 --> 00:05:53,215
+flight, with about three minutes left.
+
+103
+00:05:53,632 --> 00:05:55,132
+None of this was unknown.
+
+104
+00:05:55,692 --> 00:06:00,795
+On February third, nineteen eighty-eight, American Airlines flight one thirty-two landed at
+
+105
+00:06:00,795 --> 00:06:04,375
+Nashville with a fire in a class D cargo compartment, started by
+
+106
+00:06:04,375 --> 00:06:07,195
+improperly packaged, undeclared oxidizer chemicals.
+
+107
+00:06:07,995 --> 00:06:11,895
+That October, the Safety Board urged the Federal Aviation Administration to require
+
+108
+00:06:11,895 --> 00:06:15,755
+fire and smoke detection and fire extinguishment in all class D cargo
+
+109
+00:06:15,755 --> 00:06:20,895
+compartments. The FAA studied it, proposed it, and then, in August nineteen
+
+110
+00:06:20,895 --> 00:06:24,395
+ninety-three, terminated the rulemaking, saying the cost would exceed three hundred fifty
+
+111
+00:06:24,345 --> 00:06:27,235
+million dollars and would not meet cost-benefit criteria.
+
+112
+00:06:28,495 --> 00:06:32,049
+Eight years after Nashville, flight five ninety-two carried an oxidizer into the
+
+113
+00:06:32,049 --> 00:06:35,109
+same kind of hold, with the same missing alarm and the same
+
+114
+00:06:35,109 --> 00:06:39,989
+missing suppression system. The airline's own policy should have stopped the shipment
+
+115
+00:06:39,989 --> 00:06:43,869
+too. ValuJet was not authorized to carry hazardous materials.
+
+116
+00:06:43,849 --> 00:06:45,049
+It had a no-carry policy.
+
+117
+00:06:45,729 --> 00:06:49,069
+But a no-carry policy only works if the people handling company material
+
+118
+00:06:48,769 --> 00:06:51,729
+know what they are holding and have been trained to recognize it.
+
+119
+00:06:52,649 --> 00:06:55,229
+The boxes carried no hazardous-material labels.
+
+120
+00:06:55,249 --> 00:06:58,429
+The ticket said empty. The ramp crew and flight crew, given that
+
+121
+00:06:58,429 --> 00:07:02,209
+information, had no reason to suspect the shipment, and investigators said their
+
+122
+00:07:02,209 --> 00:07:03,829
+acceptance of it was not unreasonable.
+
+123
+00:07:04,769 --> 00:07:09,889
+The failure sat upstream: SabreTech did not prepare, package, or identify the
+
+124
+00:07:09,889 --> 00:07:14,789
+generators; ValuJet did not oversee its contract maintenance program, its training, or
+
+125
+00:07:14,789 --> 00:07:19,689
+its hazardous-materials practices; and the FAA did not adequately monitor ValuJet's heavy
+
+126
+00:07:19,689 --> 00:07:22,949
+maintenance program or respond to earlier oxygen-generator fires.
+
+127
+00:07:24,029 --> 00:07:26,369
+Investigators named three probable causes.
+
+128
+00:07:26,889 --> 00:07:32,289
+First, SabreTech failed to properly prepare, package, and identify unexpended chemical oxygen
+
+129
+00:07:32,289 --> 00:07:34,949
+generators before presenting them to ValuJet for carriage.
+
+130
+00:07:36,009 --> 00:07:40,329
+Second, ValuJet failed to properly oversee its contract maintenance program.
+
+131
+00:07:41,229 --> 00:07:45,562
+Third, the FAA failed to require smoke detection and fire suppression systems
+
+132
+00:07:45,562 --> 00:07:47,142
+in class D cargo compartments.
+
+133
+00:07:48,202 --> 00:07:51,422
+And if the FAA had required detection and suppression, as recommended in
+
+134
+00:07:51,422 --> 00:07:55,282
+nineteen eighty-eight, flight five ninety-two would likely not have crashed.
+
+135
+00:07:55,862 --> 00:07:59,942
+With safety caps installed, investigators concluded, the generators very likely would never
+
+136
+00:07:59,942 --> 00:08:05,802
+have activated. Thirteen days after the crash, regulators temporarily prohibited chemical oxygen
+
+137
+00:08:05,802 --> 00:08:08,082
+generators as cargo on passenger aircraft.
+
+138
+00:08:08,082 --> 00:08:11,722
+The rule that could not pass a cost-benefit test before the crash
+
+139
+00:08:11,722 --> 00:08:14,062
+moved in less than two weeks after it.
+
+140
+00:08:14,062 --> 00:08:18,062
+Five cardboard boxes went under one hundred ten people, and every signature
+
+141
+00:08:18,042 --> 00:08:20,442
+along the way looked reasonable to the person signing it.
+
+142
+00:08:20,442 --> 00:08:23,122
+The mechanic saw an expired part.
+
+143
+00:08:23,922 --> 00:08:27,722
+The tag said repairable. The clerk saw green tags and wrote empty.
+
+144
+00:08:27,722 --> 00:08:29,922
+The ramp agent saw a ticket.
+
+145
+00:08:30,942 --> 00:08:33,022
+The first officer saw empty canisters and tires.
+
+146
+00:08:32,762 --> 00:08:35,382
+The hold itself was legal.
+
+147
+00:08:35,082 --> 00:08:37,482
+That is the blueprint error.
+
+148
+00:08:37,182 --> 00:08:40,082
+No single step had to intend harm.
+
+149
+00:08:39,802 --> 00:08:43,722
+The system only had to keep passing a live chemical device to
+
+150
+00:08:43,722 --> 00:08:46,822
+the next person under a safer name, until the last name on
+
+151
+00:08:46,822 --> 00:08:50,322
+the ticket was empty, and the boxes were anything but.
+
