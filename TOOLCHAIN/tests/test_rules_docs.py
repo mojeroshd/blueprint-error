@@ -882,6 +882,19 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual(['1'] * len(retentions), retentions)
         self.assertIn('cleanup:', render)
         self.assertIn('gh release delete "$INPUTS_TAG"', render)
+        # F6 (owner ruling 2026-12-28, overriding K09 any-outcome):
+        # cleanup runs only on success so a failed run keeps its
+        # inputs prerelease for `gh run rerun --failed`, and every
+        # successful cleanup prunes render-inputs prereleases older
+        # than 72 h (never the current INPUTS_TAG).
+        cleanup = render.split('\n  cleanup:\n', 1)[1]
+        head = cleanup.split('    steps:', 1)[0]
+        self.assertIn('    if: success()', head)
+        self.assertNotIn('always()', head)
+        self.assertIn('PRUNE_AGE_HOURS: "72"', cleanup)
+        self.assertIn('select(.prerelease)', cleanup)
+        self.assertIn('startswith("render-inputs")', cleanup)
+        self.assertIn('[ "$tag" = "$INPUTS_TAG" ] && continue', cleanup)
         personal = re.compile(
             r'[A-Za-z0-9._%+-]+@(gmail|atomicmail)\.[A-Za-z]{2,}')
         for name in ('docs/DECISIONS.md', 'docs/RUNBOOK.md',
@@ -894,7 +907,8 @@ class RulesDocumentation(unittest.TestCase):
         # The INPUTS_TAG=parts stream-append workaround, its
         # third-party URLs and the cleanup bypass never return:
         # every job downloads the prerelease asset, and the
-        # cleanup job deletes that prerelease unconditionally.
+        # cleanup job deletes that prerelease once the join
+        # succeeds (F6, owner 2026-12-28; a failed run keeps it).
         render = (ROOT / '.github/workflows/render.yml').read_text(
             encoding='utf-8')
         for banned in ('muse.ai', '"parts"', "'parts'",

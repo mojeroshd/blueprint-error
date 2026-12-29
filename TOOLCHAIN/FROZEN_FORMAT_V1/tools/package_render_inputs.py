@@ -749,6 +749,14 @@ def main() -> int:
     ap.add_argument("--package-lock", help="package-lock.json to include "
                     "(default: the project's own, when present)")
     ap.add_argument("--plan-frames", help="SEG=N — legacy segment label; N is the frame count final_gates asserts (on the Batch 15 assembly path, the FINAL film's total frames); validated against data.json's segment total, or SEG=auto to derive it")
+    ap.add_argument("--last-failed-run", help="failed-run record "
+                    "written by rerender_guard.py record (default: "
+                    "<shotlist dir>/render-failed-run.json when present)")
+    ap.add_argument("--allow-unchanged", action="store_true",
+                    help="F4 escape hatch: package a re-render even "
+                    "though the failing shots and TOOLCHAIN/ are "
+                    "byte-identical to the last failed run (transient "
+                    "CI retries only)")
     args = ap.parse_args()
     if args.verify_inputs:
         return verify_inputs(args.verify_inputs)
@@ -805,6 +813,34 @@ def main() -> int:
                 "manifest_sha256": args.manifest,
                 "pack_sha256": args.pack,
             })
+
+    # F4 re-render guard (owner 2026-12-28): a re-render after a
+    # failed run on the same episode must change a failing shot
+    # (shotlist.json + manifest.json record) or the TOOLCHAIN/
+    # tree; an identical re-run is refused before packaging.
+    if args.shotlist:
+        import sys as _gsys
+        _gsys.path.insert(0, str(Path(__file__).resolve().parent))
+        import rerender_guard
+        rec_path = (Path(args.last_failed_run).expanduser()
+                    if args.last_failed_run
+                    else rerender_guard.default_record_path(args.shotlist))
+        if rec_path.is_file():
+            manifest = args.manifest or str(
+                Path(args.shotlist).expanduser().resolve().parent
+                / "manifest.json")
+            if not Path(manifest).is_file():
+                raise SystemExit(
+                    f"failed-run record {rec_path} present but no "
+                    "manifest to compare (--manifest) — refusing")
+            try:
+                rerender_guard.guard(rec_path, args.shotlist, manifest,
+                                     args.allow_unchanged)
+            except rerender_guard.UnchangedRerender as exc:
+                raise SystemExit(str(exc))
+        elif args.last_failed_run:
+            raise SystemExit(
+                f"--last-failed-run {rec_path} does not exist")
 
     project = Path(args.project).expanduser().resolve()
     data = json.loads((project / "src" / "data.json").read_text())

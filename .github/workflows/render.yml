@@ -24,7 +24,9 @@
 # film/narration/script. Exposure is therefore bounded to the
 # render window: artifacts retain 1 day (the minimum), the
 # cleanup job below deletes the inputs prerelease when the join
-# ends (any outcome; a re-run re-uploads inputs), and the agent
+# succeeds (owner ruling 2026-12-28, F6: a failed run keeps it
+# for `gh run rerun --failed`; prereleases older than 72 h are
+# pruned on every successful cleanup), and the agent
 # deletes the run's artifacts immediately after pulling the film
 # locally (RUNBOOK). Audit packs are exempt by design.
 # Standing route rule (owner, 2026-12-06; parity round
@@ -1123,14 +1125,18 @@ jobs:
           if-no-files-found: ignore
 
   cleanup:
-    # Privacy (owner 2026-12-10): delete the inputs prerelease as
-    # soon as the join ends, any outcome, so unreleased
-    # narration/script is public only for the render window.
+    # Privacy (owner 2026-12-10), narrowed by the owner ruling of
+    # 2026-12-28 (F6, overriding the K09 any-outcome deletion):
+    # the inputs prerelease is deleted only when the join
+    # SUCCEEDS. A failed or cancelled run keeps its render-inputs
+    # prerelease so `gh run rerun --failed` can re-download it;
+    # orphans never accumulate because every successful cleanup
+    # prunes any render-inputs prerelease older than 72 hours.
     # Film artifacts retain 1 day and are deleted by the agent
     # right after the local pull (they cannot be deleted here:
     # the local verify-and-sign bridge still needs them).
     needs: join
-    if: always()
+    if: success()
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -1142,3 +1148,27 @@ jobs:
         run: |
           gh release delete "$INPUTS_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes \
             || echo "inputs prerelease $INPUTS_TAG already gone"
+      - name: Prune render-inputs prereleases older than 72 hours
+        # F6 (owner 2026-12-28): failed runs keep their inputs
+        # prerelease for a rerun; anything still holding a
+        # render-inputs*.zip asset after 72 h is an orphan.
+        # Only prereleases carrying a render-inputs*.zip asset
+        # are candidates (music-bank, goldens and handoff
+        # releases never match).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+          PRUNE_AGE_HOURS: "72"
+        run: |
+          cutoff="$(date -u -d "-${PRUNE_AGE_HOURS} hours" +%s)"
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq '.[] | select(.prerelease) | select(any(.assets[]; (.name | startswith("render-inputs")) and (.name | endswith(".zip")))) | [.tag_name, .created_at] | @tsv' \
+          | while IFS=$'\t' read -r tag created; do
+              [ -n "$tag" ] || continue
+              [ "$tag" = "$INPUTS_TAG" ] && continue
+              if [ "$(date -u -d "$created" +%s)" -lt "$cutoff" ]; then
+                echo "pruning render-inputs prerelease $tag (created $created)"
+                gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes \
+                  || echo "::warning::could not prune $tag"
+              fi
+            done
