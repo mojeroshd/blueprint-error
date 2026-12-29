@@ -442,6 +442,16 @@ def verify_inputs(inputs):
     sl_p = gates / 'shotlist.json'
     pf_p = gates / 'preflight-record.json'
     sr_p = gates / 'samples-record.json'
+    # F1 (2026-12-28): the render workflow passes --manifest
+    # inputs/gates/manifest.json whenever gates/shotlist.json
+    # is packaged, so a shotlist without its manifest crashed
+    # the join after the whole render (FileNotFoundError, KB
+    # e28 2026-12-25, e31 2026-12-28). Refuse it here instead.
+    if sl_p.is_file() and not (gates / 'manifest.json').is_file():
+        print('inputs verification: gates/shotlist.json is '
+              'packaged without gates/manifest.json — the '
+              'render workflow passes both together — refusing')
+        return 1
     if pf_p.is_file():
         try:
             rec = json.loads(pf_p.read_text())
@@ -762,6 +772,14 @@ def main() -> int:
             "--samples requires --shotlist: a samples package "
             "is a shotlist package without a preflight record "
             "(v2.10, D11)")
+    if args.shotlist and not args.manifest:
+        # F1 (2026-12-28): see verify_inputs — the workflow
+        # always pairs gates/shotlist.json with
+        # gates/manifest.json.
+        raise SystemExit(
+            "packaging with --shotlist requires --manifest: the "
+            "render workflow passes gates/manifest.json whenever "
+            "gates/shotlist.json is packaged")
     if args.shotlist:
         if not args.preflight_record and not args.samples:
             raise SystemExit(
@@ -1137,6 +1155,30 @@ def main() -> int:
               f"{len(det_stills)} -> gates/stills/ (beside "
               "the preflight record, where determinism_check "
               "resolves them)")
+    # F1 (2026-12-28): self-verify before the zip is handed
+    # out. The render workflow's plan job runs exactly this
+    # check (--verify-inputs on the extracted package) and
+    # refuses; running it here moves that refusal from an
+    # upload + dispatch to second 0 (KB e29-e32 plan refusals
+    # on a FAIL/INCOMPLETE preflight verdict).
+    # A package with no gate record (no --shotlist: a local
+    # mechanics package) is never accepted by the workflow's
+    # plan job; it is still packaged for local use, but
+    # announced loudly instead of refused.
+    with tempfile.TemporaryDirectory() as _vt:
+        with zipfile.ZipFile(out) as z:
+            z.extractall(_vt)
+        _vrc = verify_inputs(_vt)
+    if _vrc != 0 and args.shotlist:
+        out.unlink()
+        raise SystemExit(
+            "package self-verification failed (the render "
+            "workflow's --verify-inputs would refuse this "
+            "package) — zip removed")
+    if _vrc != 0:
+        print("WARNING: this package carries no gate record "
+              "(no --shotlist); the render workflow's plan job "
+              "will refuse it — local mechanics use only")
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"packaged {n_files} project files + plan.json "
           f"({', '.join(s['id'] for s in plan['segments'])}) -> {out} "

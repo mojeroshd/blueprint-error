@@ -46,10 +46,13 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         shotlist = Path(tmp) / "shotlist.json"
         shotlist.write_text('{"shots": []}\n')
+        manifest = Path(tmp) / "manifest.json"
+        manifest.write_text('{"shots": []}\n')
+        sm = ["--shotlist", str(shotlist), "--manifest", str(manifest)]
         base = ["--project", str(Path(tmp) / "no-such-project"),
                 "--out", str(Path(tmp) / "out.zip")]
 
-        r = run([*base, "--shotlist", str(shotlist)], tmp)
+        r = run([*base, *sm], tmp)
         check("shotlist without record and without --samples "
               "still refuses (full-render gate intact)",
               r.returncode != 0
@@ -64,8 +67,7 @@ def main():
               in (r.stdout + r.stderr),
               (r.stdout + r.stderr)[:200])
 
-        r = run([*base, "--shotlist", str(shotlist),
-                 "--samples"], tmp)
+        r = run([*base, *sm, "--samples"], tmp)
         out = r.stdout + r.stderr
         check("--samples + shotlist passes the gate (fails "
               "later, on the missing project — not at the "
@@ -97,7 +99,7 @@ def main():
                 "bin": {"remotion": "remotion-cli.js"}}}}))
         out_zip = Path(tmp) / "samples.zip"
         r = run(["--project", str(proj), "--out", str(out_zip),
-                 "--shotlist", str(shotlist), "--samples"], tmp)
+                 *sm, "--samples"], tmp)
         check("samples package builds end to end",
               r.returncode == 0 and out_zip.is_file(),
               (r.stdout + r.stderr)[:240])
@@ -115,6 +117,55 @@ def main():
                   and rec.get("shotlist_sha256") == hashlib
                   .sha256(shotlist.read_bytes()).hexdigest(),
                   str(rec)[:200])
+
+        # F1 (2026-12-28) regression: a shotlist package
+        # without its manifest refuses at packaging (the
+        # render workflow passes --manifest whenever
+        # gates/shotlist.json exists; KB e28/e31 joins
+        # crashed on the missing file after the render).
+        r = run([*base, "--shotlist", str(shotlist), "--samples"],
+                tmp)
+        check("F1: --shotlist without --manifest refuses at "
+              "packaging",
+              r.returncode != 0
+              and "requires --manifest" in (r.stdout + r.stderr),
+              (r.stdout + r.stderr)[:200])
+
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("pri_f1", PACKAGER)
+        pri = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(pri)
+        if out_zip.is_file():
+            tree = Path(tmp) / "tree"
+            with zipfile.ZipFile(out_zip) as z:
+                z.extractall(tree)
+            check("F1: the honest samples package verifies",
+                  pri.verify_inputs(tree) == 0)
+            (tree / "gates" / "manifest.json").unlink()
+            check("F1: verify_inputs refuses gates/shotlist.json "
+                  "without gates/manifest.json",
+                  pri.verify_inputs(tree) == 1)
+
+        # F1: the packager self-verifies the zip it wrote and
+        # removes it when the workflow's --verify-inputs would
+        # refuse it (KB e29-e32 plan refusals).
+        bad_zip = Path(tmp) / "bad.zip"
+        pri.verify_inputs = lambda inputs: 1
+        _argv = sys.argv
+        sys.argv = ["package_render_inputs.py", "--project",
+                    str(proj), "--out", str(bad_zip), *sm,
+                    "--samples"]
+        try:
+            pri.main()
+            refused = ""
+        except SystemExit as exc:
+            refused = str(exc)
+        finally:
+            sys.argv = _argv
+        check("F1: a package failing self-verification is "
+              "refused and its zip removed",
+              "self-verification failed" in refused
+              and not bad_zip.exists(), refused[:200])
 
     # The workflow side: the single render.yml (the
     # duplicate TOOLCHAIN copy was deleted simplify

@@ -205,6 +205,10 @@ class Packet:
         ).encode()
         (inputs / 'gates' / 'shotlist.json').write_bytes(
             shotlist)
+        # F1 (2026-12-28): verify_inputs refuses a packaged
+        # shotlist without its manifest.
+        (inputs / 'gates' / 'manifest.json').write_bytes(
+            shotlist)
         (inputs / 'project' / 'src'
          / 'data.json').write_bytes(data)
         preflight = {
