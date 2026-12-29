@@ -1912,7 +1912,12 @@ TEMPLATE_DIVERSITY_FROM_EPISODE = 3
 #: Still-photo templates: a photo with a camera move, no
 #: animated data or text event of its own.
 PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull"})
-PHOTO_SHARE_CAP_PCT = 70.0
+#: Photo-share cap. 55% from CINEMATIC_FLOOR_FROM_EPISODE (owner
+#: priority override 2026-12-29: kit-builder E30-E33 ran ~60-68%
+#: flat photo shots and read as slides); episodes before it keep the 70% cap
+#: they were judged under (closed episodes are never re-judged).
+PHOTO_SHARE_CAP_PCT = 55.0
+PHOTO_SHARE_CAP_PCT_LEGACY = 70.0
 #: The animated Remotion templates of src/templates.tsx
 #: TEMPLATES that a new episode may use (verified against the
 #: registry by template_diversity_tests.py): every kept or
@@ -2007,7 +2012,8 @@ def check_template_diversity(v, shots, ep_num,
     """Phase 2A: template diversity is a HARD FAIL from
     TEMPLATE_DIVERSITY_FROM_EPISODE (E01-E02 sealed, never
     re-judged). Over the non-EndCard shots:
-      1. PhotoCard/PhotoFull shots are at most 70%;
+      1. PhotoCard/PhotoFull shots are at most 70% (55% from
+         CINEMATIC_FLOOR_FROM_EPISODE);
       2. KineticStatement and TimelineChart2 are used at most
          3 times each;
       3. no two KineticStatement shots stand back to back;
@@ -2028,10 +2034,13 @@ def check_template_diversity(v, shots, ep_num,
     photo = sum(1 for s in body
                 if s.get("template") in PHOTO_TEMPLATES)
     photo_pct = 100.0 * photo / n
-    if photo_pct > PHOTO_SHARE_CAP_PCT + 1e-9:
+    photo_cap = (PHOTO_SHARE_CAP_PCT
+                 if ep_num >= CINEMATIC_FLOOR_FROM_EPISODE
+                 else PHOTO_SHARE_CAP_PCT_LEGACY)
+    if photo_pct > photo_cap + 1e-9:
         v.add(f"{era}: PhotoCard/PhotoFull shots are {photo} of "
               f"{n} non-EndCard shots ({photo_pct:.1f}%), over the "
-              f"{PHOTO_SHARE_CAP_PCT:.0f}% cap — rebuild lines that "
+              f"{photo_cap:.0f}% cap — rebuild lines that "
               f"carry a number, a document, a place, a sequence or "
               f"a quotation on their animated template",
               check_id=cid)
@@ -2058,6 +2067,105 @@ def check_template_diversity(v, shots, ep_num,
               f"{sorted(ANIMATED_TEMPLATES)} are required "
               f"(map each figure to its data template: "
               f"docs/STAGE_RULES.md)", check_id=cid)
+
+
+# Pre-render CINEMATIC FLOOR (owner priority override
+# 2026-12-29; mirrored from kit-builder, where E30-E33 shipped with ~60-68% flat
+# PhotoCard/PhotoFull shots, 0 transitions, 0 parallax, 0
+# camera_path and mostly band_none DocPages: the SCENE-AS-EVENT
+# visual plan was advisory and skipped. From
+# CINEMATIC_FLOOR_FROM_EPISODE these are hard, validator-only
+# floors (check_render untouched, zero Actions join time), over
+# the non-EndCard shots:
+#   1. photo share at most PHOTO_SHARE_CAP_PCT (55%) —
+#      check_template_diversity;
+#   2. at least CINEMATIC_MIN_TRANSITIONS shots with a
+#      shot.transition_in of kind dissolve/push/wipe;
+#   3. at least CINEMATIC_MIN_MOTION_SHOTS shots with real
+#      cinematic motion: props.parallax (>=2 layers, distinct
+#      files and depths) or props.camera_path (>=2 keys, distinct
+#      poses) — the same thresholds as asset_mix's qualifying
+#      event, so a one-layer or one-pose stub never counts;
+#   4. an episode with DocPage shots has at least one DocPage
+#      with a real highlight band (props.passage or
+#      props.band_derived, not band_none).
+# Episodes before the era key are closed and never re-judged.
+# check_id validator.template_contracts (core): a miss blocks.
+CINEMATIC_FLOOR_FROM_EPISODE = 8
+CINEMATIC_TRANSITION_KINDS = frozenset({"dissolve", "push", "wipe"})
+CINEMATIC_MIN_TRANSITIONS = 4
+CINEMATIC_MIN_MOTION_SHOTS = 2
+
+
+def _cinematic_motion_kind(props):
+    """'parallax' / 'camera_path' when props carry real 2.5D or
+    multi-key camera motion, else None."""
+    if not isinstance(props, dict):
+        return None
+    par = props.get("parallax")
+    if isinstance(par, dict) and isinstance(par.get("layers"), list):
+        layers = [x for x in par["layers"] if isinstance(x, dict)]
+        if len(layers) >= 2 \
+                and len({x.get("file") for x in layers}) >= 2 \
+                and len({x.get("depth") for x in layers}) >= 2:
+            return "parallax"
+    cam = props.get("camera_path")
+    if isinstance(cam, dict) and isinstance(cam.get("keys"), list):
+        keys = [k for k in cam["keys"] if isinstance(k, dict)]
+        if len(keys) >= 2 and len({(k.get("scale"), k.get("x"),
+                                    k.get("y")) for k in keys}) >= 2:
+            return "camera_path"
+    return None
+
+
+def _docpage_has_band(props):
+    if not isinstance(props, dict):
+        return False
+    return props.get("passage") is not None \
+        or bool(props.get("band_derived"))
+
+
+def check_cinematic_floor(v, shots, ep_num):
+    """The pre-render cinematic floor (owner 2026-12-29) from
+    CINEMATIC_FLOOR_FROM_EPISODE: transitions, cinematic motion
+    and a banded DocPage (the photo-share cap is enforced in
+    check_template_diversity). Closed episodes never re-judged."""
+    if ep_num is None or ep_num < CINEMATIC_FLOOR_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    body = [s for s in shots or [] if isinstance(s, dict)
+            and s.get("template") != "EndCard"]
+    if not body:
+        return
+    era = (f"cinematic floor (owner 2026-12-29, from episode "
+           f"{CINEMATIC_FLOOR_FROM_EPISODE})")
+    trans = [s.get("shot_id") for s in body
+             if isinstance(s.get("transition_in"), dict)
+             and s["transition_in"].get("kind")
+             in CINEMATIC_TRANSITION_KINDS]
+    if len(trans) < CINEMATIC_MIN_TRANSITIONS:
+        v.add(f"{era}: {len(trans)} shot(s) carry a transition_in "
+              f"(dissolve/push/wipe){' ' + str(trans) if trans else ''}"
+              f" — at least {CINEMATIC_MIN_TRANSITIONS} are required; "
+              f"put shot.transition_in on chapter and section shifts "
+              f"(docs/STAGE_RULES.md, Visual plan)", check_id=cid)
+    motion = [s.get("shot_id") for s in body
+              if _cinematic_motion_kind(s.get("props"))]
+    if len(motion) < CINEMATIC_MIN_MOTION_SHOTS:
+        v.add(f"{era}: {len(motion)} cinematic motion shot(s)"
+              f"{' ' + str(motion) if motion else ''} — at least "
+              f"{CINEMATIC_MIN_MOTION_SHOTS} shots need "
+              f"props.parallax (>=2 layers, tools/prep_parallax.py) "
+              f"or a multi-keyframe props.camera_path (>=2 distinct "
+              f"keys)", check_id=cid)
+    docs = [s for s in body if s.get("template") == "DocPage"]
+    if docs and not any(_docpage_has_band(s.get("props"))
+                        for s in docs):
+        v.add(f"{era}: all {len(docs)} DocPage shot(s) "
+              f"{[s.get('shot_id') for s in docs]} are band_none — "
+              f"at least one DocPage must carry a real highlight "
+              f"band (props.passage / props.band_derived) on a "
+              f"legible archival line", check_id=cid)
 
 
 # Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
@@ -7557,6 +7665,10 @@ def _main_inner(v: Violations) -> int:
             v, shots, _ep_num,
             numeric_evidence=numeric_claim_evidence(
                 shots, cues, _claims_designated))
+        # Owner 2026-12-29: hard pre-render cinematic floor from
+        # CINEMATIC_FLOOR_FROM_EPISODE (closed episodes never
+        # re-judged).
+        check_cinematic_floor(v, shots, _ep_num)
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:
