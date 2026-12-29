@@ -1,0 +1,13 @@
+claim_id,claim,status,source,claim_value
+C01,114 people killed and 216 injured July 17 1981,confirmed,Final toll secondary ENR and KCHistory; NBSIR 82-2465 early count 113 and 186,114;216;1981
+C02,Original one-rod design load about 20.3 kips per connection,confirmed,NBSIR 82-2465 section 10.5 page 241,20.3
+C03,As-built two-rod design load 40.7 kips fourth-floor connection,confirmed,NBSIR 82-2465 section 10.5 page 242,40.7
+C04,As-built mean ultimate capacity 18.6 kips,confirmed,NBSIR 82-2465 section 10.3 page 240,18.6
+C05,Code-expected ultimate at least 68 kips as-built and 33.9 kips original,confirmed,NBSIR 82-2465 pages 240 and 242,68;33.9
+C06,Original connection about 60 percent of code-expected ultimate,confirmed,NBSIR 82-2465 abstract and section 10.5 page 242,60
+C07,Maximum connection load at collapse 21.4 kips,confirmed,NBSIR 82-2465 section 10.2 page 239,21.4
+C08,42 shop drawings received February 16 1979 returned stamped February 26 1979,confirmed,Online Ethics Center chronology AHC case,42;1979
+C09,October 14 1979 more than 2700 square feet atrium roof collapsed,confirmed,Online Ethics Center chronology AHC case,2700;1979
+C10,Rod offset 4 inches in as-built detail,confirmed,NBSIR 82-2465 page 13 and section 10.5,4
+C11,63 people credible upper-bound combined walkway occupancy,confirmed,NBSIR 82-2465 table 4.1 page 36,63
+C12,Shortfall between code-expected ultimate and tested capacity 49.4 kips,confirmed,Derived from NBSIR 82-2465 pages 240 values 68 minus 18.6,-49.4

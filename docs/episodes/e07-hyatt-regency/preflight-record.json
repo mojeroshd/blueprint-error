@@ -1,0 +1,2715 @@
+{
+ "tool": "still_preflight.py",
+ "created": "2026-12-29T10:45:13.630050+00:00",
+ "episode": 7,
+ "shotlist_sha256": "51821411d7b226b77a27e878bd0242993d700aba07e8cfbf2cadd718b1871dac",
+ "data_sha256": null,
+ "pool_sha256": "229466da4a1bc81e6ce9e14e82920d435fa7be5ae4cd3c99d229c76addff1a33",
+ "cues_sha256": "53a1d0c130dcccfdeaf9c4c37cd28717377ea2904e83253acf688778e43c05ad",
+ "manifest_sha256": "257f8adb9fecc35c4e10eef8db142b1dd7027cf0b58037e809fb0a44a1c08ac2",
+ "manifest_540p_sha256": "883f116f9a1690c1c2e2aff06ba1f07f3e93a7912f9409a8a6687a8b2984f250",
+ "pack_sha256": "f8545d67724e9aaccfa7c58e309025904c716916f919abfb47ba9520b2f9c6f0",
+ "pack_dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/preflight-work/stills-pack",
+ "stills_dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stills",
+ "fps": 30,
+ "layers": {
+  "validator": "PASS",
+  "layout": "PASS",
+  "geometry": "PASS",
+  "word_sync": "PASS",
+  "assembly": "PASS",
+  "window_gates": "PASS",
+  "stills_pack": "PASS",
+  "band_fit": "PASS",
+  "face_overlap": "PASS",
+  "face_stage": "PASS",
+  "zoom_framing": "PASS",
+  "endcard": "INCOMPLETE",
+  "chart_plate_margin": "PASS",
+  "spec_parity": "PASS",
+  "audio_denylist": "PASS"
+ },
+ "zoom_framing": {
+  "tool": "zoom_framing_check",
+  "basis": {
+   "tol_dy": 0.25,
+   "end_face_max_frac": 0.75,
+   "start_face_max_frac": 0.75,
+   "end_face_x_min_visible_frac": 0.5,
+   "asset_face_max_share": 0.6,
+   "engage_frac": 0.25,
+   "face_containment_tol_px": 24.0,
+   "face_containment_min_frac": 0.1,
+   "material_frac": 0.2,
+   "containment_scope": "the face stage's recorded faces for the asset plus the camera's target (round 9)",
+   "eye_target_scope": "the carrier's target face only (round 9)",
+   "end_state": "last rendered frame"
+  },
+  "shots": [
+   {
+    "shot_id": "E07_001",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-006-report-introduction.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_002",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-011-fig34-walkways-schematic.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_003",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-003-exec-summary-collapse.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_004",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-002-report-abstract.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_005",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-010-fig33-atrium-elevation.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_006",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-022-collapse-chronology.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_007",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-027-fig57-pull-through.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_008",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-013-fig36-third-framing.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_009",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-018-fig311-hanger-assembly.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_010",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-017-fig310-box-beam-details.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_011",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-039-table95-span-loadings.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_012",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-020-fig314-simplified-detail.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_013",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-042-fig102-rod-details.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_014",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-015-fig38-stringer-details.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_015",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-014-fig37-fourth-framing.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_016",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-016-fig39-transverse-section.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_017",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-040-table96-hanger-forces.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_018",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-028-fig58-end-view.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_019",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-029-fig510-washer-imprint.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_020",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-033-fig632-load-deflection.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_021",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-044-conclusions-251.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_022",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-041-fig101-capacity-bars.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_023",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-037-capacity-comparison-text.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_024",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-035-forces-at-collapse.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_025",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-043-conclusions-249.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_SEAM",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-008-shop-drawings-list.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_026",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-023-occupancy-estimate.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_027",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-007-report-firms-roles.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_028",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-009-atrium-layout-text.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_029",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-005-exec-summary-conclusions.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_030",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-021-fig315-component-designation.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_031",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-019-fig312-roof-framing.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_032",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-026-table54-alignment.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_033",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-012-fig35-second-framing.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_034",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-001-report-cover.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_035",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-036-interpretation-intro.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_036",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-030-fig528-specimen.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_037",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-024-table41-occupancy.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_038",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-038-effect-of-change-text.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_039",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-031-lab-tests-text.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_040",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-004-exec-summary-stamps.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_041",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-025-site-investigation.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_042",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-032-fig67-box-beam-test.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E07_043",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e07-034-table73-weld-tests.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   }
+  ],
+  "shots_engaged": 0,
+  "violations": [],
+  "status": "PASS"
+ },
+ "validator": {
+  "status": "PASS",
+  "violations": [],
+  "findings": [],
+  "verdicts": {
+   "focal_face.contract_focal_required": "PASS",
+   "focal_face.eye_top_containment": "PASS",
+   "focal_face.face_box_shape": "PASS",
+   "focal_face.face_box_shape_mandate": "PASS",
+   "focal_face.face_in_frame": "PASS",
+   "focal_face.focal_face_proximity": "PASS",
+   "focal_face.focal_range_shape": "PASS",
+   "focal_face.mapshot_dead_focal": "PASS",
+   "focal_face.scoped_face_box_mandate": "PASS",
+   "validator.asset_binding_audit": "PASS",
+   "validator.asset_existence": "PASS",
+   "validator.banned_claims_scan": "PASS",
+   "validator.barchart_ban_superseded": "PASS",
+   "validator.camera_limits": "PASS",
+   "validator.claim_coverage": "PASS",
+   "validator.claim_value_binding": "PASS",
+   "validator.complexity_budgets": "PASS",
+   "validator.contract_aspect_envelope": "PASS",
+   "validator.credit_checks": "PASS",
+   "validator.display_precision": "PASS",
+   "validator.docpage_band_derivation": "PASS",
+   "validator.document_content_policy": "PASS",
+   "validator.dual_resolution": "PASS",
+   "validator.duplicate_claim_ids": "PASS",
+   "validator.duplicate_unknown_references": "PASS",
+   "validator.endcard_position": "PASS",
+   "validator.episode_identity": "PASS",
+   "validator.first_reveal_offset": "PASS",
+   "validator.input_load": "PASS",
+   "validator.licence_allowlist": "PASS",
+   "validator.mandatory_by_condition": "PASS",
+   "validator.mapshot_path_points": "NOT_APPLICABLE",
+   "validator.mechanism_bindings": "PASS",
+   "validator.motion_checklist": "PASS",
+   "validator.narration_binding": "PASS",
+   "validator.narration_coverage_tiling": "PASS",
+   "validator.real_backing_rule": "PASS",
+   "validator.rendered_string_audit": "PASS",
+   "validator.s6_plate_over_numeric": "PASS",
+   "validator.template_caps_totals": "PASS",
+   "validator.template_contracts": "PASS",
+   "validator.text_fidelity": "PASS",
+   "validator.value_valuetext_binding": "PASS"
+  }
+ },
+ "endcard": {
+  "tool": "endcard_check",
+  "state": "INCOMPLETE",
+  "status": "INCOMPLETE",
+  "cards": [
+   {
+    "shot_id": "E07_004",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "STAMP REPLACED MATH",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_005",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FIG. 3.3 \u2014 ATRIUM ELEVATION",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_008",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FIG. 3.6 \u2014 THIRD FLOOR FRAMING",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_010",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FIG. 3.10 \u2014 BOX BEAM DETAILS",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_012",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FOLLOW THE LOAD",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_013",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FIG. 10.2 \u2014 AS BUILT VS ORIGINAL",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_015",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "NOTHING GOT HEAVIER",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_022",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "ALREADY SHORT",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_027",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "REPORT \u2014 FIRMS AND ROLES",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_029",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "STAMP IS NOT MATH",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_031",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "NOBODY OWNED IT",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_033",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "NEVER RECALCULATED",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_035",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "INTERPRETATION \u2014 TESTS AND ANALYSIS",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_037",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "STANDING WEIGHT",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_042",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "ONE NUT, BOTH WALKWAYS",
+    "subline": "NBSIR 82-2465",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E07_END",
+    "template": "EndCard",
+    "is_next": true,
+    "is_closing": true,
+    "dead_field": null,
+    "kicker": "NEXT",
+    "title": "VALUJET 592 \u2014 1996",
+    "subline": "Next on Blueprint Error",
+    "state": "INCOMPLETE",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": "the NEXT card's raw title carries characters beyond letters, digits and spaces \u2014 the promise must be checkable exactly as printed"
+   }
+  ],
+  "untitled_endcards": 0,
+  "catalogue": "/home/hatch/workspace/blueprint-error-work/blueprint-error/docs/series-catalogue.json",
+  "catalogue_sha256": "fe2f655beb0e4dd16556168bba104fb62d5e28af0929e068ef1af58f5de1be86"
+ },
+ "chart_plate_margin": {
+  "margin_px_at_1080": 40,
+  "labels_checked": 0,
+  "labels_other_kinds": 6
+ },
+ "spec_parity": {
+  "episode": 7,
+  "parity_from_episode": 2,
+  "fields_checked": 401,
+  "divergences": [],
+  "status": "PASS"
+ },
+ "acoustic_onsets": {
+  "master_file": "narration-stem.wav",
+  "master_sha256": "d72a3fbc25661427498919b606369dc0c3d491d242cb6f5e56e0193410791f80",
+  "silences_measured": 251,
+  "reveals_checked": 0
+ },
+ "audio_denylist": {
+  "state": "PASS",
+  "scanned": [
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/align-part1-main.json.mp3",
+    "sha256": "0479cb4ed964b10bb265abe308be583726f4b6258f4065c882dce4a94ea38766"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/align-part2-main.json.mp3",
+    "sha256": "d0501a631b01446e53cf6079ddfc5b5520f5e4b85d4e1c2972bc3cea2beb82be"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/audio-master.wav",
+    "sha256": "1689b66b960d6ecb37286f70751eb946fc13620c71e1a5b08522361e56d35c64"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/mix-premaster.wav",
+    "sha256": "bfc603e4c61c071a769eb1f4b7d4293045616f8a59fbd4bbe97e60b6937b9ed5"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/narration-part1-clean.wav",
+    "sha256": "0e8ca2579beecb214986ef58a87929f857586599f882dd966839c2694706fca7"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/narration-part2-clean.wav",
+    "sha256": "41a8bdfac80ee32b22a21d234ce4f260aa1f49f9b380ffd84e4a100ef5cebfe9"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/narration-stem.wav",
+    "sha256": "d72a3fbc25661427498919b606369dc0c3d491d242cb6f5e56e0193410791f80"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/review-audio.mp3",
+    "sha256": "af597b10ddcc5c6823f16815a8881b2dc43b4c3022cf4f42f6602fd9a22e8047"
+   },
+   {
+    "file": "stage2/audio-master.wav",
+    "sha256": "1689b66b960d6ecb37286f70751eb946fc13620c71e1a5b08522361e56d35c64"
+   }
+  ],
+  "hits": [],
+  "refused": [],
+  "tool": "audio_denylist"
+ },
+ "face_stage": {
+  "records_sha256": "11b4bdf78fd93e68f3a9931d0fd6d6635c2b9e62b15846459f392f2625eaa3b4",
+  "assets": [
+   "e07-001-report-cover.jpg",
+   "e07-002-report-abstract.jpg",
+   "e07-003-exec-summary-collapse.jpg",
+   "e07-004-exec-summary-stamps.jpg",
+   "e07-005-exec-summary-conclusions.jpg",
+   "e07-006-report-introduction.jpg",
+   "e07-007-report-firms-roles.jpg",
+   "e07-008-shop-drawings-list.jpg",
+   "e07-009-atrium-layout-text.jpg",
+   "e07-010-fig33-atrium-elevation.jpg",
+   "e07-011-fig34-walkways-schematic.jpg",
+   "e07-012-fig35-second-framing.jpg",
+   "e07-013-fig36-third-framing.jpg",
+   "e07-014-fig37-fourth-framing.jpg",
+   "e07-015-fig38-stringer-details.jpg",
+   "e07-016-fig39-transverse-section.jpg",
+   "e07-017-fig310-box-beam-details.jpg",
+   "e07-018-fig311-hanger-assembly.jpg",
+   "e07-019-fig312-roof-framing.jpg",
+   "e07-020-fig314-simplified-detail.jpg",
+   "e07-021-fig315-component-designation.jpg",
+   "e07-022-collapse-chronology.jpg",
+   "e07-023-occupancy-estimate.jpg",
+   "e07-024-table41-occupancy.jpg",
+   "e07-025-site-investigation.jpg",
+   "e07-026-table54-alignment.jpg",
+   "e07-027-fig57-pull-through.jpg",
+   "e07-028-fig58-end-view.jpg",
+   "e07-029-fig510-washer-imprint.jpg",
+   "e07-030-fig528-specimen.jpg",
+   "e07-031-lab-tests-text.jpg",
+   "e07-032-fig67-box-beam-test.jpg",
+   "e07-033-fig632-load-deflection.jpg",
+   "e07-034-table73-weld-tests.jpg",
+   "e07-035-forces-at-collapse.jpg",
+   "e07-036-interpretation-intro.jpg",
+   "e07-037-capacity-comparison-text.jpg",
+   "e07-038-effect-of-change-text.jpg",
+   "e07-039-table95-span-loadings.jpg",
+   "e07-040-table96-hanger-forces.jpg",
+   "e07-041-fig101-capacity-bars.jpg",
+   "e07-042-fig102-rod-details.jpg",
+   "e07-043-conclusions-249.jpg",
+   "e07-044-conclusions-251.jpg"
+  ],
+  "faces": {
+   "e07-006-report-introduction.jpg": 0,
+   "e07-011-fig34-walkways-schematic.jpg": 0,
+   "e07-003-exec-summary-collapse.jpg": 0,
+   "e07-002-report-abstract.jpg": 0,
+   "e07-010-fig33-atrium-elevation.jpg": 0,
+   "e07-022-collapse-chronology.jpg": 0,
+   "e07-027-fig57-pull-through.jpg": 0,
+   "e07-013-fig36-third-framing.jpg": 0,
+   "e07-018-fig311-hanger-assembly.jpg": 0,
+   "e07-017-fig310-box-beam-details.jpg": 0,
+   "e07-039-table95-span-loadings.jpg": 0,
+   "e07-020-fig314-simplified-detail.jpg": 0,
+   "e07-042-fig102-rod-details.jpg": 0,
+   "e07-015-fig38-stringer-details.jpg": 0,
+   "e07-014-fig37-fourth-framing.jpg": 0,
+   "e07-016-fig39-transverse-section.jpg": 0,
+   "e07-040-table96-hanger-forces.jpg": 0,
+   "e07-028-fig58-end-view.jpg": 0,
+   "e07-029-fig510-washer-imprint.jpg": 0,
+   "e07-033-fig632-load-deflection.jpg": 0,
+   "e07-044-conclusions-251.jpg": 0,
+   "e07-041-fig101-capacity-bars.jpg": 0,
+   "e07-037-capacity-comparison-text.jpg": 0,
+   "e07-035-forces-at-collapse.jpg": 0,
+   "e07-043-conclusions-249.jpg": 0,
+   "e07-008-shop-drawings-list.jpg": 0,
+   "e07-023-occupancy-estimate.jpg": 0,
+   "e07-007-report-firms-roles.jpg": 0,
+   "e07-009-atrium-layout-text.jpg": 0,
+   "e07-005-exec-summary-conclusions.jpg": 0,
+   "e07-021-fig315-component-designation.jpg": 0,
+   "e07-019-fig312-roof-framing.jpg": 0,
+   "e07-026-table54-alignment.jpg": 0,
+   "e07-012-fig35-second-framing.jpg": 0,
+   "e07-001-report-cover.jpg": 0,
+   "e07-036-interpretation-intro.jpg": 0,
+   "e07-030-fig528-specimen.jpg": 0,
+   "e07-024-table41-occupancy.jpg": 0,
+   "e07-038-effect-of-change-text.jpg": 0,
+   "e07-031-lab-tests-text.jpg": 0,
+   "e07-004-exec-summary-stamps.jpg": 0,
+   "e07-025-site-investigation.jpg": 0,
+   "e07-032-fig67-box-beam-test.jpg": 0,
+   "e07-034-table73-weld-tests.jpg": 0
+  },
+  "dispositions": []
+ },
+ "probes": [
+  {
+   "shot_id": "E07_001",
+   "key_still": "E07_001-final.png",
+   "key_still_sha256": "7ea3b3f2d10429b3282c7227bbe72c34a6446400f8036feb4259f7c6c5fe79b9",
+   "frame_in_shot": 282,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_002",
+   "key_still": "E07_002-final.png",
+   "key_still_sha256": "677bda60f3305ca2eb5121a39a6e2ef88a342697ca9f70199de520be684a6551",
+   "frame_in_shot": 302,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_003",
+   "key_still": "E07_003-final.png",
+   "key_still_sha256": "1a30018ff4631bd27839e088052436c622965cfc88da68447982fad2c0144bb0",
+   "frame_in_shot": 225,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_004",
+   "key_still": "E07_004-final.png",
+   "key_still_sha256": "57bb8a9f9c1d6edd7678102d629297ff5c25e18bcc9c0d2a9510a0a46380961d",
+   "frame_in_shot": 343,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_005",
+   "key_still": "E07_005-final.png",
+   "key_still_sha256": "5faeb3ebfb3a279b116d60b20810ae3cb73965c2fe6a8cf50343f2ec31ab9e9d",
+   "frame_in_shot": 461,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_006",
+   "key_still": "E07_006-final.png",
+   "key_still_sha256": "8292c1c0dba264d92ad91a7ada6d94993f7860143cba0351ad7f0c1dcc4f5a3f",
+   "frame_in_shot": 211,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_007",
+   "key_still": "E07_007-final.png",
+   "key_still_sha256": "1477ca39793872a8304721c8a9e4a2fb054705034e86a5fe2b247c3cb78f93e8",
+   "frame_in_shot": 387,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_008",
+   "key_still": "E07_008-final.png",
+   "key_still_sha256": "1c319c8b2134ed666c0de7d1d834b3d179748ad7b91a42790ec7ade70c5c1766",
+   "frame_in_shot": 487,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_009",
+   "key_still": "E07_009-final.png",
+   "key_still_sha256": "363db3aef77082c87b545a6dc74c2bd04bdb6b79d53b3e68024a50d814bebafb",
+   "frame_in_shot": 309,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_010",
+   "key_still": "E07_010-final.png",
+   "key_still_sha256": "1530872e294dfbf694e37214ebaa152a70021b94a06430a49ea8425f02c8a1e8",
+   "frame_in_shot": 346,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_011",
+   "key_still": "E07_011-final.png",
+   "key_still_sha256": "a949066f1ef74c499890a1463efe99d42823bc8cb023d42b5345eccef8b9e6e4",
+   "frame_in_shot": 453,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_012",
+   "key_still": "E07_012-final.png",
+   "key_still_sha256": "906dba872e5053bdc3dfe41262c93b390cc9d4c5fa781423e0ff8f2fa24c7e9f",
+   "frame_in_shot": 380,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_013",
+   "key_still": "E07_013-final.png",
+   "key_still_sha256": "0cd8ebe1f15e7731e095197fdaf2b9295dafc6b9cf2812146c9988e518e3db8e",
+   "frame_in_shot": 557,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_014",
+   "key_still": "E07_014-final.png",
+   "key_still_sha256": "ac24ea2c54d166f45c1316918b20fc3d2354076866f60b749ae70d8e52098bf3",
+   "frame_in_shot": 225,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_015",
+   "key_still": "E07_015-final.png",
+   "key_still_sha256": "902d4dcb68a7bd7f2b426cac71728420d8a2aac4eeb8e583ccf0c81e37b5b46e",
+   "frame_in_shot": 234,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_016",
+   "key_still": "E07_016-final.png",
+   "key_still_sha256": "1e54847d326ef8513585b7330527f236d30b0c818965219357bd29922bf66f96",
+   "frame_in_shot": 214,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_017",
+   "key_still": "E07_017-final.png",
+   "key_still_sha256": "61f769677c0c8e555cb55e38e7ec0bf11e1d61b82bc2b98af55ca97ae08fbc20",
+   "frame_in_shot": 625,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_018",
+   "key_still": "E07_018-final.png",
+   "key_still_sha256": "479e14b16e9d580dc45503695694f1e74dd9bea6581c3e9e8f89585a689efc95",
+   "frame_in_shot": 165,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_019",
+   "key_still": "E07_019-final.png",
+   "key_still_sha256": "350be1f161fb45269a827f7e4758d43178d1a83ce18e128e27b159f3f30ba9c9",
+   "frame_in_shot": 334,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_020",
+   "key_still": "E07_020-final.png",
+   "key_still_sha256": "48f77c2f8c9b6f4d77eb82dc901e4dd94b309597255d629320ed41fe8271cd64",
+   "frame_in_shot": 258,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_021",
+   "key_still": "E07_021-final.png",
+   "key_still_sha256": "9bae78a13d4c95428b22266c82bebc09e326971d037d6e7537e4329f63c31414",
+   "frame_in_shot": 388,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_022",
+   "key_still": "E07_022-final.png",
+   "key_still_sha256": "5243825f95b254b013229f5cb6428f1477789ca987c19c577d1f06f1ca856d84",
+   "frame_in_shot": 244,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_023",
+   "key_still": "E07_023-final.png",
+   "key_still_sha256": "b2c037803bc8aa4643683b9883215cd3ffccb3a06accedccf04b448a6bb293a9",
+   "frame_in_shot": 195,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_024",
+   "key_still": "E07_024-final.png",
+   "key_still_sha256": "54a18e01a4dc9ddd36d996396961728671efe078475fcf6ed96396234e5a7a27",
+   "frame_in_shot": 267,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_025",
+   "key_still": "E07_025-final.png",
+   "key_still_sha256": "4ca3227314f8173a57233247c1c4dc3b6a3ca9bd9bc79d53daece041156533cd",
+   "frame_in_shot": 477,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_SEAM",
+   "key_still": "E07_SEAM-final.png",
+   "key_still_sha256": "03544b3f929e2038053c6166d23e2d5824e039398af4bd63aa508d98f41fdf9a",
+   "frame_in_shot": 47,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_026",
+   "key_still": "E07_026-final.png",
+   "key_still_sha256": "1a4d35bddc434717e406c6a90dd20445cdce1f3f0d09cc6d548bcce8d7fcef52",
+   "frame_in_shot": 309,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_027",
+   "key_still": "E07_027-final.png",
+   "key_still_sha256": "1cc78a711b197891bb68abc2f10c66ba9175bcb235dc66299e612d18279c4e42",
+   "frame_in_shot": 387,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_028",
+   "key_still": "E07_028-final.png",
+   "key_still_sha256": "11d3b1432b35c704eebdec128285641a6fe8085f167cdc06df9c1f0cb487e44c",
+   "frame_in_shot": 367,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_029",
+   "key_still": "E07_029-final.png",
+   "key_still_sha256": "f4b4e14ca90e23449d72516efa622b7349a989031a9e10db9d43cc629461328b",
+   "frame_in_shot": 468,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_030",
+   "key_still": "E07_030-final.png",
+   "key_still_sha256": "1a4dfdd25377135360a659dc4ccc0d617662d1ac3668714a1347e55a26c6aab6",
+   "frame_in_shot": 368,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_031",
+   "key_still": "E07_031-final.png",
+   "key_still_sha256": "b91bdb983da622797b7ed4bb87e81f0af13765776b7a0071faa409c1f99f526d",
+   "frame_in_shot": 728,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_032",
+   "key_still": "E07_032-final.png",
+   "key_still_sha256": "c046c73a266dd1be781450c9f87efe900ae13161978fb10f42e515ae1807cd29",
+   "frame_in_shot": 558,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_033",
+   "key_still": "E07_033-final.png",
+   "key_still_sha256": "0db305ec8b0bcc8291212321811e42a0b6ecd2be6af4f24034b4f7dc2ddad430",
+   "frame_in_shot": 527,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_034",
+   "key_still": "E07_034-final.png",
+   "key_still_sha256": "06e3e077d2982ca96eb982865c8e8bc59cbf8a4a4a7e2ff969f6db2a03f74714",
+   "frame_in_shot": 517,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_035",
+   "key_still": "E07_035-final.png",
+   "key_still_sha256": "ee4ff0b3a571fdc0bbcf283b83dd58d85e17ffd3432c4e59e490c6590ad81590",
+   "frame_in_shot": 301,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_036",
+   "key_still": "E07_036-final.png",
+   "key_still_sha256": "ffc516b3cf1abfed88684ffdec57e9a49f4eb20f24a3eb4b3dfb1613daaade63",
+   "frame_in_shot": 326,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_037",
+   "key_still": "E07_037-final.png",
+   "key_still_sha256": "7f6ef89fd72787cddb496d70c0adac1902a5ffe6e7345f99f8aca3c24942b1a6",
+   "frame_in_shot": 575,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_038",
+   "key_still": "E07_038-final.png",
+   "key_still_sha256": "60972e6048f0a0a74cea4c0f7419f3cb3bf4f06c54c74a74769956f5c0b79f3b",
+   "frame_in_shot": 350,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_039",
+   "key_still": "E07_039-final.png",
+   "key_still_sha256": "3f07296ae65d30c12304ef49999e6e7eabb1d7457c2670a7ec332fd634ebcb72",
+   "frame_in_shot": 362,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_040",
+   "key_still": "E07_040-final.png",
+   "key_still_sha256": "f3aa4b8cf164ff90c9132d45f86853dd512eb7385fce8856e63f17b992b4d2c2",
+   "frame_in_shot": 539,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_041",
+   "key_still": "E07_041-final.png",
+   "key_still_sha256": "b5313d6226e977ecc0f3a74f2df196e76c51fd8bd3bc0bfcabd1592892d224b7",
+   "frame_in_shot": 546,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_042",
+   "key_still": "E07_042-final.png",
+   "key_still_sha256": "480c9a4d247ff17e881f5e5af6ee18feef9dc7aa80d6b1bb97fe6ac9aaabd632",
+   "frame_in_shot": 852,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_043",
+   "key_still": "E07_043-final.png",
+   "key_still_sha256": "fe99c990a2b30706694b1968dcfa9b69662086e31953be5212846412eb7d1fc2",
+   "frame_in_shot": 422,
+   "fps": 30
+  },
+  {
+   "shot_id": "E07_END",
+   "key_still": "E07_END-final.png",
+   "key_still_sha256": "72509163ba28e674e384b5a260c7183bff926003929822ceb26e58dd5b01df29",
+   "frame_in_shot": 155,
+   "fps": 30
+  }
+ ],
+ "missing_probe_shots": [],
+ "band_fit": {},
+ "face_check": {
+  "tool": "face_overlap/2.11",
+  "detector": "yunet-2023mar",
+  "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "basis": {
+   "floor_frac": 0.02,
+   "glance_frac": 0.015,
+   "coverage_limit": 0.15,
+   "score_threshold": 0.5,
+   "review_band": [
+    0.3,
+    0.5
+   ],
+   "marginal_review_max": 0.7,
+   "eye_disk_radius_frac": 0.1,
+   "mouth_disk_radius_frac": 0.08,
+   "transform_error_bound_px": 24.0
+  },
+  "shots": [
+   {
+    "shot_id": "E07_001",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_002",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_003",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_004",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_005",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_006",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_007",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_008",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_009",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_010",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_011",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_012",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_013",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_014",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_015",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_016",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_017",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_018",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_019",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_020",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_021",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_022",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_023",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_024",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_025",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_SEAM",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_026",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_027",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_028",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_029",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_030",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_031",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 346.94,
+       "y": 654.09,
+       "w": 8.67,
+       "h": 10.77,
+       "score": 0.3619,
+       "landmarks": {
+        "right_eye": [
+         347.67,
+         658.64
+        ],
+        "left_eye": [
+         353.49,
+         658.93
+        ],
+        "nose": [
+         349.93,
+         661.15
+        ],
+        "right_mouth": [
+         347.72,
+         662.1
+        ],
+        "left_mouth": [
+         352.35,
+         663.55
+        ]
+       },
+       "mouth": [
+        [
+         347.72,
+         662.1
+        ],
+        [
+         352.35,
+         663.55
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_032",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_033",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_034",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_035",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_036",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 540.41,
+       "y": 717.14,
+       "w": 177.54,
+       "h": 289.49,
+       "score": 0.364,
+       "landmarks": {
+        "right_eye": [
+         625.36,
+         832.08
+        ],
+        "left_eye": [
+         691.53,
+         833.94
+        ],
+        "nose": [
+         672.6,
+         898.73
+        ],
+        "right_mouth": [
+         631.54,
+         953.08
+        ],
+        "left_mouth": [
+         682.18,
+         955.31
+        ]
+       },
+       "mouth": [
+        [
+         631.54,
+         953.08
+        ],
+        [
+         682.18,
+         955.31
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_037",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_038",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_039",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_040",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_041",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_042",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_043",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E07_END",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   }
+  ],
+  "shots_checked": 44,
+  "subject_faces": 0,
+  "adjudicated": [],
+  "violations": [],
+  "review_faces": [
+   {
+    "shot_id": "E07_031",
+    "kind": "review_band",
+    "face": {
+     "x": 346.94,
+     "y": 654.09,
+     "w": 8.67,
+     "h": 10.77,
+     "score": 0.3619,
+     "landmarks": {
+      "right_eye": [
+       347.67,
+       658.64
+      ],
+      "left_eye": [
+       353.49,
+       658.93
+      ],
+      "nose": [
+       349.93,
+       661.15
+      ],
+      "right_mouth": [
+       347.72,
+       662.1
+      ],
+      "left_mouth": [
+       352.35,
+       663.55
+      ]
+     },
+     "mouth": [
+      [
+       347.72,
+       662.1
+      ],
+      [
+       352.35,
+       663.55
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E07_036",
+    "kind": "review_band",
+    "face": {
+     "x": 540.41,
+     "y": 717.14,
+     "w": 177.54,
+     "h": 289.49,
+     "score": 0.364,
+     "landmarks": {
+      "right_eye": [
+       625.36,
+       832.08
+      ],
+      "left_eye": [
+       691.53,
+       833.94
+      ],
+      "nose": [
+       672.6,
+       898.73
+      ],
+      "right_mouth": [
+       631.54,
+       953.08
+      ],
+      "left_mouth": [
+       682.18,
+       955.31
+      ]
+     },
+     "mouth": [
+      [
+       631.54,
+       953.08
+      ],
+      [
+       682.18,
+       955.31
+      ]
+     ]
+    }
+   }
+  ],
+  "glance_faces": [],
+  "cross_check_review": [],
+  "status": "PASS",
+  "finding_count": 0
+ },
+ "face_adjudications_sha256": "23364553869f8713c0943549a21778871ca0deb8533896fc26dd138138894ff8",
+ "window_gates": {
+  "plate_lead": {
+   "status": "pass",
+   "limit_s": 0.3,
+   "checked_pairs": 67,
+   "worst": {
+    "shot_id": "E07_005",
+    "plate": "E07_005:card-plate",
+    "backed": "E07_005:card-title",
+    "lead_s": 0.0,
+    "raw_lead_s": 0.167,
+    "limit_s": 0.3
+   },
+   "violations": []
+  },
+  "text_hold": {
+   "status": "pass",
+   "checked": 178,
+   "min_margin_s": 0.057,
+   "skipped": [],
+   "violations": []
+  },
+  "band_draw": {
+   "status": "not_applicable",
+   "checked": 0,
+   "min_draw_s": null,
+   "violations": []
+  },
+  "count_window": {
+   "status": "not_applicable",
+   "checked": 0,
+   "skipped": [
+    {
+     "shot_id": "E07_003",
+     "element": "E07_003:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_011",
+     "element": "E07_011:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_014",
+     "element": "E07_014:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_017",
+     "element": "E07_017:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_021",
+     "element": "E07_021:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_023",
+     "element": "E07_023:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_024",
+     "element": "E07_024:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_028",
+     "element": "E07_028:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E07_032",
+     "element": "E07_032:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    }
+   ],
+   "violations": []
+  },
+  "first_reveal": {
+   "status": "pass",
+   "limit_s": 0.5,
+   "checked_shots": 1,
+   "worst_offset_s": 0.367,
+   "violations": []
+  }
+ },
+ "asset_mix": {
+  "TEXT_PAGES_SUBJECT": {
+   "shots": 4,
+   "seconds": 46.78,
+   "pct": 8.2
+  },
+  "TEXT_PAGES_FLAT": {
+   "shots": 20,
+   "seconds": 261.106,
+   "pct": 45.767
+  },
+  "PEOPLE": {
+   "shots": 0,
+   "seconds": 0.0,
+   "pct": 0.0
+  },
+  "MAPS": {
+   "shots": 0,
+   "seconds": 0.0,
+   "pct": 0.0
+  },
+  "OBJECTS_PLACES": {
+   "shots": 5,
+   "seconds": 68.962,
+   "pct": 12.088
+  },
+  "GRAPHICS_ONLY": {
+   "shots": 16,
+   "seconds": 193.665,
+   "pct": 33.946
+  },
+  "text_flat_pct": 45.767,
+  "text_subject_pct": 8.2,
+  "total_seconds": 570.513,
+  "template_motion": {
+   "shots": 44,
+   "templates": {
+    "DocPage": 7,
+    "KineticStatement": 3,
+    "NumberCard2": 9,
+    "PhotoCard": 15,
+    "PhotoFull": 6,
+    "QuoteCard": 3,
+    "WaterfallChart2": 1
+   },
+   "slideshow_shots": 3,
+   "slideshow_pct": 6.818,
+   "slideshow_seconds_pct": 6.559,
+   "event_qualified_shots": 12,
+   "diagram_qualified_shots": 12,
+   "diagram_fake_shots": 0,
+   "near_duplicate_diagram_pairs": [],
+   "text_on_matte_shots": 0,
+   "text_on_matte_pct": 0.0
+  }
+ },
+ "asr_words_sha256": "c75720458a984db66bcbfa641301445226107ec6da39dfb9725df224d8b3ece8",
+ "asr_master_sha256": "c75720458a984db66bcbfa641301445226107ec6da39dfb9725df224d8b3ece8",
+ "asr_binding": "master",
+ "asr_correction_log_sha256": null,
+ "narration_sha256": "c18f159599d53f557ea8929c172c2ee4b21037a70c1dcf237f2ed9c50d14ecbe",
+ "adjudications_sha256": null,
+ "stills": {
+  "dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stills",
+  "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
+  "count": 135,
+  "fingerprint": "cbda148fd71ca1f51f32580413573876ebf9e7fb9c1e5b27e932ffc2c2ff47fc",
+  "files": [
+   {
+    "name": "E07_001-final.png",
+    "sha256": "7ea3b3f2d10429b3282c7227bbe72c34a6446400f8036feb4259f7c6c5fe79b9"
+   },
+   {
+    "name": "E07_001-mid.png",
+    "sha256": "4d9bac04909d47ef1e5aad665b1343cf4bde5490f308a14db6a2cdff263623bc"
+   },
+   {
+    "name": "E07_001-start.png",
+    "sha256": "23c4f50e060890bb73551d51afa9b1d29b7da8061a1088906e1c1af4a300e393"
+   },
+   {
+    "name": "E07_002-final.png",
+    "sha256": "677bda60f3305ca2eb5121a39a6e2ef88a342697ca9f70199de520be684a6551"
+   },
+   {
+    "name": "E07_002-mid.png",
+    "sha256": "e0393ceaaedae7fc82d51f02efb7a8f1fcae59dad9ac209702a1e318f83c165f"
+   },
+   {
+    "name": "E07_002-start.png",
+    "sha256": "265aac838918b56c2b69f70b60ab082133b343cad41308a0697aeda710491b6d"
+   },
+   {
+    "name": "E07_003-final.png",
+    "sha256": "1a30018ff4631bd27839e088052436c622965cfc88da68447982fad2c0144bb0"
+   },
+   {
+    "name": "E07_003-mid.png",
+    "sha256": "e417504493e0cc7d45d3b776082522d5783bc4ccc0ecb60b8f4990a0b8ccf606"
+   },
+   {
+    "name": "E07_003-start.png",
+    "sha256": "ec1921301578d619ea1440a35e74b931d63aa1e4b34e30b95376acd676a240a6"
+   },
+   {
+    "name": "E07_004-final.png",
+    "sha256": "57bb8a9f9c1d6edd7678102d629297ff5c25e18bcc9c0d2a9510a0a46380961d"
+   },
+   {
+    "name": "E07_004-mid.png",
+    "sha256": "3828e7dc5897371c18b0e282d47e0267dfdf8b52632ed00db4b1ba2526418326"
+   },
+   {
+    "name": "E07_004-start.png",
+    "sha256": "a0b56ec99a0b3fd033a8a9d5bea103b2da796c2b062463548748603021ae29ed"
+   },
+   {
+    "name": "E07_005-final.png",
+    "sha256": "5faeb3ebfb3a279b116d60b20810ae3cb73965c2fe6a8cf50343f2ec31ab9e9d"
+   },
+   {
+    "name": "E07_005-mid.png",
+    "sha256": "e08fd84da23747bf36ce017c9232cbea172180d167997c82ba10971a9f9534ff"
+   },
+   {
+    "name": "E07_005-start.png",
+    "sha256": "ff97b8e4f254b83e362d32716dc22f834c6cd36ea437640ab82492f7a7e73892"
+   },
+   {
+    "name": "E07_006-final.png",
+    "sha256": "8292c1c0dba264d92ad91a7ada6d94993f7860143cba0351ad7f0c1dcc4f5a3f"
+   },
+   {
+    "name": "E07_006-mid.png",
+    "sha256": "45b608190148e4d74f8d428f8c12cca7918bb06d1d21595f124a3b977ddb35d7"
+   },
+   {
+    "name": "E07_006-start.png",
+    "sha256": "0c723743cf5e9d9c18451beb1fc0736b3c429cfc78b9d4b37cc31640aecfa666"
+   },
+   {
+    "name": "E07_007-final.png",
+    "sha256": "1477ca39793872a8304721c8a9e4a2fb054705034e86a5fe2b247c3cb78f93e8"
+   },
+   {
+    "name": "E07_007-mid.png",
+    "sha256": "3445a3dd49b83417466dfdf10e099360fcb94f7e16bae3f4e91e9e749f8ed8d0"
+   },
+   {
+    "name": "E07_007-start.png",
+    "sha256": "eadbaab875914b6f44193374109b03bdd9ccaa0600572d5f3464162dbe90d045"
+   },
+   {
+    "name": "E07_008-final.png",
+    "sha256": "1c319c8b2134ed666c0de7d1d834b3d179748ad7b91a42790ec7ade70c5c1766"
+   },
+   {
+    "name": "E07_008-mid.png",
+    "sha256": "33718397f590e3ea2785cc25c3a60a903ac69b12fb734b2ad739d961866506a1"
+   },
+   {
+    "name": "E07_008-start.png",
+    "sha256": "8266b084a67a891ff01d4026eb95af451990e32932a19c374a3981b83605578a"
+   },
+   {
+    "name": "E07_009-final.png",
+    "sha256": "363db3aef77082c87b545a6dc74c2bd04bdb6b79d53b3e68024a50d814bebafb"
+   },
+   {
+    "name": "E07_009-mid.png",
+    "sha256": "db065b732e333b3fadcc859b996afdc150d11c10523032bbd94cd425a8e7226c"
+   },
+   {
+    "name": "E07_009-start.png",
+    "sha256": "b3c604a666c3ec0a80c9aac7b4c5c38456d06088de6956447bc95a7515f5dd01"
+   },
+   {
+    "name": "E07_010-final.png",
+    "sha256": "1530872e294dfbf694e37214ebaa152a70021b94a06430a49ea8425f02c8a1e8"
+   },
+   {
+    "name": "E07_010-mid.png",
+    "sha256": "a4dd34e4448a94462a628912493c03ee1f3f5ec2725db6456d1a9fdf4c63796b"
+   },
+   {
+    "name": "E07_010-start.png",
+    "sha256": "21a86dfa6b1ed352c6df0e41693addad5d9b6b7da12de832d85292efa42ef859"
+   },
+   {
+    "name": "E07_011-final.png",
+    "sha256": "a949066f1ef74c499890a1463efe99d42823bc8cb023d42b5345eccef8b9e6e4"
+   },
+   {
+    "name": "E07_011-mid.png",
+    "sha256": "5223e91aba95f84851ea55690af596d120be950bd8caeb2f550438a27f4162c6"
+   },
+   {
+    "name": "E07_011-start.png",
+    "sha256": "11803e4579befdd8b7338b25037a4b6165f116c1055ed2c3ba0847558ef87563"
+   },
+   {
+    "name": "E07_012-final.png",
+    "sha256": "906dba872e5053bdc3dfe41262c93b390cc9d4c5fa781423e0ff8f2fa24c7e9f"
+   },
+   {
+    "name": "E07_012-mid.png",
+    "sha256": "d8434f0bdbc22c9a161676d4ec0e1a26261296e6316821243b454bce42b82d7d"
+   },
+   {
+    "name": "E07_012-start.png",
+    "sha256": "1a310951c52eac9c0fb39e4a202926c345f4e232a76404e7167947b902677bdd"
+   },
+   {
+    "name": "E07_013-final.png",
+    "sha256": "0cd8ebe1f15e7731e095197fdaf2b9295dafc6b9cf2812146c9988e518e3db8e"
+   },
+   {
+    "name": "E07_013-mid.png",
+    "sha256": "5e16df3a734e565bb239be5bd733548cf2ed182971675ac221214740cfa2364c"
+   },
+   {
+    "name": "E07_013-start.png",
+    "sha256": "df85d5a8d6afa736333c93bd49fc0a09459825d56d14638b9413d9e462a62e09"
+   },
+   {
+    "name": "E07_014-final.png",
+    "sha256": "ac24ea2c54d166f45c1316918b20fc3d2354076866f60b749ae70d8e52098bf3"
+   },
+   {
+    "name": "E07_014-mid.png",
+    "sha256": "8c2020df9af8dad92dc239662f52b842dcb2e9b318598341969a1b6d32b865a2"
+   },
+   {
+    "name": "E07_014-start.png",
+    "sha256": "f82e5482c3dfb35288f5960476b5d45fa6eba33fd34a2455402b7de0247b1a4b"
+   },
+   {
+    "name": "E07_015-final.png",
+    "sha256": "902d4dcb68a7bd7f2b426cac71728420d8a2aac4eeb8e583ccf0c81e37b5b46e"
+   },
+   {
+    "name": "E07_015-mid.png",
+    "sha256": "63283bb00777a497a48f46def5ce4de8f83baf77280abd6a3b29a3ab6158355b"
+   },
+   {
+    "name": "E07_015-start.png",
+    "sha256": "5e38f075193b221e0923f2e284ad086e8a97b5fbd14976be42765348930c2b15"
+   },
+   {
+    "name": "E07_016-final.png",
+    "sha256": "1e54847d326ef8513585b7330527f236d30b0c818965219357bd29922bf66f96"
+   },
+   {
+    "name": "E07_016-mid.png",
+    "sha256": "4782d7cf6fa359085362cf4f64ead2c53ace261f1baf7469feeb87a1596a03b2"
+   },
+   {
+    "name": "E07_016-start.png",
+    "sha256": "6131319dc9635b2499940561d7d3b7c05bf7af1c8ad498a8bd9a469f0b55dfa4"
+   },
+   {
+    "name": "E07_017-final.png",
+    "sha256": "61f769677c0c8e555cb55e38e7ec0bf11e1d61b82bc2b98af55ca97ae08fbc20"
+   },
+   {
+    "name": "E07_017-mid.png",
+    "sha256": "4177ab31b228de9cc61e4ca6d6427633560ad7b8b292adc73b49e5b7f34c362f"
+   },
+   {
+    "name": "E07_017-start.png",
+    "sha256": "1372fc5f2d32a1b0990463915ad9407823fc7be450804a8d64b7e740dbd8db6c"
+   },
+   {
+    "name": "E07_018-final.png",
+    "sha256": "479e14b16e9d580dc45503695694f1e74dd9bea6581c3e9e8f89585a689efc95"
+   },
+   {
+    "name": "E07_018-mid.png",
+    "sha256": "2b213fa50c25556252b7be396bf17d6873bea3f68a13fad8401cd271bdf221f9"
+   },
+   {
+    "name": "E07_018-start.png",
+    "sha256": "697588f0ca1f00b840bbdc99b78fc5493ae04937f777c0443889f8996470081b"
+   },
+   {
+    "name": "E07_019-final.png",
+    "sha256": "350be1f161fb45269a827f7e4758d43178d1a83ce18e128e27b159f3f30ba9c9"
+   },
+   {
+    "name": "E07_019-mid.png",
+    "sha256": "e4012d98f32a8bd0a078f5228d1ac2d6f5cf3f815fd386a9cc3c38a61f508c5c"
+   },
+   {
+    "name": "E07_019-start.png",
+    "sha256": "43547cb111a2039093409d77cb497e77ad38c63c8ac52a3fa27dacb2d01e1e8b"
+   },
+   {
+    "name": "E07_020-final.png",
+    "sha256": "48f77c2f8c9b6f4d77eb82dc901e4dd94b309597255d629320ed41fe8271cd64"
+   },
+   {
+    "name": "E07_020-mid.png",
+    "sha256": "810f3683faa39480bc7f2ff9d5df5b8eb5dd3fb1168dccba3b2e3179324c9e29"
+   },
+   {
+    "name": "E07_020-start.png",
+    "sha256": "629b4fd1d16807ef16c071308429d137d396d5ec85a8a383c70363ec2033401a"
+   },
+   {
+    "name": "E07_021-final.png",
+    "sha256": "9bae78a13d4c95428b22266c82bebc09e326971d037d6e7537e4329f63c31414"
+   },
+   {
+    "name": "E07_021-mid.png",
+    "sha256": "00b1070de3cfe977c494c3464df8fb53270ef501fd1f6a0bcb5d131afa836cf3"
+   },
+   {
+    "name": "E07_021-start.png",
+    "sha256": "c55835d79192b15a49456baf92230d91df94c891f0455f9d8d1409f8fcae191c"
+   },
+   {
+    "name": "E07_022-final.png",
+    "sha256": "5243825f95b254b013229f5cb6428f1477789ca987c19c577d1f06f1ca856d84"
+   },
+   {
+    "name": "E07_022-mid.png",
+    "sha256": "d21e13848fd74fd68a021f0d0fc78e22a2609073418ca271515e4a9bc5f62977"
+   },
+   {
+    "name": "E07_022-start.png",
+    "sha256": "b25558ee8752be70159c0af172eaff105c0f43f42b7a60c3df56dce6af4f7103"
+   },
+   {
+    "name": "E07_023-final.png",
+    "sha256": "b2c037803bc8aa4643683b9883215cd3ffccb3a06accedccf04b448a6bb293a9"
+   },
+   {
+    "name": "E07_023-mid.png",
+    "sha256": "c3c7d5f563ce9b58e77d8fe73fd78afc76e87968eca37a50efdb653b14c7453f"
+   },
+   {
+    "name": "E07_023-start.png",
+    "sha256": "731269a8961617868fcfd700940269aa6fcb765c38e3d01c8e679e43482ca20a"
+   },
+   {
+    "name": "E07_024-final.png",
+    "sha256": "54a18e01a4dc9ddd36d996396961728671efe078475fcf6ed96396234e5a7a27"
+   },
+   {
+    "name": "E07_024-mid.png",
+    "sha256": "820d609ddf9bdabb1ccff4dc200d07e4c384bba0a719595dfc9dc2c772773891"
+   },
+   {
+    "name": "E07_024-start.png",
+    "sha256": "26c352f5437d9b9c64ddf1d51b7cc561c76f8932c3e7d4ac685ea4c50fee094d"
+   },
+   {
+    "name": "E07_025-final.png",
+    "sha256": "4ca3227314f8173a57233247c1c4dc3b6a3ca9bd9bc79d53daece041156533cd"
+   },
+   {
+    "name": "E07_025-mid.png",
+    "sha256": "e607ac0af8da9dff1fe1a6660b2eb07db2b71924cef90f86d72c15e848796247"
+   },
+   {
+    "name": "E07_025-start.png",
+    "sha256": "57d75ed1d52201965ebc404cc89355d2701f4c379155bb75ade57f457ffdc898"
+   },
+   {
+    "name": "E07_026-final.png",
+    "sha256": "1a4d35bddc434717e406c6a90dd20445cdce1f3f0d09cc6d548bcce8d7fcef52"
+   },
+   {
+    "name": "E07_026-mid.png",
+    "sha256": "5cacd4e16e5cc1e56ac3eefafa15db195c3f62e742ce8def23c556b5a8667e41"
+   },
+   {
+    "name": "E07_026-start.png",
+    "sha256": "769c41202838e4db39a930d8b75f5048aa49600b4197435db68fb6b075b01ed8"
+   },
+   {
+    "name": "E07_027-final.png",
+    "sha256": "1cc78a711b197891bb68abc2f10c66ba9175bcb235dc66299e612d18279c4e42"
+   },
+   {
+    "name": "E07_027-mid.png",
+    "sha256": "3b3f5e7c91429217e6b0284d0c39153fe33165bfbae9246f46add7aac0539d7e"
+   },
+   {
+    "name": "E07_027-start.png",
+    "sha256": "64cdad76cb3bb0ab1d878bbd5ec9732a5d5d3defdaf9224d3a3b7acb950e4f0e"
+   },
+   {
+    "name": "E07_028-final.png",
+    "sha256": "11d3b1432b35c704eebdec128285641a6fe8085f167cdc06df9c1f0cb487e44c"
+   },
+   {
+    "name": "E07_028-mid.png",
+    "sha256": "92255f8bcd611c5ff99617158ec3fc35f0428a7b18486307ff87173d65502fba"
+   },
+   {
+    "name": "E07_028-start.png",
+    "sha256": "c6ee85c754df092ed4ec845f0b695e75043e4ae4e5ac0c255d5221d8339eebb7"
+   },
+   {
+    "name": "E07_029-final.png",
+    "sha256": "f4b4e14ca90e23449d72516efa622b7349a989031a9e10db9d43cc629461328b"
+   },
+   {
+    "name": "E07_029-mid.png",
+    "sha256": "79cedc27f5f7d1a896d8e9feb042d3e814c717227701c4d59cce1a79641d900b"
+   },
+   {
+    "name": "E07_029-start.png",
+    "sha256": "aff8ec72c6a2ded3af12a58cabab143b6446d9fac2376f0ebba251907ddbf214"
+   },
+   {
+    "name": "E07_030-final.png",
+    "sha256": "1a4dfdd25377135360a659dc4ccc0d617662d1ac3668714a1347e55a26c6aab6"
+   },
+   {
+    "name": "E07_030-mid.png",
+    "sha256": "14e653b8ec92d07b5e1f0c6212d7989ed4e4552c790974c0dde2aec1758017a9"
+   },
+   {
+    "name": "E07_030-start.png",
+    "sha256": "5c111a1a4048774d5b38b307fdfd3dfd140a20f3ea2e3292cfea4fed0d0cd600"
+   },
+   {
+    "name": "E07_031-final.png",
+    "sha256": "b91bdb983da622797b7ed4bb87e81f0af13765776b7a0071faa409c1f99f526d"
+   },
+   {
+    "name": "E07_031-mid.png",
+    "sha256": "1ac54b69c8d98f42b62e87b6e1ec72080e466996a40fa2cb1d55f42ea5e88550"
+   },
+   {
+    "name": "E07_031-start.png",
+    "sha256": "9138f62a035162944c8346cfc95af5e28ebe786660d68d07a68074fbf7f179cc"
+   },
+   {
+    "name": "E07_032-final.png",
+    "sha256": "c046c73a266dd1be781450c9f87efe900ae13161978fb10f42e515ae1807cd29"
+   },
+   {
+    "name": "E07_032-mid.png",
+    "sha256": "93ec3522ac4dd73cc368d2d6c5d79c8f18ada20e9b5de453e56e889e379e3b61"
+   },
+   {
+    "name": "E07_032-start.png",
+    "sha256": "e2faac02dce942878cf79a007cd179b0955dbf34e6d94abdced254d83a029a17"
+   },
+   {
+    "name": "E07_033-final.png",
+    "sha256": "0db305ec8b0bcc8291212321811e42a0b6ecd2be6af4f24034b4f7dc2ddad430"
+   },
+   {
+    "name": "E07_033-mid.png",
+    "sha256": "527c15b8fea2d1827e94365d2a8a46ab7a0bf4b7d73abf560da9f36cae43a732"
+   },
+   {
+    "name": "E07_033-start.png",
+    "sha256": "4a473059014c771e3e595f2adcb2a05e2abbc6c00aca7d70d432bb61c27b9c76"
+   },
+   {
+    "name": "E07_034-final.png",
+    "sha256": "06e3e077d2982ca96eb982865c8e8bc59cbf8a4a4a7e2ff969f6db2a03f74714"
+   },
+   {
+    "name": "E07_034-mid.png",
+    "sha256": "c9af2478c4618c177fa742e5d96cfa8079f1602ea9b1bb6dc044b4b7016967e6"
+   },
+   {
+    "name": "E07_034-start.png",
+    "sha256": "acdb6babd69e5da8db9e77cb362cecbfff33e60b90b8ece86ddcea9e2eb45442"
+   },
+   {
+    "name": "E07_035-final.png",
+    "sha256": "ee4ff0b3a571fdc0bbcf283b83dd58d85e17ffd3432c4e59e490c6590ad81590"
+   },
+   {
+    "name": "E07_035-mid.png",
+    "sha256": "074389f6db6760609d8bc975d54cd48c5acf2b4f445f1b01d9cc1da2c9d95c86"
+   },
+   {
+    "name": "E07_035-start.png",
+    "sha256": "9bdb219ba0acce9a5fc9b35628e7da3aa0827ada7dce9996450f14798cb73056"
+   },
+   {
+    "name": "E07_036-final.png",
+    "sha256": "ffc516b3cf1abfed88684ffdec57e9a49f4eb20f24a3eb4b3dfb1613daaade63"
+   },
+   {
+    "name": "E07_036-mid.png",
+    "sha256": "ca62abde0909aec2ed645277dfb242a71a81ba01b04754035e62298e826cb01d"
+   },
+   {
+    "name": "E07_036-start.png",
+    "sha256": "ed119b4497c2d00e101bfa591a0d0bd732d3766764248d82e7e7c4e8eb39e3e2"
+   },
+   {
+    "name": "E07_037-final.png",
+    "sha256": "7f6ef89fd72787cddb496d70c0adac1902a5ffe6e7345f99f8aca3c24942b1a6"
+   },
+   {
+    "name": "E07_037-mid.png",
+    "sha256": "3e6bf88d2971f84875ac07b54baa25c4368679d6dd8f95e872f53862a65f8094"
+   },
+   {
+    "name": "E07_037-start.png",
+    "sha256": "3af91d7478e68ea1c9167cf1d924e929a9a01a7a6843535357bccc3d17f18289"
+   },
+   {
+    "name": "E07_038-final.png",
+    "sha256": "60972e6048f0a0a74cea4c0f7419f3cb3bf4f06c54c74a74769956f5c0b79f3b"
+   },
+   {
+    "name": "E07_038-mid.png",
+    "sha256": "bfd5c1dfc71213bc59c73fb45aa6841d6024d8567f7e18b2648bffbb10c80803"
+   },
+   {
+    "name": "E07_038-start.png",
+    "sha256": "b0846137d940bef7939ea5cbd4234ef74cb0c30d05f4e3fdce922e960b31a0af"
+   },
+   {
+    "name": "E07_039-final.png",
+    "sha256": "3f07296ae65d30c12304ef49999e6e7eabb1d7457c2670a7ec332fd634ebcb72"
+   },
+   {
+    "name": "E07_039-mid.png",
+    "sha256": "fc58b3d6e4dd1c705610095b6a04a9a24760c6a32363d2173539fd380bb58c6e"
+   },
+   {
+    "name": "E07_039-start.png",
+    "sha256": "4762ff381c1607c719918028060f2c6f2cfe662beed771b09496e038c8d62b00"
+   },
+   {
+    "name": "E07_040-final.png",
+    "sha256": "f3aa4b8cf164ff90c9132d45f86853dd512eb7385fce8856e63f17b992b4d2c2"
+   },
+   {
+    "name": "E07_040-mid.png",
+    "sha256": "2dba33da03b9e8c9a39d4aaa281b1e2af45e70c9d165b11e2429dca681e366a6"
+   },
+   {
+    "name": "E07_040-start.png",
+    "sha256": "9f2810dbdc5053c05ce1ed2c452ea3e7c152de379d827292f683590c818a4f09"
+   },
+   {
+    "name": "E07_041-final.png",
+    "sha256": "b5313d6226e977ecc0f3a74f2df196e76c51fd8bd3bc0bfcabd1592892d224b7"
+   },
+   {
+    "name": "E07_041-mid.png",
+    "sha256": "de6233803ae367f0e4f85c8db284b05209b52dde2b75d2b72bdab4666fb1b0d3"
+   },
+   {
+    "name": "E07_041-start.png",
+    "sha256": "e7f19f1c1115f07cd40366796a4087423007d1547d886833029d292643d31707"
+   },
+   {
+    "name": "E07_042-final.png",
+    "sha256": "480c9a4d247ff17e881f5e5af6ee18feef9dc7aa80d6b1bb97fe6ac9aaabd632"
+   },
+   {
+    "name": "E07_042-mid.png",
+    "sha256": "4911a9f03131d656c38f6a93584d88582f7e04edc787d179d01ab5ea3577581f"
+   },
+   {
+    "name": "E07_042-start.png",
+    "sha256": "fcffb9cc3050d01f567ebb4ba80243111593c791d4e6524721ccf1d6d8116392"
+   },
+   {
+    "name": "E07_043-final.png",
+    "sha256": "fe99c990a2b30706694b1968dcfa9b69662086e31953be5212846412eb7d1fc2"
+   },
+   {
+    "name": "E07_043-mid.png",
+    "sha256": "5211c9df06d88946574b728dc6a01a61e13a8c7c239129c22f4c24089afe773a"
+   },
+   {
+    "name": "E07_043-start.png",
+    "sha256": "81d9af0f31eb61fb12c3b73306de40739d55f2ca79952f6c27b4218823a9dc42"
+   },
+   {
+    "name": "E07_END-final.png",
+    "sha256": "72509163ba28e674e384b5a260c7183bff926003929822ceb26e58dd5b01df29"
+   },
+   {
+    "name": "E07_END-mid.png",
+    "sha256": "a01b197983b162a4e5e337e095214c03511b242e76d13ff30e51621e1e3e326a"
+   },
+   {
+    "name": "E07_END-start.png",
+    "sha256": "83c956537b99e49431e10bf2fc9c5626fc3a7508204562339cced0d3fe2f3990"
+   },
+   {
+    "name": "E07_SEAM-final.png",
+    "sha256": "03544b3f929e2038053c6166d23e2d5824e039398af4bd63aa508d98f41fdf9a"
+   },
+   {
+    "name": "E07_SEAM-mid.png",
+    "sha256": "8ae93a3edbb009b9cf12f9fedb6a0594283597035c72b95e45ad51bd4c0fc92f"
+   },
+   {
+    "name": "E07_SEAM-start.png",
+    "sha256": "19b9bb52783beb3d788b2c4d843401f313dbf2870539b77cb69ab747289c7151"
+   }
+  ]
+ },
+ "receipt": {
+  "run_id": "31692500da9d6158",
+  "tools": {
+   "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
+   "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
+   "validate_shotlist.py": "4529c586000d91acaabad2b0b9babf4c57eedc9dfcae7e196e58dc4bfee8ba96",
+   "word_sync_audit.py": "c02676358327a891cc5074915ca9b6a9c0df4e0b9bca533ececb1383d924bade",
+   "build_stills_pack.py": "f78d9ba3522e2bbc4777ca77e3d081e5ab30fe866eb288b91f3d2381760605af",
+   "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
+   "asset_mix.py": "9a7872a8e65ac99f54ed30fdfd244c2b9f955d829a951402a83c2268fb06e317",
+   "narration_assembly.py": "577f956f1481687f04647ed288a2fd4c88f0f0824afd3587c5dd86ec86385ac9",
+   "face_overlap.py": "f607b17c1f2a10f41e5eb97b5ab7d885ac2dba520f58b544b52003f581e66ee1",
+   "deliverable_spec.py": "a25e441ddd85cfe12aa3997fefbd8c07c4818079ce442920a2f9c33a2de05e82",
+   "zoom_framing_check.py": "610d0b260bed93267af2f25b9c2a0d4f70851aee4fbeb502bdd70398efa21560",
+   "endcard_check.py": "cb45e9132dd38d97ac53bbd4a6ab1ef091424a0dff6a5433cf04363a0122e308",
+   "audio_denylist.py": "42167ce2378881fe9f8480ad363289cb1e8bf12318bf0979ea409819c2feee2d",
+   "acoustic_onsets.py": "77d0cd4d8303357e0db8a635438540929e073a46789a58b0dc891512bd4d57a7",
+   "spec_parity_check.py": "c9366a5172a49407db56a04df44a992f8c79e7a16e780284821802ebf8e5f918",
+   "chart_plate_margin.py": "c4c66dce705461f8cde67307df04ded6dcb5603337e6593eb66ef13e677bbcad",
+   "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
+   "layout.mjs": "ce7538526607e1267fe5fab54cd1754dd960a7fb17d043ad130babea2f77118b"
+  },
+  "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
+  "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
+  "git": {
+   "commit": "384357bc94523f21b01a65ccfce8294890f181dd",
+   "dirty": false
+  },
+  "exit_status": "complete"
+ },
+ "claims_sha256": "97b89c4067ad8bd5813f548c1c8f10e790938f656eb99d96f8dae1134639b4cc",
+ "banned_sha256": "ec8c9f329d57ae4d542d2c1c5f8f1563493967cc96eac9092c9ad0dfd362abf3",
+ "claim_designations_sha256": null,
+ "record_shape": "ws3-structured/1",
+ "inputs_sha256": "413b92fcd69c048fdd234ea6409b9d1f47995989a056bf3d141892bde5e735b5",
+ "tool_commit": "384357bc94523f21b01a65ccfce8294890f181dd",
+ "check_verdicts": {
+  "preflight.input_type": "PASS",
+  "preflight.asr_binding": "PASS",
+  "preflight.face_stage": "PASS",
+  "preflight.validator": "PASS",
+  "preflight.layout": "PASS",
+  "preflight.geometry": "PASS",
+  "preflight.word_sync": "PASS",
+  "preflight.assembly": "PASS",
+  "preflight.window_gates": "PASS",
+  "preflight.chart_plate_margin": "PASS",
+  "preflight.spec_parity": "PASS",
+  "preflight.stills_pack": "PASS",
+  "preflight.band_fit": "PASS",
+  "layer.face_overlap": "PASS",
+  "layer.zoom_framing": "PASS",
+  "preflight.endcard": "INCOMPLETE",
+  "preflight.audio_denylist": "PASS",
+  "preflight.missing_narration": "PASS",
+  "preflight.missing_alignment": "PASS",
+  "preflight.empty_shotlist": "PASS",
+  "focal_face.contract_focal_required": "PASS",
+  "focal_face.eye_top_containment": "PASS",
+  "focal_face.face_box_shape": "PASS",
+  "focal_face.face_box_shape_mandate": "PASS",
+  "focal_face.face_in_frame": "PASS",
+  "focal_face.focal_face_proximity": "PASS",
+  "focal_face.focal_range_shape": "PASS",
+  "focal_face.mapshot_dead_focal": "PASS",
+  "focal_face.scoped_face_box_mandate": "PASS",
+  "validator.asset_binding_audit": "PASS",
+  "validator.asset_existence": "PASS",
+  "validator.banned_claims_scan": "PASS",
+  "validator.barchart_ban_superseded": "PASS",
+  "validator.camera_limits": "PASS",
+  "validator.claim_coverage": "PASS",
+  "validator.claim_value_binding": "PASS",
+  "validator.complexity_budgets": "PASS",
+  "validator.contract_aspect_envelope": "PASS",
+  "validator.credit_checks": "PASS",
+  "validator.display_precision": "PASS",
+  "validator.docpage_band_derivation": "PASS",
+  "validator.document_content_policy": "PASS",
+  "validator.dual_resolution": "PASS",
+  "validator.duplicate_claim_ids": "PASS",
+  "validator.duplicate_unknown_references": "PASS",
+  "validator.endcard_position": "PASS",
+  "validator.episode_identity": "PASS",
+  "validator.first_reveal_offset": "PASS",
+  "validator.input_load": "PASS",
+  "validator.licence_allowlist": "PASS",
+  "validator.mandatory_by_condition": "PASS",
+  "validator.mapshot_path_points": "NOT_APPLICABLE",
+  "validator.mechanism_bindings": "PASS",
+  "validator.motion_checklist": "PASS",
+  "validator.narration_binding": "PASS",
+  "validator.narration_coverage_tiling": "PASS",
+  "validator.real_backing_rule": "PASS",
+  "validator.rendered_string_audit": "PASS",
+  "validator.s6_plate_over_numeric": "PASS",
+  "validator.template_caps_totals": "PASS",
+  "validator.template_contracts": "PASS",
+  "validator.text_fidelity": "PASS",
+  "validator.value_valuetext_binding": "PASS"
+ },
+ "check_not_run": [],
+ "record_sha256": "8cfa35d0712100c19461a0cfb25d2de5f462c0cfe7ec0b8bebd5e790244cb472"
+}

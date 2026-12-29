@@ -1,0 +1,20 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "Duncan approved it by phone",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "114 dead according to NBSIR",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "lost their licenses in 1984",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

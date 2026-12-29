@@ -1,0 +1,3528 @@
+{
+ "episode": "E7",
+ "title": "The Stamp Said Checked. Nobody Did the Math",
+ "version": "stage2-shotlist-2026-12-29",
+ "total_s": 570.513,
+ "narration_words": 1604,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-double-load",
+   "title": "Double Load",
+   "question": "How did one nut carry both walkways?",
+   "hero_shot": "E07_001",
+   "hero_hold_s": 9.42
+  },
+  {
+   "id": "2-tea-dance",
+   "title": "The Tea Dance",
+   "question": "What happened that Friday evening?",
+   "hero_shot": "E07_005",
+   "hero_hold_s": 15.4
+  },
+  {
+   "id": "3-one-rod",
+   "title": "One Continuous Rod",
+   "question": "How was it supposed to work?",
+   "hero_shot": "E07_010",
+   "hero_hold_s": 11.56
+  },
+  {
+   "id": "4-two-rods",
+   "title": "Two Shorter Rods",
+   "question": "What did the fabricator change?",
+   "hero_shot": "E07_014",
+   "hero_hold_s": 7.52
+  },
+  {
+   "id": "5-mechanism",
+   "title": "The Load Doubled",
+   "question": "Why did the beam let go?",
+   "hero_shot": "E07_016",
+   "hero_hold_s": 7.16
+  },
+  {
+   "id": "6-already-short",
+   "title": "Already Short of Code",
+   "question": "Was the original design safe?",
+   "hero_shot": "E07_022",
+   "hero_hold_s": 8.16
+  },
+  {
+   "id": "7-who-checked",
+   "title": "Who Checked It?",
+   "question": "Where is the calculation?",
+   "hero_shot": "E07_026",
+   "hero_hold_s": 10.32
+  },
+  {
+   "id": "8-stamp-chain",
+   "title": "The Stamp Chain",
+   "question": "Who owned the connection?",
+   "hero_shot": "E07_031",
+   "hero_hold_s": 24.308
+  },
+  {
+   "id": "9-roof-warning",
+   "title": "The 1979 Warning",
+   "question": "What did the roof collapse force?",
+   "hero_shot": "E07_033",
+   "hero_hold_s": 17.6
+  },
+  {
+   "id": "10-quiet-year",
+   "title": "The Quiet Year",
+   "question": "Why did it hide for a year?",
+   "hero_shot": "E07_036",
+   "hero_hold_s": 10.9
+  },
+  {
+   "id": "11-record",
+   "title": "The Record",
+   "question": "What did investigators conclude?",
+   "hero_shot": "E07_038",
+   "hero_hold_s": 11.7
+  },
+  {
+   "id": "12-nobody-calculated",
+   "title": "Nobody Did the Math",
+   "question": "What is the lesson?",
+   "hero_shot": "E07_043",
+   "hero_hold_s": 14.1
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-double-load",
+    "title": "Double Load",
+    "question": "How did one nut carry both walkways?",
+    "hero_shot": "E07_001",
+    "hero_hold_s": 9.42
+   },
+   {
+    "id": "2-tea-dance",
+    "title": "The Tea Dance",
+    "question": "What happened that Friday evening?",
+    "hero_shot": "E07_005",
+    "hero_hold_s": 15.4
+   },
+   {
+    "id": "3-one-rod",
+    "title": "One Continuous Rod",
+    "question": "How was it supposed to work?",
+    "hero_shot": "E07_010",
+    "hero_hold_s": 11.56
+   },
+   {
+    "id": "4-two-rods",
+    "title": "Two Shorter Rods",
+    "question": "What did the fabricator change?",
+    "hero_shot": "E07_014",
+    "hero_hold_s": 7.52
+   },
+   {
+    "id": "5-mechanism",
+    "title": "The Load Doubled",
+    "question": "Why did the beam let go?",
+    "hero_shot": "E07_016",
+    "hero_hold_s": 7.16
+   },
+   {
+    "id": "6-already-short",
+    "title": "Already Short of Code",
+    "question": "Was the original design safe?",
+    "hero_shot": "E07_022",
+    "hero_hold_s": 8.16
+   },
+   {
+    "id": "7-who-checked",
+    "title": "Who Checked It?",
+    "question": "Where is the calculation?",
+    "hero_shot": "E07_026",
+    "hero_hold_s": 10.32
+   },
+   {
+    "id": "8-stamp-chain",
+    "title": "The Stamp Chain",
+    "question": "Who owned the connection?",
+    "hero_shot": "E07_031",
+    "hero_hold_s": 24.308
+   },
+   {
+    "id": "9-roof-warning",
+    "title": "The 1979 Warning",
+    "question": "What did the roof collapse force?",
+    "hero_shot": "E07_033",
+    "hero_hold_s": 17.6
+   },
+   {
+    "id": "10-quiet-year",
+    "title": "The Quiet Year",
+    "question": "Why did it hide for a year?",
+    "hero_shot": "E07_036",
+    "hero_hold_s": 10.9
+   },
+   {
+    "id": "11-record",
+    "title": "The Record",
+    "question": "What did investigators conclude?",
+    "hero_shot": "E07_038",
+    "hero_hold_s": 11.7
+   },
+   {
+    "id": "12-nobody-calculated",
+    "title": "Nobody Did the Math",
+    "question": "What is the lesson?",
+    "hero_shot": "E07_043",
+    "hero_hold_s": 14.1
+   }
+  ],
+  "seam": {
+   "shot_id": "E07_SEAM",
+   "hold_s": 1.6
+  },
+  "audio_seam": {
+   "shot_id": "E07_SEAM",
+   "start_s": 279.702,
+   "end_s": 281.302
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E07_001",
+   "start": 0.0,
+   "end": 9.42,
+   "duration_s": 9.42,
+   "template": "KineticStatement",
+   "chapter": "1-double-load",
+   "line": "Two walkways hung over one thousand six hundred dancers. One nut was carrying both. The drawing had a stamp that said someone checked.",
+   "narration": {
+    "text": "Two walkways hung over one thousand six hundred dancers. One nut was carrying both. The drawing had a stamp that said someone checked.",
+    "word_count": 23,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E07_S001"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Report introduction: July 17 1981 approximately 7:05 p.m.",
+   "asset": {
+    "file": "e07-006-report-introduction.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-006-report-introduction.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "DOUBLE LOAD",
+     "headline": true,
+     "groups": [
+      {
+       "text": "DOUBLE",
+       "at": 0.35
+      },
+      {
+       "text": "LOAD",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 9.07,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "DOUBLE LOAD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "TWO WALKWAYS"
+      },
+      {
+       "text": "ONE NUT"
+      },
+      {
+       "text": "STAMP SAID",
+       "sub": "CHECKED"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.18,
+       "fray": 4.78
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.68,
+       "fray": 7.28
+      }
+     ],
+     "steps": [
+      0.2,
+      4.18,
+      6.68
+     ],
+     "step_anchors": [
+      {
+       "word": "Two",
+       "onset_s": 0.0
+      },
+      {
+       "word": "nut",
+       "onset_s": 4.18
+      },
+      {
+       "word": "stamp",
+       "onset_s": 6.68
+      }
+     ],
+     "out": 9.4
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_002",
+   "start": 9.42,
+   "end": 19.52,
+   "duration_s": 10.1,
+   "template": "DocPage",
+   "chapter": "1-double-load",
+   "line": "On July seventeenth, nineteen eighty-one, at the Hyatt Regency in Kansas City, the fourth-floor walkway fell onto the second-floor walkway, and both fell into the atrium.",
+   "narration": {
+    "text": "On July seventeenth, nineteen eighty-one, at the Hyatt Regency in Kansas City, the fourth-floor walkway fell onto the second-floor walkway, and both fell into the atrium.",
+    "word_count": 26,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E07_S002"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.4 schematic of walkways from north wall, upright",
+   "asset": {
+    "file": "e07-011-fig34-walkways-schematic.jpg"
+   },
+   "asset_id": "e07-011-fig34-walkways-schematic.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 3.4 \u2014 WALKWAYS FROM NORTH WALL",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 10.0
+    },
+    "docAspect": 0.6985,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_003",
+   "start": 19.52,
+   "end": 27.04,
+   "duration_s": 7.52,
+   "template": "NumberCard2",
+   "chapter": "1-double-load",
+   "line": "One hundred fourteen people were killed and two hundred sixteen were injured. This is not only a story about a rod that was changed.",
+   "narration": {
+    "text": "One hundred fourteen people were killed and two hundred sixteen were injured. This is not only a story about a rod that was changed.",
+    "word_count": 24,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E07_S003"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Executive summary: July 17 1981 collapse account",
+   "asset": {
+    "file": "e07-003-exec-summary-collapse.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-003-exec-summary-collapse.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "114",
+     "unit": "KILLED",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 7.47,
+     "claim": "C01",
+     "sync": {
+      "word": "One",
+      "cue": "E07_S003",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "PEOPLE KILLED \u2014 JULY 17, 1981",
+     "reveal": [
+      1.14,
+      1.44
+     ],
+     "out": 7.47
+    },
+    "title": {
+     "text": "PEOPLE KILLED \u2014 JULY 17, 1981",
+     "reveal": [
+      1.14,
+      1.44
+     ],
+     "out": 7.47
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_004",
+   "start": 27.04,
+   "end": 38.5,
+   "duration_s": 11.46,
+   "template": "PhotoCard",
+   "chapter": "1-double-load",
+   "line": "It is a story about a load path that changed on paper, a review stamp that replaced a calculation, and a warning in nineteen seventy-nine that should have forced every connection back onto the table.",
+   "narration": {
+    "text": "It is a story about a load path that changed on paper, a review stamp that replaced a calculation, and a warning in nineteen seventy-nine that should have forced every connection back onto the table.",
+    "word_count": 35,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E07_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NBSIR abstract: most probable cause and doubled load, upright",
+   "asset": {
+    "file": "e07-002-report-abstract.jpg"
+   },
+   "asset_id": "e07-002-report-abstract.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "STAMP REPLACED MATH",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.44
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "STAMP CHAIN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LOAD PATH",
+       "sub": "CHANGED"
+      },
+      {
+       "text": "REVIEW STAMP"
+      },
+      {
+       "text": "REPLACED",
+       "sub": "CALCULATION"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.32,
+       "fray": 3.92
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.24,
+       "fray": 4.84
+      }
+     ],
+     "steps": [
+      0.98,
+      3.32,
+      4.24
+     ],
+     "step_anchors": [
+      {
+       "word": "load",
+       "onset_s": 0.98
+      },
+      {
+       "word": "stamp",
+       "onset_s": 3.32
+      },
+      {
+       "word": "calculation",
+       "onset_s": 4.24
+      }
+     ],
+     "out": 11.44
+    }
+   }
+  },
+  {
+   "shot_id": "E07_005",
+   "start": 38.5,
+   "end": 53.9,
+   "duration_s": 15.4,
+   "template": "PhotoCard",
+   "chapter": "2-tea-dance",
+   "line": "The atrium was the hotel's showpiece. Three suspended walkways crossed it, at the second, third, and fourth floors. The third-floor walkway was offset and hung on its own. The second and fourth were stacked, one above the other, over the lobby floor.",
+   "narration": {
+    "text": "The atrium was the hotel's showpiece. Three suspended walkways crossed it, at the second, third, and fourth floors. The third-floor walkway was offset and hung on its own. The second and fourth were stacked, one above the other, over the lobby floor.",
+    "word_count": 42,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E07_S005",
+     "E07_S006"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.3 elevation of atrium looking north, upright",
+   "asset": {
+    "file": "e07-010-fig33-atrium-elevation.jpg"
+   },
+   "asset_id": "e07-010-fig33-atrium-elevation.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIG. 3.3 \u2014 ATRIUM ELEVATION",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 15.38
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E07_006",
+   "start": 53.9,
+   "end": 60.98,
+   "duration_s": 7.08,
+   "template": "DocPage",
+   "chapter": "2-tea-dance",
+   "line": "That Friday evening, a tea dance filled the atrium. People stood on the walkways to watch the band below.",
+   "narration": {
+    "text": "That Friday evening, a tea dance filled the atrium. People stood on the walkways to watch the band below.",
+    "word_count": 19,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E07_S007"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Collapse chronology July 17 evening timeline",
+   "asset": {
+    "file": "e07-022-collapse-chronology.jpg"
+   },
+   "asset_id": "e07-022-collapse-chronology.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "COLLAPSE CHRONOLOGY \u2014 JULY 17",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 6.98
+    },
+    "docAspect": 1.1222,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_007",
+   "start": 60.98,
+   "end": 73.911,
+   "duration_s": 12.931,
+   "template": "PhotoFull",
+   "chapter": "2-tea-dance",
+   "line": "At about seven oh five, the connections holding the fourth-floor walkway began to fail at one end. The upper walkway dropped onto the lower one, the lower connections gave way, and both walkways came down on the crowd.",
+   "narration": {
+    "text": "At about seven oh five, the connections holding the fourth-floor walkway began to fail at one end. The upper walkway dropped onto the lower one, the lower connections gave way, and both walkways came down on the crowd.",
+    "word_count": 38,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E07_S008"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 5.7 hanger rod pull-through at location 9UE, NBS photo",
+   "asset": {
+    "file": "e07-027-fig57-pull-through.jpg"
+   },
+   "asset_id": "e07-027-fig57-pull-through.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 5.7 \u2014 ROD PULL-THROUGH AT 9UE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.911
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_008",
+   "start": 73.911,
+   "end": 90.171,
+   "duration_s": 16.26,
+   "template": "PhotoCard",
+   "chapter": "2-tea-dance",
+   "line": "The third-floor walkway, hanging separately, stayed in place. The walkways were not balconies bolted to a wall. They were bridges in the air, and every pound of steel, concrete, and crowd had to travel up through a small number of rods to reach the roof framing above.",
+   "narration": {
+    "text": "The third-floor walkway, hanging separately, stayed in place. The walkways were not balconies bolted to a wall. They were bridges in the air, and every pound of steel, concrete, and crowd had to travel up through a small number of rods to reach the roof framing above.",
+    "word_count": 47,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E07_S009"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.6 third floor walkway framing plan, upright",
+   "asset": {
+    "file": "e07-013-fig36-third-framing.jpg"
+   },
+   "asset_id": "e07-013-fig36-third-framing.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIG. 3.6 \u2014 THIRD FLOOR FRAMING",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 16.24
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_009",
+   "start": 90.171,
+   "end": 100.511,
+   "duration_s": 10.34,
+   "template": "DocPage",
+   "chapter": "2-tea-dance",
+   "line": "To see the failure, follow one hanger rod. In the original design, a single continuous rod ran from the roof framing down past the fourth-floor beam to the second-floor beam.",
+   "narration": {
+    "text": "To see the failure, follow one hanger rod. In the original design, a single continuous rod ran from the roof framing down past the fourth-floor beam to the second-floor beam.",
+    "word_count": 30,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E07_S010"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.11 elevation of typical box beam-hanger rod assembly, upright",
+   "asset": {
+    "file": "e07-018-fig311-hanger-assembly.jpg"
+   },
+   "asset_id": "e07-018-fig311-hanger-assembly.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 3.11 \u2014 HANGER ROD ASSEMBLY",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 10.24
+    },
+    "docAspect": 0.7483,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_010",
+   "start": 100.511,
+   "end": 112.071,
+   "duration_s": 11.56,
+   "template": "PhotoCard",
+   "chapter": "3-one-rod",
+   "line": "A nut under each beam carried that walkway. The fourth-floor nut carried the fourth-floor walkway. The second-floor load passed through the rod, not through the fourth-floor beam.",
+   "narration": {
+    "text": "A nut under each beam carried that walkway. The fourth-floor nut carried the fourth-floor walkway. The second-floor load passed through the rod, not through the fourth-floor beam.",
+    "word_count": 27,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E07_S011"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.10 details of walkway box beams and cross beams, upright",
+   "asset": {
+    "file": "e07-017-fig310-box-beam-details.jpg"
+   },
+   "asset_id": "e07-017-fig310-box-beam-details.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIG. 3.10 \u2014 BOX BEAM DETAILS",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 11.54
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E07_011",
+   "start": 112.071,
+   "end": 127.191,
+   "duration_s": 15.12,
+   "template": "NumberCard2",
+   "chapter": "3-one-rod",
+   "line": "Federal investigators later put the design load at that upper connection at twenty point three kips. A kip is one thousand pounds of force, so picture about twenty thousand pounds arriving at one nut, one washer, and one welded steel box beam.",
+   "narration": {
+    "text": "Federal investigators later put the design load at that upper connection at twenty point three kips. A kip is one thousand pounds of force, so picture about twenty thousand pounds arriving at one nut, one washer, and one welded steel box beam.",
+    "word_count": 42,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E07_S012"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Table 9.5 span loadings nominal dead and design live load, upright",
+   "asset": {
+    "file": "e07-039-table95-span-loadings.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-039-table95-span-loadings.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "20.3",
+     "unit": "KIPS",
+     "reveal": [
+      3.74,
+      4.24
+     ],
+     "out": 15.07,
+     "claim": "C02",
+     "sync": {
+      "word": "twenty",
+      "cue": "E07_S012",
+      "onset_s": 3.74
+     }
+    },
+    "label": {
+     "text": "TWENTY POINT THREE KIPS \u2014 ONE ROD",
+     "reveal": [
+      3.74,
+      4.04
+     ],
+     "out": 15.07
+    },
+    "title": {
+     "text": "TWENTY POINT THREE KIPS \u2014 ONE ROD",
+     "reveal": [
+      3.74,
+      4.04
+     ],
+     "out": 15.07
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_012",
+   "start": 127.191,
+   "end": 139.891,
+   "duration_s": 12.7,
+   "template": "PhotoCard",
+   "chapter": "3-one-rod",
+   "line": "That distinction matters, because a hanger system is only as honest as its load path. Change where a rod ends, and you change which piece of steel has to carry the crowd, whether or not anyone redraws the numbers.",
+   "narration": {
+    "text": "That distinction matters, because a hanger system is only as honest as its load path. Change where a rod ends, and you change which piece of steel has to carry the crowd, whether or not anyone redraws the numbers.",
+    "word_count": 39,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E07_S013"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.14 simplified detail of walkway structural system, upright",
+   "asset": {
+    "file": "e07-020-fig314-simplified-detail.jpg"
+   },
+   "asset_id": "e07-020-fig314-simplified-detail.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FOLLOW THE LOAD",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.68
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "LOAD PATH",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LOAD PATH"
+      },
+      {
+       "text": "ROD ENDS",
+       "sub": "HERE"
+      },
+      {
+       "text": "STEEL CARRIES",
+       "sub": "CROWD"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 6.18,
+       "fray": 6.78
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.82,
+       "fray": 9.42
+      }
+     ],
+     "steps": [
+      4.02,
+      6.18,
+      8.82
+     ],
+     "step_anchors": [
+      {
+       "word": "load",
+       "onset_s": 4.02
+      },
+      {
+       "word": "ends",
+       "onset_s": 6.18
+      },
+      {
+       "word": "carry",
+       "onset_s": 8.82
+      }
+     ],
+     "out": 12.68
+    }
+   }
+  },
+  {
+   "shot_id": "E07_013",
+   "start": 139.891,
+   "end": 158.482,
+   "duration_s": 18.591,
+   "template": "PhotoCard",
+   "chapter": "3-one-rod",
+   "line": "Building that detail was awkward. The rod had to be threaded along much of its length so the upper nut could be run into position, and the threads could be damaged during erection. Havens Steel, the fabricator, proposed a simpler detail: two shorter rods instead of one long rod. The upper rod would hang the fourth-floor walkway from the roof.",
+   "narration": {
+    "text": "Building that detail was awkward. The rod had to be threaded along much of its length so the upper nut could be run into position, and the threads could be damaged during erection. Havens Steel, the fabricator, proposed a simpler detail: two shorter rods instead of one long rod. The upper rod would hang the fourth-floor walkway from the roof.",
+    "word_count": 60,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E07_S014",
+     "E07_S015"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10.2 as-built interrupted versus original continuous rod details, upright",
+   "asset": {
+    "file": "e07-042-fig102-rod-details.jpg"
+   },
+   "asset_id": "e07-042-fig102-rod-details.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIG. 10.2 \u2014 AS BUILT VS ORIGINAL",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 18.571
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "THREADING THE ROD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "THREADED ROD"
+      },
+      {
+       "text": "THREADS DAMAGED"
+      },
+      {
+       "text": "TWO SHORTER",
+       "sub": "RODS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.551,
+       "fray": 8.151
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.751,
+       "fray": 13.351
+      }
+     ],
+     "steps": [
+      2.751,
+      7.551,
+      12.751
+     ],
+     "step_anchors": [
+      {
+       "word": "threaded",
+       "onset_s": 2.751
+      },
+      {
+       "word": "damaged",
+       "onset_s": 7.551
+      },
+      {
+       "word": "shorter",
+       "onset_s": 12.751
+      }
+     ],
+     "out": 18.571
+    }
+   }
+  },
+  {
+   "shot_id": "E07_014",
+   "start": 158.482,
+   "end": 166.002,
+   "duration_s": 7.52,
+   "template": "NumberCard2",
+   "chapter": "4-two-rods",
+   "line": "A second rod, offset by four inches, would hang the second-floor walkway from the fourth-floor beam itself. Nothing got heavier.",
+   "narration": {
+    "text": "A second rod, offset by four inches, would hang the second-floor walkway from the fourth-floor beam itself. Nothing got heavier.",
+    "word_count": 20,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E07_S016"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.8 details of walkway stringers, upright",
+   "asset": {
+    "file": "e07-015-fig38-stringer-details.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-015-fig38-stringer-details.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "4",
+     "unit": "IN",
+     "reveal": [
+      1.64,
+      2.14
+     ],
+     "out": 7.47,
+     "claim": "C10",
+     "sync": {
+      "word": "four",
+      "cue": "E07_S016",
+      "onset_s": 1.64
+     }
+    },
+    "label": {
+     "text": "INCHES \u2014 ROD OFFSET",
+     "reveal": [
+      1.88,
+      2.18
+     ],
+     "out": 7.47
+    },
+    "title": {
+     "text": "INCHES \u2014 ROD OFFSET",
+     "reveal": [
+      1.88,
+      2.18
+     ],
+     "out": 7.47
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_015",
+   "start": 166.002,
+   "end": 173.842,
+   "duration_s": 7.84,
+   "template": "PhotoCard",
+   "chapter": "4-two-rods",
+   "line": "No walkway gained weight. But the path the weight traveled changed completely, and the fourth-floor connection now carried both walkways.",
+   "narration": {
+    "text": "No walkway gained weight. But the path the weight traveled changed completely, and the fourth-floor connection now carried both walkways.",
+    "word_count": 20,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E07_S017"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.7 fourth floor walkway framing plan, upright",
+   "asset": {
+    "file": "e07-014-fig37-fourth-framing.jpg"
+   },
+   "asset_id": "e07-014-fig37-fourth-framing.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "NOTHING GOT HEAVIER",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.82
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "DOUBLE LOAD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SAME WEIGHT"
+      },
+      {
+       "text": "PATH CHANGED"
+      },
+      {
+       "text": "BOTH CARRIED"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.94,
+       "fray": 2.54
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.12,
+       "fray": 6.72
+      }
+     ],
+     "steps": [
+      0.86,
+      1.94,
+      6.12
+     ],
+     "step_anchors": [
+      {
+       "word": "weight",
+       "onset_s": 0.86
+      },
+      {
+       "word": "path",
+       "onset_s": 1.94
+      },
+      {
+       "word": "carried",
+       "onset_s": 6.12
+      }
+     ],
+     "out": 7.82
+    }
+   }
+  },
+  {
+   "shot_id": "E07_016",
+   "start": 173.842,
+   "end": 181.002,
+   "duration_s": 7.16,
+   "template": "QuoteCard",
+   "chapter": "5-mechanism",
+   "line": "That is the whole mechanism, and it fits in one sentence. One rod meant each nut carried one walkway.",
+   "narration": {
+    "text": "That is the whole mechanism, and it fits in one sentence. One rod meant each nut carried one walkway.",
+    "word_count": 19,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E07_S018"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.9 typical transverse section of walkway deck, upright",
+   "asset": {
+    "file": "e07-016-fig39-transverse-section.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-016-fig39-transverse-section.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "One rod meant each nut carried one walkway",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 7.11,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Blueprint Error",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 7.11
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E07_017",
+   "start": 181.002,
+   "end": 201.862,
+   "duration_s": 20.86,
+   "template": "NumberCard2",
+   "chapter": "5-mechanism",
+   "line": "Two rods meant the upper nut carried two. Investigators calculated that the change doubled the design load on the fourth-floor connection, from twenty point three kips to forty point seven kips. The connection had not been made stronger to match. It was still a nut and washer bearing against the bottom of a box beam made from two steel channels welded toe to toe.",
+   "narration": {
+    "text": "Two rods meant the upper nut carried two. Investigators calculated that the change doubled the design load on the fourth-floor connection, from twenty point three kips to forty point seven kips. The connection had not been made stronger to match. It was still a nut and washer bearing against the bottom of a box beam made from two steel channels welded toe to toe.",
+    "word_count": 64,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E07_S019",
+     "E07_S020"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Table 9.6 forces acting on walkway hanger rods, upright",
+   "asset": {
+    "file": "e07-040-table96-hanger-forces.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-040-table96-hanger-forces.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "40.7",
+     "unit": "KIPS",
+     "reveal": [
+      9.44,
+      9.94
+     ],
+     "out": 20.81,
+     "claim": "C03",
+     "sync": {
+      "word": "forty",
+      "cue": "E07_S019",
+      "onset_s": 9.44
+     }
+    },
+    "label": {
+     "text": "FORTY POINT SEVEN KIPS \u2014 TWO RODS",
+     "reveal": [
+      9.44,
+      9.74
+     ],
+     "out": 20.81
+    },
+    "title": {
+     "text": "FORTY POINT SEVEN KIPS \u2014 TWO RODS",
+     "reveal": [
+      9.44,
+      9.74
+     ],
+     "out": 20.81
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_018",
+   "start": 201.862,
+   "end": 207.402,
+   "duration_s": 5.54,
+   "template": "PhotoFull",
+   "chapter": "5-mechanism",
+   "line": "When the load rose, the channel flanges bent, the weld split, and the nut and washer pulled through the beam.",
+   "narration": {
+    "text": "When the load rose, the channel flanges bent, the weld split, and the nut and washer pulled through the beam.",
+    "word_count": 20,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E07_S021"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 5.8 end view of box beam at location 9UE, NBS photo",
+   "asset": {
+    "file": "e07-028-fig58-end-view.jpg"
+   },
+   "asset_id": "e07-028-fig58-end-view.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 5.8 \u2014 BOX BEAM END VIEW",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 5.52
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_019",
+   "start": 207.402,
+   "end": 218.553,
+   "duration_s": 11.151,
+   "template": "PhotoFull",
+   "chapter": "5-mechanism",
+   "line": "The rod did not snap. The beam let go around it. Investigators later tested full-size replicas of the connection and watched the same pull-through failure happen in the laboratory.",
+   "narration": {
+    "text": "The rod did not snap. The beam let go around it. Investigators later tested full-size replicas of the connection and watched the same pull-through failure happen in the laboratory.",
+    "word_count": 29,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E07_S022"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 5.10 deformation and washer imprint at 9UE, NBS photo",
+   "asset": {
+    "file": "e07-029-fig510-washer-imprint.jpg"
+   },
+   "asset_id": "e07-029-fig510-washer-imprint.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 5.10 \u2014 WASHER IMPRINT AT 9UE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.131
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_020",
+   "start": 218.553,
+   "end": 227.173,
+   "duration_s": 8.62,
+   "template": "PhotoFull",
+   "chapter": "5-mechanism",
+   "line": "The beam did not need to break in half. It only needed to open enough for the nut to pass through, and then the walkway had nothing left to hang from.",
+   "narration": {
+    "text": "The beam did not need to break in half. It only needed to open enough for the nut to pass through, and then the walkway had nothing left to hang from.",
+    "word_count": 31,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E07_S023"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 6.32 in-plane load deflection curve, upright",
+   "asset": {
+    "file": "e07-033-fig632-load-deflection.jpg"
+   },
+   "asset_id": "e07-033-fig632-load-deflection.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 6.32 \u2014 LOAD DEFLECTION CURVE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.6
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_021",
+   "start": 227.173,
+   "end": 240.153,
+   "duration_s": 12.98,
+   "template": "NumberCard2",
+   "chapter": "5-mechanism",
+   "line": "Here is the part the simple version leaves out. Even the original one-rod design was not strong enough. Testing and analysis showed the connection reached only about sixty percent of the ultimate capacity the Kansas City building code expected.",
+   "narration": {
+    "text": "Here is the part the simple version leaves out. Even the original one-rod design was not strong enough. Testing and analysis showed the connection reached only about sixty percent of the ultimate capacity the Kansas City building code expected.",
+    "word_count": 39,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E07_S024",
+     "E07_S025"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Conclusions page 251 design loads 20.3 and 40.7 kips",
+   "asset": {
+    "file": "e07-044-conclusions-251.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-044-conclusions-251.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "60",
+     "unit": "%",
+     "reveal": [
+      8.92,
+      9.42
+     ],
+     "out": 12.93,
+     "claim": "C06",
+     "sync": {
+      "word": "sixty",
+      "cue": "E07_S025",
+      "onset_s": 8.92
+     }
+    },
+    "label": {
+     "text": "PERCENT OF CODE \u2014 ORIGINAL",
+     "reveal": [
+      9.62,
+      9.92
+     ],
+     "out": 12.93
+    },
+    "title": {
+     "text": "PERCENT OF CODE \u2014 ORIGINAL",
+     "reveal": [
+      9.62,
+      9.92
+     ],
+     "out": 12.93
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_022",
+   "start": 240.153,
+   "end": 248.313,
+   "duration_s": 8.16,
+   "template": "PhotoCard",
+   "chapter": "6-already-short",
+   "line": "So the shop change did not turn a safe connection into a dangerous one. It doubled the load on a connection that was already short of the code.",
+   "narration": {
+    "text": "So the shop change did not turn a safe connection into a dangerous one. It doubled the load on a connection that was already short of the code.",
+    "word_count": 28,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E07_S026"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 10.1 comparison of connection capacities and loads, upright",
+   "asset": {
+    "file": "e07-041-fig101-capacity-bars.jpg"
+   },
+   "asset_id": "e07-041-fig101-capacity-bars.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "ALREADY SHORT",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.14
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "ALREADY SHORT",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SAFE CONNECTION"
+      },
+      {
+       "text": "LOAD DOUBLED"
+      },
+      {
+       "text": "ALREADY SHORT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.28,
+       "fray": 4.88
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.02,
+       "fray": 6.62
+      }
+     ],
+     "steps": [
+      1.92,
+      4.28,
+      6.02
+     ],
+     "step_anchors": [
+      {
+       "word": "safe",
+       "onset_s": 1.92
+      },
+      {
+       "word": "doubled",
+       "onset_s": 4.28
+      },
+      {
+       "word": "already",
+       "onset_s": 6.02
+      }
+     ],
+     "out": 8.14
+    }
+   }
+  },
+  {
+   "shot_id": "E07_023",
+   "start": 248.313,
+   "end": 254.853,
+   "duration_s": 6.54,
+   "template": "NumberCard2",
+   "chapter": "6-already-short",
+   "line": "As built, the connection's tested strength averaged eighteen point six kips, while the design load demanded forty point seven.",
+   "narration": {
+    "text": "As built, the connection's tested strength averaged eighteen point six kips, while the design load demanded forty point seven.",
+    "word_count": 19,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E07_S027"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Comparison of loads and connection capacities text page 239",
+   "asset": {
+    "file": "e07-037-capacity-comparison-text.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-037-capacity-comparison-text.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "18.6",
+     "unit": "KIPS",
+     "reveal": [
+      2.52,
+      3.02
+     ],
+     "out": 6.49,
+     "claim": "C04",
+     "sync": {
+      "word": "eighteen",
+      "cue": "E07_S027",
+      "onset_s": 2.52
+     }
+    },
+    "label": {
+     "text": "EIGHTEEN POINT SIX KIPS \u2014 TESTED",
+     "reveal": [
+      2.52,
+      2.82
+     ],
+     "out": 6.49
+    },
+    "title": {
+     "text": "EIGHTEEN POINT SIX KIPS \u2014 TESTED",
+     "reveal": [
+      2.52,
+      2.82
+     ],
+     "out": 6.49
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_024",
+   "start": 254.853,
+   "end": 263.773,
+   "duration_s": 8.92,
+   "template": "NumberCard2",
+   "chapter": "6-already-short",
+   "line": "On the night of the dance, the most heavily loaded connection was carrying an estimated twenty-one point four kips, already beyond what tests said it could hold.",
+   "narration": {
+    "text": "On the night of the dance, the most heavily loaded connection was carrying an estimated twenty-one point four kips, already beyond what tests said it could hold.",
+    "word_count": 27,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E07_S028"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Forces acting on hanger rods at time of collapse text",
+   "asset": {
+    "file": "e07-035-forces-at-collapse.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-035-forces-at-collapse.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "21.4",
+     "unit": "KIPS",
+     "reveal": [
+      4.24,
+      4.74
+     ],
+     "out": 8.87,
+     "claim": "C07",
+     "sync": {
+      "word": "twenty-one",
+      "cue": "E07_S028",
+      "onset_s": 4.24
+     }
+    },
+    "label": {
+     "text": "TWENTY-ONE POINT FOUR KIPS \u2014 THAT NIGHT",
+     "reveal": [
+      4.24,
+      4.54
+     ],
+     "out": 8.87
+    },
+    "title": {
+     "text": "TWENTY-ONE POINT FOUR KIPS \u2014 THAT NIGHT",
+     "reveal": [
+      4.24,
+      4.54
+     ],
+     "out": 8.87
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_025",
+   "start": 263.773,
+   "end": 279.702,
+   "duration_s": 15.929,
+   "template": "WaterfallChart2",
+   "chapter": "6-already-short",
+   "line": "Put those numbers side by side and the dance becomes almost incidental. A connection tested at eighteen point six kips was asked, by design, for forty point seven. The code expected an ultimate capacity near sixty-eight. The as-built detail delivered barely a quarter of that.",
+   "narration": {
+    "text": "Put those numbers side by side and the dance becomes almost incidental. A connection tested at eighteen point six kips was asked, by design, for forty point seven. The code expected an ultimate capacity near sixty-eight. The as-built detail delivered barely a quarter of that.",
+    "word_count": 45,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E07_S029",
+     "E07_S030"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Summary and conclusions page 249",
+   "asset": {
+    "file": "e07-043-conclusions-249.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-043-conclusions-249.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CODE EXPECTED KIPS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 15.779
+    },
+    "source": "NBSIR 82-2465",
+    "chart": {
+     "start": {
+      "label": "AT LEAST",
+      "value": 68,
+      "valueText": "68",
+      "claim": "C05"
+     },
+     "steps": [
+      {
+       "label": "SHORTFALL",
+       "value": -49.4,
+       "valueText": "-49.4",
+       "claim": "C12"
+      }
+     ],
+     "total": {
+      "label": "TESTED",
+      "value": 18.6,
+      "valueText": "18.6",
+      "claim": "C04"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 15.779
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E07_SEAM",
+   "start": 279.702,
+   "end": 281.302,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "6-already-short",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E07_S031"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Shop drawings section listing Drawing 30 box beams and hanger rods",
+   "asset": {
+    "file": "e07-008-shop-drawings-list.jpg"
+   },
+   "asset_id": "e07-008-shop-drawings-list.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SHOP DRAWINGS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_026",
+   "start": 281.302,
+   "end": 291.622,
+   "duration_s": 10.32,
+   "template": "DocPage",
+   "chapter": "7-who-checked",
+   "line": "So who checked the change? That question produced two different stories. Havens said it telephoned the structural engineers and received approval for the two-rod detail.",
+   "narration": {
+    "text": "So who checked the change? That question produced two different stories. Havens said it telephoned the structural engineers and received approval for the two-rod detail.",
+    "word_count": 25,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E07_S031"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Estimate of walkway occupancy at time of collapse text",
+   "asset": {
+    "file": "e07-023-occupancy-estimate.jpg"
+   },
+   "asset_id": "e07-023-occupancy-estimate.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "OCCUPANCY ESTIMATE \u2014 WALKWAYS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 10.22
+    },
+    "docAspect": 0.8979,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_027",
+   "start": 291.622,
+   "end": 304.562,
+   "duration_s": 12.94,
+   "template": "PhotoCard",
+   "chapter": "7-who-checked",
+   "line": "The engineers later denied that the call happened. What is not disputed is the paper. In February nineteen seventy-nine, forty-two shop drawings reached the engineering firm, including the drawing with the changed hanger detail.",
+   "narration": {
+    "text": "The engineers later denied that the call happened. What is not disputed is the paper. In February nineteen seventy-nine, forty-two shop drawings reached the engineering firm, including the drawing with the changed hanger detail.",
+    "word_count": 34,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E07_S032"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Documents reviewed: firms and roles list",
+   "asset": {
+    "file": "e07-007-report-firms-roles.jpg"
+   },
+   "asset_id": "e07-007-report-firms-roles.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "REPORT \u2014 FIRMS AND ROLES",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.92
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_028",
+   "start": 304.562,
+   "end": 316.842,
+   "duration_s": 12.28,
+   "template": "NumberCard2",
+   "chapter": "7-who-checked",
+   "line": "Ten days later, the set went back stamped as reviewed. The stamp said the drawings had been checked. Nobody has produced a calculation showing that anyone recomputed the load on that fourth-floor connection before it was built.",
+   "narration": {
+    "text": "Ten days later, the set went back stamped as reviewed. The stamp said the drawings had been checked. Nobody has produced a calculation showing that anyone recomputed the load on that fourth-floor connection before it was built.",
+    "word_count": 37,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E07_S033",
+     "E07_S034"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "General layout of the Hyatt Regency atrium text",
+   "asset": {
+    "file": "e07-009-atrium-layout-text.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-009-atrium-layout-text.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "42",
+     "unit": "DRAWINGS",
+     "reveal": [
+      2.12,
+      2.62
+     ],
+     "out": 12.23,
+     "claim": "C08",
+     "sync": {
+      "word": "stamped",
+      "cue": "E07_S033",
+      "onset_s": 2.12
+     }
+    },
+    "label": {
+     "text": "DRAWINGS STAMPED AS REVIEWED",
+     "reveal": [
+      4.46,
+      4.76
+     ],
+     "out": 12.23
+    },
+    "title": {
+     "text": "DRAWINGS STAMPED AS REVIEWED",
+     "reveal": [
+      4.46,
+      4.76
+     ],
+     "out": 12.23
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_029",
+   "start": 316.842,
+   "end": 332.462,
+   "duration_s": 15.62,
+   "template": "PhotoCard",
+   "chapter": "7-who-checked",
+   "line": "Notice what the stamp could not do. It could not distinguish between a drawing that had been read and a connection that had been calculated. Once the set came back approved, the fabricator could build the detail in good faith, and the building inherited a decision nobody could later reconstruct.",
+   "narration": {
+    "text": "Notice what the stamp could not do. It could not distinguish between a drawing that had been read and a connection that had been calculated. Once the set came back approved, the fabricator could build the detail in good faith, and the building inherited a decision nobody could later reconstruct.",
+    "word_count": 50,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E07_S035",
+     "E07_S036"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Executive summary conclusions list",
+   "asset": {
+    "file": "e07-005-exec-summary-conclusions.jpg"
+   },
+   "asset_id": "e07-005-exec-summary-conclusions.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "STAMP IS NOT MATH",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.6
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "STAMP CHAIN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "DRAWING READ"
+      },
+      {
+       "text": "CONNECTION",
+       "sub": "CALCULATED"
+      },
+      {
+       "text": "BUILD IN",
+       "sub": "GOOD FAITH"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.96,
+       "fray": 6.56
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.64,
+       "fray": 10.24
+      }
+     ],
+     "steps": [
+      4.2,
+      5.96,
+      9.64
+     ],
+     "step_anchors": [
+      {
+       "word": "read",
+       "onset_s": 4.2
+      },
+      {
+       "word": "calculated",
+       "onset_s": 5.96
+      },
+      {
+       "word": "build",
+       "onset_s": 9.64
+      }
+     ],
+     "out": 15.6
+    }
+   }
+  },
+  {
+   "shot_id": "E07_030",
+   "start": 332.462,
+   "end": 344.762,
+   "duration_s": 12.3,
+   "template": "DocPage",
+   "chapter": "7-who-checked",
+   "line": "The stamp chain is where responsibility dissolved. The project engineer expected the fabricator to design the connections. The drawings he issued, however, showed a connection detail that looked already designed.",
+   "narration": {
+    "text": "The stamp chain is where responsibility dissolved. The project engineer expected the fabricator to design the connections. The drawings he issued, however, showed a connection detail that looked already designed.",
+    "word_count": 30,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E07_S037"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.15 unified designation of walkway components, upright",
+   "asset": {
+    "file": "e07-021-fig315-component-designation.jpg"
+   },
+   "asset_id": "e07-021-fig315-component-designation.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 3.15 \u2014 COMPONENT DESIGNATION",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 12.2
+    },
+    "docAspect": 0.8979,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_031",
+   "start": 344.762,
+   "end": 369.07,
+   "duration_s": 24.308,
+   "template": "PhotoCard",
+   "chapter": "8-stamp-chain",
+   "line": "The fabricator changed that detail for constructability and treated approval as a phone call. The review of forty-two drawings was handed down and spot-checked, and the changed detail passed through with the engineering stamp on it. Each person could point to someone else who was supposed to own the connection. The load path, meanwhile, belonged to no one. A stamp recorded that paper had moved. It did not record that the math had been done.",
+   "narration": {
+    "text": "The fabricator changed that detail for constructability and treated approval as a phone call. The review of forty-two drawings was handed down and spot-checked, and the changed detail passed through with the engineering stamp on it. Each person could point to someone else who was supposed to own the connection. The load path, meanwhile, belonged to no one. A stamp recorded that paper had moved. It did not record that the math had been done.",
+    "word_count": 75,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E07_S038",
+     "E07_S039",
+     "E07_S040"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.12 framing plan for atrium roof, upright",
+   "asset": {
+    "file": "e07-019-fig312-roof-framing.jpg"
+   },
+   "asset_id": "e07-019-fig312-roof-framing.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "NOBODY OWNED IT",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 24.288
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "NOBODY OWNED IT",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "STAMP ON IT"
+      },
+      {
+       "text": "EACH POINTED",
+       "sub": "ELSEWHERE"
+      },
+      {
+       "text": "LOAD PATH"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 13.548,
+       "fray": 14.148
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 16.548,
+       "fray": 17.148
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 16.548,
+       "fray": 17.148
+      }
+     ],
+     "steps": [
+      11.408,
+      13.548,
+      16.548
+     ],
+     "step_anchors": [
+      {
+       "word": "stamp",
+       "onset_s": 11.408
+      },
+      {
+       "word": "point",
+       "onset_s": 13.548
+      },
+      {
+       "word": "load",
+       "onset_s": 16.548
+      }
+     ],
+     "out": 24.288
+    }
+   }
+  },
+  {
+   "shot_id": "E07_032",
+   "start": 369.07,
+   "end": 387.69,
+   "duration_s": 18.62,
+   "template": "NumberCard2",
+   "chapter": "8-stamp-chain",
+   "line": "Then the building gave a warning. On October fourteenth, nineteen seventy-nine, while the hotel was still under construction, more than two thousand seven hundred square feet of the atrium roof collapsed. Nobody was killed, but a steel connection failure inside the same atrium should have ended any assumption that the drawings were fine.",
+   "narration": {
+    "text": "Then the building gave a warning. On October fourteenth, nineteen seventy-nine, while the hotel was still under construction, more than two thousand seven hundred square feet of the atrium roof collapsed. Nobody was killed, but a steel connection failure inside the same atrium should have ended any assumption that the drawings were fine.",
+    "word_count": 53,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E07_S041",
+     "E07_S042"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Table 5.4 alignment of upper hanger rods, upright",
+   "asset": {
+    "file": "e07-026-table54-alignment.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-026-table54-alignment.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2,700",
+     "unit": "SQ FT",
+     "reveal": [
+      7.0,
+      7.5
+     ],
+     "out": 18.57,
+     "claim": "C09",
+     "sync": {
+      "word": "two",
+      "cue": "E07_S041",
+      "onset_s": 7.0
+     }
+    },
+    "label": {
+     "text": "MORE THAN 2,700 SQ FT \u2014 ROOF",
+     "reveal": [
+      9.52,
+      9.82
+     ],
+     "out": 18.57
+    },
+    "title": {
+     "text": "MORE THAN 2,700 SQ FT \u2014 ROOF",
+     "reveal": [
+      9.52,
+      9.82
+     ],
+     "out": 18.57
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_033",
+   "start": 387.69,
+   "end": 405.29,
+   "duration_s": 17.6,
+   "template": "PhotoCard",
+   "chapter": "9-roof-warning",
+   "line": "The engineering firm wrote to the owner that it would check the steel connections. An independent firm was hired to investigate the roof. But the walkway connections were never recalculated. The review that was promised after the roof fell did not reach the detail that would kill one hundred fourteen people twenty-one months later.",
+   "narration": {
+    "text": "The engineering firm wrote to the owner that it would check the steel connections. An independent firm was hired to investigate the roof. But the walkway connections were never recalculated. The review that was promised after the roof fell did not reach the detail that would kill one hundred fourteen people twenty-one months later.",
+    "word_count": 54,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E07_S043",
+     "E07_S044"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3.5 second floor walkway framing plan, upright",
+   "asset": {
+    "file": "e07-012-fig35-second-framing.jpg"
+   },
+   "asset_id": "e07-012-fig35-second-framing.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "NEVER RECALCULATED",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 17.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E07_034",
+   "start": 405.29,
+   "end": 422.57,
+   "duration_s": 17.28,
+   "template": "DocPage",
+   "chapter": "9-roof-warning",
+   "line": "A roof collapse during construction is the cheapest warning a building can give. It costs steel and schedule, not lives. The question it should have forced was not only why did that connection fail, but which other connections were designed, changed, and stamped the same way.",
+   "narration": {
+    "text": "A roof collapse during construction is the cheapest warning a building can give. It costs steel and schedule, not lives. The question it should have forced was not only why did that connection fail, but which other connections were designed, changed, and stamped the same way.",
+    "word_count": 46,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E07_S045",
+     "E07_S046"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NBSIR 82-2465 report cover, Investigation of the Kansas City Hyatt Regency Walkways Collapse",
+   "asset": {
+    "file": "e07-001-report-cover.jpg"
+   },
+   "asset_id": "e07-001-report-cover.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NBSIR 82-2465 \u2014 FINAL REPORT",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 17.18
+    },
+    "docAspect": 0.9479,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_035",
+   "start": 422.57,
+   "end": 432.639,
+   "duration_s": 10.069,
+   "template": "PhotoCard",
+   "chapter": "9-roof-warning",
+   "line": "The hotel opened in July nineteen eighty. For a year, the walkways carried guests without visible distress, which is exactly how an under-strength connection hides.",
+   "narration": {
+    "text": "The hotel opened in July nineteen eighty. For a year, the walkways carried guests without visible distress, which is exactly how an under-strength connection hides.",
+    "word_count": 25,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E07_S047"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Interpretation of tests analyses and observations text",
+   "asset": {
+    "file": "e07-036-interpretation-intro.jpg"
+   },
+   "asset_id": "e07-036-interpretation-intro.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "INTERPRETATION \u2014 TESTS AND ANALYSIS",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 10.049
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E07_036",
+   "start": 432.639,
+   "end": 443.539,
+   "duration_s": 10.9,
+   "template": "PhotoFull",
+   "chapter": "10-quiet-year",
+   "line": "It does not announce itself at ordinary loads. It waits for the evening when the walkway is full, the band is playing, and people gather at the rail to watch.",
+   "narration": {
+    "text": "It does not announce itself at ordinary loads. It waits for the evening when the walkway is full, the band is playing, and people gather at the rail to watch.",
+    "word_count": 30,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E07_S048"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 5.28 specimen before and after removal, NBS photo",
+   "asset": {
+    "file": "e07-030-fig528-specimen.jpg"
+   },
+   "asset_id": "e07-030-fig528-specimen.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 5.28 \u2014 SPECIMEN BEFORE AND AFTER",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 10.88
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E07_037",
+   "start": 443.539,
+   "end": 462.739,
+   "duration_s": 19.2,
+   "template": "PhotoCard",
+   "chapter": "10-quiet-year",
+   "line": "Investigators found that dancing itself added little. The crowd's standing weight was enough. The connection was already carrying more than its tested strength before anyone took a step in time to the music. The failure began where the load was highest, and once one connection pulled through, its neighbors inherited a load they could not hold either.",
+   "narration": {
+    "text": "Investigators found that dancing itself added little. The crowd's standing weight was enough. The connection was already carrying more than its tested strength before anyone took a step in time to the music. The failure began where the load was highest, and once one connection pulled through, its neighbors inherited a load they could not hold either.",
+    "word_count": 57,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E07_S049",
+     "E07_S050"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Table 4.1 estimated upper bound walkway occupancy total 63, upright",
+   "asset": {
+    "file": "e07-024-table41-occupancy.jpg"
+   },
+   "asset_id": "e07-024-table41-occupancy.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "STANDING WEIGHT",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 19.18
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "STANDING WEIGHT",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "DANCING ADDED",
+       "sub": "LITTLE"
+      },
+      {
+       "text": "STANDING WEIGHT"
+      },
+      {
+       "text": "NEIGHBORS",
+       "sub": "INHERIT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.12,
+       "fray": 3.72
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 16.22,
+       "fray": 16.82
+      }
+     ],
+     "steps": [
+      0.78,
+      3.12,
+      16.22
+     ],
+     "step_anchors": [
+      {
+       "word": "dancing",
+       "onset_s": 0.78
+      },
+      {
+       "word": "standing",
+       "onset_s": 3.12
+      },
+      {
+       "word": "neighbors",
+       "onset_s": 16.22
+      }
+     ],
+     "out": 19.18
+    }
+   }
+  },
+  {
+   "shot_id": "E07_038",
+   "start": 462.739,
+   "end": 474.439,
+   "duration_s": 11.7,
+   "template": "QuoteCard",
+   "chapter": "11-record",
+   "line": "The federal investigation, published as NBSIR eighty-two, twenty-four sixty-five, named the most probable cause plainly: the box beam and hanger rod connections did not have enough load capacity.",
+   "narration": {
+    "text": "The federal investigation, published as NBSIR eighty-two, twenty-four sixty-five, named the most probable cause plainly: the box beam and hanger rod connections did not have enough load capacity.",
+    "word_count": 28,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E07_S051"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Effect of change in hanger rod arrangement text page 241",
+   "asset": {
+    "file": "e07-038-effect-of-change-text.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-038-effect-of-change-text.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "did not have enough load capacity",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 11.28,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "via NBSIR 82-2465",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 11.28
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E07_039",
+   "start": 474.439,
+   "end": 486.539,
+   "duration_s": 12.1,
+   "template": "DocPage",
+   "chapter": "11-record",
+   "line": "The legal and licensing record went further. The Missouri licensing board later found the engineers and their firm guilty of gross negligence and unprofessional conduct, and their licenses were revoked.",
+   "narration": {
+    "text": "The legal and licensing record went further. The Missouri licensing board later found the engineers and their firm guilty of gross negligence and unprofessional conduct, and their licenses were revoked.",
+    "word_count": 30,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E07_S052"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Laboratory connection tests discussion text",
+   "asset": {
+    "file": "e07-031-lab-tests-text.jpg"
+   },
+   "asset_id": "e07-031-lab-tests-text.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "LABORATORY TESTS \u2014 DISCUSSION",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 12.0
+    },
+    "docAspect": 0.8979,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E07_040",
+   "start": 486.539,
+   "end": 504.547,
+   "duration_s": 18.008,
+   "template": "KineticStatement",
+   "chapter": "11-record",
+   "line": "The lesson written into engineering practice afterward was not simply draw stronger beams. It was that a fabricator's change is a design change, that shop drawings need a named reviewer who follows the whole load path, and that a stamp is evidence of review only when someone actually did the review.",
+   "narration": {
+    "text": "The lesson written into engineering practice afterward was not simply draw stronger beams. It was that a fabricator's change is a design change, that shop drawings need a named reviewer who follows the whole load path, and that a stamp is evidence of review only when someone actually did the review.",
+    "word_count": 51,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E07_S053"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Executive summary: shop drawings reviewed as indicated by stamps",
+   "asset": {
+    "file": "e07-004-exec-summary-stamps.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-004-exec-summary-stamps.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NAME THE REVIEWER",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NAME",
+       "at": 0.35
+      },
+      {
+       "text": "THE",
+       "at": 0.63
+      },
+      {
+       "text": "REVIEWER",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 17.658,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "NAME THE REVIEWER",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "FABRICATOR",
+       "sub": "CHANGE"
+      },
+      {
+       "text": "DESIGN CHANGE"
+      },
+      {
+       "text": "WHOLE LOAD",
+       "sub": "PATH"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.668,
+       "fray": 8.268
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 11.908,
+       "fray": 12.508
+      }
+     ],
+     "steps": [
+      6.76,
+      7.668,
+      11.908
+     ],
+     "step_anchors": [
+      {
+       "word": "change",
+       "onset_s": 6.76
+      },
+      {
+       "word": "design",
+       "onset_s": 7.668
+      },
+      {
+       "word": "whole",
+       "onset_s": 11.908
+      }
+     ],
+     "out": 17.988
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_041",
+   "start": 504.547,
+   "end": 522.767,
+   "duration_s": 18.22,
+   "template": "QuoteCard",
+   "chapter": "11-record",
+   "line": "The case also changed how engineers talk about delegated design. When a fabricator details a connection, the engineer of record still has to define the loads, review the result, and be able to show the work. Approval without calculation is not delegation. It is abdication with a stamp on it.",
+   "narration": {
+    "text": "The case also changed how engineers talk about delegated design. When a fabricator details a connection, the engineer of record still has to define the loads, review the result, and be able to show the work. Approval without calculation is not delegation. It is abdication with a stamp on it.",
+    "word_count": 50,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E07_S054",
+     "E07_S055"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Site investigation summary text",
+   "asset": {
+    "file": "e07-025-site-investigation.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-025-site-investigation.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "Approval without calculation is not delegation",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 18.17,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Blueprint Error",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 18.17
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E07_042",
+   "start": 522.767,
+   "end": 551.207,
+   "duration_s": 28.44,
+   "template": "PhotoCard",
+   "chapter": "11-record",
+   "line": "Two walkways hung over one thousand six hundred dancers, and one nut was carrying both. The original drawing asked that nut to carry one walkway, and even that was only about sixty percent of what the code required. A practical change doubled the load. A disputed phone call replaced a written calculation. Forty-two drawings came back with a stamp. A roof fell in, a review was promised, and the connection still was never checked. That is the blueprint error.",
+   "narration": {
+    "text": "Two walkways hung over one thousand six hundred dancers, and one nut was carrying both. The original drawing asked that nut to carry one walkway, and even that was only about sixty percent of what the code required. A practical change doubled the load. A disputed phone call replaced a written calculation. Forty-two drawings came back with a stamp. A roof fell in, a review was promised, and the connection still was never checked. That is the blueprint error.",
+    "word_count": 79,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E07_S056",
+     "E07_S057",
+     "E07_S058"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 6.7 full length box beam test photo, upright",
+   "asset": {
+    "file": "e07-032-fig67-box-beam-test.jpg"
+   },
+   "asset_id": "e07-032-fig67-box-beam-test.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ONE NUT, BOTH WALKWAYS",
+     "subline": "NBSIR 82-2465",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 28.42
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "DOUBLE LOAD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "TWO WALKWAYS"
+      },
+      {
+       "text": "ONE NUT"
+      },
+      {
+       "text": "STAMP RETURNED"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.78,
+       "fray": 4.38
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 20.1,
+       "fray": 20.7
+      }
+     ],
+     "steps": [
+      0.2,
+      3.78,
+      20.1
+     ],
+     "step_anchors": [
+      {
+       "word": "Two",
+       "onset_s": 0.0
+      },
+      {
+       "word": "nut",
+       "onset_s": 3.78
+      },
+      {
+       "word": "stamp",
+       "onset_s": 20.1
+      }
+     ],
+     "out": 28.42
+    }
+   }
+  },
+  {
+   "shot_id": "E07_043",
+   "start": 551.207,
+   "end": 565.307,
+   "duration_s": 14.1,
+   "template": "KineticStatement",
+   "chapter": "12-nobody-calculated",
+   "line": "The stamp said checked. Nobody did the math. Every safeguard in that chain was a person assuming the check lived somewhere else. The math was simple enough to do on one page. It just never got done.",
+   "narration": {
+    "text": "The stamp said checked. Nobody did the math. Every safeguard in that chain was a person assuming the check lived somewhere else. The math was simple enough to do on one page. It just never got done.",
+    "word_count": 37,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E07_S059",
+     "E07_S060"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Table 7.3 tensile tests on walkway box beam weldments, upright",
+   "asset": {
+    "file": "e07-034-table73-weld-tests.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e07-034-table73-weld-tests.jpg",
+   "credit": "NBS",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NOBODY DID THE MATH",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NOBODY",
+       "at": 0.35
+      },
+      {
+       "text": "DID",
+       "at": 0.63
+      },
+      {
+       "text": "THE",
+       "at": 0.91
+      },
+      {
+       "text": "MATH",
+       "at": 1.19
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.47
+     ],
+     "out": 13.75,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "NOBODY DID THE MATH",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "STAMP SAID",
+       "sub": "CHECKED"
+      },
+      {
+       "text": "MATH ON",
+       "sub": "ONE PAGE"
+      },
+      {
+       "text": "NEVER DONE"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.68,
+       "fray": 4.28
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.46,
+       "fray": 13.06
+      }
+     ],
+     "steps": [
+      1.3,
+      3.68,
+      12.46
+     ],
+     "step_anchors": [
+      {
+       "word": "stamp",
+       "onset_s": 1.3
+      },
+      {
+       "word": "math",
+       "onset_s": 3.68
+      },
+      {
+       "word": "never",
+       "onset_s": 12.46
+      }
+     ],
+     "out": 14.08
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E07_END",
+   "start": 565.307,
+   "end": 570.513,
+   "duration_s": 5.206,
+   "template": "EndCard",
+   "chapter": "12-nobody-calculated",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "Concrete endcard title (ValuJet 592 1996), never placeholder",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "VALUJET 592 \u2014 1996",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}
