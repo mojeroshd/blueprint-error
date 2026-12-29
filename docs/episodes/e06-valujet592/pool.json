@@ -15046,6 +15046,38 @@
     "numeric": false
    }
   },
+  "e06-038-baggage-vehicles.jpg": {
+   "file": "e06-038-baggage-vehicles.jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Baggage_vehicles_at_Corfu_International_Airport.jpg",
+   "credit": "Wikimedia Commons / CC BY 4.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E06_S062 \u2014 Baggage Vehicles airport photo",
+   "subject": "Baggage Vehicles airport photo",
+   "identity_as_read": "Baggage Vehicles airport photo",
+   "identity": "Baggage Vehicles airport photo",
+   "content_class": "photograph",
+   "source": "https://commons.wikimedia.org/wiki/File:Baggage_vehicles_at_Corfu_International_Airport.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Baggage_vehicles_at_Corfu_International_Airport.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "fa46cd9b44fd375bdb9d5e347f5c4e1b587d00aa97c93f320a0738373beb66dd",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-28",
+   "notes": "distinct asset, single use",
+   "depicted_period": "representative",
+   "source_year": 2024,
+   "source_date_text": "Wikimedia Commons file page",
+   "line_year": 1996,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e06.jpg",
+    "checked_by": "e06-builder",
+    "checked_on": "2026-12-28"
+   }
+  },
   "e06-019-report-144-removed.jpg": {
    "file": "e06-019-report-144-removed.jpg",
    "license": "Public domain",

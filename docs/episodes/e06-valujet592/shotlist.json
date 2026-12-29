@@ -2368,10 +2368,10 @@
    "props": {
     "camera": {
      "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "scaleFrom": 1.16,
+     "scaleTo": 1.28,
+     "txFrom": 10,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2878,7 +2878,7 @@
    "start": 482.182,
    "end": 494.062,
    "duration_s": 11.88,
-   "template": "NumberCard2",
+   "template": "QuoteCard",
    "chapter": "11-three-failures",
    "line": "Thirteen days after the crash, regulators temporarily prohibited chemical oxygen generators as cargo on passenger aircraft. The rule that could not pass a cost-benefit test before the crash moved in less than two weeks after it.",
    "narration": {
@@ -2894,10 +2894,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-28",
-   "notes": "",
-   "asset": null,
-   "asset_id": null,
-   "credit": null,
+   "notes": "Baggage Vehicles airport photo",
+   "asset": {
+    "file": "e06-038-baggage-vehicles.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-038-baggage-vehicles.jpg",
+   "credit": "Wikimedia Commons / CC BY 4.0",
    "props": {
     "camera": {
      "name": "pull-out-tilt-down",
@@ -2912,38 +2915,75 @@
      "x": 0.5,
      "y": 0.45
     },
-    "value": {
-     "text": "13",
-     "unit": "DAYS",
+    "quote": {
+     "text": "Thirteen days after the crash",
      "reveal": [
-      0.0,
-      0.5
+      0.2,
+      0.8
      ],
      "out": 11.83,
-     "claim": "C07",
-     "sync": {
-      "word": "Thirteen",
-      "cue": "E06_S062",
-      "onset_s": 0.0
-     }
+     "zone": "lower"
     },
-    "label": {
-     "text": "DAYS TO A CARGO BAN",
+    "attribution": {
+     "text": "NTSB AAR-97/06",
      "reveal": [
-      0.16,
-      0.46
+      0.5,
+      1.1
      ],
      "out": 11.83
     },
-    "title": {
-     "text": "DAYS TO A CARGO BAN",
-     "reveal": [
-      0.16,
-      0.46
+    "band_none": "dimmed real photo backing; quote is the evidence",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "THIRTEEN DAYS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "THIRTEEN DAYS"
+      },
+      {
+       "text": "REGULATORS ACT"
+      },
+      {
+       "text": "PASSENGER AIRCRAFT"
+      }
      ],
-     "out": 11.83
-    },
-    "band_none": "number plate; no document passage"
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.26,
+       "fray": 1.86
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.0,
+       "fray": 5.6
+      }
+     ],
+     "steps": [
+      0.2,
+      1.26,
+      5.0
+     ],
+     "step_anchors": [
+      {
+       "word": "Thirteen",
+       "onset_s": 0.0
+      },
+      {
+       "word": "regulators",
+       "onset_s": 1.26
+      },
+      {
+       "word": "passenger",
+       "onset_s": 5.0
+      }
+     ],
+     "out": 11.86
+    }
    }
   },
   {

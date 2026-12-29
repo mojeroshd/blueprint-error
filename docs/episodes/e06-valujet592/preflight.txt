@@ -1,6 +1,7 @@
-[ WARN:0@20.249] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@20.334] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@21.078] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master bc5f36888b75…)
-preflight: face stage enumerated 36 backing asset(s) before layout (7 face(s) recorded)
+preflight: face stage enumerated 37 backing asset(s) before layout (7 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
@@ -30,12 +31,12 @@ preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified a
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=not_applicable, first_reveal=pass)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
-preflight: spec-parity PASS (350 field(s)/element(s) judged, no divergence)
+preflight: spec-parity PASS (358 field(s)/element(s) judged, no divergence)
 preflight: asset-mix measured (text-page flat backing 28.0% of runtime, subject 17.1%)
 preflight: stills pack PASS
-preflight: face-overlap PASS (36 backed shot(s), 0 protected face(s), 0 adjudicated, 47 review record(s), 0 glance record(s))
-preflight: zoom-framing PASS (0 engaged shot(s), 36 photo carrier(s) recorded)
+preflight: face-overlap PASS (37 backed shot(s), 0 protected face(s), 0 adjudicated, 51 review record(s), 0 glance record(s))
+preflight: zoom-framing PASS (0 engaged shot(s), 37 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 13 titled card(s))
 preflight: audio-denylist PASS (9 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (43 probes bound; shotlist cd22c042821a…)
+preflight record -> stage2/preflight-record.json (43 probes bound; shotlist d685300590c8…)

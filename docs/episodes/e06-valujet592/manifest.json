@@ -4,8 +4,8 @@
  "film_s": 536.493,
  "shots": 43,
  "cues": 69,
- "assets": 36,
+ "assets": 37,
  "validator": "PASS",
  "preflight": "PASS (EndCard advisory)",
- "renders_used": 0
+ "renders_used": 1
 }

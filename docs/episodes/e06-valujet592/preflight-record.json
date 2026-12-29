@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-29T00:48:34.909322+00:00",
+ "created": "2026-12-29T01:38:34.844144+00:00",
  "episode": 6,
- "shotlist_sha256": "cd22c042821a495bdb27ee68f2766b069a960c5a7fb82167b42226459aa6841e",
- "data_sha256": "c66a8ce3b47a35c91ebde3319d16a8a017b5b5f807620f015989a54e67ebb216",
- "pool_sha256": "79c315f0a6957c7ea13768c01269da5f3d536cc35cf8369cd4677f6f3eea43e7",
+ "shotlist_sha256": "d685300590c888a2b2c863159ef6656c64b6007b44568f5b6a66effb2232c681",
+ "data_sha256": "8c1ec96cb991c45bb229b32312301ba65d2ceeccf3959ba595f5df881d547478",
+ "pool_sha256": "e074e288592b0190334eff45e125789c9cecb16f54d3ca62840c61029468b632",
  "cues_sha256": "d27f50ddefb980095fe6e6c8e0e4db3fc94499503808574fd63217ea3388bb77",
- "manifest_sha256": "94f6ff9ff1dffe803b777c6a708e1599880504f2334f281391daf758c5a72241",
- "manifest_540p_sha256": "277d80e5cf19e5887c6b4584870806f466ecb9f955d4b343101c1ee0307a9f4e",
- "pack_sha256": "2c99175cc40f8d65da3014dd0ca8ab64108137aa73787784b00bd8fcd908d219",
+ "manifest_sha256": "6ac3e035a675ae74b97145d4d1c3caa4453457a0cb9a6c2ea264b66d553bb30d",
+ "manifest_540p_sha256": "5f32fbad22007067e3c3b1f08b5e91db99bbe3936fb655aca263afb7cdca7206",
+ "pack_sha256": "c8b92ae118e2e2e99775fda6dfa576be9beb6e77460cbb32d366b47ecf09c516",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e06-valujet592/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e06-valujet592/stills",
  "fps": 30,
@@ -594,6 +594,35 @@
     "scope_proven": true
    },
    {
+    "shot_id": "E06_037",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e06-038-baggage-vehicles.jpg",
+    "faces": [
+     {
+      "box": [
+       513.5216064453125,
+       609.3805541992188,
+       23.392709732055664,
+       33.819583892822266
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.03226259122086586,
+      "start_h_frac": 0.03632473825525354,
+      "asset_share": 0.02348582214779324,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     }
+    ],
+    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.036 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
+    "scope_proven": true
+   },
+   {
     "shot_id": "E06_038",
     "state": "OUT_OF_SCOPE",
     "asset": "e06-019-report-144-removed.jpg",
@@ -911,7 +940,7 @@
  "spec_parity": {
   "episode": 6,
   "parity_from_episode": 2,
-  "fields_checked": 350,
+  "fields_checked": 358,
   "divergences": [],
   "status": "PASS"
  },
@@ -966,7 +995,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "c5fa2fc53afb2bc84eb395c3b09f02200402acf8dca640a07330b273fb9fbbf7",
+  "records_sha256": "e84fb7fc1999f2c711fa121f8c2f12b480c68408c21e7214f2ea7ded12ee44f6",
   "assets": [
    "e06-001-shipping-ticket-top.jpg",
    "e06-002-shipping-ticket-lines.jpg",
@@ -1001,6 +1030,7 @@
    "e06-032-miami-airport.jpg",
    "e06-033-baggage-containers.jpg",
    "e06-035-atlanta-airport-19.jpg",
+   "e06-038-baggage-vehicles.jpg",
    "e06-039-dc9-sion.jpg",
    "e06-040-dc9-ground-1982.jpg",
    "e06-041-dc9-lse.jpg"
@@ -1039,6 +1069,7 @@
    "e06-040-dc9-ground-1982.jpg": 0,
    "e06-011-report-flight-summary.jpg": 0,
    "e06-016-report-safety-cap-rule.jpg": 0,
+   "e06-038-baggage-vehicles.jpg": 0,
    "e06-019-report-144-removed.jpg": 0,
    "e06-021-report-signoff-pressure.jpg": 0,
    "e06-026-report-cover.jpg": 0
@@ -1259,7 +1290,7 @@
   {
    "shot_id": "E06_030",
    "key_still": "E06_030-final.png",
-   "key_still_sha256": "21015b91b52045c5dad14f4b16136baa7ff06510700ad066a0ddf626d3a845c3",
+   "key_still_sha256": "d377cd9625a9a205cdb39c5e808825c381d7cd0b310b56e3171101aa66dfdbd0",
    "frame_in_shot": 279,
    "fps": 30
   },
@@ -1308,7 +1339,7 @@
   {
    "shot_id": "E06_037",
    "key_still": "E06_037-final.png",
-   "key_still_sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b",
+   "key_still_sha256": "5deb654c01114ac9c51f409fad7196d15370a1741c4f365912bc6ba0eac83c98",
    "frame_in_shot": 355,
    "fps": 30
   },
@@ -4139,11 +4170,199 @@
    },
    {
     "shot_id": "E06_037",
-    "state": "NO_CARRIER",
-    "faces": [],
+    "state": "PASS",
+    "faces": [
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 513.52,
+       "y": 609.38,
+       "w": 23.39,
+       "h": 33.82,
+       "score": 0.6062,
+       "landmarks": {
+        "right_eye": [
+         518.56,
+         624.13
+        ],
+        "left_eye": [
+         523.64,
+         624.24
+        ],
+        "nose": [
+         519.58,
+         628.98
+        ],
+        "right_mouth": [
+         520.27,
+         634.32
+        ],
+        "left_mouth": [
+         524.13,
+         634.51
+        ]
+       },
+       "mouth": [
+        [
+         520.27,
+         634.32
+        ],
+        [
+         524.13,
+         634.51
+        ]
+       ]
+      },
+      "review": true,
+      "eye_path": "band",
+      "mouth_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.45
+       ]
+      },
+      "protected": false,
+      "violations": [],
+      "derived_at": {},
+      "max_width_px": 27.14,
+      "max_width_frac": 0.01413,
+      "max_width_frame": 0
+     }
+    ],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 573.8,
+       "y": 587.12,
+       "w": 16.42,
+       "h": 18.94,
+       "score": 0.4332,
+       "landmarks": {
+        "right_eye": [
+         577.3,
+         596.38
+        ],
+        "left_eye": [
+         588.09,
+         595.91
+        ],
+        "nose": [
+         582.41,
+         601.95
+        ],
+        "right_mouth": [
+         579.09,
+         606.61
+        ],
+        "left_mouth": [
+         588.17,
+         605.86
+        ]
+       },
+       "mouth": [
+        [
+         579.09,
+         606.61
+        ],
+        [
+         588.17,
+         605.86
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 193.81,
+       "y": 567.81,
+       "w": 36.67,
+       "h": 44.03,
+       "score": 0.4169,
+       "landmarks": {
+        "right_eye": [
+         209.57,
+         582.21
+        ],
+        "left_eye": [
+         220.5,
+         582.98
+        ],
+        "nose": [
+         217.26,
+         591.36
+        ],
+        "right_mouth": [
+         210.48,
+         598.21
+        ],
+        "left_mouth": [
+         217.48,
+         597.9
+        ]
+       },
+       "mouth": [
+        [
+         210.48,
+         598.21
+        ],
+        [
+         217.48,
+         597.9
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 961.41,
+       "y": 279.18,
+       "w": 25.44,
+       "h": 22.03,
+       "score": 0.3445,
+       "landmarks": {
+        "right_eye": [
+         964.28,
+         287.76
+        ],
+        "left_eye": [
+         975.12,
+         288.4
+        ],
+        "nose": [
+         968.42,
+         293.54
+        ],
+        "right_mouth": [
+         965.61,
+         297.54
+        ],
+        "left_mouth": [
+         973.82,
+         297.88
+        ]
+       },
+       "mouth": [
+        [
+         965.61,
+         297.54
+        ],
+        [
+         973.82,
+         297.88
+        ]
+       ]
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -4204,7 +4423,7 @@
     "incomplete_reasons": []
    }
   ],
-  "shots_checked": 36,
+  "shots_checked": 37,
   "subject_faces": 0,
   "adjudicated": [],
   "violations": [],
@@ -6229,6 +6448,178 @@
       ]
      ]
     }
+   },
+   {
+    "shot_id": "E06_037",
+    "kind": "marginal",
+    "face": {
+     "x": 513.52,
+     "y": 609.38,
+     "w": 23.39,
+     "h": 33.82,
+     "score": 0.6062,
+     "landmarks": {
+      "right_eye": [
+       518.56,
+       624.13
+      ],
+      "left_eye": [
+       523.64,
+       624.24
+      ],
+      "nose": [
+       519.58,
+       628.98
+      ],
+      "right_mouth": [
+       520.27,
+       634.32
+      ],
+      "left_mouth": [
+       524.13,
+       634.51
+      ]
+     },
+     "mouth": [
+      [
+       520.27,
+       634.32
+      ],
+      [
+       524.13,
+       634.51
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E06_037",
+    "kind": "review_band",
+    "face": {
+     "x": 573.8,
+     "y": 587.12,
+     "w": 16.42,
+     "h": 18.94,
+     "score": 0.4332,
+     "landmarks": {
+      "right_eye": [
+       577.3,
+       596.38
+      ],
+      "left_eye": [
+       588.09,
+       595.91
+      ],
+      "nose": [
+       582.41,
+       601.95
+      ],
+      "right_mouth": [
+       579.09,
+       606.61
+      ],
+      "left_mouth": [
+       588.17,
+       605.86
+      ]
+     },
+     "mouth": [
+      [
+       579.09,
+       606.61
+      ],
+      [
+       588.17,
+       605.86
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E06_037",
+    "kind": "review_band",
+    "face": {
+     "x": 193.81,
+     "y": 567.81,
+     "w": 36.67,
+     "h": 44.03,
+     "score": 0.4169,
+     "landmarks": {
+      "right_eye": [
+       209.57,
+       582.21
+      ],
+      "left_eye": [
+       220.5,
+       582.98
+      ],
+      "nose": [
+       217.26,
+       591.36
+      ],
+      "right_mouth": [
+       210.48,
+       598.21
+      ],
+      "left_mouth": [
+       217.48,
+       597.9
+      ]
+     },
+     "mouth": [
+      [
+       210.48,
+       598.21
+      ],
+      [
+       217.48,
+       597.9
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E06_037",
+    "kind": "review_band",
+    "face": {
+     "x": 961.41,
+     "y": 279.18,
+     "w": 25.44,
+     "h": 22.03,
+     "score": 0.3445,
+     "landmarks": {
+      "right_eye": [
+       964.28,
+       287.76
+      ],
+      "left_eye": [
+       975.12,
+       288.4
+      ],
+      "nose": [
+       968.42,
+       293.54
+      ],
+      "right_mouth": [
+       965.61,
+       297.54
+      ],
+      "left_mouth": [
+       973.82,
+       297.88
+      ]
+     },
+     "mouth": [
+      [
+       965.61,
+       297.54
+      ],
+      [
+       973.82,
+       297.88
+      ]
+     ]
+    }
    }
   ],
   "glance_faces": [],
@@ -6241,7 +6632,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 55,
+   "checked_pairs": 53,
    "worst": {
     "shot_id": "E06_005",
     "plate": "E06_005:card-plate",
@@ -6254,7 +6645,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 157,
+   "checked": 160,
    "min_margin_s": 0.117,
    "skipped": [],
    "violations": []
@@ -6293,11 +6684,6 @@
      "shot_id": "E06_030",
      "element": "E06_030:value",
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    },
-    {
-     "shot_id": "E06_037",
-     "element": "E06_037:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     }
    ],
    "violations": []
@@ -6305,7 +6691,7 @@
   "first_reveal": {
    "status": "pass",
    "limit_s": 0.5,
-   "checked_shots": 7,
+   "checked_shots": 6,
    "worst_offset_s": 0.367,
    "violations": []
   }
@@ -6332,14 +6718,14 @@
    "pct": 0.0
   },
   "OBJECTS_PLACES": {
-   "shots": 11,
-   "seconds": 155.614,
-   "pct": 29.006
+   "shots": 12,
+   "seconds": 167.494,
+   "pct": 31.22
   },
   "GRAPHICS_ONLY": {
-   "shots": 12,
-   "seconds": 138.845,
-   "pct": 25.88
+   "shots": 11,
+   "seconds": 126.965,
+   "pct": 23.666
   },
   "text_flat_pct": 27.988,
   "text_subject_pct": 17.126,
@@ -6349,18 +6735,18 @@
    "templates": {
     "DocPage": 10,
     "KineticStatement": 3,
-    "NumberCard2": 6,
+    "NumberCard2": 5,
     "PhotoCard": 12,
     "PhotoFull": 7,
-    "QuoteCard": 2,
+    "QuoteCard": 3,
     "ShareDonut2": 1,
     "WaterfallChart2": 1
    },
-   "slideshow_shots": 3,
-   "slideshow_pct": 7.143,
-   "slideshow_seconds_pct": 8.149,
-   "event_qualified_shots": 10,
-   "diagram_qualified_shots": 10,
+   "slideshow_shots": 2,
+   "slideshow_pct": 4.762,
+   "slideshow_seconds_pct": 5.914,
+   "event_qualified_shots": 11,
+   "diagram_qualified_shots": 11,
    "diagram_fake_shots": 0,
    "near_duplicate_diagram_pairs": [],
    "text_on_matte_shots": 3,
@@ -6377,7 +6763,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e06-valujet592/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 129,
-  "fingerprint": "d7e1acb593cd82cb660f1d8b34b1d6e24012efb87f748e16bcd0bb574c63a46d",
+  "fingerprint": "1879fcc58f86cbcba4d70d9ff2b6e6743c19d83cfd8ac466b0409b853ac50751",
   "files": [
    {
     "name": "E06_001-final.png",
@@ -6729,15 +7115,15 @@
    },
    {
     "name": "E06_030-final.png",
-    "sha256": "21015b91b52045c5dad14f4b16136baa7ff06510700ad066a0ddf626d3a845c3"
+    "sha256": "d377cd9625a9a205cdb39c5e808825c381d7cd0b310b56e3171101aa66dfdbd0"
    },
    {
     "name": "E06_030-mid.png",
-    "sha256": "981239b905cd01e5326b175a04649e56dd2f3aaa644c9e55b4088ca50107e709"
+    "sha256": "4cbdaafb33545e1adcc41185b7bfa86526341fc2a9811771a16806cda54ba409"
    },
    {
     "name": "E06_030-start.png",
-    "sha256": "3a5d1ca226cb2d524d820eaedfed9ccc883642c2a0bacf84832726d377b393eb"
+    "sha256": "b6440d635752d6100e56649e92bd18ac84f418faa4031c881865121ce9245186"
    },
    {
     "name": "E06_031-final.png",
@@ -6813,15 +7199,15 @@
    },
    {
     "name": "E06_037-final.png",
-    "sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b"
+    "sha256": "5deb654c01114ac9c51f409fad7196d15370a1741c4f365912bc6ba0eac83c98"
    },
    {
     "name": "E06_037-mid.png",
-    "sha256": "5748dcdbe6aed57b1d14315e3e0c9cd6a9d1502ff6eb8b35c9a54898632b1407"
+    "sha256": "f286f80d458a841a3ce6dd7d09fc0ea33deede26c116ccfba941bb8e86a90bba"
    },
    {
     "name": "E06_037-start.png",
-    "sha256": "5748dcdbe6aed57b1d14315e3e0c9cd6a9d1502ff6eb8b35c9a54898632b1407"
+    "sha256": "822d58e3ce514b88b973a04c797c6af8e5ba3b398bc7fac8e1e5ef962a133570"
    },
    {
     "name": "E06_038-final.png",
@@ -6898,7 +7284,7 @@
   ]
  },
  "receipt": {
-  "run_id": "c20d586843e49e8e",
+  "run_id": "5e97fd970cd938f4",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -6922,7 +7308,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "76b42486b02c746974f89262431d014295ced783",
+   "commit": "c0210f9f7221cbf21367b9c02086838ebc824e9f",
    "dirty": false
   },
   "exit_status": "complete"
@@ -6931,8 +7317,8 @@
  "banned_sha256": "1922d624b1f19ee5f0e1b3cd18f315f9c0dba524aee814a4c8f4e8456a113dd8",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "d11c26dbd08e5dd7e6d6e567c0bf8249ff7c00f8937c530d294668d3aacd496c",
- "tool_commit": "76b42486b02c746974f89262431d014295ced783",
+ "inputs_sha256": "12a795e04313f4ebfd9010a0bebc9a311f15c8d65b6b142e3cebf4c033695a63",
+ "tool_commit": "c0210f9f7221cbf21367b9c02086838ebc824e9f",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -6999,5 +7385,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "83eb5ecd532c0e083219a971bcdedfb337966447a4c5803be8121d370e88cb39"
+ "record_sha256": "2d433582cb6339752ab48b9e1b3555b00f5e73e1bd058138d234e638906220ad"
 }
