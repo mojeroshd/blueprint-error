@@ -53,6 +53,12 @@ def run_packager(args, cwd):
         capture_output=True, text=True, cwd=cwd)
 
 
+# F1 (2026-12-28): the packager self-verifies, so a full
+# (preflight-record) fixture must derive FULL: the plan's one
+# shot at full resolution, with its manifest beside it.
+PLAN = '{"shots": [{"shot_id": "S1"}]}\n'
+
+
 def make_project(tmp):
     """The minimal render-ready stub project (the fix3
     shape): one segment, grain.png, a package.json declaring
@@ -62,8 +68,8 @@ def make_project(tmp):
     (proj / "public" / "img").mkdir(parents=True)
     (proj / "src" / "data.json").write_text(json.dumps({
         "fps": 30, "segments": [{
-            "id": "S1", "frames": 30, "w": 960, "h": 540,
-            "shots": []}]}))
+            "id": "S1", "frames": 30, "w": 1920, "h": 1080,
+            "shots": [{"shot": {"shot_id": "S1"}}]}]}))
     (proj / "public" / "img" / "grain.png").write_bytes(b"\x89PNG")
     (proj / "package.json").write_text(json.dumps({
         "dependencies": {"@remotion/cli": "4.0.0"}}))
@@ -79,6 +85,12 @@ def make_record(tmp, shotlist, probes=None, stills_dir=None,
     a valid record_sha256 self-hash (the _seal canon)."""
     rec = {"shotlist_sha256": hashlib.sha256(
         Path(shotlist).read_bytes()).hexdigest()}
+    # F1 (2026-12-28): --shotlist now requires --manifest;
+    # the record binds the manifest packaged beside it.
+    man = Path(shotlist).with_name("manifest.json")
+    if man.is_file():
+        rec["manifest_sha256"] = hashlib.sha256(
+            man.read_bytes()).hexdigest()
     if probes is not None:
         rec["probes"] = probes
     if stills_dir is not None:
@@ -129,10 +141,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         proj = make_project(tmp)
         shotlist = Path(tmp) / "shotlist.json"
-        shotlist.write_text('{"shots": []}\n')
+        shotlist.write_text(PLAN)
+        shotlist.with_name("manifest.json").write_text(PLAN)
         record = make_record(tmp, shotlist)
         base = ["--project", str(proj),
-                "--shotlist", str(shotlist),
+                "--shotlist", str(shotlist), "--manifest", str(shotlist.with_name("manifest.json")),
                 "--preflight-record", str(record)]
 
         # 1 — a WAV master packages on the full path: the zip
@@ -246,7 +259,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         proj = make_project(tmp)
         shotlist = Path(tmp) / "shotlist.json"
-        shotlist.write_text('{"shots": []}\n')
+        shotlist.write_text(PLAN)
+        shotlist.with_name("manifest.json").write_text(PLAN)
         sdir = Path(tmp) / "keyframes"
         sdir.mkdir()
         still_bytes = b"\x89PNG-still-one"
@@ -260,7 +274,8 @@ def main():
         out_zip = Path(tmp) / "stills.zip"
         r = run_packager(
             ["--project", str(proj), "--shotlist",
-             str(shotlist), "--preflight-record", str(rec),
+             str(shotlist), "--manifest",
+             str(shotlist.with_name("manifest.json")), "--preflight-record", str(rec),
              "--out", str(out_zip)], tmp)
         ok = r.returncode == 0 and out_zip.is_file()
         check("probes record packages with its key stills",
@@ -284,7 +299,8 @@ def main():
                            name="record2.json")
         r = run_packager(
             ["--project", str(proj), "--shotlist",
-             str(shotlist), "--preflight-record", str(rec2),
+             str(shotlist), "--manifest",
+             str(shotlist.with_name("manifest.json")), "--preflight-record", str(rec2),
              "--out", str(Path(tmp) / "s2.zip")], tmp)
         check("a probe whose still is missing refuses the "
               "package (not the join)",
@@ -302,7 +318,8 @@ def main():
                            name="record3.json")
         r = run_packager(
             ["--project", str(proj), "--shotlist",
-             str(shotlist), "--preflight-record", str(rec3),
+             str(shotlist), "--manifest",
+             str(shotlist.with_name("manifest.json")), "--preflight-record", str(rec3),
              "--out", str(Path(tmp) / "s3.zip")], tmp)
         check("a still failing the record's bound hash "
               "refuses the package",
@@ -321,7 +338,8 @@ def main():
         out4 = Path(tmp) / "s4.zip"
         r = run_packager(
             ["--project", str(proj), "--shotlist",
-             str(shotlist), "--preflight-record", str(rec4),
+             str(shotlist), "--manifest",
+             str(shotlist.with_name("manifest.json")), "--preflight-record", str(rec4),
              "--out", str(out4)], tmp)
         check("stills beside the record resolve through "
               "the checker's own chain",

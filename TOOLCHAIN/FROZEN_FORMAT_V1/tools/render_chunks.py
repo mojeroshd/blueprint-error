@@ -4117,6 +4117,20 @@ def _produce_band_off_references_inner(project, out,
     return segfile
 
 
+def resolve_serve_url(path):
+    """F2 (2026-12-28): validate a pre-built bundle directory
+    for --serve-url and return its absolute path (remotion
+    runs with cwd=project, so a relative path would resolve
+    inside the project). A missing or non-bundle directory
+    refuses before any render."""
+    p = Path(path).expanduser().resolve()
+    if not (p / "index.html").is_file():
+        raise SystemExit(
+            f"--serve-url {p}: not a remotion bundle directory "
+            "(no index.html) — refusing")
+    return str(p)
+
+
 def main() -> int:
     wall_start = time.perf_counter()
     ap = argparse.ArgumentParser()
@@ -4179,6 +4193,18 @@ def main() -> int:
                          "into --out and exit; requires --manifest")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
+    ap.add_argument("--serve-url", help="F2 (2026-12-28): a "
+                    "pre-built `remotion bundle` directory (see "
+                    "--bundle-only). Passed straight to every "
+                    "render; this invocation never bundles. Lets "
+                    "concurrent workers in one job share ONE "
+                    "bundle instead of racing on the shared "
+                    "webpack cache (EISDIR, KB e28/e32)")
+    ap.add_argument("--bundle-only", metavar="DIR",
+                    help="F2 (2026-12-28): bundle the project "
+                    "once into DIR (same renderer env as a "
+                    "render's own bundle) and exit; feed DIR to "
+                    "workers via --serve-url")
     ap.add_argument("--carry-only", action="store_true",
                     help="join mode: render NOTHING — every planned "
                     "chunk must already exist and carry on evidence "
@@ -4200,6 +4226,12 @@ def main() -> int:
                     "comparison even when the schedule says "
                     "not due (operator override, recorded)")
     args = ap.parse_args()
+    if args.serve_url and args.bundle_only:
+        ap.error("--serve-url cannot be combined with "
+                 "--bundle-only: one builds the bundle, the "
+                 "other consumes it")
+    if args.serve_url:
+        args.serve_url = resolve_serve_url(args.serve_url)
     if args.carry_only and args.chunk:
         ap.error("--carry-only cannot be combined with --chunk: "
                  "a chunk job renders; --carry-only renders nothing")
@@ -4590,9 +4622,17 @@ def main() -> int:
     if entry is None:
         raise SystemExit(f"no src/index.ts(x) entry point in {project}")
 
-    def bundle():
+    def bundle(bundle_dir=None):
+        if args.serve_url and bundle_dir is None:
+            # F2: the job bundled once (--bundle-only); every
+            # worker renders from that one bundle and never
+            # runs `remotion bundle` itself.
+            print(f"bundle: pre-built (--serve-url) -> "
+                  f"{args.serve_url}")
+            return args.serve_url
         t0 = time.perf_counter()
-        bundle_dir = out / "bundle"
+        bundle_dir = Path(bundle_dir) if bundle_dir \
+            else out / "bundle"
         r = run([str(remotion), "bundle", entry,
                  "--out-dir", str(bundle_dir)], cwd=project,
                 env=renderer_env())
@@ -4604,6 +4644,10 @@ def main() -> int:
                                 "outer": True})
         print(f"bundle: {secs}s -> {bundle_dir}")
         return str(bundle_dir)
+
+    if args.bundle_only:
+        bundle(Path(args.bundle_only).expanduser().resolve())
+        return 0
 
     def chunk_dest(item):
         # Absolute: remotion runs with cwd=project, so a relative

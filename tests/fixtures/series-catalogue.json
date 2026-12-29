@@ -1,0 +1,58 @@
+{
+ "maintenance": "E5 closed 2026-12-28; E6 proof card pending owner approval.",
+ "published": [
+  {
+   "card_title": "DEEPWATER HORIZON",
+   "n": 1,
+   "published": "2026-12-24",
+   "topic": "Deepwater Horizon (BOP Miswiring)",
+   "video_id": "lr4J8vqgxd4"
+  }
+ ],
+ "queue": [
+  {
+   "n": 99,
+   "card_title": "FIXTURE NEXT TOPIC",
+   "topic": "Fixture next topic"
+  }
+ ],
+ "record": "series-catalogue",
+ "recorded_defects": [],
+ "scheduled": [
+  {
+   "card_title": "CHALLENGER",
+   "n": 2,
+   "scheduled_for": "2026-12-26T19:00:00-05:00",
+   "title": "The 30-Minute Call That Overruled NASA's Engineers",
+   "topic": "Challenger (\"Take Off Your Engineering Hat\")",
+   "video_id": "SBu4PkQ3jHs"
+  },
+  {
+   "card_title": "SILVER BRIDGE",
+   "n": 3,
+   "scheduled_for": "2026-12-28T19:00:00-05:00",
+   "title": "Silver Bridge Fell at 41% Load — One Hidden Crack",
+   "topic": "Silver Bridge (1967)",
+   "video_id": "3UxuZDCPdp0"
+  },
+  {
+   "card_title": "ALOHA 243",
+   "n": 4,
+   "scheduled_for": "2026-12-30T19:00:00-05:00",
+   "title": "Aloha 243: 90,000 Flights Tore the Roof Off",
+   "topic": "Aloha Airlines Flight 243 (1988)",
+   "video_id": "wsIP_z3oVDc"
+  },
+  {
+   "card_title": "IMPERIAL SUGAR",
+   "n": 5,
+   "scheduled_for": "2027-01-01T19:00:00-05:00",
+   "title": "They Enclosed the Conveyor. Then Sugar Exploded",
+   "topic": "Imperial Sugar dust explosion (2008)",
+   "video_id": "wUW8g3u-JM8"
+  }
+ ],
+ "updated": "2026-12-28",
+ "version": 1,
+ "fixture_note": "F3 2026-12-28: frozen copy of docs/series-catalogue.json (main 712d4f55) with a fixture queue head; read by scripts/test_analytics_checkpoint.py so the test never judges live production state."
+}

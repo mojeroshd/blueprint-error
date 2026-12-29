@@ -750,10 +750,14 @@ exit 0
 
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------
         import hashlib as _hl
-        hs_proj = make_project(td / "hashset")
+        # F1 (2026-12-28): the packager self-verifies with the
+        # workflow's --verify-inputs, so the full-path fixture
+        # must derive FULL: the plan's one shot (S1) at full
+        # resolution.
+        hs_proj = make_project(td / "hashset", dims=(1920, 1080))
         hs_files = {}
-        for name, payload in (("shotlist", {"shots": []}),
-                              ("manifest", {"shots": []}),
+        for name, payload in (("shotlist", {"shots": [{"shot_id": "S1"}]}),
+                              ("manifest", {"shots": [{"shot_id": "S1"}]}),
                               ("pool", {"assets": {}}),
                               ("cues", {"spans": []}),
                               ("pack", {"inputs": {}})):
@@ -817,11 +821,23 @@ exit 0
                     if k != "record_sha256"}
         unsealed_rec = td / "hs-preflight-record-unsealed.json"
         unsealed_rec.write_text(json.dumps(unsealed))
+        (td / "hs.zip").unlink(missing_ok=True)
         r = package_hs(rec_path=unsealed_rec)
-        expect("packager tolerates a pre-build record with no "
-               "record_sha256",
-               r.returncode == 0 and (td / "hs.zip").exists(),
-               r.stdout + r.stderr)
+        # F1 (2026-12-28): the hash-set check still tolerates a
+        # pre-build record, but the workflow's plan job
+        # (--verify-inputs) refuses a record without its
+        # record_sha256 self-hash, so the packager's
+        # self-verification now refuses it at packaging time
+        # instead of after upload and dispatch.
+        out = r.stdout + r.stderr
+        expect("packager's hash-set check tolerates a pre-build "
+               "record, then self-verification refuses it as "
+               "the plan job would (no zip)",
+               r.returncode != 0
+               and "self-hash not verified" in out
+               and "self-verification failed" in out
+               and not (td / "hs.zip").exists(),
+               out)
 
         # ---- driver join: decoupled gate outcomes ---------------------
         stub = td / "stub_check_render.py"

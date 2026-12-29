@@ -389,7 +389,9 @@ def main() -> int:
         out_zip = td / "inputs.zip"
         r = run([sys.executable, PACKAGER, "--project", project,
                  "--out", out_zip,
-                 "--shotlist", td / "shotlist.json"])
+                 "--shotlist", td / "shotlist.json",
+                 # F1 (2026-12-28): --shotlist requires --manifest
+                 "--manifest", td / "preflight-work" / "manifest.json"])
         expect("BAD packager refuses a shotlist with no "
                "preflight record",
                r.returncode != 0 and "preflight" in (r.stdout + r.stderr),
@@ -401,6 +403,8 @@ def main() -> int:
         r = run([sys.executable, PACKAGER, "--project", project,
                  "--out", out_zip,
                  "--shotlist", td / "shotlist.json",
+                 # F1 (2026-12-28): --shotlist requires --manifest
+                 "--manifest", td / "preflight-work" / "manifest.json",
                  "--preflight-record", other])
         expect("BAD packager refuses a record bound to "
                "different data",
@@ -410,16 +414,27 @@ def main() -> int:
         r = run([sys.executable, PACKAGER, "--project", project,
                  "--out", out_zip,
                  "--shotlist", td / "shotlist.json",
+                 # F1 (2026-12-28): --shotlist requires --manifest
+                 "--manifest", td / "preflight-work" / "manifest.json",
                  "--preflight-record", record])
-        names = []
-        if r.returncode == 0 and out_zip.exists():
-            with zipfile.ZipFile(out_zip) as z:
-                names = z.namelist()
-        expect("GOOD packager packages with the matching "
-               "record and ships it in the zip",
-               r.returncode == 0
-               and "gates/preflight-record.json" in names,
-               r.stdout[-400:] + r.stderr[-400:])
+        # F1 (2026-12-28): the packager now self-verifies the
+        # zip with the workflow's own --verify-inputs. This
+        # replay fixture's record binds the data by hash, but
+        # its core validator verdicts are NOT_APPLICABLE
+        # (fixture episode, no claims), which the render
+        # workflow's plan job refuses — so the packager must
+        # refuse it too, AFTER the hash binding accepted it,
+        # and leave no zip behind.
+        out = r.stdout + r.stderr
+        expect("GOOD packager accepts the matching record's "
+               "hashes, then self-verification refuses the "
+               "verdicts the workflow would refuse (no zip)",
+               r.returncode != 0
+               and "does not match" not in out
+               and "check_verdicts" in out
+               and "self-verification failed" in out
+               and not out_zip.exists(),
+               out[-600:])
 
         r = run([sys.executable, DRIVER, "--project", project,
                  "--out", td / "render-out",

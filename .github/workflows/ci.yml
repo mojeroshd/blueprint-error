@@ -208,6 +208,7 @@ jobs:
             face_cache_tests \
             fix3_measurer_negative_tests \
             fix3_packager_negative_tests \
+            render_serve_url_tests \
             fix3_wordsync_negative_tests \
             fixbuild_adjacency_negative_tests \
             fixbuild_f_negative_tests \
