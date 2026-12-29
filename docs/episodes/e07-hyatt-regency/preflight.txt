@@ -1,5 +1,5 @@
-[ WARN:0@18.440] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@19.421] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@0.251] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@31.498] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master c75720458a98…)
 preflight: face stage enumerated 44 backing asset(s) before layout (0 face(s) recorded)
 preflight: validator PASS
@@ -41,4 +41,4 @@ preflight: zoom-framing PASS (0 engaged shot(s), 44 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 16 titled card(s))
 preflight: audio-denylist PASS (9 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (45 probes bound; shotlist 51821411d7b2…)
+preflight record -> stage2/preflight-record.json (45 probes bound; shotlist 1258277a1113…)

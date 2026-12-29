@@ -1770,7 +1770,7 @@
      "titleAt": 0.1,
      "nodes": [
       {
-       "text": "SAFE CONNECTION"
+       "text": "NOT SAFE"
       },
       {
        "text": "LOAD DOUBLED"
@@ -2780,10 +2780,10 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.12
     },
     "card": {
-     "title": "INTERPRETATION \u2014 TESTS AND ANALYSIS",
+     "title": "HOTEL OPENED \u2014 1980",
      "subline": "NBSIR 82-2465",
      "reveal": [
       0.05,
