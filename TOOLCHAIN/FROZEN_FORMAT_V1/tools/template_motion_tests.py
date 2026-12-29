@@ -652,8 +652,8 @@ check("diversity: compliant E03 list passes",
       not _div(_div_good).findings, str(_texts(_div(_div_good))))
 check("diversity: era constant is episode 3 (E01-E02 sealed)",
       _DIV_EP == 3)
-check("diversity: owner thresholds (70%, 3 uses, 4 distinct)",
-      vs.PHOTO_SHARE_CAP_PCT == 70.0
+check("diversity: owner thresholds (70% legacy, 3 uses, 4 distinct)",
+      vs.PHOTO_SHARE_CAP_PCT_LEGACY == 70.0
       and vs.MOTION_TEMPLATE_MAX_USES == 3
       and vs.MIN_DISTINCT_ANIMATED == 4
       and tuple(vs.CAPPED_TEMPLATES) == (_K, _T))
@@ -953,6 +953,143 @@ check("wiring: _main_inner runs the diversity, EndCard and visual-defect gates",
       and "check_silent_endcard(v, shots, _ep_num, "
           "alignment=_alignment)" in _src
       and "check_visual_defects(v, shots, _ep_num," in _src)
+
+# --- Cinematic floor (owner 2026-12-29, hard from E08) ---
+# Photo cap 55%, >=4 transition_in (dissolve/push/wipe), >=2
+# parallax/camera_path motion shots, >=1 banded DocPage when any
+# DocPage exists. Closed/in-flight episodes (<E08) keep the old rules.
+_CF = vs.CINEMATIC_FLOOR_FROM_EPISODE
+_PAR = {"layers": [{"file": "bg.png", "depth": 0.2},
+                   {"file": "fg.png", "depth": 1.0}]}
+_CAM = {"keys": [{"t": 0, "scale": 1.0, "x": 0.5, "y": 0.5},
+                 {"t": 1, "scale": 1.3, "x": 0.4, "y": 0.45}]}
+
+
+def _cine():
+    s = _dseq([_P, _K, "NumberCard2", _P, "MapShot", "DocPage",
+               "TimelineChart2", _P, "QuoteCard", "MoneyFlow2", _P,
+               "ShareDonut2", "EndCard"])
+    for i, kind in ((1, "dissolve"), (4, "push"), (6, "wipe"),
+                    (9, "dissolve")):
+        s[i]["transition_in"] = {"kind": kind, "dur_s": 0.6}
+    s[0]["props"] = {"parallax": copy.deepcopy(_PAR)}
+    s[3]["props"] = {"camera_path": copy.deepcopy(_CAM)}
+    s[5]["props"] = {"passage": {"lines": [2, 3]}}
+    return s
+
+
+def _cf(shots, ep=_CF):
+    v = vs.Violations()
+    vs.check_template_diversity(v, shots, ep, numeric_evidence=["x"])
+    vs.check_cinematic_floor(v, shots, ep)
+    return v
+
+
+import copy  # noqa: E402
+check("cinematic floor: constants (E08, 55%, 4 transitions, 2 motion)",
+      _CF == 8 and vs.PHOTO_SHARE_CAP_PCT == 55.0
+      and vs.PHOTO_SHARE_CAP_PCT_LEGACY == 70.0
+      and vs.CINEMATIC_MIN_TRANSITIONS == 4
+      and vs.CINEMATIC_MIN_MOTION_SHOTS == 2
+      and vs.CINEMATIC_TRANSITION_KINDS
+      == {"dissolve", "push", "wipe"})
+check("cinematic floor: compliant E08 list passes",
+      not _cf(_cine()).findings, str(_texts(_cf(_cine()))))
+
+# 1. photo share 55% from E08 (70% before).
+_ph = _dseq([_P] * 7 + ["SlopeChart2", "NumberCard2", "MapShot",
+                         "UnitGrid2"])  # 7/11 = 63.6%
+_v = vs.Violations()
+vs.check_template_diversity(_v, _ph, _CF, numeric_evidence=["x"])
+check("cinematic floor: photo 63.6% blocks at E08 (55% cap)",
+      len(_v.findings) == 1 and "over the 55% cap" in _texts(_v)[0],
+      str(_texts(_v)))
+_v = vs.Violations()
+vs.check_template_diversity(_v, _ph, _CF - 1, numeric_evidence=["x"])
+check("cinematic floor: same 63.6% passes at E07 (legacy 70% cap)",
+      not _v.findings, str(_texts(_v)))
+_ph55 = _dseq([_P] * 6 + ["SlopeChart2", "NumberCard2", "MapShot",
+                          "UnitGrid2", "QuoteCard"])  # 54.5%
+_v = vs.Violations()
+vs.check_template_diversity(_v, _ph55, _CF, numeric_evidence=["x"])
+check("cinematic floor: photo 6 of 11 (54.5%) passes at E08",
+      not _v.findings, str(_texts(_v)))
+
+# 2. transitions: 3 blocks; cut / unknown kinds never count.
+_s = _cine()
+_s[9].pop("transition_in")
+_v = _cf(_s)
+check("cinematic floor: 3 transitions block (needs 4)",
+      len(_v.findings) == 1 and "3 shot(s) carry a transition_in"
+      in _texts(_v)[0], str(_texts(_v)))
+_s[9]["transition_in"] = {"kind": "cut", "dur_s": 0.0}
+check("cinematic floor: a 'cut' transition does not count",
+      any("transition_in" in x for x in _texts(_cf(_s))))
+_s = _cine()
+for x in _s:
+    x.pop("transition_in", None)
+_v = _cf(_s)
+check("cinematic floor: 0 transitions block",
+      any("0 shot(s) carry a transition_in" in x for x in _texts(_v)),
+      str(_texts(_v)))
+
+# 3. motion: one motion shot blocks; stubs never count.
+_s = _cine()
+_s[3]["props"] = {}
+_v = _cf(_s)
+check("cinematic floor: 1 parallax/camera_path shot blocks (needs 2)",
+      len(_v.findings) == 1 and "1 cinematic motion shot(s)"
+      in _texts(_v)[0], str(_texts(_v)))
+_s[3]["props"] = {"camera_path": {"keys": [
+    {"scale": 1.0, "x": 0.5, "y": 0.5}]}}
+check("cinematic floor: a one-key camera_path does not count",
+      any("cinematic motion" in x for x in _texts(_cf(_s))))
+_s[3]["props"] = {"parallax": {"layers": [{"file": "a.png",
+                                           "depth": 1}]}}
+check("cinematic floor: a one-layer parallax does not count",
+      any("cinematic motion" in x for x in _texts(_cf(_s))))
+_s = _cine()
+_s[3]["props"] = {"parallax": copy.deepcopy(_PAR)}
+check("cinematic floor: two parallax shots (no camera_path) pass",
+      not _cf(_s).findings, str(_texts(_cf(_s))))
+
+# 4. DocPage band: all band_none blocks; no DocPage needs none.
+_s = _cine()
+_s[5]["props"] = {"band_none": "page carries no quoted line",
+                  "focus": {"x0": 0.1, "x1": 0.9, "y0": 0.1,
+                            "y1": 0.5}}
+_v = _cf(_s)
+check("cinematic floor: every DocPage band_none blocks",
+      len(_v.findings) == 1 and "band_none" in _texts(_v)[0]
+      and "props.passage" in _texts(_v)[0], str(_texts(_v)))
+_s[5]["props"] = {"band_derived": {"passage": [2, 3]}}
+check("cinematic floor: a DocPage with band_derived passes",
+      not _cf(_s).findings, str(_texts(_cf(_s))))
+_s[5]["template"] = "UnitGrid2"
+_s[5]["props"] = {}
+check("cinematic floor: no DocPage in the episode -> no band rule",
+      not _cf(_s).findings, str(_texts(_cf(_s))))
+
+# Closed episodes are never re-judged: a flat E03-E07 list passes.
+_flat = _dseq([_P, _K, "NumberCard2", _P, "MapShot", "DocPage",
+               "TimelineChart2", _P, "QuoteCard", "MoneyFlow2", _P,
+               "ShareDonut2", "EndCard"])
+_flat[5]["props"] = {"band_none": "x"}
+for _ep in (3, 6, 7):
+    _v = vs.Violations()
+    vs.check_cinematic_floor(_v, _flat, _ep)
+    check(f"cinematic floor: E{_ep} (closed era) is never judged",
+          not _v.findings, str(_texts(_v)))
+_v = vs.Violations()
+vs.check_cinematic_floor(_v, _flat, _CF)
+check("cinematic floor: the same flat list at E08 trips all three "
+      "floors", len(_v.findings) == 3, str(_texts(_v)))
+_src_cf = inspect.getsource(vs)
+check("cinematic floor: wired into the template_contracts core check",
+      "check_cinematic_floor(v, shots, _ep_num)" in _src_cf
+      and _src_cf.index("check_cinematic_floor(v, shots, _ep_num)")
+      > _src_cf.index("with v.check('validator.template_contracts'):"))
+
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "

@@ -180,6 +180,23 @@ the music balance (REL −21.0 dB ±1.0).
   shifts, and a multi-keyframe `props.camera_path` where one photo
   carries several focal beats; `DocPage` with a `props.passage`
   highlight band and auto-zoom on real, legible archival documents.
+- Cinematic floor (owner priority override 2026-12-29, HARD pre-render
+  gate from Episode 8; E01–E06 closed and E07 in flight, never re-judged) —
+  `validate_shotlist.check_cinematic_floor` plus the photo cap in
+  `check_template_diversity` block the shotlist (core check
+  validator.template_contracts) unless, over the non-EndCard shots:
+  PhotoCard/PhotoFull are at most 55% (70% before Episode 8); at
+  least 4 shots carry `shot.transition_in` of kind dissolve, push or
+  wipe (a cut never counts); at least 2 shots carry real cinematic
+  motion — `props.parallax` with at least 2 layers of distinct files
+  and depths, or a `props.camera_path` with at least 2 distinct keys;
+  and, when the episode has any DocPage, at least one DocPage carries
+  a real highlight band (`props.passage` / `props.band_derived`), not
+  all `band_none`. These floors are validator-only (check_render and
+  the Actions join are unchanged). Use at least one asset-less
+  black-and-gold QuoteCard per episode for a key quote: a QuoteCard
+  with no `shot.asset` draws its backdrop from the QUOTE_BACKDROPS
+  bank (src/layout.mjs) — encouraged, not gated.
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
