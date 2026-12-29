@@ -407,11 +407,11 @@ It was smoke, shouting, and failing electrical systems, six minutes into the
 flight, with about three minutes left.
 
 103
-00:05:53,215 --> 00:05:53,465
+00:05:53,632 --> 00:05:55,132
 None of this was unknown.
 
 104
-00:05:55,095 --> 00:06:00,795
+00:05:55,692 --> 00:06:00,795
 On February third, nineteen eighty-eight, American Airlines flight one thirty-two landed at
 
 105

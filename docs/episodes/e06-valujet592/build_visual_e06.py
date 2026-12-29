@@ -456,9 +456,9 @@ def main():
     end["asset"]=None; end["asset_id"]=None; end["credit"]=None
     end["visual_kind"]="generated-card"; end["timing_status"]="silent-endcard"
     end["line"]=""; end["narration"]={"text":"","word_count":0,"paragraph_ids":[12],"cue_ids":[]}
-    end["props"]={"card":{"kicker":"NEXT","title":"NEXT INVESTIGATION",
+    end["props"]={"card":{"kicker":"NEXT","title":"IMPERIAL SUGAR — 2008",
                           "subline":"Next on Blueprint Error","reveal":[0.35,0.75],"out":4.6}}
-    end["notes"]="BLOCKER: E7 queue-head topic/card_title not supplied; generic title only"
+    end["notes"]="Owner render#3: concrete endcard title (Imperial Sugar 2008)"
     shots.append(end)
     # pool: preserve registry fields, bind narration_line to cue, text_block for docs
     sys.path.insert(0,str(R/"TOOLCHAIN/FROZEN_FORMAT_V1/tools"))

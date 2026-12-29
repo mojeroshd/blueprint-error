@@ -3284,14 +3284,14 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "silent-endcard",
-   "notes": "BLOCKER: E7 queue-head topic/card_title not supplied; generic title only",
+   "notes": "Owner render#3: concrete endcard title (Imperial Sugar 2008)",
    "asset": null,
    "asset_id": null,
    "credit": null,
    "props": {
     "card": {
      "kicker": "NEXT",
-     "title": "NEXT INVESTIGATION",
+     "title": "IMPERIAL SUGAR \u2014 2008",
      "subline": "Next on Blueprint Error",
      "reveal": [
       0.35,
