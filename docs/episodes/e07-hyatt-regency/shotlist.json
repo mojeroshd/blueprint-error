@@ -1996,7 +1996,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "CODE EXPECTED KIPS",
+     "text": "KIPS: CODE TO TESTED",
      "reveal": [
       0.05,
       0.3
@@ -2006,21 +2006,27 @@
     "source": "NBSIR 82-2465",
     "chart": {
      "start": {
-      "label": "AT LEAST",
+      "label": "AT LEAST 68",
       "value": 68,
       "valueText": "68",
       "claim": "C05"
      },
      "steps": [
       {
-       "label": "SHORTFALL",
-       "value": -49.4,
-       "valueText": "-49.4",
-       "claim": "C12"
+       "label": "ASK 40.7",
+       "value": -27.3,
+       "valueText": "-27.3",
+       "claim": "C13"
+      },
+      {
+       "label": "TESTED 18.6",
+       "value": -22.1,
+       "valueText": "-22.1",
+       "claim": "C14"
       }
      ],
      "total": {
-      "label": "TESTED",
+      "label": "DELIVERED",
       "value": 18.6,
       "valueText": "18.6",
       "claim": "C04"
@@ -2333,7 +2339,7 @@
        "text": "DRAWING READ"
       },
       {
-       "text": "CONNECTION",
+       "text": "NEVER",
        "sub": "CALCULATED"
       },
       {

@@ -1,5 +1,4 @@
-[ WARN:0@0.251] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@31.498] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@20.182] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master c75720458a98…)
 preflight: face stage enumerated 44 backing asset(s) before layout (0 face(s) recorded)
 preflight: validator PASS
@@ -28,7 +27,7 @@ preflight: photo motion gate: E07_037 path=0.200 scale_travel=0.120 (needs path 
 preflight: photo motion gate: E07_042 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: geometry PASS (photo motion floor: 21 photo shot(s) clear)
 preflight: face adjudications bound (44 row(s), sha256 23364553869f…)
-preflight: acoustic onsets bound (master narration-stem.wav, 251 measured silence(s))
+preflight: acoustic onsets bound (master narration-stem.wav, 255 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=not_applicable, first_reveal=pass)
@@ -40,5 +39,5 @@ preflight: face-overlap PASS (44 backed shot(s), 0 protected face(s), 0 adjudica
 preflight: zoom-framing PASS (0 engaged shot(s), 44 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 16 titled card(s))
-preflight: audio-denylist PASS (9 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (45 probes bound; shotlist 1258277a1113…)
+preflight: audio-denylist PASS (10 audio file(s) hashed, 0 banned)
+preflight record -> stage2/preflight-record.json (45 probes bound; shotlist 540b22988e58…)

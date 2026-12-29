@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-29T14:03:46.429976+00:00",
+ "created": "2026-12-29T16:10:51.397568+00:00",
  "episode": 7,
- "shotlist_sha256": "1258277a11135b4f61b85e02d36d59a612ef5e33c4574c8a1e6e9bf1e8099dcd",
- "data_sha256": "adb1095d1acb853a090d4d968069d15ae6cdc8ce403400684918d0ad4afd7bb9",
+ "shotlist_sha256": "540b22988e58967731b015daea48a7219df3ee39b2c9770a53f2070d13b14041",
+ "data_sha256": "3ef36ac7d9f62426e3e1b245afbad35530f7fed4864baedf934b2d8eb5d25bed",
  "pool_sha256": "7b571444812597aa40fa5d56759174b98675ef55e101dfa60b91c94a1906063e",
  "cues_sha256": "53a1d0c130dcccfdeaf9c4c37cd28717377ea2904e83253acf688778e43c05ad",
- "manifest_sha256": "4d7691f558063ffb8f18fcdb19def75838fa9efe7f175145c7c723ac991cafd7",
- "manifest_540p_sha256": "bde410c4f866b2fd8fd8e5b58e3581db457eb1845520ab94cb38fa92a80b3b69",
- "pack_sha256": "35b1c8a7aa2be26b4f3976b71b90688bd7c005d47e454107a760b62dcc54542d",
+ "manifest_sha256": "1278f08b7d277bcf34a85691a0c0a2dec8cb4a51a17a25774580d71457ca95be",
+ "manifest_540p_sha256": "197338de4ed30986e36a53a1e5a8a7a8bfe522c52fa74a04632c97157a3cd786",
+ "pack_sha256": "65f9ebd96a3797494355e5c6853c4d2d7843719d747b593fd85edd0f3b7e6543",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stills",
  "fps": 30,
@@ -738,7 +738,7 @@
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
   "labels_checked": 0,
-  "labels_other_kinds": 6
+  "labels_other_kinds": 8
  },
  "spec_parity": {
   "episode": 7,
@@ -749,8 +749,8 @@
  },
  "acoustic_onsets": {
   "master_file": "narration-stem.wav",
-  "master_sha256": "d72a3fbc25661427498919b606369dc0c3d491d242cb6f5e56e0193410791f80",
-  "silences_measured": 251,
+  "master_sha256": "b7319af66cdcb6a4ce37f540c0ec791bd03d475a933f5c739a77eb50a568e327",
+  "silences_measured": 255,
   "reveals_checked": 0
  },
  "audio_denylist": {
@@ -766,11 +766,11 @@
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/audio-master.wav",
-    "sha256": "1689b66b960d6ecb37286f70751eb946fc13620c71e1a5b08522361e56d35c64"
+    "sha256": "9cd6567a4914297ff69a8162cfd2b1bfe90a8e4a19df5c33161a8a0371b753a7"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/mix-premaster.wav",
-    "sha256": "bfc603e4c61c071a769eb1f4b7d4293045616f8a59fbd4bbe97e60b6937b9ed5"
+    "sha256": "c14ecb1992cc20159c8c268a43d10704a4cd2a6a37cb3484f74b2a994a432f50"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/narration-part1-clean.wav",
@@ -782,15 +782,19 @@
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/narration-stem.wav",
-    "sha256": "d72a3fbc25661427498919b606369dc0c3d491d242cb6f5e56e0193410791f80"
+    "sha256": "b7319af66cdcb6a4ce37f540c0ec791bd03d475a933f5c739a77eb50a568e327"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/preflight-work/remotion-webpack-bundle-xaMjsQ/public/audio-master.wav",
+    "sha256": "9cd6567a4914297ff69a8162cfd2b1bfe90a8e4a19df5c33161a8a0371b753a7"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stage2/review-audio.mp3",
     "sha256": "af597b10ddcc5c6823f16815a8881b2dc43b4c3022cf4f42f6602fd9a22e8047"
    },
    {
-    "file": "stage2/audio-master.wav",
-    "sha256": "1689b66b960d6ecb37286f70751eb946fc13620c71e1a5b08522361e56d35c64"
+    "file": "stage2/narration-stem.wav",
+    "sha256": "b7319af66cdcb6a4ce37f540c0ec791bd03d475a933f5c739a77eb50a568e327"
    }
   ],
   "hits": [],
@@ -2065,7 +2069,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e07-hyatt-regency/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 135,
-  "fingerprint": "2bcf69c39efd7cc31c50d0bd15224dff31928086e70e6f5ef413a32d306956be",
+  "fingerprint": "33c25c666254d825cac9cc701909183180996b5e4800be6619faabb59c257cfa",
   "files": [
    {
     "name": "E07_001-final.png",
@@ -2361,11 +2365,11 @@
    },
    {
     "name": "E07_025-mid.png",
-    "sha256": "e607ac0af8da9dff1fe1a6660b2eb07db2b71924cef90f86d72c15e848796247"
+    "sha256": "2a6617e7d9fc64643ae15c968eb1463db8945c78737920b168cdb8bc1d642721"
    },
    {
     "name": "E07_025-start.png",
-    "sha256": "57d75ed1d52201965ebc404cc89355d2701f4c379155bb75ade57f457ffdc898"
+    "sha256": "94df02f5847eaebb83d738ea3ae70b86ba12bed1b28098dfc321bcda6081f31a"
    },
    {
     "name": "E07_026-final.png",
@@ -2409,7 +2413,7 @@
    },
    {
     "name": "E07_029-mid.png",
-    "sha256": "79cedc27f5f7d1a896d8e9feb042d3e814c717227701c4d59cce1a79641d900b"
+    "sha256": "979bfa718b4e1e520a890eff5f04453e62234bb0ff4c43e65a3853f8e16d7349"
    },
    {
     "name": "E07_029-start.png",
@@ -2610,7 +2614,7 @@
   ]
  },
  "receipt": {
-  "run_id": "1ec8c256f41df173",
+  "run_id": "32346a718b27725f",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -2634,17 +2638,17 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "5caa6bdb422847edb5235fd3bb961857f1fa6d1a",
+   "commit": "9b81bbd7226ffc87a83b0c4dbb1f113b8d65ae1e",
    "dirty": false
   },
   "exit_status": "complete"
  },
- "claims_sha256": "97b89c4067ad8bd5813f548c1c8f10e790938f656eb99d96f8dae1134639b4cc",
+ "claims_sha256": "2317702c123d0f1313e866645302066ddab2a70a6da58612ca16c85bc85e3694",
  "banned_sha256": "ec8c9f329d57ae4d542d2c1c5f8f1563493967cc96eac9092c9ad0dfd362abf3",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "a91adbf9289d427aadf8195a090516afd14280557fc7486e38e7f7ecbe57f254",
- "tool_commit": "5caa6bdb422847edb5235fd3bb961857f1fa6d1a",
+ "inputs_sha256": "0957bb8fe60a644a8b165aebc8fc39299de2fde5fa037ed1a4ff796477f063e5",
+ "tool_commit": "9b81bbd7226ffc87a83b0c4dbb1f113b8d65ae1e",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -2711,5 +2715,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "ca8ac3d619997a46659bdd7962e5af8181c2692e6fcfd67de11635e3a36f2fb4"
+ "record_sha256": "e38ad0365d814872d7ac4aa2e71ff84c719cabe9e824a9e6195d32960273e645"
 }
