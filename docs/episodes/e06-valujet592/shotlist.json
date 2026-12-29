@@ -1,0 +1,3264 @@
+{
+ "episode": "E6",
+ "title": "The Ticket Said Empty. The Boxes Were Live",
+ "version": "stage2-shotlist-2026-12-28",
+ "total_s": 536.493,
+ "narration_words": 1519,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "1-ticket-empty",
+   "title": "The Ticket Said Empty",
+   "question": "How did live generators become empty?",
+   "hero_shot": "E06_001",
+   "hero_hold_s": 9.84
+  },
+  {
+   "id": "2-ten-minutes",
+   "title": "Ten Minutes",
+   "question": "What happened after takeoff?",
+   "hero_shot": "E06_005",
+   "hero_hold_s": 15.881
+  },
+  {
+   "id": "3-generator",
+   "title": "What a Generator Does",
+   "question": "Why is it dangerous in a box?",
+   "hero_shot": "E06_007",
+   "hero_hold_s": 7.2
+  },
+  {
+   "id": "4-twelve-year",
+   "title": "The Twelve-Year Limit",
+   "question": "Where did the generators come from?",
+   "hero_shot": "E06_011",
+   "hero_hold_s": 7.22
+  },
+  {
+   "id": "5-green-tag",
+   "title": "The Green Tag",
+   "question": "How did paperwork rename them?",
+   "hero_shot": "E06_015",
+   "hero_hold_s": 4.7
+  },
+  {
+   "id": "6-missing-caps",
+   "title": "The Missing Caps",
+   "question": "Why was step two never done?",
+   "hero_shot": "E06_018",
+   "hero_hold_s": 12.92
+  },
+  {
+   "id": "7-sealed-boxes",
+   "title": "Sealed and Labeled Empty",
+   "question": "Who sealed the boxes?",
+   "hero_shot": "E06_021",
+   "hero_hold_s": 13.06
+  },
+  {
+   "id": "8-class-d",
+   "title": "The Class D Paradox",
+   "question": "Why did the hold make it worse?",
+   "hero_shot": "E06_024",
+   "hero_hold_s": 12.6
+  },
+  {
+   "id": "9-1988-warning",
+   "title": "The 1988 Warning",
+   "question": "Was this known?",
+   "hero_shot": "E06_029",
+   "hero_hold_s": 20.28
+  },
+  {
+   "id": "10-no-carry",
+   "title": "The No-Carry Airline",
+   "question": "Why did policy not stop it?",
+   "hero_shot": "E06_032",
+   "hero_hold_s": 14.44
+  },
+  {
+   "id": "11-three-failures",
+   "title": "Three Failures",
+   "question": "Who did investigators blame?",
+   "hero_shot": "E06_035",
+   "hero_hold_s": 22.573
+  },
+  {
+   "id": "12-safer-name",
+   "title": "A Safer Name",
+   "question": "What is the lesson?",
+   "hero_shot": "E06_039",
+   "hero_hold_s": 5.04
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-ticket-empty",
+    "title": "The Ticket Said Empty",
+    "question": "How did live generators become empty?",
+    "hero_shot": "E06_001",
+    "hero_hold_s": 9.84
+   },
+   {
+    "id": "2-ten-minutes",
+    "title": "Ten Minutes",
+    "question": "What happened after takeoff?",
+    "hero_shot": "E06_005",
+    "hero_hold_s": 15.881
+   },
+   {
+    "id": "3-generator",
+    "title": "What a Generator Does",
+    "question": "Why is it dangerous in a box?",
+    "hero_shot": "E06_007",
+    "hero_hold_s": 7.2
+   },
+   {
+    "id": "4-twelve-year",
+    "title": "The Twelve-Year Limit",
+    "question": "Where did the generators come from?",
+    "hero_shot": "E06_011",
+    "hero_hold_s": 7.22
+   },
+   {
+    "id": "5-green-tag",
+    "title": "The Green Tag",
+    "question": "How did paperwork rename them?",
+    "hero_shot": "E06_015",
+    "hero_hold_s": 4.7
+   },
+   {
+    "id": "6-missing-caps",
+    "title": "The Missing Caps",
+    "question": "Why was step two never done?",
+    "hero_shot": "E06_018",
+    "hero_hold_s": 12.92
+   },
+   {
+    "id": "7-sealed-boxes",
+    "title": "Sealed and Labeled Empty",
+    "question": "Who sealed the boxes?",
+    "hero_shot": "E06_021",
+    "hero_hold_s": 13.06
+   },
+   {
+    "id": "8-class-d",
+    "title": "The Class D Paradox",
+    "question": "Why did the hold make it worse?",
+    "hero_shot": "E06_024",
+    "hero_hold_s": 12.6
+   },
+   {
+    "id": "9-1988-warning",
+    "title": "The 1988 Warning",
+    "question": "Was this known?",
+    "hero_shot": "E06_029",
+    "hero_hold_s": 20.28
+   },
+   {
+    "id": "10-no-carry",
+    "title": "The No-Carry Airline",
+    "question": "Why did policy not stop it?",
+    "hero_shot": "E06_032",
+    "hero_hold_s": 14.44
+   },
+   {
+    "id": "11-three-failures",
+    "title": "Three Failures",
+    "question": "Who did investigators blame?",
+    "hero_shot": "E06_035",
+    "hero_hold_s": 22.573
+   },
+   {
+    "id": "12-safer-name",
+    "title": "A Safer Name",
+    "question": "What is the lesson?",
+    "hero_shot": "E06_039",
+    "hero_hold_s": 5.04
+   }
+  ],
+  "seam": {
+   "shot_id": "E06_SEAM",
+   "hold_s": 1.6
+  },
+  "audio_seam": {
+   "shot_id": "E06_SEAM",
+   "start_s": 248.382,
+   "end_s": 249.982
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E06_001",
+   "start": 0.0,
+   "end": 9.84,
+   "duration_s": 9.84,
+   "template": "KineticStatement",
+   "chapter": "1-ticket-empty",
+   "line": "Five cardboard boxes went under one hundred ten people. The ticket said empty. Inside were live chemical oxygen generators, removed from other airplanes, with no safety",
+   "narration": {
+    "text": "Five cardboard boxes went under one hundred ten people. The ticket said empty. Inside were live chemical oxygen generators, removed from other airplanes, with no safety",
+    "word_count": 26,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E06_S001"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "LABELED EMPTY",
+     "headline": true,
+     "groups": [
+      {
+       "text": "LABELED",
+       "at": 0.35
+      },
+      {
+       "text": "EMPTY",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 9.49,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "LABELED EMPTY",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "FIVE BOXES"
+      },
+      {
+       "text": "TICKET SAID",
+       "sub": "EMPTY"
+      },
+      {
+       "text": "LIVE GENERATORS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.88,
+       "fray": 4.48
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.72,
+       "fray": 6.32
+      }
+     ],
+     "steps": [
+      0.2,
+      3.88,
+      5.72
+     ],
+     "step_anchors": [
+      {
+       "word": "Five",
+       "onset_s": 0.02
+      },
+      {
+       "word": "empty",
+       "onset_s": 3.88
+      },
+      {
+       "word": "live",
+       "onset_s": 5.72
+      }
+     ],
+     "out": 9.82
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_002",
+   "start": 9.84,
+   "end": 17.88,
+   "duration_s": 8.04,
+   "template": "DocPage",
+   "chapter": "1-ticket-empty",
+   "line": "caps on their firing mechanisms. They sat in a hold with no smoke detector and no fire suppression, because the rules required neither.",
+   "narration": {
+    "text": "caps on their firing mechanisms. They sat in a hold with no smoke detector and no fire suppression, because the rules required neither.",
+    "word_count": 23,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E06_S002"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 3 forward cargo compartment diagram with loading area arrow, upright",
+   "asset": {
+    "file": "e06-004-fig3-forward-cargo.jpg"
+   },
+   "asset_id": "e06-004-fig3-forward-cargo.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB FIG. 3 \u2014 FORWARD CARGO COMPARTMENT",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 7.94
+    },
+    "docAspect": 1.8364,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_003",
+   "start": 17.88,
+   "end": 30.54,
+   "duration_s": 12.66,
+   "template": "PhotoFull",
+   "chapter": "1-ticket-empty",
+   "line": "About ten minutes after takeoff, the airplane was gone. This is not a story about a mysterious fire. It is a story about paperwork that turned a hazardous material into aircraft parts, and a hold designed to starve a fire that was carrying its",
+   "narration": {
+    "text": "About ten minutes after takeoff, the airplane was gone. This is not a story about a mysterious fire. It is a story about paperwork that turned a hazardous material into aircraft parts, and a hold designed to starve a fire that was carrying its",
+    "word_count": 44,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E06_S003",
+     "E06_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "McDonnell Douglas MD-83 aircraft on ramp (representative MD-80 series)",
+   "asset": {
+    "file": "e06-031-md83-aircraft.jpg"
+   },
+   "asset_id": "e06-031-md83-aircraft.jpg",
+   "credit": "Wilfredo Rodriguez / CC0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MD-83 AIRCRAFT \u2014 REPRESENTATIVE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.64
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "PAPERWORK",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PAPERWORK",
+       "sub": "RENAMED IT"
+      },
+      {
+       "text": "HAZARDOUS",
+       "sub": "MATERIAL"
+      },
+      {
+       "text": "AIRCRAFT PARTS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.54,
+       "fray": 8.14
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.08,
+       "fray": 9.68
+      }
+     ],
+     "steps": [
+      6.56,
+      7.54,
+      9.08
+     ],
+     "step_anchors": [
+      {
+       "word": "paperwork",
+       "onset_s": 6.56
+      },
+      {
+       "word": "hazardous",
+       "onset_s": 7.54
+      },
+      {
+       "word": "parts",
+       "onset_s": 9.08
+      }
+     ],
+     "out": 12.64
+    }
+   }
+  },
+  {
+   "shot_id": "E06_004",
+   "start": 30.54,
+   "end": 51.02,
+   "duration_s": 20.48,
+   "template": "PhotoFull",
+   "chapter": "1-ticket-empty",
+   "line": "own oxygen supply. On May eleventh, nineteen ninety-six, ValuJet flight five ninety-two, a Douglas DC-nine, was flying from Miami to Atlanta with one hundred five passengers and five crew members. The forward cargo compartment held baggage, mail, three aircraft tires, and the five boxes, described on the shipping ticket as oxy canisters,",
+   "narration": {
+    "text": "own oxygen supply. On May eleventh, nineteen ninety-six, ValuJet flight five ninety-two, a Douglas DC-nine, was flying from Miami to Atlanta with one hundred five passengers and five crew members. The forward cargo compartment held baggage, mail, three aircraft tires, and the five boxes, described on the shipping ticket as oxy canisters,",
+    "word_count": 52,
+    "paragraph_ids": [
+     1,
+     2
+    ],
+    "cue_ids": [
+     "E06_S005",
+     "E06_S006"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Miami International Airport terminal and ramp, 2024",
+   "asset": {
+    "file": "e06-032-miami-airport.jpg"
+   },
+   "asset_id": "e06-032-miami-airport.jpg",
+   "credit": "Wikimedia Commons / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MIAMI INTERNATIONAL AIRPORT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 20.46
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_005",
+   "start": 51.02,
+   "end": 66.901,
+   "duration_s": 15.881,
+   "template": "PhotoCard",
+   "chapter": "2-ten-minutes",
+   "line": "empty. The flight took off at about two oh three in the afternoon. Six minutes later, the cockpit voice recorder caught an unidentified sound, and the captain asked, \"What was that?\" Within seconds she reported an electrical problem. Then voices in the cabin were shouting fire.",
+   "narration": {
+    "text": "empty. The flight took off at about two oh three in the afternoon. Six minutes later, the cockpit voice recorder caught an unidentified sound, and the captain asked, \"What was that?\" Within seconds she reported an electrical problem. Then voices in the cabin were shouting fire.",
+    "word_count": 46,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E06_S007",
+     "E06_S008"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: takeoff and cockpit timeline",
+   "asset": {
+    "file": "e06-012-report-takeoff-timeline.jpg"
+   },
+   "asset_id": "e06-012-report-takeoff-timeline.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 TAKEOFF TIMELINE",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 15.861
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E06_006",
+   "start": 66.901,
+   "end": 84.161,
+   "duration_s": 17.26,
+   "template": "ShareDonut2",
+   "chapter": "2-ten-minutes",
+   "line": "The crew asked to return to Miami immediately. At two thirteen, about ten minutes after takeoff, the airplane crashed into the Everglades, about seventeen miles northwest of the airport. All one hundred ten people aboard were killed. To understand the boxes, you have to understand what a chemical oxygen generator is.",
+   "narration": {
+    "text": "The crew asked to return to Miami immediately. At two thirteen, about ten minutes after takeoff, the airplane crashed into the Everglades, about seventeen miles northwest of the airport. All one hundred ten people aboard were killed. To understand the boxes, you have to understand what a chemical oxygen generator is.",
+    "word_count": 51,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E06_S009",
+     "E06_S010"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Aerial view of Everglades National Park wetlands",
+   "asset": {
+    "file": "e06-027-everglades-aerial.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-027-everglades-aerial.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "WHO WAS ABOARD",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 17.11
+    },
+    "source": "NTSB AAR-97/06",
+    "chart": {
+     "segments": [
+      {
+       "label": "PASSENGERS",
+       "value": 105,
+       "valueText": "105",
+       "claim": "C01"
+      },
+      {
+       "label": "CREW",
+       "value": 5,
+       "valueText": "5",
+       "claim": "C01"
+      }
+     ],
+     "highlight": "PASSENGERS",
+     "total": {
+      "label": "KILLED",
+      "value": 110,
+      "valueText": "110",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 17.11
+    }
+   }
+  },
+  {
+   "shot_id": "E06_007",
+   "start": 84.161,
+   "end": 91.361,
+   "duration_s": 7.2,
+   "template": "DocPage",
+   "chapter": "3-generator",
+   "line": "It is not a bottle of compressed oxygen. It is a sealed metal canister with a chemical core, mostly sodium chlorate.",
+   "narration": {
+    "text": "It is not a bottle of compressed oxygen. It is a sealed metal canister with a chemical core, mostly sodium chlorate.",
+    "word_count": 21,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E06_S011"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: retaining pin, percussion cap, sodium chlorate core",
+   "asset": {
+    "file": "e06-014-report-generator-mechanism.jpg"
+   },
+   "asset_id": "e06-014-report-generator-mechanism.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 GENERATOR MECHANISM",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 7.1
+    },
+    "docAspect": 1.2982,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_008",
+   "start": 91.361,
+   "end": 99.501,
+   "duration_s": 8.14,
+   "template": "PhotoCard",
+   "chapter": "3-generator",
+   "line": "When a passenger pulls an oxygen mask, a lanyard pulls a retaining pin. A spring-loaded mechanism strikes a percussion cap, the cap ignites the core, and",
+   "narration": {
+    "text": "When a passenger pulls an oxygen mask, a lanyard pulls a retaining pin. A spring-loaded mechanism strikes a percussion cap, the cap ignites the core, and",
+    "word_count": 26,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E06_S012"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix D oxygen mask and lanyard diagram, upright",
+   "asset": {
+    "file": "e06-007-mask-lanyard-diagram.jpg"
+   },
+   "asset_id": "e06-007-mask-lanyard-diagram.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "APPENDIX D \u2014 MASK AND LANYARD",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.12
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_009",
+   "start": 99.501,
+   "end": 115.561,
+   "duration_s": 16.06,
+   "template": "NumberCard2",
+   "chapter": "3-generator",
+   "line": "the reaction releases oxygen for the masks. That reaction also releases heat. The outside of the canister can reach four hundred fifty to five hundred degrees Fahrenheit. A two-mask generator can produce at least forty-two liters of oxygen. A three-mask generator can produce at least sixty-two liters.",
+   "narration": {
+    "text": "the reaction releases oxygen for the masks. That reaction also releases heat. The outside of the canister can reach four hundred fifty to five hundred degrees Fahrenheit. A two-mask generator can produce at least forty-two liters of oxygen. A three-mask generator can produce at least sixty-two liters.",
+    "word_count": 47,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E06_S013",
+     "E06_S014"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Hartsfield-Jackson Atlanta International Airport, second view",
+   "asset": {
+    "file": "e06-035-atlanta-airport-19.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-035-atlanta-airport-19.jpg",
+   "credit": "Wikimedia Commons / CC BY 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "500",
+     "unit": "\u00b0F",
+     "reveal": [
+      3.98,
+      4.48
+     ],
+     "out": 16.01,
+     "claim": "C02",
+     "sync": {
+      "word": "heat",
+      "cue": "E06_S013",
+      "onset_s": 3.98
+     }
+    },
+    "label": {
+     "text": "CANISTER SURFACE \u2014 DEGREES FAHRENHEIT",
+     "reveal": [
+      8.4,
+      8.7
+     ],
+     "out": 16.01
+    },
+    "title": {
+     "text": "CANISTER SURFACE \u2014 DEGREES FAHRENHEIT",
+     "reveal": [
+      8.4,
+      8.7
+     ],
+     "out": 16.01
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_010",
+   "start": 115.561,
+   "end": 131.882,
+   "duration_s": 16.321,
+   "template": "PhotoFull",
+   "chapter": "3-generator",
+   "line": "In a cardboard box, stacked against other generators, with the pin exposed, it is an ignition source that manufactures its own oxidizer. The generators in the boxes had not come from flight five ninety-two. They had been removed from two McDonnell Douglas MD-eighty airplanes that ValuJet had just",
+   "narration": {
+    "text": "In a cardboard box, stacked against other generators, with the pin exposed, it is an ignition source that manufactures its own oxidizer. The generators in the boxes had not come from flight five ninety-two. They had been removed from two McDonnell Douglas MD-eighty airplanes that ValuJet had just",
+    "word_count": 48,
+    "paragraph_ids": [
+     3,
+     4
+    ],
+    "cue_ids": [
+     "E06_S015",
+     "E06_S016"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 2a diagram of passenger oxygen generator and mask installation, upright",
+   "asset": {
+    "file": "e06-003-fig2a-generator-diagram.jpg"
+   },
+   "asset_id": "e06-003-fig2a-generator-diagram.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIG. 2A \u2014 GENERATOR AND MASK",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 16.301
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "OWN OXIDIZER",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PIN EXPOSED"
+      },
+      {
+       "text": "IGNITION SOURCE"
+      },
+      {
+       "text": "OWN OXIDIZER"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.24,
+       "fray": 5.84
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.38,
+       "fray": 7.98
+      }
+     ],
+     "steps": [
+      3.9,
+      5.24,
+      7.38
+     ],
+     "step_anchors": [
+      {
+       "word": "pin",
+       "onset_s": 3.9
+      },
+      {
+       "word": "ignition",
+       "onset_s": 5.24
+      },
+      {
+       "word": "oxidizer",
+       "onset_s": 7.38
+      }
+     ],
+     "out": 16.301
+    }
+   }
+  },
+  {
+   "shot_id": "E06_011",
+   "start": 131.882,
+   "end": 139.102,
+   "duration_s": 7.22,
+   "template": "PhotoFull",
+   "chapter": "4-twelve-year",
+   "line": "bought and sent to SabreTech, a contract maintenance company in Miami. The generators had a twelve-year service life.",
+   "narration": {
+    "text": "bought and sent to SabreTech, a contract maintenance company in Miami. The generators had a twelve-year service life.",
+    "word_count": 18,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E06_S017"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "McDonnell Douglas MD-80 aircraft on ramp (representative MD-80, not ValuJet)",
+   "asset": {
+    "file": "e06-030-md80-aircraft.jpg"
+   },
+   "asset_id": "e06-030-md80-aircraft.jpg",
+   "credit": "Wilfredo Rodriguez / CC0",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MD-80 AIRCRAFT \u2014 REPRESENTATIVE",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 7.2
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E06_012",
+   "start": 139.102,
+   "end": 155.502,
+   "duration_s": 16.4,
+   "template": "WaterfallChart2",
+   "chapter": "4-twelve-year",
+   "line": "Most of the ones on those two airplanes were past expiration, and the rest were close, so ValuJet told SabreTech to replace them all. About one hundred forty-four generators were removed. About six were reported expended. There is no record that the remaining roughly one hundred thirty-eight were ever expended.",
+   "narration": {
+    "text": "Most of the ones on those two airplanes were past expiration, and the rest were close, so ValuJet told SabreTech to replace them all. About one hundred forty-four generators were removed. About six were reported expended. There is no record that the remaining roughly one hundred thirty-eight were ever expended.",
+    "word_count": 50,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E06_S018",
+     "E06_S019"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "REMOVED, STILL LIVE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 16.25
+    },
+    "source": "NTSB AAR-97/06",
+    "chart": {
+     "start": {
+      "label": "REMOVED",
+      "value": 144,
+      "valueText": "144",
+      "claim": "C03"
+     },
+     "steps": [
+      {
+       "label": "EXPENDED",
+       "value": -6,
+       "valueText": "-6",
+       "claim": "C03"
+      }
+     ],
+     "total": {
+      "label": "STILL LIVE",
+      "value": 138,
+      "valueText": "138",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 16.25
+    }
+   }
+  },
+  {
+   "shot_id": "E06_013",
+   "start": 155.502,
+   "end": 169.882,
+   "duration_s": 14.38,
+   "template": "DocPage",
+   "chapter": "4-twelve-year",
+   "line": "Expired did not mean inert. It meant the manufacturer no longer guaranteed the core would work reliably in an emergency. The chemistry inside was still live, and the maintenance manual said plainly what to do: if the generator has not been expended, install a safety cap",
+   "narration": {
+    "text": "Expired did not mean inert. It meant the manufacturer no longer guaranteed the core would work reliably in an emergency. The chemistry inside was still live, and the maintenance manual said plainly what to do: if the generator has not been expended, install a safety cap",
+    "word_count": 46,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E06_S020",
+     "E06_S021"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: disposal only after expending the core",
+   "asset": {
+    "file": "e06-017-report-disposal-steps.jpg"
+   },
+   "asset_id": "e06-017-report-disposal-steps.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 DISPOSAL AFTER EXPENDING",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 14.28
+    },
+    "docAspect": 1.381,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_014",
+   "start": 169.882,
+   "end": 187.163,
+   "duration_s": 17.281,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-year",
+   "line": "over the primer. Instead, the removed generators got green tags. A green SabreTech tag meant repairable. Mechanics wrote out dated, out of date, or expired in the reason-for-removal block, wrapped or cut some lanyards, and placed the canisters in cardboard boxes, mostly",
+   "narration": {
+    "text": "over the primer. Instead, the removed generators got green tags. A green SabreTech tag meant repairable. Mechanics wrote out dated, out of date, or expired in the reason-for-removal block, wrapped or cut some lanyards, and placed the canisters in cardboard boxes, mostly",
+    "word_count": 42,
+    "paragraph_ids": [
+     4,
+     5
+    ],
+    "cue_ids": [
+     "E06_S022",
+     "E06_S023"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: green Repairable tags attached to removed generators",
+   "asset": {
+    "file": "e06-018-report-green-tags.jpg"
+   },
+   "asset_id": "e06-018-report-green-tags.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 GREEN REPAIRABLE TAGS",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.261
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_015",
+   "start": 187.163,
+   "end": 191.863,
+   "duration_s": 4.7,
+   "template": "DocPage",
+   "chapter": "5-green-tag",
+   "line": "lying on their sides, one on top of another, with no packaging material between them.",
+   "narration": {
+    "text": "lying on their sides, one on top of another, with no packaging material between them.",
+    "word_count": 15,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E06_S024"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix D oxygen generator views diagram, upright",
+   "asset": {
+    "file": "e06-006-generator-views.jpg"
+   },
+   "asset_id": "e06-006-generator-views.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "APPENDIX D \u2014 GENERATOR VIEWS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 4.6
+    },
+    "docAspect": 0.7572,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_016",
+   "start": 191.863,
+   "end": 205.343,
+   "duration_s": 13.48,
+   "template": "QuoteCard",
+   "chapter": "5-green-tag",
+   "line": "The correct tag was a red condemned-parts tag, because these generators could not be repaired and returned to service. Every later handler who saw a green tag saw a part in the normal return stream, not a hazardous material that had to be discharged, capped,",
+   "narration": {
+    "text": "The correct tag was a red condemned-parts tag, because these generators could not be repaired and returned to service. Every later handler who saw a green tag saw a part in the normal return stream, not a hazardous material that had to be discharged, capped,",
+    "word_count": 45,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E06_S025",
+     "E06_S026"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "McDonnell Douglas DC-9 aircraft on ramp (representative, not ValuJet)",
+   "asset": {
+    "file": "e06-039-dc9-sion.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-039-dc9-sion.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "not a hazardous material",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 13.43,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "via NTSB",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 13.43
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "GREEN TAG",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "RED TAG",
+       "sub": "REQUIRED"
+      },
+      {
+       "text": "GREEN TAG",
+       "sub": "USED"
+      },
+      {
+       "text": "NORMAL RETURN",
+       "sub": "STREAM"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.86,
+       "fray": 8.46
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.36,
+       "fray": 9.96
+      }
+     ],
+     "steps": [
+      0.94,
+      7.86,
+      9.36
+     ],
+     "step_anchors": [
+      {
+       "word": "red",
+       "onset_s": 0.94
+      },
+      {
+       "word": "green",
+       "onset_s": 7.86
+      },
+      {
+       "word": "normal",
+       "onset_s": 9.36
+      }
+     ],
+     "out": 13.46
+    }
+   }
+  },
+  {
+   "shot_id": "E06_017",
+   "start": 205.343,
+   "end": 221.043,
+   "duration_s": 15.7,
+   "template": "PhotoCard",
+   "chapter": "5-green-tag",
+   "line": "and kept off a passenger airplane. The safety caps were the missing hardware. New generators arrived with caps, but those caps had to stay on until the final mask-drop check. SabreTech did not stock spare caps, because this was the first time its Miami facility had performed the task.",
+   "narration": {
+    "text": "and kept off a passenger airplane. The safety caps were the missing hardware. New generators arrived with caps, but those caps had to stay on until the final mask-drop check. SabreTech did not stock spare caps, because this was the first time its Miami facility had performed the task.",
+    "word_count": 49,
+    "paragraph_ids": [
+     5,
+     6
+    ],
+    "cue_ids": [
+     "E06_S027",
+     "E06_S028"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "ValuJet work card 0069 chemical oxygen generator remove install, upper part",
+   "asset": {
+    "file": "e06-008-work-card-0069-a.jpg"
+   },
+   "asset_id": "e06-008-work-card-0069-a.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "WORK CARD 0069 \u2014 REMOVE AND INSTALL",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.68
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_018",
+   "start": 221.043,
+   "end": 233.963,
+   "duration_s": 12.92,
+   "template": "DocPage",
+   "chapter": "6-missing-caps",
+   "line": "Under the maintenance agreement, the caps were peculiar expendables that ValuJet was to supply. Mechanics raised the need for caps. An inspector who knew caps were needed signed anyway, after being told it would be taken care of in stores.",
+   "narration": {
+    "text": "Under the maintenance agreement, the caps were peculiar expendables that ValuJet was to supply. Mechanics raised the need for caps. An inspector who knew caps were needed signed anyway, after being told it would be taken care of in stores.",
+    "word_count": 40,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E06_S029",
+     "E06_S030"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: mechanics raised need for safety caps, none available",
+   "asset": {
+    "file": "e06-020-report-no-caps-available.jpg"
+   },
+   "asset_id": "e06-020-report-no-caps-available.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 NO CAPS AVAILABLE",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 12.82
+    },
+    "docAspect": 1.381,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_019",
+   "start": 233.963,
+   "end": 248.382,
+   "duration_s": 14.419,
+   "template": "PhotoCard",
+   "chapter": "6-missing-caps",
+   "line": "A ValuJet technical representative saw uncapped generators on a rack, warned that they were hazardous when set off, and asked for the box to be moved and disposed of as hazardous waste. The work cards were signed as complete, even though step two, install the cap, had never been done.",
+   "narration": {
+    "text": "A ValuJet technical representative saw uncapped generators on a rack, warned that they were hazardous when set off, and asked for the box to be moved and disposed of as hazardous waste. The work cards were signed as complete, even though step two, install the cap, had never been done.",
+    "word_count": 50,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E06_S031",
+     "E06_S032"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: ValuJet technical representative saw uncapped generators",
+   "asset": {
+    "file": "e06-022-report-technical-rep.jpg"
+   },
+   "asset_id": "e06-022-report-technical-rep.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 TECHNICAL REPRESENTATIVE",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 14.399
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_SEAM",
+   "start": 248.382,
+   "end": 249.982,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "6-missing-caps",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E06_S033"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix C shipping ticket line items and signatures",
+   "asset": {
+    "file": "e06-002-shipping-ticket-lines.jpg"
+   },
+   "asset_id": "e06-002-shipping-ticket-lines.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SHIPPING TICKET",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_020",
+   "start": 249.982,
+   "end": 263.302,
+   "duration_s": 13.32,
+   "template": "DocPage",
+   "chapter": "6-missing-caps",
+   "line": "By the first week of May, most of the generators sat in five cardboard boxes in the shipping and receiving hold area. No formal procedure required the person who left them there to tell anyone what they were, or that they were hazardous.",
+   "narration": {
+    "text": "By the first week of May, most of the generators sat in five cardboard boxes in the shipping and receiving hold area. No formal procedure required the person who left them there to tell anyone what they were, or that they were hazardous.",
+    "word_count": 43,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E06_S033",
+     "E06_S034"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: five boxes in shipping and receiving hold area",
+   "asset": {
+    "file": "e06-023-report-hold-area.jpg"
+   },
+   "asset_id": "e06-023-report-hold-area.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 SHIPPING HOLD AREA",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 13.22
+    },
+    "docAspect": 1.381,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_021",
+   "start": 263.302,
+   "end": 276.362,
+   "duration_s": 13.06,
+   "template": "PhotoCard",
+   "chapter": "7-sealed-boxes",
+   "line": "On May seventh or eighth, a director ordered the area cleaned up before a potential customer audit. A stock clerk who did not know what the canisters were saw the green tags, assumed they meant empty, repacked the boxes with bubble wrap only",
+   "narration": {
+    "text": "On May seventh or eighth, a director ordered the area cleaned up before a potential customer audit. A stock clerk who did not know what the canisters were saw the green tags, assumed they meant empty, repacked the boxes with bubble wrap only",
+    "word_count": 43,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E06_S035",
+     "E06_S036"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: stock clerk assumed green tags meant empty",
+   "asset": {
+    "file": "e06-024-report-empty-ticket.jpg"
+   },
+   "asset_id": "e06-024-report-empty-ticket.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 ASSUMED EMPTY",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 13.04
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.5
+   }
+  },
+  {
+   "shot_id": "E06_022",
+   "start": 276.362,
+   "end": 285.362,
+   "duration_s": 9.0,
+   "template": "DocPage",
+   "chapter": "7-sealed-boxes",
+   "line": "on top, sealed them, and labeled them aircraft parts. He had a receiving clerk prepare a shipping ticket that said oxygen canisters, empty.",
+   "narration": {
+    "text": "on top, sealed them, and labeled them aircraft parts. He had a receiving clerk prepare a shipping ticket that said oxygen canisters, empty.",
+    "word_count": 23,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E06_S037"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix C shipping ticket, top half, SabreTech form",
+   "asset": {
+    "file": "e06-001-shipping-ticket-top.jpg"
+   },
+   "asset_id": "e06-001-shipping-ticket-top.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "APPENDIX C \u2014 SABRETECH SHIPPING TICKET",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 8.9
+    },
+    "docAspect": 1.3887,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_023",
+   "start": 285.362,
+   "end": 301.542,
+   "duration_s": 16.18,
+   "template": "NumberCard2",
+   "chapter": "7-sealed-boxes",
+   "line": "Each box weighed forty-five to fifty pounds. On May eleventh, the boxes and three tires were delivered to the ValuJet ramp and loaded into the forward cargo compartment, stacked on and around the tires, not secured, because the compartment had no means to secure cargo.",
+   "narration": {
+    "text": "Each box weighed forty-five to fifty pounds. On May eleventh, the boxes and three tires were delivered to the ValuJet ramp and loaded into the forward cargo compartment, stacked on and around the tires, not secured, because the compartment had no means to secure cargo.",
+    "word_count": 45,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E06_S038",
+     "E06_S039"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Baggage containers at Frankfurt Airport",
+   "asset": {
+    "file": "e06-033-baggage-containers.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-033-baggage-containers.jpg",
+   "credit": "Wikimedia Commons / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "50",
+     "unit": "LB",
+     "reveal": [
+      0.66,
+      1.16
+     ],
+     "out": 16.13,
+     "claim": "C08",
+     "sync": {
+      "word": "forty-five",
+      "cue": "E06_S038",
+      "onset_s": 0.66
+     }
+    },
+    "label": {
+     "text": "POUNDS EACH \u2014 FIVE SEALED BOXES",
+     "reveal": [
+      1.46,
+      1.76
+     ],
+     "out": 16.13
+    },
+    "title": {
+     "text": "POUNDS EACH \u2014 FIVE SEALED BOXES",
+     "reveal": [
+      1.46,
+      1.76
+     ],
+     "out": 16.13
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_024",
+   "start": 301.542,
+   "end": 314.142,
+   "duration_s": 12.6,
+   "template": "NumberCard2",
+   "chapter": "8-class-d",
+   "line": "That compartment was a class D cargo hold, about five hundred sixty cubic feet. Class D was built on an assumption: limit the ventilation, confine the fire, and let it starve for oxygen before it endangers the airplane.",
+   "narration": {
+    "text": "That compartment was a class D cargo hold, about five hundred sixty cubic feet. Class D was built on an assumption: limit the ventilation, confine the fire, and let it starve for oxygen before it endangers the airplane.",
+    "word_count": 38,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E06_S040",
+     "E06_S041"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "560",
+     "unit": "CU FT",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 12.55,
+     "claim": "C04",
+     "sync": {
+      "word": "That",
+      "cue": "E06_S040",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "CUBIC FEET \u2014 CLASS D HOLD",
+     "reveal": [
+      3.87,
+      4.17
+     ],
+     "out": 12.55
+    },
+    "title": {
+     "text": "CUBIC FEET \u2014 CLASS D HOLD",
+     "reveal": [
+      3.87,
+      4.17
+     ],
+     "out": 12.55
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_025",
+   "start": 314.142,
+   "end": 324.035,
+   "duration_s": 9.893,
+   "template": "PhotoCard",
+   "chapter": "8-class-d",
+   "line": "So class D holds were not required to have smoke detection or fire suppression. Read that assumption against the cargo. A chemical oxygen generator does not need the hold's air.",
+   "narration": {
+    "text": "So class D holds were not required to have smoke detection or fire suppression. Read that assumption against the cargo. A chemical oxygen generator does not need the hold's air.",
+    "word_count": 30,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E06_S042",
+     "E06_S043"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: Class D cargo compartment regulation text",
+   "asset": {
+    "file": "e06-025-report-class-d-rule.jpg"
+   },
+   "asset_id": "e06-025-report-class-d-rule.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "CLASS D REGULATION",
+     "subline": "No detection or suppression required",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 9.873
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "CLASS D",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "CLASS D",
+       "sub": "HOLDS"
+      },
+      {
+       "text": "NO DETECTION"
+      },
+      {
+       "text": "NO SUPPRESSION"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.1,
+       "fray": 2.7
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.18,
+       "fray": 3.78
+      }
+     ],
+     "steps": [
+      0.2,
+      2.1,
+      3.18
+     ],
+     "step_anchors": [
+      {
+       "word": "class",
+       "onset_s": 0.18
+      },
+      {
+       "word": "detection",
+       "onset_s": 2.1
+      },
+      {
+       "word": "suppression",
+       "onset_s": 3.18
+      }
+     ],
+     "out": 9.873
+    }
+   }
+  },
+  {
+   "shot_id": "E06_026",
+   "start": 324.035,
+   "end": 332.815,
+   "duration_s": 8.78,
+   "template": "PhotoCard",
+   "chapter": "8-class-d",
+   "line": "It produces oxygen as it burns, and each generator that activates can feed heat and oxygen to the next one, to cardboard, to bubble wrap, and",
+   "narration": {
+    "text": "It produces oxygen as it burns, and each generator that activates can feed heat and oxygen to the next one, to cardboard, to bubble wrap, and",
+    "word_count": 26,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E06_S044"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Figure 4 cabin and cargo airflow pattern diagram, upright",
+   "asset": {
+    "file": "e06-005-fig4-airflow.jpg"
+   },
+   "asset_id": "e06-005-fig4-airflow.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FIG. 4 \u2014 CABIN AND CARGO AIRFLOW",
+     "subline": "The cargo made its own oxygen",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.76
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "PRODUCES OXYGEN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PRODUCES OXYGEN"
+      },
+      {
+       "text": "FEEDS NEXT",
+       "sub": "GENERATOR"
+      },
+      {
+       "text": "CARDBOARD",
+       "sub": "AND TIRES"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.56,
+       "fray": 6.16
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.56,
+       "fray": 7.16
+      }
+     ],
+     "steps": [
+      0.2,
+      5.56,
+      6.56
+     ],
+     "step_anchors": [
+      {
+       "word": "produces",
+       "onset_s": 0.08
+      },
+      {
+       "word": "next",
+       "onset_s": 5.56
+      },
+      {
+       "word": "cardboard",
+       "onset_s": 6.56
+      }
+     ],
+     "out": 8.76
+    }
+   }
+  },
+  {
+   "shot_id": "E06_027",
+   "start": 332.815,
+   "end": 347.075,
+   "duration_s": 14.26,
+   "template": "PhotoCard",
+   "chapter": "8-class-d",
+   "line": "to tires. Investigators concluded that one or more generators activated, likely after loading began and possibly as late as the takeoff roll. The fire burned through the cargo ceiling into the cabin. The crew's first real warning was not an alarm.",
+   "narration": {
+    "text": "to tires. Investigators concluded that one or more generators activated, likely after loading began and possibly as late as the takeoff roll. The fire burned through the cargo ceiling into the cabin. The crew's first real warning was not an alarm.",
+    "word_count": 41,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E06_S045",
+     "E06_S046"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: fire shouts and return to Miami",
+   "asset": {
+    "file": "e06-013-report-fire-shouts.jpg"
+   },
+   "asset_id": "e06-013-report-fire-shouts.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 FIRE IN THE CABIN",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 14.24
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_028",
+   "start": 347.075,
+   "end": 363.015,
+   "duration_s": 15.94,
+   "template": "PhotoFull",
+   "chapter": "8-class-d",
+   "line": "It was smoke, shouting, and failing electrical systems, six minutes into the flight, with about three minutes left. None of this was unknown. On February third, nineteen eighty-eight, American Airlines flight one thirty-two landed at Nashville with a fire in a class D cargo",
+   "narration": {
+    "text": "It was smoke, shouting, and failing electrical systems, six minutes into the flight, with about three minutes left. None of this was unknown. On February third, nineteen eighty-eight, American Airlines flight one thirty-two landed at Nashville with a fire in a class D cargo",
+    "word_count": 44,
+    "paragraph_ids": [
+     8,
+     9
+    ],
+    "cue_ids": [
+     "E06_S047",
+     "E06_S048"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Aerial view of Shark River, Everglades, 2007",
+   "asset": {
+    "file": "e06-029-everglades-shark-river.jpg"
+   },
+   "asset_id": "e06-029-everglades-shark-river.jpg",
+   "credit": "Jeffrey Beall / CC BY 2.0",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVERGLADES \u2014 SHARK RIVER",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.92
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "THREE MINUTES",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SMOKE AND",
+       "sub": "SHOUTING"
+      },
+      {
+       "text": "FAILING ELECTRICAL",
+       "sub": "SYSTEMS"
+      },
+      {
+       "text": "THREE MINUTES",
+       "sub": "LEFT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.64,
+       "fray": 2.24
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.32,
+       "fray": 5.92
+      }
+     ],
+     "steps": [
+      0.2,
+      1.64,
+      5.32
+     ],
+     "step_anchors": [
+      {
+       "word": "smoke",
+       "onset_s": 0.16
+      },
+      {
+       "word": "failing",
+       "onset_s": 1.64
+      },
+      {
+       "word": "three",
+       "onset_s": 5.32
+      }
+     ],
+     "out": 15.92
+    }
+   }
+  },
+  {
+   "shot_id": "E06_029",
+   "start": 363.015,
+   "end": 383.295,
+   "duration_s": 20.28,
+   "template": "NumberCard2",
+   "chapter": "9-1988-warning",
+   "line": "compartment, started by improperly packaged, undeclared oxidizer chemicals. That October, the Safety Board urged the Federal Aviation Administration to require fire and smoke detection and fire extinguishment in all class D cargo compartments. The FAA studied it, proposed it, and then, in August nineteen ninety-three, terminated the rulemaking, saying the cost would",
+   "narration": {
+    "text": "compartment, started by improperly packaged, undeclared oxidizer chemicals. That October, the Safety Board urged the Federal Aviation Administration to require fire and smoke detection and fire extinguishment in all class D cargo compartments. The FAA studied it, proposed it, and then, in August nineteen ninety-three, terminated the rulemaking, saying the cost would",
+    "word_count": 52,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E06_S049",
+     "E06_S050"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "ValuJet work card 0069 continuation page",
+   "asset": {
+    "file": "e06-009-work-card-0069-b.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-009-work-card-0069-b.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1988",
+     "unit": "YEAR",
+     "reveal": [
+      5.14,
+      5.64
+     ],
+     "out": 20.23,
+     "claim": "C05",
+     "sync": {
+      "word": "October",
+      "cue": "E06_S049",
+      "onset_s": 5.14
+     }
+    },
+    "label": {
+     "text": "FEBRUARY 1988 \u2014 CLASS D FIRE",
+     "reveal": [
+      11.88,
+      12.18
+     ],
+     "out": 20.23
+    },
+    "title": {
+     "text": "FEBRUARY 1988 \u2014 CLASS D FIRE",
+     "reveal": [
+      11.88,
+      12.18
+     ],
+     "out": 20.23
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_030",
+   "start": 383.295,
+   "end": 392.629,
+   "duration_s": 9.334,
+   "template": "NumberCard2",
+   "chapter": "9-1988-warning",
+   "line": "exceed three hundred fifty million dollars and would not meet cost-benefit criteria. Eight years after Nashville, flight five ninety-two carried an oxidizer into the same kind",
+   "narration": {
+    "text": "exceed three hundred fifty million dollars and would not meet cost-benefit criteria. Eight years after Nashville, flight five ninety-two carried an oxidizer into the same kind",
+    "word_count": 26,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E06_S051"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "McDonnell Douglas DC-9 aircraft on ramp (representative, not ValuJet)",
+   "asset": {
+    "file": "e06-041-dc9-lse.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-041-dc9-lse.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA 2.0",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "350",
+     "unit": "MILLION $",
+     "reveal": [
+      1.05,
+      1.55
+     ],
+     "out": 9.284,
+     "claim": "C06",
+     "sync": {
+      "word": "fifty",
+      "cue": "E06_S051",
+      "onset_s": 1.05
+     }
+    },
+    "label": {
+     "text": "DOLLARS \u2014 RULE COST ESTIMATE",
+     "reveal": [
+      1.46,
+      1.76
+     ],
+     "out": 9.284
+    },
+    "title": {
+     "text": "DOLLARS \u2014 RULE COST ESTIMATE",
+     "reveal": [
+      1.46,
+      1.76
+     ],
+     "out": 9.284
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_031",
+   "start": 392.629,
+   "end": 400.809,
+   "duration_s": 8.18,
+   "template": "PhotoFull",
+   "chapter": "9-1988-warning",
+   "line": "of hold, with the same missing alarm and the same missing suppression system. The airline's own policy should have stopped the shipment too.",
+   "narration": {
+    "text": "of hold, with the same missing alarm and the same missing suppression system. The airline's own policy should have stopped the shipment too.",
+    "word_count": 23,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E06_S052"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Everglades backcountry wetlands, NPS photo",
+   "asset": {
+    "file": "e06-028-everglades-backcountry.jpg"
+   },
+   "asset_id": "e06-028-everglades-backcountry.jpg",
+   "credit": "National Park Service / Public domain",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVERGLADES WETLANDS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.16
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "SAME HOLD",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SAME",
+       "sub": "HOLD"
+      },
+      {
+       "text": "MISSING ALARM"
+      },
+      {
+       "text": "MISSING",
+       "sub": "SUPPRESSION"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.34,
+       "fray": 1.94
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.78,
+       "fray": 3.38
+      }
+     ],
+     "steps": [
+      0.82,
+      1.34,
+      2.78
+     ],
+     "step_anchors": [
+      {
+       "word": "same",
+       "onset_s": 0.82
+      },
+      {
+       "word": "alarm",
+       "onset_s": 1.34
+      },
+      {
+       "word": "suppression",
+       "onset_s": 2.78
+      }
+     ],
+     "out": 8.16
+    }
+   }
+  },
+  {
+   "shot_id": "E06_032",
+   "start": 400.809,
+   "end": 415.249,
+   "duration_s": 14.44,
+   "template": "DocPage",
+   "chapter": "10-no-carry",
+   "line": "ValuJet was not authorized to carry hazardous materials. It had a no-carry policy. But a no-carry policy only works if the people handling company material know what they are holding and have been trained to recognize it. The boxes carried no hazardous-material labels.",
+   "narration": {
+    "text": "ValuJet was not authorized to carry hazardous materials. It had a no-carry policy. But a no-carry policy only works if the people handling company material know what they are holding and have been trained to recognize it. The boxes carried no hazardous-material labels.",
+    "word_count": 43,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E06_S053",
+     "E06_S054"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Appendix G ValuJet DC-9 emergency procedures card",
+   "asset": {
+    "file": "e06-010-dc9-emergency-procedures.jpg"
+   },
+   "asset_id": "e06-010-dc9-emergency-procedures.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "APPENDIX G \u2014 DC-9 EMERGENCY PROCEDURES",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 14.34
+    },
+    "docAspect": 0.7917,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_033",
+   "start": 415.249,
+   "end": 434.069,
+   "duration_s": 18.82,
+   "template": "QuoteCard",
+   "chapter": "10-no-carry",
+   "line": "The ticket said empty. The ramp crew and flight crew, given that information, had no reason to suspect the shipment, and investigators said their acceptance of it was not unreasonable. The failure sat upstream: SabreTech did not prepare, package, or identify the generators; ValuJet did not oversee its contract maintenance program, its",
+   "narration": {
+    "text": "The ticket said empty. The ramp crew and flight crew, given that information, had no reason to suspect the shipment, and investigators said their acceptance of it was not unreasonable. The failure sat upstream: SabreTech did not prepare, package, or identify the generators; ValuJet did not oversee its contract maintenance program, its",
+    "word_count": 52,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E06_S055",
+     "E06_S056"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "McDonnell Douglas DC-9 aircraft on ramp (representative, not ValuJet)",
+   "asset": {
+    "file": "e06-040-dc9-ground-1982.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e06-040-dc9-ground-1982.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA 4.0",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "The ticket said empty",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 18.77,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Shipping ticket",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 18.77
+    },
+    "band_none": "dimmed real photo backing; quote is the evidence"
+   }
+  },
+  {
+   "shot_id": "E06_034",
+   "start": 434.069,
+   "end": 444.029,
+   "duration_s": 9.96,
+   "template": "PhotoCard",
+   "chapter": "10-no-carry",
+   "line": "training, or its hazardous-materials practices; and the FAA did not adequately monitor ValuJet's heavy maintenance program or respond to earlier oxygen-generator fires.",
+   "narration": {
+    "text": "training, or its hazardous-materials practices; and the FAA did not adequately monitor ValuJet's heavy maintenance program or respond to earlier oxygen-generator fires.",
+    "word_count": 22,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E06_S057"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: flight 592 summary and COMAT description",
+   "asset": {
+    "file": "e06-011-report-flight-summary.jpg"
+   },
+   "asset_id": "e06-011-report-flight-summary.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 HISTORY OF FLIGHT",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 9.94
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_035",
+   "start": 444.029,
+   "end": 466.602,
+   "duration_s": 22.573,
+   "template": "KineticStatement",
+   "chapter": "11-three-failures",
+   "line": "Investigators named three probable causes. First, SabreTech failed to properly prepare, package, and identify unexpended chemical oxygen generators before presenting them to ValuJet for carriage. Second, ValuJet failed to properly oversee its contract maintenance program. Third, the FAA failed to require smoke detection and fire suppression systems in class D cargo",
+   "narration": {
+    "text": "Investigators named three probable causes. First, SabreTech failed to properly prepare, package, and identify unexpended chemical oxygen generators before presenting them to ValuJet for carriage. Second, ValuJet failed to properly oversee its contract maintenance program. Third, the FAA failed to require smoke detection and fire suppression systems in class D cargo",
+    "word_count": 51,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E06_S058",
+     "E06_S059"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THREE FAILURES",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THREE",
+       "at": 0.35
+      },
+      {
+       "text": "FAILURES",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 22.223,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "web",
+     "purpose": "flow",
+     "title": "THREE FAILURES",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SABRETECH",
+       "sub": "FAILED"
+      },
+      {
+       "text": "OVERSIGHT",
+       "sub": "FAILED"
+      },
+      {
+       "text": "FAA RULE",
+       "sub": "MISSING"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.98,
+       "fray": 4.58
+      },
+      {
+       "from": 0,
+       "to": 2,
+       "at": 18.293,
+       "fray": 18.893
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 18.293,
+       "fray": 18.893
+      }
+     ],
+     "steps": [
+      3.58,
+      3.98,
+      18.293
+     ],
+     "step_anchors": [
+      {
+       "word": "SabreTech",
+       "onset_s": 3.58
+      },
+      {
+       "word": "failed",
+       "onset_s": 3.98
+      },
+      {
+       "word": "FAA",
+       "onset_s": 18.293
+      }
+     ],
+     "out": 22.553
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_036",
+   "start": 466.602,
+   "end": 482.182,
+   "duration_s": 15.58,
+   "template": "DocPage",
+   "chapter": "11-three-failures",
+   "line": "compartments. And if the FAA had required detection and suppression, as recommended in nineteen eighty-eight, flight five ninety-two would likely not have crashed. With safety caps installed, investigators concluded, the generators very likely would never have activated.",
+   "narration": {
+    "text": "compartments. And if the FAA had required detection and suppression, as recommended in nineteen eighty-eight, flight five ninety-two would likely not have crashed. With safety caps installed, investigators concluded, the generators very likely would never have activated.",
+    "word_count": 37,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E06_S060",
+     "E06_S061"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: install safety cap if not expended",
+   "asset": {
+    "file": "e06-016-report-safety-cap-rule.jpg"
+   },
+   "asset_id": "e06-016-report-safety-cap-rule.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 GENERATOR SIZES AND CAPS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 15.48
+    },
+    "docAspect": 1.381,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_037",
+   "start": 482.182,
+   "end": 494.062,
+   "duration_s": 11.88,
+   "template": "NumberCard2",
+   "chapter": "11-three-failures",
+   "line": "Thirteen days after the crash, regulators temporarily prohibited chemical oxygen generators as cargo on passenger aircraft. The rule that could not pass a cost-benefit test before the crash moved in less than two weeks after it.",
+   "narration": {
+    "text": "Thirteen days after the crash, regulators temporarily prohibited chemical oxygen generators as cargo on passenger aircraft. The rule that could not pass a cost-benefit test before the crash moved in less than two weeks after it.",
+    "word_count": 36,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E06_S062",
+     "E06_S063"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "13",
+     "unit": "DAYS",
+     "reveal": [
+      0.0,
+      0.5
+     ],
+     "out": 11.83,
+     "claim": "C07",
+     "sync": {
+      "word": "Thirteen",
+      "cue": "E06_S062",
+      "onset_s": 0.0
+     }
+    },
+    "label": {
+     "text": "DAYS TO A CARGO BAN",
+     "reveal": [
+      0.16,
+      0.46
+     ],
+     "out": 11.83
+    },
+    "title": {
+     "text": "DAYS TO A CARGO BAN",
+     "reveal": [
+      0.16,
+      0.46
+     ],
+     "out": 11.83
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_038",
+   "start": 494.062,
+   "end": 507.722,
+   "duration_s": 13.66,
+   "template": "PhotoCard",
+   "chapter": "11-three-failures",
+   "line": "Five cardboard boxes went under one hundred ten people, and every signature along the way looked reasonable to the person signing it. The mechanic saw an expired part. The tag said repairable. The clerk saw green tags and wrote empty.",
+   "narration": {
+    "text": "Five cardboard boxes went under one hundred ten people, and every signature along the way looked reasonable to the person signing it. The mechanic saw an expired part. The tag said repairable. The clerk saw green tags and wrote empty.",
+    "word_count": 40,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E06_S064",
+     "E06_S065"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: about 144 generators removed, about 138 unexpended",
+   "asset": {
+    "file": "e06-019-report-144-removed.jpg"
+   },
+   "asset_id": "e06-019-report-144-removed.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB REPORT \u2014 144 REMOVED, 138 LIVE",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 13.64
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_039",
+   "start": 507.722,
+   "end": 512.762,
+   "duration_s": 5.04,
+   "template": "DocPage",
+   "chapter": "12-safer-name",
+   "line": "The ramp agent saw a ticket. The first officer saw empty canisters and tires.",
+   "narration": {
+    "text": "The ramp agent saw a ticket. The first officer saw empty canisters and tires.",
+    "word_count": 14,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E06_S066"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB report page: signoff pressure and sell this job instruction",
+   "asset": {
+    "file": "e06-021-report-signoff-pressure.jpg"
+   },
+   "asset_id": "e06-021-report-signoff-pressure.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NTSB REPORT \u2014 SIGNOFF PRESSURE",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 4.94
+    },
+    "docAspect": 1.381,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E06_040",
+   "start": 512.762,
+   "end": 527.162,
+   "duration_s": 14.4,
+   "template": "KineticStatement",
+   "chapter": "12-safer-name",
+   "line": "The hold itself was legal. That is the blueprint error. No single step had to intend harm. The system only had to keep passing a live chemical device to the next person under a safer name, until the last name on the ticket",
+   "narration": {
+    "text": "The hold itself was legal. That is the blueprint error. No single step had to intend harm. The system only had to keep passing a live chemical device to the next person under a safer name, until the last name on the ticket",
+    "word_count": 43,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E06_S067",
+     "E06_S068"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "BLUEPRINT ERROR",
+     "headline": true,
+     "groups": [
+      {
+       "text": "BLUEPRINT",
+       "at": 0.35
+      },
+      {
+       "text": "ERROR",
+       "at": 0.63
+      }
+     ],
+     "reveal": [
+      0.35,
+      0.91
+     ],
+     "out": 14.05,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "BLUEPRINT ERROR",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LEGAL HOLD"
+      },
+      {
+       "text": "BLUEPRINT",
+       "sub": "ERROR"
+      },
+      {
+       "text": "INTEND NO",
+       "sub": "HARM"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.18,
+       "fray": 4.78
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.82,
+       "fray": 7.42
+      }
+     ],
+     "steps": [
+      2.32,
+      4.18,
+      6.82
+     ],
+     "step_anchors": [
+      {
+       "word": "legal",
+       "onset_s": 2.32
+      },
+      {
+       "word": "blueprint",
+       "onset_s": 4.18
+      },
+      {
+       "word": "intend",
+       "onset_s": 6.82
+      }
+     ],
+     "out": 14.38
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E06_041",
+   "start": 527.162,
+   "end": 531.322,
+   "duration_s": 4.16,
+   "template": "PhotoCard",
+   "chapter": "12-safer-name",
+   "line": "was empty, and the boxes were anything but.",
+   "narration": {
+    "text": "was empty, and the boxes were anything but.",
+    "word_count": 8,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E06_S069"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB AAR-97/06 report cover page",
+   "asset": {
+    "file": "e06-026-report-cover.jpg"
+   },
+   "asset_id": "e06-026-report-cover.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NTSB AAR-97/06 \u2014 FINAL REPORT",
+     "subline": "NTSB AAR-97/06",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.14
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E06_END",
+   "start": 531.322,
+   "end": 536.493,
+   "duration_s": 5.171,
+   "template": "EndCard",
+   "chapter": "12-safer-name",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "BLOCKER: E7 queue-head topic/card_title not supplied; generic title only",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT INVESTIGATION",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}

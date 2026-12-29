@@ -1,0 +1,694 @@
+{
+ "spans": [
+  {
+   "id": "E06_S001",
+   "para": "1",
+   "beat": "1-ticket-empty",
+   "text": "Five cardboard boxes went under one hundred ten people. The ticket said empty. Inside were live chemical oxygen generators, removed from other airplanes, with no safety",
+   "span_start": 0.0,
+   "span_end": 9.84,
+   "cue_start": 0.0,
+   "cue_end": 9.84
+  },
+  {
+   "id": "E06_S002",
+   "para": "1",
+   "beat": "1-ticket-empty",
+   "text": "caps on their firing mechanisms. They sat in a hold with no smoke detector and no fire suppression, because the rules required neither.",
+   "span_start": 9.84,
+   "span_end": 17.88,
+   "cue_start": 9.84,
+   "cue_end": 17.88
+  },
+  {
+   "id": "E06_S003",
+   "para": "1",
+   "beat": "1-ticket-empty",
+   "text": "About ten minutes after takeoff, the airplane was gone. This is not a story about a mysterious fire.",
+   "span_start": 17.88,
+   "span_end": 22.78,
+   "cue_start": 17.88,
+   "cue_end": 22.78
+  },
+  {
+   "id": "E06_S004",
+   "para": "1",
+   "beat": "1-ticket-empty",
+   "text": "It is a story about paperwork that turned a hazardous material into aircraft parts, and a hold designed to starve a fire that was carrying its",
+   "span_start": 22.78,
+   "span_end": 30.54,
+   "cue_start": 22.78,
+   "cue_end": 30.54
+  },
+  {
+   "id": "E06_S005",
+   "para": "1",
+   "beat": "1-ticket-empty",
+   "text": "own oxygen supply. On May eleventh, nineteen ninety-six, ValuJet flight five ninety-two, a Douglas DC-nine, was flying from Miami to Atlanta with one hundred five passengers",
+   "span_start": 30.54,
+   "span_end": 41.48,
+   "cue_start": 30.54,
+   "cue_end": 41.48
+  },
+  {
+   "id": "E06_S006",
+   "para": "2",
+   "beat": "2-ten-minutes",
+   "text": "and five crew members. The forward cargo compartment held baggage, mail, three aircraft tires, and the five boxes, described on the shipping ticket as oxy canisters,",
+   "span_start": 41.48,
+   "span_end": 51.02,
+   "cue_start": 41.48,
+   "cue_end": 51.02
+  },
+  {
+   "id": "E06_S007",
+   "para": "2",
+   "beat": "2-ten-minutes",
+   "text": "empty. The flight took off at about two oh three in the afternoon. Six minutes later, the cockpit voice recorder caught an unidentified sound, and the",
+   "span_start": 51.02,
+   "span_end": 58.96,
+   "cue_start": 51.02,
+   "cue_end": 58.96
+  },
+  {
+   "id": "E06_S008",
+   "para": "2",
+   "beat": "2-ten-minutes",
+   "text": "captain asked, \"What was that?\" Within seconds she reported an electrical problem. Then voices in the cabin were shouting fire.",
+   "span_start": 58.96,
+   "span_end": 66.901,
+   "cue_start": 58.96,
+   "cue_end": 66.901
+  },
+  {
+   "id": "E06_S009",
+   "para": "2",
+   "beat": "2-ten-minutes",
+   "text": "The crew asked to return to Miami immediately. At two thirteen, about ten minutes after takeoff, the airplane crashed into the Everglades, about seventeen miles northwest",
+   "span_start": 66.901,
+   "span_end": 75.501,
+   "cue_start": 66.901,
+   "cue_end": 75.501
+  },
+  {
+   "id": "E06_S010",
+   "para": "2",
+   "beat": "2-ten-minutes",
+   "text": "of the airport. All one hundred ten people aboard were killed. To understand the boxes, you have to understand what a chemical oxygen generator is.",
+   "span_start": 75.501,
+   "span_end": 84.161,
+   "cue_start": 75.501,
+   "cue_end": 84.161
+  },
+  {
+   "id": "E06_S011",
+   "para": "3",
+   "beat": "3-generator",
+   "text": "It is not a bottle of compressed oxygen. It is a sealed metal canister with a chemical core, mostly sodium chlorate.",
+   "span_start": 84.161,
+   "span_end": 91.361,
+   "cue_start": 84.161,
+   "cue_end": 91.361
+  },
+  {
+   "id": "E06_S012",
+   "para": "3",
+   "beat": "3-generator",
+   "text": "When a passenger pulls an oxygen mask, a lanyard pulls a retaining pin. A spring-loaded mechanism strikes a percussion cap, the cap ignites the core, and",
+   "span_start": 91.361,
+   "span_end": 99.501,
+   "cue_start": 91.361,
+   "cue_end": 99.501
+  },
+  {
+   "id": "E06_S013",
+   "para": "3",
+   "beat": "3-generator",
+   "text": "the reaction releases oxygen for the masks. That reaction also releases heat. The outside of the canister can reach four hundred fifty to five hundred degrees",
+   "span_start": 99.501,
+   "span_end": 107.901,
+   "cue_start": 99.501,
+   "cue_end": 107.901
+  },
+  {
+   "id": "E06_S014",
+   "para": "3",
+   "beat": "3-generator",
+   "text": "Fahrenheit. A two-mask generator can produce at least forty-two liters of oxygen. A three-mask generator can produce at least sixty-two liters.",
+   "span_start": 107.901,
+   "span_end": 115.561,
+   "cue_start": 107.901,
+   "cue_end": 115.561
+  },
+  {
+   "id": "E06_S015",
+   "para": "3",
+   "beat": "3-generator",
+   "text": "In a cardboard box, stacked against other generators, with the pin exposed, it is an ignition source that manufactures its own oxidizer.",
+   "span_start": 115.561,
+   "span_end": 123.801,
+   "cue_start": 115.561,
+   "cue_end": 123.801
+  },
+  {
+   "id": "E06_S016",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "The generators in the boxes had not come from flight five ninety-two. They had been removed from two McDonnell Douglas MD-eighty airplanes that ValuJet had just",
+   "span_start": 123.801,
+   "span_end": 131.882,
+   "cue_start": 123.801,
+   "cue_end": 131.882
+  },
+  {
+   "id": "E06_S017",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "bought and sent to SabreTech, a contract maintenance company in Miami. The generators had a twelve-year service life.",
+   "span_start": 131.882,
+   "span_end": 139.102,
+   "cue_start": 131.882,
+   "cue_end": 139.102
+  },
+  {
+   "id": "E06_S018",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "Most of the ones on those two airplanes were past expiration, and the rest were close, so ValuJet told SabreTech to replace them all.",
+   "span_start": 139.102,
+   "span_end": 146.302,
+   "cue_start": 139.102,
+   "cue_end": 146.302
+  },
+  {
+   "id": "E06_S019",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "About one hundred forty-four generators were removed. About six were reported expended. There is no record that the remaining roughly one hundred thirty-eight were ever expended.",
+   "span_start": 146.302,
+   "span_end": 155.502,
+   "cue_start": 146.302,
+   "cue_end": 155.502
+  },
+  {
+   "id": "E06_S020",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "Expired did not mean inert. It meant the manufacturer no longer guaranteed the core would work reliably in an emergency.",
+   "span_start": 155.502,
+   "span_end": 162.422,
+   "cue_start": 155.502,
+   "cue_end": 162.422
+  },
+  {
+   "id": "E06_S021",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "The chemistry inside was still live, and the maintenance manual said plainly what to do: if the generator has not been expended, install a safety cap",
+   "span_start": 162.422,
+   "span_end": 169.882,
+   "cue_start": 162.422,
+   "cue_end": 169.882
+  },
+  {
+   "id": "E06_S022",
+   "para": "4",
+   "beat": "4-twelve-year",
+   "text": "over the primer. Instead, the removed generators got green tags. A green SabreTech tag meant repairable.",
+   "span_start": 169.882,
+   "span_end": 177.382,
+   "cue_start": 169.882,
+   "cue_end": 177.382
+  },
+  {
+   "id": "E06_S023",
+   "para": "5",
+   "beat": "5-green-tag",
+   "text": "Mechanics wrote out dated, out of date, or expired in the reason-for-removal block, wrapped or cut some lanyards, and placed the canisters in cardboard boxes, mostly",
+   "span_start": 177.382,
+   "span_end": 187.163,
+   "cue_start": 177.382,
+   "cue_end": 187.163
+  },
+  {
+   "id": "E06_S024",
+   "para": "5",
+   "beat": "5-green-tag",
+   "text": "lying on their sides, one on top of another, with no packaging material between them.",
+   "span_start": 187.163,
+   "span_end": 191.863,
+   "cue_start": 187.163,
+   "cue_end": 191.863
+  },
+  {
+   "id": "E06_S025",
+   "para": "5",
+   "beat": "5-green-tag",
+   "text": "The correct tag was a red condemned-parts tag, because these generators could not be repaired and returned to service.",
+   "span_start": 191.863,
+   "span_end": 198.283,
+   "cue_start": 191.863,
+   "cue_end": 198.283
+  },
+  {
+   "id": "E06_S026",
+   "para": "5",
+   "beat": "5-green-tag",
+   "text": "Every later handler who saw a green tag saw a part in the normal return stream, not a hazardous material that had to be discharged, capped,",
+   "span_start": 198.283,
+   "span_end": 205.343,
+   "cue_start": 198.283,
+   "cue_end": 205.343
+  },
+  {
+   "id": "E06_S027",
+   "para": "5",
+   "beat": "5-green-tag",
+   "text": "and kept off a passenger airplane. The safety caps were the missing hardware. New generators arrived with caps, but those caps had to stay on until",
+   "span_start": 205.343,
+   "span_end": 213.463,
+   "cue_start": 205.343,
+   "cue_end": 213.463
+  },
+  {
+   "id": "E06_S028",
+   "para": "6",
+   "beat": "6-missing-caps",
+   "text": "the final mask-drop check. SabreTech did not stock spare caps, because this was the first time its Miami facility had performed the task.",
+   "span_start": 213.463,
+   "span_end": 221.043,
+   "cue_start": 213.463,
+   "cue_end": 221.043
+  },
+  {
+   "id": "E06_S029",
+   "para": "6",
+   "beat": "6-missing-caps",
+   "text": "Under the maintenance agreement, the caps were peculiar expendables that ValuJet was to supply.",
+   "span_start": 221.043,
+   "span_end": 226.463,
+   "cue_start": 221.043,
+   "cue_end": 226.463
+  },
+  {
+   "id": "E06_S030",
+   "para": "6",
+   "beat": "6-missing-caps",
+   "text": "Mechanics raised the need for caps. An inspector who knew caps were needed signed anyway, after being told it would be taken care of in stores.",
+   "span_start": 226.463,
+   "span_end": 233.963,
+   "cue_start": 226.463,
+   "cue_end": 233.963
+  },
+  {
+   "id": "E06_S031",
+   "para": "6",
+   "beat": "6-missing-caps",
+   "text": "A ValuJet technical representative saw uncapped generators on a rack, warned that they were hazardous when set off, and asked for the box to be moved",
+   "span_start": 233.963,
+   "span_end": 240.623,
+   "cue_start": 233.963,
+   "cue_end": 240.623
+  },
+  {
+   "id": "E06_S032",
+   "para": "6",
+   "beat": "6-missing-caps",
+   "text": "and disposed of as hazardous waste. The work cards were signed as complete, even though step two, install the cap, had never been done.",
+   "span_start": 240.623,
+   "span_end": 248.382,
+   "cue_start": 240.623,
+   "cue_end": 248.382
+  },
+  {
+   "id": "E06_S033",
+   "para": "7",
+   "beat": "6-missing-caps",
+   "text": "By the first week of May, most of the generators sat in five cardboard boxes in the shipping and receiving hold area.",
+   "span_start": 248.382,
+   "span_end": 256.502,
+   "cue_start": 248.382,
+   "cue_end": 256.502
+  },
+  {
+   "id": "E06_S034",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "No formal procedure required the person who left them there to tell anyone what they were, or that they were hazardous.",
+   "span_start": 256.502,
+   "span_end": 263.302,
+   "cue_start": 256.502,
+   "cue_end": 263.302
+  },
+  {
+   "id": "E06_S035",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "On May seventh or eighth, a director ordered the area cleaned up before a potential customer audit.",
+   "span_start": 263.302,
+   "span_end": 268.862,
+   "cue_start": 263.302,
+   "cue_end": 268.862
+  },
+  {
+   "id": "E06_S036",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "A stock clerk who did not know what the canisters were saw the green tags, assumed they meant empty, repacked the boxes with bubble wrap only",
+   "span_start": 268.862,
+   "span_end": 276.362,
+   "cue_start": 268.862,
+   "cue_end": 276.362
+  },
+  {
+   "id": "E06_S037",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "on top, sealed them, and labeled them aircraft parts. He had a receiving clerk prepare a shipping ticket that said oxygen canisters, empty.",
+   "span_start": 276.362,
+   "span_end": 285.362,
+   "cue_start": 276.362,
+   "cue_end": 285.362
+  },
+  {
+   "id": "E06_S038",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "Each box weighed forty-five to fifty pounds. On May eleventh, the boxes and three tires were delivered to the ValuJet ramp and loaded into the forward",
+   "span_start": 285.362,
+   "span_end": 293.702,
+   "cue_start": 285.362,
+   "cue_end": 293.702
+  },
+  {
+   "id": "E06_S039",
+   "para": "7",
+   "beat": "7-sealed-boxes",
+   "text": "cargo compartment, stacked on and around the tires, not secured, because the compartment had no means to secure cargo.",
+   "span_start": 293.702,
+   "span_end": 301.542,
+   "cue_start": 293.702,
+   "cue_end": 301.542
+  },
+  {
+   "id": "E06_S040",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "That compartment was a class D cargo hold, about five hundred sixty cubic feet.",
+   "span_start": 301.542,
+   "span_end": 306.682,
+   "cue_start": 301.542,
+   "cue_end": 306.682
+  },
+  {
+   "id": "E06_S041",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "Class D was built on an assumption: limit the ventilation, confine the fire, and let it starve for oxygen before it endangers the airplane.",
+   "span_start": 306.682,
+   "span_end": 314.142,
+   "cue_start": 306.682,
+   "cue_end": 314.142
+  },
+  {
+   "id": "E06_S042",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "So class D holds were not required to have smoke detection or fire suppression.",
+   "span_start": 314.142,
+   "span_end": 318.542,
+   "cue_start": 314.142,
+   "cue_end": 318.542
+  },
+  {
+   "id": "E06_S043",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "Read that assumption against the cargo. A chemical oxygen generator does not need the hold's air.",
+   "span_start": 318.542,
+   "span_end": 324.035,
+   "cue_start": 318.542,
+   "cue_end": 324.035
+  },
+  {
+   "id": "E06_S044",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "It produces oxygen as it burns, and each generator that activates can feed heat and oxygen to the next one, to cardboard, to bubble wrap, and",
+   "span_start": 324.035,
+   "span_end": 332.815,
+   "cue_start": 324.035,
+   "cue_end": 332.815
+  },
+  {
+   "id": "E06_S045",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "to tires. Investigators concluded that one or more generators activated, likely after loading began and possibly as late as the takeoff roll.",
+   "span_start": 332.815,
+   "span_end": 341.075,
+   "cue_start": 332.815,
+   "cue_end": 341.075
+  },
+  {
+   "id": "E06_S046",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "The fire burned through the cargo ceiling into the cabin. The crew's first real warning was not an alarm.",
+   "span_start": 341.075,
+   "span_end": 347.075,
+   "cue_start": 341.075,
+   "cue_end": 347.075
+  },
+  {
+   "id": "E06_S047",
+   "para": "8",
+   "beat": "8-class-d",
+   "text": "It was smoke, shouting, and failing electrical systems, six minutes into the flight, with about three minutes left.",
+   "span_start": 347.075,
+   "span_end": 353.215,
+   "cue_start": 347.075,
+   "cue_end": 353.215
+  },
+  {
+   "id": "E06_S048",
+   "para": "9",
+   "beat": "9-1988-warning",
+   "text": "None of this was unknown. On February third, nineteen eighty-eight, American Airlines flight one thirty-two landed at Nashville with a fire in a class D cargo",
+   "span_start": 353.215,
+   "span_end": 363.015,
+   "cue_start": 353.215,
+   "cue_end": 363.015
+  },
+  {
+   "id": "E06_S049",
+   "para": "9",
+   "beat": "9-1988-warning",
+   "text": "compartment, started by improperly packaged, undeclared oxidizer chemicals. That October, the Safety Board urged the Federal Aviation Administration to require fire and smoke detection and fire",
+   "span_start": 363.015,
+   "span_end": 373.835,
+   "cue_start": 363.015,
+   "cue_end": 373.835
+  },
+  {
+   "id": "E06_S050",
+   "para": "9",
+   "beat": "9-1988-warning",
+   "text": "extinguishment in all class D cargo compartments. The FAA studied it, proposed it, and then, in August nineteen ninety-three, terminated the rulemaking, saying the cost would",
+   "span_start": 373.835,
+   "span_end": 383.295,
+   "cue_start": 373.835,
+   "cue_end": 383.295
+  },
+  {
+   "id": "E06_S051",
+   "para": "9",
+   "beat": "9-1988-warning",
+   "text": "exceed three hundred fifty million dollars and would not meet cost-benefit criteria. Eight years after Nashville, flight five ninety-two carried an oxidizer into the same kind",
+   "span_start": 383.295,
+   "span_end": 392.629,
+   "cue_start": 383.295,
+   "cue_end": 392.629
+  },
+  {
+   "id": "E06_S052",
+   "para": "9",
+   "beat": "9-1988-warning",
+   "text": "of hold, with the same missing alarm and the same missing suppression system. The airline's own policy should have stopped the shipment too.",
+   "span_start": 392.629,
+   "span_end": 400.809,
+   "cue_start": 392.629,
+   "cue_end": 400.809
+  },
+  {
+   "id": "E06_S053",
+   "para": "10",
+   "beat": "10-no-carry",
+   "text": "ValuJet was not authorized to carry hazardous materials. It had a no-carry policy. But a no-carry policy only works if the people handling company material know",
+   "span_start": 400.809,
+   "span_end": 409.569,
+   "cue_start": 400.809,
+   "cue_end": 409.569
+  },
+  {
+   "id": "E06_S054",
+   "para": "10",
+   "beat": "10-no-carry",
+   "text": "what they are holding and have been trained to recognize it. The boxes carried no hazardous-material labels.",
+   "span_start": 409.569,
+   "span_end": 415.249,
+   "cue_start": 409.569,
+   "cue_end": 415.249
+  },
+  {
+   "id": "E06_S055",
+   "para": "10",
+   "beat": "10-no-carry",
+   "text": "The ticket said empty. The ramp crew and flight crew, given that information, had no reason to suspect the shipment, and investigators said their acceptance of",
+   "span_start": 415.249,
+   "span_end": 422.869,
+   "cue_start": 415.249,
+   "cue_end": 422.869
+  },
+  {
+   "id": "E06_S056",
+   "para": "10",
+   "beat": "10-no-carry",
+   "text": "it was not unreasonable. The failure sat upstream: SabreTech did not prepare, package, or identify the generators; ValuJet did not oversee its contract maintenance program, its",
+   "span_start": 422.869,
+   "span_end": 434.069,
+   "cue_start": 422.869,
+   "cue_end": 434.069
+  },
+  {
+   "id": "E06_S057",
+   "para": "10",
+   "beat": "10-no-carry",
+   "text": "training, or its hazardous-materials practices; and the FAA did not adequately monitor ValuJet's heavy maintenance program or respond to earlier oxygen-generator fires.",
+   "span_start": 434.069,
+   "span_end": 444.029,
+   "cue_start": 434.069,
+   "cue_end": 444.029
+  },
+  {
+   "id": "E06_S058",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "Investigators named three probable causes. First, SabreTech failed to properly prepare, package, and identify unexpended chemical oxygen generators before presenting them to ValuJet for carriage.",
+   "span_start": 444.029,
+   "span_end": 456.009,
+   "cue_start": 444.029,
+   "cue_end": 456.009
+  },
+  {
+   "id": "E06_S059",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "Second, ValuJet failed to properly oversee its contract maintenance program. Third, the FAA failed to require smoke detection and fire suppression systems in class D cargo",
+   "span_start": 456.009,
+   "span_end": 466.602,
+   "cue_start": 456.009,
+   "cue_end": 466.602
+  },
+  {
+   "id": "E06_S060",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "compartments. And if the FAA had required detection and suppression, as recommended in nineteen eighty-eight, flight five ninety-two would likely not have crashed.",
+   "span_start": 466.602,
+   "span_end": 475.862,
+   "cue_start": 466.602,
+   "cue_end": 475.862
+  },
+  {
+   "id": "E06_S061",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "With safety caps installed, investigators concluded, the generators very likely would never have activated.",
+   "span_start": 475.862,
+   "span_end": 482.182,
+   "cue_start": 475.862,
+   "cue_end": 482.182
+  },
+  {
+   "id": "E06_S062",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "Thirteen days after the crash, regulators temporarily prohibited chemical oxygen generators as cargo on passenger aircraft.",
+   "span_start": 482.182,
+   "span_end": 488.082,
+   "cue_start": 482.182,
+   "cue_end": 488.082
+  },
+  {
+   "id": "E06_S063",
+   "para": "11",
+   "beat": "11-three-failures",
+   "text": "The rule that could not pass a cost-benefit test before the crash moved in less than two weeks after it.",
+   "span_start": 488.082,
+   "span_end": 494.062,
+   "cue_start": 488.082,
+   "cue_end": 494.062
+  },
+  {
+   "id": "E06_S064",
+   "para": "12",
+   "beat": "11-three-failures",
+   "text": "Five cardboard boxes went under one hundred ten people, and every signature along the way looked reasonable to the person signing it.",
+   "span_start": 494.062,
+   "span_end": 500.442,
+   "cue_start": 494.062,
+   "cue_end": 500.442
+  },
+  {
+   "id": "E06_S065",
+   "para": "12",
+   "beat": "12-safer-name",
+   "text": "The mechanic saw an expired part. The tag said repairable. The clerk saw green tags and wrote empty.",
+   "span_start": 500.442,
+   "span_end": 507.722,
+   "cue_start": 500.442,
+   "cue_end": 507.722
+  },
+  {
+   "id": "E06_S066",
+   "para": "12",
+   "beat": "12-safer-name",
+   "text": "The ramp agent saw a ticket. The first officer saw empty canisters and tires.",
+   "span_start": 507.722,
+   "span_end": 512.762,
+   "cue_start": 507.722,
+   "cue_end": 512.762
+  },
+  {
+   "id": "E06_S067",
+   "para": "12",
+   "beat": "12-safer-name",
+   "text": "The hold itself was legal. That is the blueprint error. No single step had to intend harm.",
+   "span_start": 512.762,
+   "span_end": 519.802,
+   "cue_start": 512.762,
+   "cue_end": 519.802
+  },
+  {
+   "id": "E06_S068",
+   "para": "12",
+   "beat": "12-safer-name",
+   "text": "The system only had to keep passing a live chemical device to the next person under a safer name, until the last name on the ticket",
+   "span_start": 519.802,
+   "span_end": 527.162,
+   "cue_start": 519.802,
+   "cue_end": 527.162
+  },
+  {
+   "id": "E06_S069",
+   "para": "12",
+   "beat": "12-safer-name",
+   "text": "was empty, and the boxes were anything but.",
+   "span_start": 527.162,
+   "span_end": 531.322,
+   "cue_start": 527.162,
+   "cue_end": 531.322
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "narration_stem_s": 532.493,
+ "film_s": 536.493,
+ "seam_s": [
+  248.382,
+  249.982
+ ],
+ "voice": "Charon (gemini-3.8-flash-tts, same key/settings both parts; plain-text prompt, style directive not spoken)",
+ "part2_match": "pitch 0.95, level -0.9 dB",
+ "music_rel_db": -21.0,
+ "master_lufs": -14.5,
+ "true_peak_dbtp": -1.81,
+ "f0_median_hz": [
+  101.7,
+  109.6
+ ]
+}

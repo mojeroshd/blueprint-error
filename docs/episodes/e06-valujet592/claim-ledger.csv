@@ -1,0 +1,9 @@
+claim_id,claim,status,source,claim_value
+C01,110 people killed 105 passengers and 5 crew May 11 1996,confirmed,NTSB AAR-97/06 section 1.1 and 1.2,110;105;5;1996
+C02,Generator shell typically 450 to 500 degrees Fahrenheit in tests,confirmed,NTSB AAR-97/06 section 1.1.2.1,450;500
+C03,About 144 generators removed about 6 expended about 138 unexpended,confirmed,NTSB AAR-97/06 section 1.1.2.3,144;6;-6;138
+C04,Forward cargo compartment about 560 cubic feet Class D,confirmed,NTSB AAR-97/06 section 1.6.3,560
+C05,American Airlines flight 132 Nashville fire February 3 1988 recommendations October 24 1988,confirmed,NTSB AAR-97/06 section 1.6.3.2,1988;132
+C06,FAA terminated rulemaking August 1993 cost exceed 350 million dollars,confirmed,NTSB AAR-97/06 section 1.6.3.2,1993;350
+C07,Interim prohibition May 24 1996 thirteen days after crash,confirmed,NTSB AAR-97/06 section 1.6.3.2,13;1996
+C08,Each of five boxes weighed 45 to 50 pounds,confirmed,NTSB AAR-97/06 section 1.1.2.6,45;50;5
