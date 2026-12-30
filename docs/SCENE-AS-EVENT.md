@@ -105,7 +105,7 @@ docs/STORY_FORMAT.md, "Retention upgrades"), for every episode from E2:
   is 20 s or less.
 
 These rules are owner production rules checked in the director pass
-(docs/skills/scene-director/SKILL.md) and the four-account review;
+(docs/skills/scene-director/SKILL.md) and the single-reviewer review (Gemini web `Neon`);
 where the validator already measures a share (slideshow cap,
 same-template run), that machine check also applies.
 

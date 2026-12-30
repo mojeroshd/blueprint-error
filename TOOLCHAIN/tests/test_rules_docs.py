@@ -962,8 +962,9 @@ class RulesDocumentation(unittest.TestCase):
         # production line carry the K24 story-first rule (anchor
         # + twist, <= 60 chars, no "Explained"/"What Was"), the
         # Flow template is mobile-composed at 1 prompt x4, the
-        # CTR verdict feeds packaging, and the four-account review
-        # keeps its one home (RULES A15).
+        # CTR verdict feeds packaging, and the single reviewer
+        # (Gemini web Neon, owner ruling 2026-12-29) keeps its one
+        # home (RULES A15).
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         k24 = next(l for l in rules.splitlines()
                    if l.startswith('- [K24] '))
@@ -971,6 +972,17 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('at most 60 characters', k24)
         self.assertTrue(any(l.startswith('- [A15] ')
                             for l in rules.splitlines()))
+        a15 = next(l for l in rules.splitlines()
+                   if l.startswith('- [A15] '))
+        self.assertIn('Gemini web (`Neon`, `Thinking level: High`)', a15)
+        self.assertNotIn('four-account', a15)
+        for doc in ('HANDOFF.md', 'docs/STAGE_RULES.md',
+                    'docs/RUNBOOK.md', 'docs/PRODUCTION-LINE.md',
+                    'docs/skills/cold-review/SKILL.md'):
+            text = (ROOT / doc).read_text(encoding='utf-8')
+            self.assertIn('`Thinking level: High`', text, doc)
+            self.assertNotIn('four-account review', text, doc)
+            self.assertNotIn('one Qwen', text, doc)
         stage = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
         p4 = next(l for l in stage.splitlines() if l.startswith('- P4 '))
         for needle in ('story-first', 'first ~40 characters',
