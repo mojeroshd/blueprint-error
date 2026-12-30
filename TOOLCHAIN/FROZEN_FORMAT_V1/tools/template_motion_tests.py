@@ -513,9 +513,13 @@ check("director: seam without chapter beat refuses",
       any("seam has no chapter beat" in f["text"]
           for f in _vd2.findings), str(_vd2.findings))
 _vd3 = vs.Violations()
+# The asset-backed >=55% floor binds before the positive visual
+# spec era (owner 2026-12-30, VISUAL_SPEC_FROM_EPISODE): judged at
+# the last episode before it.
 vs.check_direction(_vd3, [
     {"shot_id": f"S{i}", "template": "KineticStatement",
-     "duration_s": 6, "props": {}} for i in range(4)], 21, {
+     "duration_s": 6, "props": {}} for i in range(4)],
+    vs.VISUAL_SPEC_FROM_EPISODE - 1, {
     "chapters": [{"title": "A"}, {"title": "B"}],
     "seam": {"shot_id": "S2", "hold_s": 1.5}})
 check("director: matte >40% and asset-backed <55% refuse",

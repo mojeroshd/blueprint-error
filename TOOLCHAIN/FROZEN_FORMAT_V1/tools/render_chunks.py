@@ -2567,6 +2567,11 @@ def chunk_inputs(categories, data, segment_id, start=None,
         name = (sh.get("asset") or {}).get("file") \
             or ((sh.get("shot") or {}).get("asset")
                 or {}).get("file")
+        chip = ((sh.get("shot") or {}).get("props")
+                or {}).get("source_chip")
+        if isinstance(chip, dict) and chip.get("file"):
+            key = f"public/img/{chip['file']}"
+            scoped_assets[key] = asset_files.get(key)
         if name:
             key = f"public/img/{name}"
             scoped_assets[key] = asset_files.get(key)

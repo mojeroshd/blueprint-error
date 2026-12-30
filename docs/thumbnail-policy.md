@@ -19,12 +19,21 @@ production practice. A technical pass never proves provenance,
 title complementarity or CTR.
 
 Packaging (docs/STAGE_RULES.md P4, Phase 2 order 2026-12-25):
-the title is story-first (RULES K24) and at most 60 characters,
-never "Explained" / "What Was"; the thumbnail carries at most 3
-words of text, sharing under 50% of the title's words. The
-proof producer (`thumbnail_contract.py proof --image IMG
---prompt "YouTube Thumbnail, ..." --title T --thumbnail-text W
---out F`) refuses a title or text outside those limits and
+the title is story-first (RULES K24) and at most 55 characters
+(K24 amendment 2026-12-30, was 60), never "Explained" / "What
+Was"; it carries a recognizable disaster/entity anchor (passed
+as `--anchor`, which must appear in the title) plus a specific
+number or contrast (checked as a digit, a spelled number or a
+contrast marker such as but / vs / until / never; whether it is
+honest and specific stays editorial); the thumbnail carries at
+most 3 words of text, sharing under 50% of the title's words;
+the focal subject covers at least 40% of the frame (`--focal-bbox
+x0,y0,x1,y1`, normalized 0..1, area >= 0.40). The proof producer
+(`thumbnail_contract.py proof --image IMG --prompt "YouTube
+Thumbnail, ..." --title T --thumbnail-text W --anchor A
+--focal-bbox x0,y0,x1,y1 --out F`) refuses a title, text or
+focal box outside those limits, records anchor and focal box in
+the proof (re-checked at seal), and
 writes real downscaled 320×180 and 160×90 PNG previews beside
 the proof, bound by SHA-256; the seal re-verifies them. The
 Flow prompt follows the mobile-composition template in

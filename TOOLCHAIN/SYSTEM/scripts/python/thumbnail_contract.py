@@ -16,9 +16,15 @@ validates a thumbnails directory against the recorded contract:
 
 The proof producer (`proof`) also binds the packaging rules
 of docs/STAGE_RULES.md P4 (RULES K24 story-first, Phase 2
-packaging order 2026-12-25): the title is at most 60 chars
-and carries no dry textbook frame ("Explained", "What
-Was"); the thumbnail text is at most 3 words and shares
+packaging order 2026-12-25; K24 amendment 2026-12-30): the
+title is at most 55 chars, carries no dry textbook frame
+("Explained", "What Was"), contains the recognizable
+disaster/entity anchor given as --anchor and a specific
+number or contrast (a digit, a spelled number or a contrast
+marker such as "but"/"vs"/"until"/"never"); the focal
+subject covers at least 40% of the frame (--focal-bbox,
+normalized x0,y0,x1,y1); the thumbnail text is at most 3
+words and shares
 under 50% of its words with the title; and real downscaled
 320x180 and 160x90 mobile previews are written beside the
 proof and bound by SHA-256 (the former literal
@@ -123,7 +129,21 @@ PROOF_SCHEMA = "timeledger.thumbnail-proof.v1"
 # Packaging rules (docs/STAGE_RULES.md P4; RULES K24
 # story-first). One home for the numbers: youtube_upload
 # imports story_title_problems from here.
-TITLE_MAX_CHARS = 60
+TITLE_MAX_CHARS = 55   # K24 amendment 2026-12-30 (was 60)
+FOCAL_MIN_AREA = 0.40   # focal subject share of the frame
+#: A specific number or contrast (K24 amendment 2026-12-30):
+#: a digit, a spelled number, or one of these contrast markers.
+TITLE_NUMBER_WORDS = frozenset((
+    "one two three four five six seven eight nine ten eleven "
+    "twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+    "nineteen twenty thirty forty fifty sixty seventy eighty "
+    "ninety hundred hundreds thousand thousands million millions "
+    "billion billions half twice double triple first last "
+    "single").split())
+TITLE_CONTRAST_MARKERS = frozenset((
+    "but yet vs versus until instead despite never not only "
+    "without no nobody nothing while still before after "
+    "wrong").split())
 BANNED_TITLE_FRAMES = ("explained", "what was")
 THUMB_TEXT_MAX_WORDS = 3
 THUMB_TITLE_OVERLAP_MAX = 0.5   # refused at >= 50%
@@ -156,6 +176,71 @@ def story_title_problems(title):
                 f'title uses the banned textbook frame '
                 f'"{frame.title()}" (RULES K24 story-first)')
     return problems
+
+
+def anchor_title_problems(title, anchor):
+    """K24 amendment (2026-12-30): the title carries the
+    recognizable disaster/entity anchor (the --anchor text,
+    matched case-insensitively on its words) and a specific
+    number or contrast (a digit, a TITLE_NUMBER_WORDS word or
+    a TITLE_CONTRAST_MARKERS word). Whether the anchor is
+    recognizable and the contrast honest stays editorial."""
+    problems = []
+    words = _words(anchor)
+    if not words:
+        return ["title anchor is missing — name the recognizable "
+                "disaster/entity (--anchor) the title must carry"]
+    low = " " + " ".join(_words(title)) + " "
+    if " " + " ".join(words) + " " not in low:
+        problems.append(
+            f"title does not contain its anchor {anchor.strip()!r} "
+            f"(RULES K24: recognizable disaster/entity anchor)")
+    toks = set(_words(title))
+    import re
+    if not re.search(r"\d", str(title or "")) \
+            and not toks & TITLE_NUMBER_WORDS \
+            and not toks & TITLE_CONTRAST_MARKERS:
+        problems.append(
+            "title carries no specific number or contrast (a "
+            "digit, a spelled number, or a contrast marker such "
+            "as but/vs/until/never — RULES K24)")
+    return problems
+
+
+def parse_focal_bbox(value):
+    """(x0, y0, x1, y1) floats from 'x0,y0,x1,y1' or a 4-list;
+    ValueError when malformed or outside 0..1 / not ordered."""
+    if isinstance(value, str):
+        parts = [p.strip() for p in value.split(",")]
+    elif isinstance(value, (list, tuple)):
+        parts = list(value)
+    else:
+        raise ValueError("focal bbox must be 'x0,y0,x1,y1'")
+    if len(parts) != 4:
+        raise ValueError("focal bbox must have 4 numbers x0,y0,x1,y1")
+    try:
+        x0, y0, x1, y1 = (float(p) for p in parts)
+    except (TypeError, ValueError):
+        raise ValueError("focal bbox values must be numbers")
+    if not (0.0 <= x0 < x1 <= 1.0 and 0.0 <= y0 < y1 <= 1.0):
+        raise ValueError("focal bbox must be normalized 0..1 with "
+                         "x0 < x1 and y0 < y1")
+    return x0, y0, x1, y1
+
+
+def focal_bbox_problems(value):
+    """K24 amendment (2026-12-30): the focal subject's
+    normalized box covers at least FOCAL_MIN_AREA of the
+    frame."""
+    try:
+        x0, y0, x1, y1 = parse_focal_bbox(value)
+    except ValueError as exc:
+        return [str(exc)]
+    area = (x1 - x0) * (y1 - y0)
+    if area < FOCAL_MIN_AREA - 1e-9:
+        return [f"focal subject covers {area:.0%} of the frame, "
+                f"under {FOCAL_MIN_AREA:.0%} (RULES K24)"]
+    return []
 
 
 def thumbnail_text_problems(thumbnail_text, title):
@@ -259,7 +344,7 @@ def mobile_preview_problems(previews, directory=None):
 
 
 def build_proof(image_path, prompt, title, thumbnail_text="",
-                preview_dir=None):
+                preview_dir=None, anchor=None, focal_bbox=None):
     """Thumbnail proof producer: binds the produced image
     bytes to the Flow prompt, the title it complements and
     the thumbnail text typeset on it, and writes the real
@@ -267,10 +352,14 @@ def build_proof(image_path, prompt, title, thumbnail_text="",
     (default: beside the image; the CLI writes them beside
     the proof). Refuses a prompt without "YouTube Thumbnail"
     (owner rule 2026-11-30), a shell title, a title over the
-    60-char story-first cap or with a banned textbook frame,
+    55-char story-first cap or with a banned textbook frame,
     thumbnail text over 3 words or >=50% repeated from the
-    title, or an image outside the contract above.
-    Provenance/CTR stay unclaimed."""
+    title, or an image outside the contract above. With
+    `anchor` (required by the CLI) the title must carry it and a
+    specific number or contrast; with `focal_bbox` (required by
+    the CLI) the focal subject must cover >= 40% of the frame —
+    both are recorded in the proof and re-checked by
+    validate_proof. Provenance/CTR stay unclaimed."""
     import json as _json
     image_path = Path(image_path)
     if not image_path.is_file():
@@ -285,6 +374,10 @@ def build_proof(image_path, prompt, title, thumbnail_text="",
         raise ValueError("title is missing or over 100 chars")
     packaging = story_title_problems(title) \
         + thumbnail_text_problems(thumbnail_text, title)
+    if anchor is not None:
+        packaging += anchor_title_problems(title, anchor)
+    if focal_bbox is not None:
+        packaging += focal_bbox_problems(focal_bbox)
     if packaging:
         raise ValueError("; ".join(packaging))
     raw = image_path.read_bytes()
@@ -298,7 +391,16 @@ def build_proof(image_path, prompt, title, thumbnail_text="",
     import io
     with Image.open(io.BytesIO(raw)) as image:
         fmt, width, height = image.format, image.width, image.height
+    extra = {}
+    if anchor is not None:
+        extra["anchor"] = anchor.strip()
+    if focal_bbox is not None:
+        box = parse_focal_bbox(focal_bbox)
+        extra["focal_bbox"] = list(box)
+        extra["focal_area"] = round((box[2] - box[0])
+                                    * (box[3] - box[1]), 4)
     return {
+        **extra,
         "schema": PROOF_SCHEMA,
         "producer": "thumbnail_contract.py proof",
         "image_file": image_path.name,
@@ -330,6 +432,11 @@ def validate_proof(doc, image_raw=None, preview_dir=None):
     problems.extend(story_title_problems(doc.get("title")))
     problems.extend(thumbnail_text_problems(
         doc.get("thumbnail_text"), doc.get("title")))
+    if "anchor" in doc:
+        problems.extend(anchor_title_problems(
+            doc.get("title"), str(doc.get("anchor") or "")))
+    if "focal_bbox" in doc:
+        problems.extend(focal_bbox_problems(doc.get("focal_bbox")))
     problems.extend(mobile_preview_problems(
         doc.get("mobile_previews"), preview_dir))
     width, height = doc.get("width"), doc.get("height")
@@ -363,12 +470,20 @@ def main(argv=None):
         ap.add_argument("--thumbnail-text", required=True,
                         help='the words typeset on the image '
                              '(<=3; "" when none)')
+        ap.add_argument("--anchor", required=True,
+                        help="the recognizable disaster/entity "
+                             "the title must contain (RULES K24)")
+        ap.add_argument("--focal-bbox", required=True,
+                        help="focal subject box x0,y0,x1,y1 "
+                             "normalized 0..1; area >= 0.40")
         ap.add_argument("--out", required=True)
         a = ap.parse_args(argv)
         try:
             proof = build_proof(a.image, a.prompt, a.title,
                                 a.thumbnail_text,
-                                preview_dir=Path(a.out).parent)
+                                preview_dir=Path(a.out).parent,
+                                anchor=a.anchor,
+                                focal_bbox=a.focal_bbox)
         except ValueError as exc:
             print(f"thumbnail proof refused: {exc}",
                   file=sys.stderr)
@@ -385,7 +500,8 @@ def main(argv=None):
     if len(argv) != 1:
         print("usage: thumbnail_contract.py THUMBNAILS_DIR | "
               "proof --image IMG --prompt P --title T "
-              "--thumbnail-text W --out F",
+              "--thumbnail-text W --anchor A "
+              "--focal-bbox x0,y0,x1,y1 --out F",
               file=sys.stderr)
         return 2
     errors = validate_thumbnails(argv[0])

@@ -695,7 +695,7 @@ def packaging_recommendation(checkpoint_day: int, m: dict) -> dict | None:
                              "before deciding packaging"])
         return rec
     story = ("story-first title: a recognizable anchor/name in the "
-             "first ~40 chars plus a twist, <= 60 chars, never "
+             "first ~40 chars plus a specific number or contrast, <= 55 chars, never "
              "'Explained' / 'What Was' (docs/STAGE_RULES.md P4)")
     mobile = ("thumbnail built for the phone: 1 focal subject, a "
               "large face/object, hard light/dark separation, an "

@@ -207,7 +207,7 @@ def parse_publication_package(text, title_number=None):
 
 def title_advisories(title):
     """Story-first title rule (RULES K24; docs/STAGE_RULES.md
-    P4): over 60 chars or a banned textbook frame ("Explained",
+    P4): over 55 chars or a banned textbook frame ("Explained",
     "What Was"). Advisory at upload (RULES C03: only the six
     gates' core evidence blocks a consumer); the packaging
     stage's thumbnail proof refuses the same title. One home

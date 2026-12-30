@@ -189,7 +189,7 @@ class AnalyticsCheckpoint(unittest.TestCase):
             self.assertEqual(rec["ctr_pct"], 1.9)
             self.assertEqual(rec["verdict"], "below_baseline")
             self.assertEqual(rec["action"], "repackage")
-            self.assertTrue(any("60 chars" in g for g in rec["guidance"]))
+            self.assertTrue(any("55 chars" in g for g in rec["guidance"]))
             # The producer signature covers the recommendation.
             import hashlib
             body = {k: v for k, v in doc.items()

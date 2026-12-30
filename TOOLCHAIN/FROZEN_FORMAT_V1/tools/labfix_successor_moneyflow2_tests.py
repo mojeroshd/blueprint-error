@@ -186,11 +186,13 @@ with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow2", episode="e14-x"), td)
     # The one-shot fixture is not a whole episode: the Phase 2
     # whole-episode gates (template diversity, silent EndCard,
-    # from E03) name it too; only a superseded-template finding
-    # would make this admission fail.
+    # from E03; visual pacing/opening, from E10) name it too;
+    # only a superseded-template finding would make this
+    # admission fail.
     _rest = "\n".join(l for l in out.splitlines()
                        if "EndCard" not in l
-                       and "template diversity" not in l)
+                       and "template diversity" not in l
+                       and "visual pacing" not in l)
     expect("MoneyFlow2 bound shot is admitted at Episode 14",
            "superseded" not in out.lower()
            and "T-Flow" not in _rest,

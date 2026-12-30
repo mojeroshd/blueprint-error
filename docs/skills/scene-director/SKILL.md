@@ -40,10 +40,18 @@ film (frames + timing), before owner viewing.
    document, part -> failure, decision -> consequence, warning ->
    overrule.
    If a shot could move unchanged into another episode, cut it.
-8. **Real base, motion layered.** Period photo/document/person/place
-   is the base for the majority of runtime; diagrams/charts only for
-   mechanism/numbers/comparisons; floating icons and decorative
-   stock banned; present-day imagery only for present-day lines.
+8. **Coded base, hero photos (owner 2026-12-30, from Episode 10).**
+   About 80% of shots are coded visuals (diagrams, structural
+   cross-sections, charts, maps, number comparisons, typeset document
+   quotes) and about 20% hero archival photos — PhotoCard/PhotoFull at
+   most 30% of non-EndCard shots, each >= 1200 px wide and full-tone
+   (validator). A document is quoted, not scanned: verbatim line on a
+   QuoteCard + small `props.source_chip {file, citation}`; never a
+   DocPage or a full-frame page scan. No gap over 6.0 s between visual
+   events (shot starts, diagram/compare beats; camera moves do not
+   count), and 0:00-0:05 opens on an animated outcome/tension event.
+   Floating icons and decorative stock banned; present-day imagery
+   only for present-day lines.
 
 9. **Retention upgrades (owner 2026-12-25; narration half in
    docs/STORY_FORMAT.md, scene half in docs/SCENE-AS-EVENT.md).**
@@ -58,9 +66,12 @@ film (frames + timing), before owner viewing.
      real person or organization from the record on screen or in the
      line; 1-2 verbatim `QuoteCard`s per episode from participants,
      transcripts or memos. No faceless "the crew".
-   - **`DocPage` for schematics and memos:** 3-5 `DocPage` shots,
-     1.5-2.0x push-in + highlight band on the exact valve, part or
-     line; never a static `PhotoFull` PNG pan over a schematic.
+   - **Schematics and memos:** from Episode 10 a memo/report line is
+     a QuoteCard (verbatim, typeset) + source-scan chip and a
+     schematic is rebuilt in code (diagram / structural cross-section);
+     before Episode 10, 3-5 `DocPage` shots with 1.5-2.0x push-in +
+     highlight band. Never a static `PhotoFull` PNG pan over a
+     schematic.
    - **Visual variety / anti-matte-wall:** dimmed real photo backing
      behind >= 80% of `NumberCard2` and `KineticStatement` shots;
      <= 4 three-node `chain` diagrams (vary layout; `MoneyFlow2`,
@@ -75,7 +86,8 @@ film (frames + timing), before owner viewing.
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,
-asset-backed runtime share >=55%, same-template run <=3, and the
+asset-backed runtime share >=55% (before Episode 10; from Episode
+10 the positive visual spec in item 8 instead), same-template run <=3, and the
 retention upgrades above (item 9) checked and recorded in the
 director pass. A shotlist
 without a director pass does not seal scene_sample.
