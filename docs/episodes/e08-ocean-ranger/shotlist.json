@@ -3082,7 +3082,7 @@
    "start": 467.114,
    "end": 477.374,
    "duration_s": 10.26,
-   "template": "UnitGrid2",
+   "template": "ShareDonut2",
    "chapter": "5-lifeboat",
    "line": "The Ocean Ranger capsized and sank between three oh five and three ten that morning, upside down, in about two hundred sixty feet of water. Of the eighty-four people aboard, fifty-six were Newfoundlanders.",
    "narration": {
@@ -3116,22 +3116,32 @@
     },
     "source": "NTSB-MAR-83-2",
     "chart": {
-     "highlighted": 56,
-     "total": 100,
-     "countText": "56 OF 84",
-     "value": 56,
-     "valueText": "56",
-     "reveal": [
-      8.22,
-      8.72
+     "segments": [
+      {
+       "label": "NEWFOUNDLANDERS",
+       "value": 56,
+       "valueText": "56",
+       "claim": "C04"
+      },
+      {
+       "label": "ALL OTHERS",
+       "value": 28,
+       "valueText": "28",
+       "claim": "C51"
+      }
      ],
-     "out": 10.11,
-     "sync": {
-      "word": "fifty-six",
-      "cue": "E08_S070",
-      "onset_s": 8.22
+     "highlight": "NEWFOUNDLANDERS",
+     "total": {
+      "label": "PEOPLE ABOARD",
+      "value": 84,
+      "valueText": "84",
+      "claim": "C01"
      },
-     "claim": "C04"
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 10.11
     },
     "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
    }

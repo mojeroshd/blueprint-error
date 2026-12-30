@@ -102,7 +102,7 @@ G(60,61,card(67,"CHAIN LOCKERS FLOODED","CHAIN LOCKER — FIG. 5",camera=GENTLE,
 G(62,63,chart("AreaCompare","NO EXPOSURE SUITS",{"before":{"label":"SEA, DEGREES F","value":31,"valueText":"31","claim":"C11"},"after":{"label":"AIR, DEGREES F","value":24,"valueText":"24","claim":"C11"}}))
 G(64,65,card(65,"LIFEBOAT UNDER POWER","LIFEBOAT — TYPE EXAMPLE",camera=GENTLE,diagram=dg("chain+fray",("FLARES GOING UP","flares"),("LINE MADE FAST","fast"),("MEN STOOD OUTSIDE","stood"))))
 G(66,68,photo(69,"LIFEBOAT — TYPE EXAMPLE"))
-G(69,70,chart("UnitGrid2","NEWFOUNDLANDERS ABOARD",{"highlighted":56,"total":100,"countText":"56 OF 84","syncword":"fifty-six","claim":"C04"},asset=70))
+G(69,70,chart("ShareDonut2","NEWFOUNDLANDERS ABOARD",{"segments":[{"label":"NEWFOUNDLANDERS","value":56,"valueText":"56","claim":"C04"},{"label":"ALL OTHERS","value":28,"valueText":"28","claim":"C51"}],"highlight":"NEWFOUNDLANDERS","total":{"label":"PEOPLE ABOARD","value":84,"valueText":"84","claim":"C01"}},asset=70))
 G(71,72,card(71,"TWO INVESTIGATIONS","NTSB AND ROYAL COMMISSION",camera=GENTLE))
 G(73,74,doc(46,"USCG CONCLUSIONS — PORTLIGHT FAILURE","push-in",passage=[25,26]))
 G(75,77,quote("Closing the deadlights before the storm intensified would clearly have prevented the loss","Royal Commission Report One"))
