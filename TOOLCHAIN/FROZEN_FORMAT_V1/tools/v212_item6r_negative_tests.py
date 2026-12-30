@@ -129,6 +129,39 @@ def main() -> int:
             os.environ.pop("RENDER_RESOLUTION", None)
             if _old_res is not None:
                 os.environ["RENDER_RESOLUTION"] = _old_res
+        # Hotfix 2026-12-30 (first real 540p run): the plan
+        # job pipes `render_chunks.py --plan` stdout into jq,
+        # so stdout must be pure JSON at every resolution;
+        # the draft banner goes to stderr.
+        _pp = td / "plan-project"
+        (_pp / "src").mkdir(parents=True)
+        (_pp / "src" / "data.json").write_text(json.dumps(
+            {"fps": 30, "segments": [{"id": "S1", "w": 1920,
+                                      "h": 1080, "frames": 60}]}))
+        for _res in ("1080p", "540p"):
+            _env = dict(os.environ, RENDER_RESOLUTION=_res)
+            _r = subprocess.run(
+                [sys.executable, "-B",
+                 str(TOOLS / "render_chunks.py"),
+                 "--project", str(_pp),
+                 "--out", str(td / f"plan-out-{_res}"),
+                 "--chunk-frames", "900", "--plan"],
+                capture_output=True, text=True, env=_env)
+            try:
+                _doc = json.loads(_r.stdout)
+                _ok = (_r.returncode == 0
+                       and isinstance(_doc.get("chunks"), list)
+                       and len(_doc["chunks"]) == 1)
+            except ValueError as _e:
+                _ok, _doc = False, str(_e)
+            expect(f"--plan stdout is pure JSON at {_res}",
+                   _ok, f"rc={_r.returncode} stdout="
+                   f"{_r.stdout[:120]!r} ({_doc if not _ok else ''})")
+            expect(f"--plan draft banner on stderr only at {_res}",
+                   ("never uploadable" in _r.stderr)
+                   == (_res == "540p")
+                   and "never uploadable" not in _r.stdout,
+                   _r.stderr[-200:])
         expect("render_command carries the 9M pin",
                "--video-bitrate" in cmd
                and cmd[cmd.index("--video-bitrate") + 1] == "9M",
