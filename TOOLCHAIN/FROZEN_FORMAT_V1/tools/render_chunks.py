@@ -4322,8 +4322,11 @@ def main() -> int:
     seg_dims = {s["id"]: render_dims(s["w"], s["h"])
                 for s in segments}
     if is_draft_render():
+        # stderr: --plan's stdout must stay pure JSON for
+        # render.yml's jq chunk matrix (hotfix 2026-12-30).
         print(f"render resolution {render_resolution()} (DRAFT, "
-              f"--scale={render_scale()}): never uploadable")
+              f"--scale={render_scale()}): never uploadable",
+              file=sys.stderr)
     # Phase 2 item 7 (2026-12-26): --plan-frames is checked
     # against data.json at driver START — fail in seconds,
     # not after the join and assembly (run 51768518197
