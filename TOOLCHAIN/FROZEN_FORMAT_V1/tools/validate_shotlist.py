@@ -2168,6 +2168,196 @@ def check_cinematic_floor(v, shots, ep_num):
               f"legible archival line", check_id=cid)
 
 
+# Positive VISUAL ALLOWLIST gate (owner order 2026-12-30). From
+# VISUAL_ALLOWLIST_FROM_EPISODE (closed and in-flight episodes are
+# never re-judged), pre-render, validator-only:
+#   1. every shot template is TYPED: a photo template
+#      (VISUAL_PHOTO_TEMPLATES) or an explicit non-photo component
+#      (VISUAL_NONPHOTO_TEMPLATES); an untyped template is refused.
+#   2. every raster photo — the asset of a PhotoCard / PhotoFull /
+#      PhotoSplit, or a raster bound as a photo background to any
+#      other template — is high resolution (>= VISUAL_PHOTO_MIN_W x
+#      VISUAL_PHOTO_MIN_H px) and continuous-tone: >=
+#      VISUAL_MIN_GREY_LEVELS distinct luminance levels AND >=
+#      VISUAL_MIN_MIDTONE_SHARE of pixels with luminance in
+#      [VISUAL_MIDTONE_LO, VISUAL_MIDTONE_HI]. This blocks 1-bit /
+#      xeroxed PDF photo scans by construction.
+#      Exempt from the continuous-tone check ONLY: explicit
+#      non-photo components — DocPage (archival text highlights),
+#      MapShot, EndCard, asset-less structured graphics (charts,
+#      NumberCard, KineticStatement, QuoteCard), an .svg vector
+#      asset, or, on a non-photo template, a pool entry typed
+#      visual_type diagram/chart/vector/document/map.
+#   3. opening pacing: over 0:00-1:30 the average shot duration
+#      (window seconds / shots overlapping the window) is <=
+#      VISUAL_OPENING_MAX_AVG_S and at least one non-photo
+#      (diagram / data / quote / document) shot appears.
+# Photos are measured on disk: no --assets-dir, or a missing /
+# file is INCOMPLETE (never a pass); an undecodable file is
+# owned by the asset checks.
+VISUAL_ALLOWLIST_FROM_EPISODE = 10
+VISUAL_PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull",
+                                    "PhotoSplit"})
+VISUAL_NONPHOTO_TEMPLATES = frozenset(
+    set(CHART_TEMPLATES) | set(NUMBERCARD_TEMPLATES)
+    | {"DocPage", "MapShot", "EndCard", "KineticStatement",
+       "QuoteCard", "StatCallout"})
+VISUAL_ASSET_EXEMPT_TEMPLATES = frozenset({"DocPage", "MapShot",
+                                           "EndCard"})
+VISUAL_NONPHOTO_TYPES = frozenset({"diagram", "chart", "vector",
+                                   "document", "map"})
+VISUAL_PHOTO_MIN_W = 1000
+VISUAL_PHOTO_MIN_H = 540
+VISUAL_MIN_GREY_LEVELS = 32
+VISUAL_MIDTONE_LO = 30
+VISUAL_MIDTONE_HI = 225
+VISUAL_MIN_MIDTONE_SHARE = 0.15
+VISUAL_OPENING_WINDOW_S = 90.0
+VISUAL_OPENING_MAX_AVG_S = 7.0
+
+
+def photo_clarity_problem(path):
+    """None, or why the raster at `path` is not a high-resolution
+    continuous-tone photograph (visual allowlist rule 2)."""
+    from PIL import Image
+    with Image.open(path) as im:
+        w, h = im.size
+        hist = im.convert("L").histogram()
+    problems = []
+    if w < VISUAL_PHOTO_MIN_W or h < VISUAL_PHOTO_MIN_H:
+        problems.append(f"resolution {w}x{h} is below the "
+                        f"{VISUAL_PHOTO_MIN_W}x{VISUAL_PHOTO_MIN_H} "
+                        f"minimum")
+    total = float(sum(hist)) or 1.0
+    levels = sum(1 for n in hist if n)
+    mid = sum(hist[VISUAL_MIDTONE_LO:VISUAL_MIDTONE_HI + 1]) / total
+    if levels < VISUAL_MIN_GREY_LEVELS \
+            or mid < VISUAL_MIN_MIDTONE_SHARE:
+        problems.append(
+            f"not continuous-tone: {levels} distinct grey level(s) "
+            f"(need >= {VISUAL_MIN_GREY_LEVELS}) and {mid:.1%} "
+            f"midtone pixels (luminance {VISUAL_MIDTONE_LO}-"
+            f"{VISUAL_MIDTONE_HI}; need >= "
+            f"{VISUAL_MIN_MIDTONE_SHARE:.0%}) — the continuous-tone "
+            f"requirement refuses 1-bit / binarized / xeroxed scans")
+    return "; ".join(problems) or None
+
+
+def _allowlist_asset(shot, pool_assets):
+    """(file name, pool entry) of the raster bound to `shot`."""
+    entry = pool_assets.get(shot.get("asset_id")) \
+        if shot.get("asset_id") else None
+    entry = entry if isinstance(entry, dict) else {}
+    asset = shot.get("asset")
+    name = asset.get("file") if isinstance(asset, dict) else None
+    name = name or entry.get("file")
+    return (name if isinstance(name, str) and name.strip()
+            else None), entry
+
+
+def visual_photo_role(shot, pool_assets=None):
+    """'photo' when the shot's bound raster must pass the
+    continuous-tone photo check, else None (explicit non-photo)."""
+    pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
+    tpl = shot.get("template")
+    name, entry = _allowlist_asset(shot, pool_assets)
+    if not name or tpl in VISUAL_ASSET_EXEMPT_TEMPLATES:
+        return None
+    if Path(name).suffix.lower() == ".svg":
+        return None
+    if tpl not in VISUAL_PHOTO_TEMPLATES and str(
+            entry.get("visual_type") or "").strip().lower() \
+            in VISUAL_NONPHOTO_TYPES:
+        return None
+    return "photo"
+
+
+def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
+                           assets_dir=None):
+    if ep_num is None or ep_num < VISUAL_ALLOWLIST_FROM_EPISODE:
+        return
+    era = (f"visual allowlist (owner 2026-12-30, from episode "
+           f"{VISUAL_ALLOWLIST_FROM_EPISODE})")
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
+    cid_type = 'validator.template_contracts'
+    cid_photo = 'validator.asset_binding_audit'
+
+    # 1. every template typed photo / non-photo
+    for s in seq:
+        tpl = s.get("template")
+        if tpl not in VISUAL_PHOTO_TEMPLATES \
+                and tpl not in VISUAL_NONPHOTO_TEMPLATES:
+            v.add(f"{s.get('shot_id')}: {era}: template {tpl!r} is "
+                  f"not typed as a photo or an explicit non-photo "
+                  f"component — only allowlisted templates render",
+                  check_id=cid_type)
+
+    # 2. photos: resolution + continuous tone, measured on disk
+    judged = {}
+    for s in seq:
+        sid = s.get("shot_id")
+        tpl = s.get("template")
+        name, _entry = _allowlist_asset(s, pool_assets)
+        if tpl in VISUAL_PHOTO_TEMPLATES and not name:
+            v.add(f"{sid}: {era}: {tpl} binds no raster photo",
+                  check_id=cid_photo)
+            continue
+        if visual_photo_role(s, pool_assets) != "photo":
+            continue
+        if not assets_dir:
+            v.add_incomplete(
+                f"{sid}: {era}: {name} unmeasured — no --assets-dir; "
+                f"photo clarity is never assumed", check_id=cid_photo)
+            continue
+        if name not in judged:
+            f = Path(assets_dir) / name
+            if not f.is_file():
+                judged[name] = ("missing", None)
+            else:
+                try:
+                    judged[name] = ("ok", photo_clarity_problem(f))
+                except Exception:  # undecodable: the asset checks
+                    judged[name] = ("ok", None)  # own it
+        state, why = judged[name]
+        if state == "missing":
+            v.add_incomplete(f"{sid}: {era}: {name} not found under "
+                             f"--assets-dir; photo clarity unmeasured",
+                             check_id=cid_photo)
+        elif why:
+            v.add(f"{sid}: {era}: {tpl} photo {name}: {why} — "
+                  f"re-source a high-resolution continuous-tone "
+                  f"photograph, or use an explicit non-photo "
+                  f"component (DocPage / chart / diagram)",
+                  check_id=cid_photo)
+
+    # 3. opening 90 s pacing
+    win = VISUAL_OPENING_WINDOW_S
+    opening = []
+    for s in seq:
+        st, en = s.get("start"), s.get("end")
+        if not all(isinstance(x, (int, float))
+                   and not isinstance(x, bool) for x in (st, en)):
+            continue
+        if st < win and en > st:
+            opening.append((s, st, min(en, win)))
+    if opening:
+        covered = sum(en - st for _s, st, en in opening)
+        avg = covered / len(opening)
+        if avg > VISUAL_OPENING_MAX_AVG_S + 1e-9:
+            v.add(f"{era}: opening 0:00-1:30 averages {avg:.2f}s per "
+                  f"shot over {len(opening)} shot(s) — cap "
+                  f"{VISUAL_OPENING_MAX_AVG_S:.1f}s; cut the opening "
+                  f"faster", check_id=cid_type)
+        nonphoto = [s.get("shot_id") for s, _a, _b in opening
+                    if s.get("template") in VISUAL_NONPHOTO_TEMPLATES
+                    and s.get("template") != "EndCard"]
+        if not nonphoto:
+            v.add(f"{era}: opening 0:00-1:30 has no non-photo "
+                  f"visual (diagram / data / quote / document) shot "
+                  f"— at least 1 is required", check_id=cid_type)
+
+
 # Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
 # 2026-12-26; docs/RULES.md S24). v2.7 Group F made a silent
 # EndCard representable but optional; measured on the sealed
@@ -8020,6 +8210,13 @@ def _main_inner(v: Violations) -> int:
     # EndCard, starting >= 0.8 s after the last spoken word of
     # the sealed alignment (check_silent_endcard).
     check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
+
+    # Owner 2026-12-30: positive visual allowlist (typed
+    # templates, continuous-tone >=1000x540 photos, opening 90 s
+    # pacing) from VISUAL_ALLOWLIST_FROM_EPISODE.
+    check_visual_allowlist(v, shots, _ep_num,
+                           pool_assets=pool.get("assets", {}),
+                           assets_dir=args.assets_dir)
 
     # E03 visual-defect gates (owner order 2026-12-26): asset
     # clones, 1-bit/xerox scans, dummy MapShot paths, internal

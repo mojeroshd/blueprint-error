@@ -197,6 +197,27 @@ the music balance (REL −21.0 dB ±1.0).
   black-and-gold QuoteCard per episode for a key quote: a QuoteCard
   with no `shot.asset` draws its backdrop from the QUOTE_BACKDROPS
   bank (src/layout.mjs) — encouraged, not gated.
+- Visual allowlist (owner order 2026-12-30, HARD pre-render gate
+  from Episode 10; earlier episodes, E09 included, are never
+  re-judged) — `validate_shotlist.check_visual_allowlist` blocks the
+  shotlist unless: every shot template is typed, either a photo
+  template (PhotoCard / PhotoFull / PhotoSplit) or an explicit
+  non-photo component (charts, NumberCard, KineticStatement,
+  QuoteCard, DocPage, MapShot, EndCard); every raster photo (a photo
+  template's asset, or a raster bound as a photo background to any
+  other template) is at least 1000x540 px and continuous-tone — at
+  least 32 distinct luminance levels AND at least 15% of pixels with
+  luminance 30–225, which refuses 1-bit / xeroxed PDF photo scans;
+  and the opening 0:00–1:30 averages at most 7.0 s per shot (window
+  seconds / shots overlapping it) with at least one non-photo
+  (diagram / data / quote / document) shot. Only explicit non-photo
+  components are exempt from the continuous-tone check: DocPage,
+  MapShot, EndCard, asset-less structured graphics, an `.svg`
+  vector asset, or on a non-photo template a pool entry with
+  `visual_type` diagram / chart / vector / document / map (never on
+  a photo template). Photos are measured on disk: run the validator
+  with `--assets-dir` (still_preflight does); a missing directory or
+  file is INCOMPLETE, never a pass.
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
