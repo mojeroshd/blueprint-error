@@ -1,5 +1,5 @@
 {
- "maintenance": "E8 closed 2026-12-30; E9 West Gate Bridge proof card pending owner approval.",
+ "maintenance": "E9 closed 2026-12-30; E10 FIU Bridge proof card pending owner approval.",
  "published": [
   {
    "card_title": "DEEPWATER HORIZON",
@@ -68,6 +68,14 @@
    "title": "The Storm Didn't Sink It. The Control Panel Did",
    "topic": "Ocean Ranger (1982)",
    "video_id": "IMsPFWKo41E"
+  },
+  {
+   "card_title": "WEST GATE BRIDGE",
+   "n": 9,
+   "scheduled_for": "2027-01-09T19:00:00-05:00",
+   "title": "They Piled 80 Tons on a Bridge. Then Unbolted It",
+   "topic": "West Gate Bridge (1970)",
+   "video_id": "P9HETSEkhuQ"
   }
  ],
  "updated": "2026-12-30",
