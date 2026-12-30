@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-30T09:27:55.673574+00:00",
+ "created": "2026-12-30T15:45:04.711191+00:00",
  "episode": 9,
- "shotlist_sha256": "36eaf3082cb508c278bb03f77dea428106034857a5f8fd0624fac57faa996742",
- "data_sha256": "ebbd0a21d8f0aec8e769481482d7ccaf7f6a34b09617ed2aaa5ba64904f0f557",
- "pool_sha256": "4c4153d8e7677dba49e0ee142c0562ae5f67d316009af25a163e915740501d63",
+ "shotlist_sha256": "973afaf45d0b0903b89577d359d052a6fbf33f49cc227772d48ba7845661a72d",
+ "data_sha256": "d3d071b7d970ca3a0f444559962555f8a5f6e33cf510772d5ec84eaf3fac6eca",
+ "pool_sha256": "83aaa306c78d1f1c7f323710cd40e611bfd6ffd67600a221de9ff594e99bd676",
  "cues_sha256": "927f1244cf6238f46dcd86806c116bbf8a1a2603ccef1a872da150156acecdb0",
- "manifest_sha256": "76dce6dd05e13b6ac50b4deeb159c9ef6e74f387d83162705434848707b585e2",
- "manifest_540p_sha256": "3405504a88bc5043df19c7ba7ef51bf7cb9a8bace34d91f2621105c2f228b313",
- "pack_sha256": "c9834e4d29af65ec520202f10b5cae2890d7feea8400d6e501289866e1d46375",
+ "manifest_sha256": "f72bcd642789ee3a7e77407b5d0a00edf03f5b392ddab33a861f8680ed8dd642",
+ "manifest_540p_sha256": "7c431fea35f66688c7a8a93981c856d22595dfe4a8e1a2906fe58f4441b9a2a1",
+ "pack_sha256": "a1be0e4edbc1a547f6fdf5a6bb9ccdf3aa07d5be612329198d991aa06dd8d5aa",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stills",
  "fps": 30,
@@ -20,7 +20,7 @@
   "assembly": "PASS",
   "window_gates": "PASS",
   "stills_pack": "PASS",
-  "band_fit": "PASS",
+  "band_fit": "FAIL",
   "face_overlap": "PASS",
   "face_stage": "PASS",
   "zoom_framing": "PASS",
@@ -299,7 +299,7 @@
    {
     "shot_id": "E09_024",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-038-cleddau-bridge-present.jpg",
+    "asset": "e09-036-present-punt-under-bridge.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
@@ -339,7 +339,7 @@
    {
     "shot_id": "E09_030",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-002-disaster-findings-page.jpg",
+    "asset": "e09-044-kentledge-approval-page.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
@@ -355,7 +355,7 @@
    {
     "shot_id": "E09_032",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-014-buckled-shape-live-load-fig10-11.jpg",
+    "asset": "e09-043-plate7-buckle-detail-10-11.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
@@ -379,7 +379,7 @@
    {
     "shot_id": "E09_036",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-004-unbolting-splice-page.jpg",
+    "asset": "e09-045-box9-deferral-page.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
@@ -411,7 +411,7 @@
    {
     "shot_id": "E09_041",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-007-names-of-the-dead.jpg",
+    "asset": "e09-004-unbolting-splice-page.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
@@ -419,29 +419,37 @@
    {
     "shot_id": "E09_042",
     "state": "OUT_OF_SCOPE",
+    "asset": "e09-007-names-of-the-dead.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_043",
+    "state": "OUT_OF_SCOPE",
     "asset": "e09-005-responsibility-page.jpg",
     "faces": [],
     "scope_reason": "document page carries no recorded portrait",
     "scope_proven": true
    },
    {
-    "shot_id": "E09_043",
-    "state": "OUT_OF_SCOPE",
-    "asset": "e09-006-designers-blame-page.jpg",
-    "faces": [],
-    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
-    "scope_proven": true
-   },
-   {
     "shot_id": "E09_044",
     "state": "OUT_OF_SCOPE",
-    "asset": "e09-036-present-punt-under-bridge.jpg",
+    "asset": "e09-046-freeman-fox-blame-crop.jpg",
     "faces": [],
     "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
     "scope_proven": true
    },
    {
-    "shot_id": "E09_046",
+    "shot_id": "E09_045",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-047-independent-check-page.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_047",
     "state": "OUT_OF_SCOPE",
     "asset": "e09-035-present-memorial-park-view.jpg",
     "faces": [],
@@ -703,7 +711,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "PUSH IT DOWN WITH WEIGHT",
-    "subline": "BOX GIRDER UNDERSIDE \u2014 TYPE EXAMPLE",
+    "subline": "NO GAUGES \u2014 CRANE NOT MOVED",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -719,8 +727,8 @@
     "is_closing": false,
     "dead_field": null,
     "kicker": null,
-    "title": "THE DISASTER",
-    "subline": "ROYAL COMMISSION \u2014 REPORT P. 9",
+    "title": "RELUCTANT APPROVAL",
+    "subline": "KENTLEDGE \u2014 REPORT P. 22",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -771,7 +779,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "GROUPS OF SIX OR EIGHT",
-    "subline": "INSIDE A BOX GIRDER \u2014 TYPE EXAMPLE",
+    "subline": "INSPECT EACH GROUP \u2014 TYPE EXAMPLE",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -787,8 +795,8 @@
     "is_closing": false,
     "dead_field": null,
     "kicker": null,
-    "title": "WRITTEN ORDER",
-    "subline": "PRESENT DAY \u2014 YARRA RIVER AERIAL",
+    "title": "BOLT IT BACK",
+    "subline": "WRITTEN ORDER \u2014 FLATTEN IT",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -799,6 +807,23 @@
    },
    {
     "shot_id": "E09_041",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "ELEVEN FIFTY",
+    "subline": "THE COLLAPSE \u2014 REPORT P. 26",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_042",
     "template": "PhotoCard",
     "is_next": false,
     "is_closing": false,
@@ -815,7 +840,7 @@
     "reason": null
    },
    {
-    "shot_id": "E09_043",
+    "shot_id": "E09_044",
     "template": "PhotoCard",
     "is_next": false,
     "is_closing": false,
@@ -832,14 +857,14 @@
     "reason": null
    },
    {
-    "shot_id": "E09_046",
+    "shot_id": "E09_047",
     "template": "PhotoCard",
     "is_next": false,
     "is_closing": false,
     "dead_field": null,
     "kicker": null,
     "title": "THE LEDGER",
-    "subline": "PRESENT DAY \u2014 MEMORIAL PARK VIEW",
+    "subline": "TEN HOISTED, SEVEN PLACED",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -878,7 +903,7 @@
  "spec_parity": {
   "episode": 9,
   "parity_from_episode": 2,
-  "fields_checked": 329,
+  "fields_checked": 282,
   "divergences": [],
   "status": "PASS"
  },
@@ -933,14 +958,12 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "08668418286be4dccbb31ca3a2425303a0bacd0f86ba6209249330d948a3c624",
+  "records_sha256": "fbcd51aa8b4b9dee46a7be1e41f4c2d6aff85126fb2a95150b3101e6f4a9a99c",
   "assets": [
    "e09-001-royal-commission-cover.jpg",
-   "e09-002-disaster-findings-page.jpg",
    "e09-003-kentledge-buckle-page.jpg",
    "e09-004-unbolting-splice-page.jpg",
    "e09-005-responsibility-page.jpg",
-   "e09-006-designers-blame-page.jpg",
    "e09-007-names-of-the-dead.jpg",
    "e09-008-site-plan-fig1.jpg",
    "e09-009-general-arrangement-fig2.jpg",
@@ -948,7 +971,6 @@
    "e09-011-box-girder-assembly-fig4.jpg",
    "e09-012-half-cross-section-fig5.jpg",
    "e09-013-box-girder-setting-out-fig6.jpg",
-   "e09-014-buckled-shape-live-load-fig10-11.jpg",
    "e09-015-diagonal-brace-arrangement.jpg",
    "e09-016-dynamics-of-failure-fig13.jpg",
    "e09-017-design-calculation-timeline.jpg",
@@ -970,11 +992,15 @@
    "e09-034-present-from-spotswood.jpg",
    "e09-035-present-memorial-park-view.jpg",
    "e09-036-present-punt-under-bridge.jpg",
-   "e09-038-cleddau-bridge-present.jpg",
    "e09-039-inside-box-girder-type.jpg",
    "e09-040-box-girder-underside-type.jpg",
    "e09-041-melbourne-yarra-river.jpg",
-   "e09-042-milford-haven-collapsed-span.jpg"
+   "e09-042-milford-haven-collapsed-span.jpg",
+   "e09-043-plate7-buckle-detail-10-11.jpg",
+   "e09-044-kentledge-approval-page.jpg",
+   "e09-045-box9-deferral-page.jpg",
+   "e09-046-freeman-fox-blame-crop.jpg",
+   "e09-047-independent-check-page.jpg"
   ],
   "faces": {
    "e09-025-plate7-buckle-kentledge-10-11.jpg": 0,
@@ -998,24 +1024,25 @@
    "e09-031-present-fishermans-bend.jpg": 0,
    "e09-022-plate4-typical-box-bolting.jpg": 0,
    "e09-042-milford-haven-collapsed-span.jpg": 0,
-   "e09-038-cleddau-bridge-present.jpg": 0,
+   "e09-036-present-punt-under-bridge.jpg": 0,
    "e09-010-main-span-steelwork-fig3.jpg": 0,
    "e09-018-box-section-detail-fig15.jpg": 0,
    "e09-040-box-girder-underside-type.jpg": 0,
    "e09-033-present-bridge-close.jpg": 0,
-   "e09-002-disaster-findings-page.jpg": 0,
+   "e09-044-kentledge-approval-page.jpg": 0,
    "e09-003-kentledge-buckle-page.jpg": 0,
-   "e09-014-buckled-shape-live-load-fig10-11.jpg": 0,
+   "e09-043-plate7-buckle-detail-10-11.jpg": 0,
    "e09-034-present-from-spotswood.jpg": 0,
    "e09-015-diagonal-brace-arrangement.jpg": 0,
-   "e09-004-unbolting-splice-page.jpg": 0,
+   "e09-045-box9-deferral-page.jpg": 0,
    "e09-039-inside-box-girder-type.jpg": 0,
    "e09-032-present-aerial-yarra-city.jpg": 0,
    "e09-016-dynamics-of-failure-fig13.jpg": 0,
+   "e09-004-unbolting-splice-page.jpg": 0,
    "e09-007-names-of-the-dead.jpg": 0,
    "e09-005-responsibility-page.jpg": 0,
-   "e09-006-designers-blame-page.jpg": 0,
-   "e09-036-present-punt-under-bridge.jpg": 0,
+   "e09-046-freeman-fox-blame-crop.jpg": 0,
+   "e09-047-independent-check-page.jpg": 0,
    "e09-035-present-memorial-park-view.jpg": 0
   },
   "dispositions": []
@@ -1185,7 +1212,7 @@
   {
    "shot_id": "E09_024",
    "key_still": "E09_024-final.png",
-   "key_still_sha256": "8c2c27da611567ae1f0ec864b1752fe253f5a7d931508082936cdac8079ac62b",
+   "key_still_sha256": "648a0c97081bf264b6d7bd7f6878832df31eaa795b2059735a900109e8fe44da",
    "frame_in_shot": 505,
    "fps": 30
   },
@@ -1234,7 +1261,7 @@
   {
    "shot_id": "E09_030",
    "key_still": "E09_030-final.png",
-   "key_still_sha256": "c8071ce0f211f5e4055efae1972f0397f41a8a496262959da78f4d3e804688ac",
+   "key_still_sha256": "30cb33a38b88a93488cb66cd9c819cba6f89ea4e8e747a6a3b7f2ca97e232397",
    "frame_in_shot": 552,
    "fps": 30
   },
@@ -1248,7 +1275,7 @@
   {
    "shot_id": "E09_032",
    "key_still": "E09_032-final.png",
-   "key_still_sha256": "8be112d2a76ba4476d8314ef9fc7c71cf77f101bfe94e5d493dafcecf67c017d",
+   "key_still_sha256": "c0df4cd0e8e813c9722e27f85d9815f9822dad1db56758cbde8a483c2afa07e4",
    "frame_in_shot": 286,
    "fps": 30
   },
@@ -1276,7 +1303,7 @@
   {
    "shot_id": "E09_036",
    "key_still": "E09_036-final.png",
-   "key_still_sha256": "8760040f1215e021012e00eccdb11b8786a83ca37caf4518aed92f5916816aad",
+   "key_still_sha256": "8bedbb3874b0c9f2704dedaf7aac10e52016dfcc41963ef2aad340c8cdce42b4",
    "frame_in_shot": 651,
    "fps": 30
   },
@@ -1290,7 +1317,7 @@
   {
    "shot_id": "E09_038",
    "key_still": "E09_038-final.png",
-   "key_still_sha256": "dc417aeb7e06139895482ca324d31ab09fddd4741c1925de7385d6c96d2999fa",
+   "key_still_sha256": "494a04a2906339c7f8ed37762a0fe6989679011e1898c74c1cfa4d4382d4879d",
    "frame_in_shot": 562,
    "fps": 30
   },
@@ -1304,48 +1331,55 @@
   {
    "shot_id": "E09_040",
    "key_still": "E09_040-final.png",
-   "key_still_sha256": "b33f7b0afc1a7aac5b27ec5fe6ca69a83cf1e7d9383e536533debeea7798826e",
+   "key_still_sha256": "2ee42f8031d3d514b1cc32266d3dc890db1e176ec5fd51ca156dab8b10cac27f",
    "frame_in_shot": 490,
    "fps": 30
   },
   {
    "shot_id": "E09_041",
    "key_still": "E09_041-final.png",
-   "key_still_sha256": "e5620e77773c8f68ee9b6a3936d105b53e524ecef71e077ecdbc0e63e435f63f",
-   "frame_in_shot": 726,
+   "key_still_sha256": "3814d1b72f3d878b9abbb2eed6a6632a4e10e38c9771ea31e1ceea4bf7a0bd52",
+   "frame_in_shot": 615,
    "fps": 30
   },
   {
    "shot_id": "E09_042",
    "key_still": "E09_042-final.png",
-   "key_still_sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241",
-   "frame_in_shot": 565,
+   "key_still_sha256": "23ac0301ca3f1904874375cc5992e7e017939b21b1789863e37dca42bf375fbf",
+   "frame_in_shot": 110,
    "fps": 30
   },
   {
    "shot_id": "E09_043",
    "key_still": "E09_043-final.png",
-   "key_still_sha256": "c49df141294ecd465b00d15c3d4383686badff5c0ec979d684309a9ae142bf9e",
-   "frame_in_shot": 807,
+   "key_still_sha256": "955f931cc95dd03ea6659c86f1887fa3806a1497d48169dd8d36b8758d5153e7",
+   "frame_in_shot": 565,
    "fps": 30
   },
   {
    "shot_id": "E09_044",
    "key_still": "E09_044-final.png",
-   "key_still_sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb",
-   "frame_in_shot": 283,
+   "key_still_sha256": "2cda5e01715ec45099149b55e9d722951cacd2e678c150ea133e636fb3ee7f0f",
+   "frame_in_shot": 807,
    "fps": 30
   },
   {
    "shot_id": "E09_045",
    "key_still": "E09_045-final.png",
-   "key_still_sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb",
-   "frame_in_shot": 316,
+   "key_still_sha256": "d0a5d5c7d55a74ff3ac0b892b7912c9033b71b5ab755e22386ff6995d0bc3d13",
+   "frame_in_shot": 283,
    "fps": 30
   },
   {
    "shot_id": "E09_046",
    "key_still": "E09_046-final.png",
+   "key_still_sha256": "d0a5d5c7d55a74ff3ac0b892b7912c9033b71b5ab755e22386ff6995d0bc3d13",
+   "frame_in_shot": 316,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_047",
+   "key_still": "E09_047-final.png",
    "key_still_sha256": "5e1b9d16c6d57601b8a3aefbdab6d462a33ab43f0480f6330296ebffa01fca21",
    "frame_in_shot": 523,
    "fps": 30
@@ -1394,42 +1428,6 @@
    "sheet": {
     "file": "E09_031_sheet.png",
     "sha256": "f77639dbe60b051bf29cdb6d0b192372e20bec094273ddff5fa34c9d14f1e14f"
-   }
-  },
-  "E09_042": {
-   "still": "E09_042-final.png",
-   "still_sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241",
-   "bbox": {
-    "x": 729.66,
-    "y": 187.49,
-    "w": 450.17,
-    "h": 36.12
-   },
-   "crops": [
-    {
-     "side": "left",
-     "file": "E09_042_edge-left.png",
-     "sha256": "d3226c45e6502b5843d9198552be9f43c68bc94eff9130c45a3842ecf89537cb"
-    },
-    {
-     "side": "right",
-     "file": "E09_042_edge-right.png",
-     "sha256": "87156c04c79595236a53a75b037407e12e2c3a217b9b4a2b132798b36b4f84c8"
-    },
-    {
-     "side": "top",
-     "file": "E09_042_edge-top.png",
-     "sha256": "0acc56ce405262c8c883987517bef2a6b8da81535111bcf20e2c4219e9a1f342"
-    },
-    {
-     "side": "bottom",
-     "file": "E09_042_edge-bottom.png",
-     "sha256": "4bef8d917360af196e02fbfc85ddf27b3fb7b754f8c9bc8171de40c7e85a0261"
-    }
-   ],
-   "sheet": {
-    "file": "E09_042_sheet.png",
-    "sha256": "69cda0ba7078ebf3ba7bda0a68139a14373370d6ad1a163abc146adf5b0cc3d8"
    }
   }
  },
@@ -2987,50 +2985,7 @@
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 651.25,
-       "y": 521.78,
-       "w": 17.11,
-       "h": 24.61,
-       "score": 0.3172,
-       "landmarks": {
-        "right_eye": [
-         655.72,
-         530.07
-        ],
-        "left_eye": [
-         664.07,
-         532.33
-        ],
-        "nose": [
-         659.67,
-         535.1
-        ],
-        "right_mouth": [
-         655.09,
-         539.66
-        ],
-        "left_mouth": [
-         660.86,
-         539.55
-        ]
-       },
-       "mouth": [
-        [
-         655.09,
-         539.66
-        ],
-        [
-         660.86,
-         539.55
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -3048,6 +3003,17 @@
    },
    {
     "shot_id": "E09_046",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_047",
     "state": "NO_FACES",
     "faces": [],
     "violations": [],
@@ -3112,7 +3078,7 @@
     "incomplete_reasons": []
    }
   ],
-  "shots_checked": 42,
+  "shots_checked": 43,
   "subject_faces": 0,
   "adjudicated": [],
   "violations": [],
@@ -4021,50 +3987,7 @@
     }
    },
    {
-    "shot_id": "E09_044",
-    "kind": "review_band",
-    "face": {
-     "x": 651.25,
-     "y": 521.78,
-     "w": 17.11,
-     "h": 24.61,
-     "score": 0.3172,
-     "landmarks": {
-      "right_eye": [
-       655.72,
-       530.07
-      ],
-      "left_eye": [
-       664.07,
-       532.33
-      ],
-      "nose": [
-       659.67,
-       535.1
-      ],
-      "right_mouth": [
-       655.09,
-       539.66
-      ],
-      "left_mouth": [
-       660.86,
-       539.55
-      ]
-     },
-     "mouth": [
-      [
-       655.09,
-       539.66
-      ],
-      [
-       660.86,
-       539.55
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E09_046",
+    "shot_id": "E09_047",
     "kind": "review_band",
     "face": {
      "x": 1051.92,
@@ -4112,12 +4035,12 @@
   "status": "PASS",
   "finding_count": 0
  },
- "face_adjudications_sha256": "edf368d6c4ccdef13f0d92d99d726784306903bf95c3e9f2656dc2eefd7a3c52",
+ "face_adjudications_sha256": "e30fc5514438a46661b9494ccd048a9d76857885c9122156d598b2142cec3da8",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 62,
+   "checked_pairs": 63,
    "worst": {
     "shot_id": "E09_011",
     "plate": "E09_011:caption-plate",
@@ -4130,7 +4053,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 150,
+   "checked": 134,
    "min_margin_s": 0.01,
    "skipped": [],
    "violations": []
@@ -4164,11 +4087,6 @@
      "shot_id": "E09_034",
      "element": "E09_034:value",
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    },
-    {
-     "shot_id": "E09_044",
-     "element": "E09_044:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     }
    ],
    "violations": []
@@ -4183,12 +4101,12 @@
  },
  "asset_mix": {
   "TEXT_PAGES_SUBJECT": {
-   "shots": 2,
-   "seconds": 25.09,
-   "pct": 4.434
+   "shots": 3,
+   "seconds": 34.55,
+   "pct": 6.105
   },
   "TEXT_PAGES_FLAT": {
-   "shots": 5,
+   "shots": 6,
    "seconds": 102.82,
    "pct": 18.169
   },
@@ -4204,38 +4122,38 @@
   },
   "OBJECTS_PLACES": {
    "shots": 22,
-   "seconds": 237.677,
-   "pct": 42.0
+   "seconds": 237.777,
+   "pct": 42.017
   },
   "GRAPHICS_ONLY": {
-   "shots": 18,
-   "seconds": 196.776,
-   "pct": 34.772
+   "shots": 17,
+   "seconds": 187.216,
+   "pct": 33.083
   },
   "text_flat_pct": 18.169,
-  "text_subject_pct": 4.434,
+  "text_subject_pct": 6.105,
   "total_seconds": 565.903,
   "template_motion": {
-   "shots": 47,
+   "shots": 48,
    "templates": {
     "AreaCompare": 3,
-    "DocPage": 7,
+    "DocPage": 8,
     "KineticStatement": 3,
-    "NumberCard2": 5,
-    "PhotoCard": 20,
+    "NumberCard2": 4,
+    "PhotoCard": 21,
     "PhotoFull": 5,
     "QuoteCard": 2,
     "ShareDonut2": 2
    },
    "slideshow_shots": 2,
-   "slideshow_pct": 4.255,
+   "slideshow_pct": 4.167,
    "slideshow_seconds_pct": 4.915,
-   "event_qualified_shots": 10,
-   "diagram_qualified_shots": 7,
+   "event_qualified_shots": 6,
+   "diagram_qualified_shots": 3,
    "diagram_fake_shots": 0,
    "near_duplicate_diagram_pairs": [],
    "text_on_matte_shots": 2,
-   "text_on_matte_pct": 4.255
+   "text_on_matte_pct": 4.167
   }
  },
  "asr_words_sha256": "5aa3c39f0c7ad9d133acc68388c552810c67b9215d5bafd796f45e0c0423340f",
@@ -4247,8 +4165,8 @@
  "stills": {
   "dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
-  "count": 144,
-  "fingerprint": "8e9d83821168ff4e1f6c9477ada6964e9558db04652bbd80143533b894c88532",
+  "count": 147,
+  "fingerprint": "487066e69aacefb532b1d49564205ffb28fab8278525471d7fd44e003889ed9e",
   "files": [
    {
     "name": "E09_001-final.png",
@@ -4460,7 +4378,7 @@
    },
    {
     "name": "E09_018-mid.png",
-    "sha256": "9660a61111f096c68ff6d65f2cfb0a26a4a5bc36c4b7d93d944c530f1a1511b9"
+    "sha256": "cbab55341e3690171cb788cd10b75e58cdc451b5c85ecde2537d7b2e0b357b28"
    },
    {
     "name": "E09_018-start.png",
@@ -4528,15 +4446,15 @@
    },
    {
     "name": "E09_024-final.png",
-    "sha256": "8c2c27da611567ae1f0ec864b1752fe253f5a7d931508082936cdac8079ac62b"
+    "sha256": "648a0c97081bf264b6d7bd7f6878832df31eaa795b2059735a900109e8fe44da"
    },
    {
     "name": "E09_024-mid.png",
-    "sha256": "34397de57b32afaf3e0c024f91fc03c554a8744acf17e613d0a8af385df04c72"
+    "sha256": "dcdcc3c61419d6aa16de6df96d8b6dd9339e7993f51bc1490ec992db6876410d"
    },
    {
     "name": "E09_024-start.png",
-    "sha256": "6cae7c661d04e9bca110f11857cadef704c406ee0496237bb2c79cbf3115e47d"
+    "sha256": "becef7435e0bdce74e88a6b0a7c553ddd5b1eba04d41286c894ac2b65b5008cd"
    },
    {
     "name": "E09_025-final.png",
@@ -4548,7 +4466,7 @@
    },
    {
     "name": "E09_025-start.png",
-    "sha256": "73a123b955906ce7e8d0b5421e91c64e7e139045fc050db2a3f771903b05d4b7"
+    "sha256": "782421e7dcc5ccb26c65f68ea3e3fd9df6fb5a69df827727d3f5b17b1fa2d645"
    },
    {
     "name": "E09_026-final.png",
@@ -4580,11 +4498,11 @@
    },
    {
     "name": "E09_028-mid.png",
-    "sha256": "3bcf26e26c39ac474600e9206a583a477ba1c2d0fdfcf107488ec237eec4dace"
+    "sha256": "89b3d7b29fc4a0e6643fdb27b9e7a3520a234aedb4f2de23b971a97b59b9697b"
    },
    {
     "name": "E09_028-start.png",
-    "sha256": "588eb1837057797d80eb70904ca199e436ffbf310859a78d3e3267000fd949cc"
+    "sha256": "579660128dabb98218c8d6b4473392cd82a002778b36e7a582a09fe8931fa2ad"
    },
    {
     "name": "E09_029-final.png",
@@ -4600,15 +4518,15 @@
    },
    {
     "name": "E09_030-final.png",
-    "sha256": "c8071ce0f211f5e4055efae1972f0397f41a8a496262959da78f4d3e804688ac"
+    "sha256": "30cb33a38b88a93488cb66cd9c819cba6f89ea4e8e747a6a3b7f2ca97e232397"
    },
    {
     "name": "E09_030-mid.png",
-    "sha256": "329bb6bbbb641f973eb1836f99b473c0af4b8110d3433e511623054ebbfc6858"
+    "sha256": "2c1017d51b3e2808011395cdc0020be5958d4b7c913b7b896e5fbf91b1e35c6c"
    },
    {
     "name": "E09_030-start.png",
-    "sha256": "5b80e19b35bc4c924f01f715794a7ff3cfddfeeab2a8fcd9890e34c1c383f024"
+    "sha256": "52d9330a3db877b0f3e4ecb67b03648fa1745100900ef03912226dc7dee47563"
    },
    {
     "name": "E09_031-final.png",
@@ -4624,15 +4542,15 @@
    },
    {
     "name": "E09_032-final.png",
-    "sha256": "8be112d2a76ba4476d8314ef9fc7c71cf77f101bfe94e5d493dafcecf67c017d"
+    "sha256": "c0df4cd0e8e813c9722e27f85d9815f9822dad1db56758cbde8a483c2afa07e4"
    },
    {
     "name": "E09_032-mid.png",
-    "sha256": "6046a6f6415ae1a718b141c646e113ab93c3c25944238dcf9d95deb89effeec1"
+    "sha256": "7cbb92d1af4147f8a7e2178fc2805421c35167d40b78c99c0c2fb4da7cb2650f"
    },
    {
     "name": "E09_032-start.png",
-    "sha256": "fe8c652983db6f34346adb79b601fa55e0b27af4da1ea89d15e0a56eeab10620"
+    "sha256": "09496360fb64d6508bc00d43e19192786028e3413efa591cc3d7aff55167e3ee"
    },
    {
     "name": "E09_033-final.png",
@@ -4640,7 +4558,7 @@
    },
    {
     "name": "E09_033-mid.png",
-    "sha256": "2fff2b04fcbdbf6ab1192dceca827399cd1d62ba6303712a4fb49856e684d7e6"
+    "sha256": "5336078a4d0b8686b3c5662ea2230a5306f9e0f31f850536f5548a41167462a7"
    },
    {
     "name": "E09_033-start.png",
@@ -4672,15 +4590,15 @@
    },
    {
     "name": "E09_036-final.png",
-    "sha256": "8760040f1215e021012e00eccdb11b8786a83ca37caf4518aed92f5916816aad"
+    "sha256": "8bedbb3874b0c9f2704dedaf7aac10e52016dfcc41963ef2aad340c8cdce42b4"
    },
    {
     "name": "E09_036-mid.png",
-    "sha256": "2f9de91af1ce9c85d5838f2841ceed5eed2cf48bf2e75caa281ac12766e714f2"
+    "sha256": "f3ce62ef6edf61999a0f3b249ca966be1b5505a3d5ed5af1b089f0847c397b06"
    },
    {
     "name": "E09_036-start.png",
-    "sha256": "8e459da05ec469f030d843328cb4e4eb88a5f2e2ed82033720362aa76a17a3ba"
+    "sha256": "717b509b56cfef11448333e8cff55bd566713fddeae59a85a4a65e3480920fdb"
    },
    {
     "name": "E09_037-final.png",
@@ -4688,23 +4606,23 @@
    },
    {
     "name": "E09_037-mid.png",
-    "sha256": "cf9fc67d2f34889c8905db7cc7f53f927301dfaa47650cec0e921a9a68424b8d"
+    "sha256": "49f1298e9c69d21668dd714241d464f1144429eabe14c24037864ce3480a748d"
    },
    {
     "name": "E09_037-start.png",
-    "sha256": "eb5beb28e9717f72b81780e82ba799abb59168247036a18ccb6f3282584d7597"
+    "sha256": "70c1e91eb63527f58784340e7781d59306d39917fbf72958d88ba2eed2fba712"
    },
    {
     "name": "E09_038-final.png",
-    "sha256": "dc417aeb7e06139895482ca324d31ab09fddd4741c1925de7385d6c96d2999fa"
+    "sha256": "494a04a2906339c7f8ed37762a0fe6989679011e1898c74c1cfa4d4382d4879d"
    },
    {
     "name": "E09_038-mid.png",
-    "sha256": "a3b34a592c35e345dce7f415a19860d5e387d3428ef39da3f75905ba8e3fdd71"
+    "sha256": "fc8d687d2d2d6c0991c0b51d2a8544b88dda9319f2a3e31d7878a5613618a501"
    },
    {
     "name": "E09_038-start.png",
-    "sha256": "d14fbe51dd4b064a1b1b290abd3026909087b1cbda6fb54a754115d6aa489d82"
+    "sha256": "a11eae815e910cc8d1909b9cf718ae3f72c54674860e46b61772fbe60d576923"
    },
    {
     "name": "E09_039-final.png",
@@ -4720,7 +4638,7 @@
    },
    {
     "name": "E09_040-final.png",
-    "sha256": "b33f7b0afc1a7aac5b27ec5fe6ca69a83cf1e7d9383e536533debeea7798826e"
+    "sha256": "2ee42f8031d3d514b1cc32266d3dc890db1e176ec5fd51ca156dab8b10cac27f"
    },
    {
     "name": "E09_040-mid.png",
@@ -4732,75 +4650,87 @@
    },
    {
     "name": "E09_041-final.png",
-    "sha256": "e5620e77773c8f68ee9b6a3936d105b53e524ecef71e077ecdbc0e63e435f63f"
+    "sha256": "3814d1b72f3d878b9abbb2eed6a6632a4e10e38c9771ea31e1ceea4bf7a0bd52"
    },
    {
     "name": "E09_041-mid.png",
-    "sha256": "76161f6803167a5e0b02071bf8265669e63e6a85a04bf99117ef63a6ea98ba48"
+    "sha256": "5b5d6d4a3f99d9392eeb159a53fff858a097f09957e3d41b3067ab6dc4d6e8ab"
    },
    {
     "name": "E09_041-start.png",
-    "sha256": "98d8e1e3ad718515eb464db5c9a719ba34889da01b45fd536f3a699879d9d88e"
+    "sha256": "ce1fc7aa68d75e77608e45c6dff4a03671383e81f9424173b187c94636cf9a2d"
    },
    {
     "name": "E09_042-final.png",
-    "sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241"
+    "sha256": "23ac0301ca3f1904874375cc5992e7e017939b21b1789863e37dca42bf375fbf"
    },
    {
     "name": "E09_042-mid.png",
-    "sha256": "bbd7ed00da5e328ea669fda5983c0591638a838ca720ea3252ad4ab4c0d04cae"
+    "sha256": "4e6b2847ea2ab669badb2c2bfd8a1ba9bbff5047289abac01506ca69418f1599"
    },
    {
     "name": "E09_042-start.png",
-    "sha256": "78dc7d26d53043589faee8f7e725deb7e421e81fdd5b012e3c4243aab914abe2"
+    "sha256": "dca231e096a2624a2a4c922bf371dace023c890899706e96efdc8bb5225feb28"
    },
    {
     "name": "E09_043-final.png",
-    "sha256": "c49df141294ecd465b00d15c3d4383686badff5c0ec979d684309a9ae142bf9e"
+    "sha256": "955f931cc95dd03ea6659c86f1887fa3806a1497d48169dd8d36b8758d5153e7"
    },
    {
     "name": "E09_043-mid.png",
-    "sha256": "53c412c95afe31efc33179963f58b958b682b6658ba028031a51fa841f9216ad"
+    "sha256": "bbd7ed00da5e328ea669fda5983c0591638a838ca720ea3252ad4ab4c0d04cae"
    },
    {
     "name": "E09_043-start.png",
-    "sha256": "4768458b557163757a082ae16658815432a14e1c133eafa217edf3ae49f986e2"
+    "sha256": "78dc7d26d53043589faee8f7e725deb7e421e81fdd5b012e3c4243aab914abe2"
    },
    {
     "name": "E09_044-final.png",
-    "sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb"
+    "sha256": "2cda5e01715ec45099149b55e9d722951cacd2e678c150ea133e636fb3ee7f0f"
    },
    {
     "name": "E09_044-mid.png",
-    "sha256": "d580b3dbc5cb09a7c329911e5c19944f54a44c4261cd7b249c54e8f98f4d4e6f"
+    "sha256": "4d325ffcc0527eb2114e8ba614964c0ae0e65eeff35d17d8f4066f55b10cfea1"
    },
    {
     "name": "E09_044-start.png",
-    "sha256": "de4a98c13a8d3d1bc34c129fbd0387bd67dcb1a20b291805818d7e76b58862b7"
+    "sha256": "f037ed770fd5a82e6e61a3042b6c85d897bcdd9f4b38ffbda53d04be341ce499"
    },
    {
     "name": "E09_045-final.png",
-    "sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb"
+    "sha256": "d0a5d5c7d55a74ff3ac0b892b7912c9033b71b5ab755e22386ff6995d0bc3d13"
    },
    {
     "name": "E09_045-mid.png",
-    "sha256": "aad699a99710f5cff308ec0c5c3523b47a1185635139f63d64e028ddf39a1c5e"
+    "sha256": "0a5e4014339b2c67d6bb015c4ec14784a4a1e28527489e9432a46da8a00aa7d4"
    },
    {
     "name": "E09_045-start.png",
-    "sha256": "307579eb9661fea4dee530ca3794f2099c4acf5b37943e8f8f5fbf91a993b187"
+    "sha256": "20545f0fb01585680ad5a6eda2efd491e03271780f8d7b525a7145391d141490"
    },
    {
     "name": "E09_046-final.png",
-    "sha256": "5e1b9d16c6d57601b8a3aefbdab6d462a33ab43f0480f6330296ebffa01fca21"
+    "sha256": "d0a5d5c7d55a74ff3ac0b892b7912c9033b71b5ab755e22386ff6995d0bc3d13"
    },
    {
     "name": "E09_046-mid.png",
-    "sha256": "37377b3d35ba21e26b86f43c8e603758be5cb4a96261efd7a5268818db26268e"
+    "sha256": "ae4a8e381bdd47a621e95187fcce5267d0b6fb625968af046c84c6fb69f6f74d"
    },
    {
     "name": "E09_046-start.png",
-    "sha256": "30e4f09030a7ec1238de1715b7d5e82bed088a332151c3cdc97c495115cdb2db"
+    "sha256": "62c2d62baafed3cb24888f66aa60ec8567cdca01d395c7ee8c552cd7c61a5d26"
+   },
+   {
+    "name": "E09_047-final.png",
+    "sha256": "5e1b9d16c6d57601b8a3aefbdab6d462a33ab43f0480f6330296ebffa01fca21"
+   },
+   {
+    "name": "E09_047-mid.png",
+    "sha256": "7c0f99866c6a7293ab6b1bbe710253d169a2c985ab1cce5c720620eca44d78f4"
+   },
+   {
+    "name": "E09_047-start.png",
+    "sha256": "25121337f8c1e7b618b693f943fefb81c3ea25e0cba7743b98f3da8a050033dc"
    },
    {
     "name": "E09_END-final.png",
@@ -4829,7 +4759,7 @@
   ]
  },
  "receipt": {
-  "run_id": "859bd02499aa7f0a",
+  "run_id": "ea8f767d4bbf4cc8",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -4853,8 +4783,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "9b8195d6785905338b2649e086c780163e836fcb",
-   "dirty": false
+   "commit": "c684501db9a068a3ecdf87e7ac298bb46df67024",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -4862,8 +4792,8 @@
  "banned_sha256": "bc4d9452faba3567028a11223f7a355c66297365bf224a99194c1ad8d6292208",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "c077a01f7ea758686239e811cf262ba8170e65f6a67911e94b1d180221d0d2a4",
- "tool_commit": "9b8195d6785905338b2649e086c780163e836fcb",
+ "inputs_sha256": "1becd7da86865d3f8a332eef6b5eedd29798888ed75093e86c130e667c0b7122",
+ "tool_commit": "c684501db9a068a3ecdf87e7ac298bb46df67024",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -4877,7 +4807,7 @@
   "preflight.chart_plate_margin": "PASS",
   "preflight.spec_parity": "PASS",
   "preflight.stills_pack": "PASS",
-  "preflight.band_fit": "PASS",
+  "preflight.band_fit": "FAIL",
   "layer.face_overlap": "PASS",
   "layer.zoom_framing": "PASS",
   "preflight.endcard": "INCOMPLETE",
@@ -4930,5 +4860,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "79ee330fe1b528386d784025c1221b9670c1fd8dec0cae030e3b7dc362e49402"
+ "record_sha256": "f3c65a542f01e00b85cde1497a49832fbaccca52cda7646491aaf23a0a2e7e73"
 }

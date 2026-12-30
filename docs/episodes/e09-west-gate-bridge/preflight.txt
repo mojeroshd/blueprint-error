@@ -1,7 +1,5 @@
-[ WARN:0@72.518] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@73.345] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 5aa3c39f0c7a…)
-preflight: face stage enumerated 40 backing asset(s) before layout (1 face(s) recorded)
+preflight: face stage enumerated 41 backing asset(s) before layout (1 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
@@ -28,22 +26,24 @@ preflight: photo motion gate: E09_036 path=0.200 scale_travel=0.120 (needs path 
 preflight: photo motion gate: E09_037 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E09_038 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
 preflight: photo motion gate: E09_041 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
-preflight: photo motion gate: E09_043 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
-preflight: photo motion gate: E09_046 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
-preflight: geometry PASS (photo motion floor: 25 photo shot(s) clear)
-preflight: face adjudications bound (48 row(s), sha256 edf368d6c4cc…)
+preflight: photo motion gate: E09_042 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E09_044 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E09_047 path=0.200 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: geometry PASS (photo motion floor: 26 photo shot(s) clear)
+preflight: face adjudications bound (49 row(s), sha256 e30fc5514438…)
 preflight: acoustic onsets bound (master narration-stem.wav, 265 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=pass, count_window=not_applicable, first_reveal=pass)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
-preflight: spec-parity PASS (329 field(s)/element(s) judged, no divergence)
-preflight: asset-mix measured (text-page flat backing 18.2% of runtime, subject 4.4%)
+preflight: spec-parity PASS (282 field(s)/element(s) judged, no divergence)
+preflight: asset-mix measured (text-page flat backing 18.2% of runtime, subject 6.1%)
 preflight: stills pack PASS
-preflight: band-fit crops verified (2 banded shot(s), edge strips content-checked in the pack)
-preflight: face-overlap PASS (42 backed shot(s), 0 protected face(s), 0 adjudicated, 23 review record(s), 0 glance record(s))
-preflight: zoom-framing PASS (0 engaged shot(s), 40 photo carrier(s) recorded)
+preflight: band-fit ADVISORY FAIL: E09_043 edge strip E09_043_edge-left.png carries no readable content (missing, unreadable or flat) — a saved file is not evidence of fit
+preflight: band-fit crops verified (1 banded shot(s), edge strips content-checked in the pack)
+preflight: face-overlap PASS (43 backed shot(s), 0 protected face(s), 0 adjudicated, 22 review record(s), 0 glance record(s))
+preflight: zoom-framing PASS (0 engaged shot(s), 41 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
-preflight: endcard INCOMPLETE (state INCOMPLETE, 21 titled card(s))
+preflight: endcard INCOMPLETE (state INCOMPLETE, 22 titled card(s))
 preflight: audio-denylist PASS (9 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (48 probes bound; shotlist 36eaf3082cb5…)
+preflight record -> stage2/preflight-record.json (49 probes bound; shotlist 973afaf45d0b…)

@@ -58,7 +58,7 @@
    "id": "ending-ledger",
    "title": "The Ledger",
    "question": "What should have stopped it?",
-   "hero_shot": "E09_042",
+   "hero_shot": "E09_043",
    "hero_hold_s": 18.85
   }
  ],
@@ -110,7 +110,7 @@
     "id": "ending-ledger",
     "title": "The Ledger",
     "question": "What should have stopped it?",
-    "hero_shot": "E09_042",
+    "hero_shot": "E09_043",
     "hero_hold_s": 18.85
    }
   ],
@@ -1356,7 +1356,7 @@
        "text": "NEVER ATTEMPTED"
       },
       {
-       "text": "CONDITIONS"
+       "text": "SIMILAR CONDITIONS"
       },
       {
        "text": "FORETHOUGHT"
@@ -1712,13 +1712,13 @@
    },
    "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Present-day Cleddau Bridge, Milford Haven (precedent bridge completed after 1970 collapse)",
+   "notes": "Present-day Westgate Punt passing under West Gate Bridge",
    "asset": {
-    "file": "e09-038-cleddau-bridge-present.jpg",
+    "file": "e09-036-present-punt-under-bridge.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e09-038-cleddau-bridge-present.jpg",
-   "credit": "Colin Bell / Wikimedia Commons",
+   "asset_id": "e09-036-present-punt-under-bridge.jpg",
+   "credit": "Philip Mallis / Wikimedia Commons",
    "props": {
     "camera": {
      "name": "slow-push-in",
@@ -1981,79 +1981,14 @@
     },
     "card": {
      "title": "PUSH IT DOWN WITH WEIGHT",
-     "subline": "BOX GIRDER UNDERSIDE \u2014 TYPE EXAMPLE",
+     "subline": "NO GAUGES \u2014 CRANE NOT MOVED",
      "reveal": [
       0.05,
       0.25
      ],
      "out": 17.914
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "PUSH IT DOWN",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "NO GAUGES"
-      },
-      {
-       "text": "CRANE LEFT"
-      },
-      {
-       "text": "SAVE TIME"
-      },
-      {
-       "text": "PILE IT"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.76,
-       "fray": 5.36
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 13.8,
-       "fray": 14.4
-      },
-      {
-       "from": 2,
-       "to": 3,
-       "at": 14.62,
-       "fray": 15.22
-      }
-     ],
-     "steps": [
-      1.46,
-      4.76,
-      13.8,
-      14.62
-     ],
-     "step_anchors": [
-      {
-       "word": "gauges",
-       "onset_s": 1.46
-      },
-      {
-       "word": "crane",
-       "onset_s": 4.76
-      },
-      {
-       "word": "time",
-       "onset_s": 13.8
-      },
-      {
-       "word": "pile",
-       "onset_s": 14.62
-      }
-     ],
-     "out": 17.914
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -2193,11 +2128,11 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Report p.9: the disaster, bolts removed from transverse splice, buckle from kentledge and camber errors",
+   "notes": "Report p.22: kentledge proposal, Hindshaw reluctant approval, seven blocks positioned and three parked",
    "asset": {
-    "file": "e09-002-disaster-findings-page.jpg"
+    "file": "e09-044-kentledge-approval-page.jpg"
    },
-   "asset_id": "e09-002-disaster-findings-page.jpg",
+   "asset_id": "e09-044-kentledge-approval-page.jpg",
    "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
@@ -2214,8 +2149,8 @@
      "y": 0.45
     },
     "card": {
-     "title": "THE DISASTER",
-     "subline": "ROYAL COMMISSION \u2014 REPORT P. 9",
+     "title": "RELUCTANT APPROVAL",
+     "subline": "KENTLEDGE \u2014 REPORT P. 22",
      "reveal": [
       0.05,
       0.25
@@ -2326,11 +2261,11 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Fig.10 buckled shape at outer longitudinal stiffener span 14-15N and Fig.11 live load curve",
+   "notes": "Plate 7 detail: buckle on inner upper panel 10-11 north at splice 4-5, kentledge blocks visible",
    "asset": {
-    "file": "e09-014-buckled-shape-live-load-fig10-11.jpg"
+    "file": "e09-043-plate7-buckle-detail-10-11.jpg"
    },
-   "asset_id": "e09-014-buckled-shape-live-load-fig10-11.jpg",
+   "asset_id": "e09-043-plate7-buckle-detail-10-11.jpg",
    "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
@@ -2344,7 +2279,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
     "card": {
      "title": "MAJOR BUCKLE FOUND",
@@ -2407,7 +2342,7 @@
      "zone": "lower"
     },
     "attribution": {
-     "text": "Hindshaw diary \u2014 1971",
+     "text": "Hindshaw diary \u2014 September 1970",
      "reveal": [
       0.5,
       1.1
@@ -2577,11 +2512,11 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Report p.26: about 30 bolts removed from box 5 side of splice before collapse at 11.50 a.m.",
+   "notes": "Report p.24: agreement to wait until box 9 cantilevered out before removing buckle",
    "asset": {
-    "file": "e09-004-unbolting-splice-page.jpg"
+    "file": "e09-045-box9-deferral-page.jpg"
    },
-   "asset_id": "e09-004-unbolting-splice-page.jpg",
+   "asset_id": "e09-045-box9-deferral-page.jpg",
    "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
@@ -2652,65 +2587,14 @@
     },
     "card": {
      "title": "GROUPS OF SIX OR EIGHT",
-     "subline": "INSIDE A BOX GIRDER \u2014 TYPE EXAMPLE",
+     "subline": "INSPECT EACH GROUP \u2014 TYPE EXAMPLE",
      "reveal": [
       0.05,
       0.25
      ],
      "out": 25.58
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "GROUPS OF BOLTS",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "BOLT GROUPS"
-      },
-      {
-       "text": "INSPECT EACH"
-      },
-      {
-       "text": "NO FINDING"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 9.84,
-       "fray": 10.44
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 18.42,
-       "fray": 19.02
-      }
-     ],
-     "steps": [
-      8.18,
-      9.84,
-      18.42
-     ],
-     "step_anchors": [
-      {
-       "word": "groups",
-       "onset_s": 8.18
-      },
-      {
-       "word": "inspecting",
-       "onset_s": 9.84
-      },
-      {
-       "word": "find",
-       "onset_s": 18.42
-      }
-     ],
-     "out": 25.58
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -2755,66 +2639,15 @@
      "y": 0.45
     },
     "card": {
-     "title": "WRITTEN ORDER",
-     "subline": "PRESENT DAY \u2014 YARRA RIVER AERIAL",
+     "title": "BOLT IT BACK",
+     "subline": "WRITTEN ORDER \u2014 FLATTEN IT",
      "reveal": [
       0.05,
       0.25
      ],
      "out": 18.751
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "BOLT IT BACK",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "WRITTEN ORDER"
-      },
-      {
-       "text": "UNBOLT SPLICE"
-      },
-      {
-       "text": "FLATTEN IT"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 13.64,
-       "fray": 14.24
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 16.411,
-       "fray": 17.011
-      }
-     ],
-     "steps": [
-      4.56,
-      13.64,
-      16.411
-     ],
-     "step_anchors": [
-      {
-       "word": "written",
-       "onset_s": 4.56
-      },
-      {
-       "word": "unbolt",
-       "onset_s": 13.64
-      },
-      {
-       "word": "flatten",
-       "onset_s": 16.411
-      }
-     ],
-     "out": 18.751
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -2950,20 +2783,71 @@
   {
    "shot_id": "E09_041",
    "start": 453.244,
-   "end": 477.484,
-   "duration_s": 24.24,
+   "end": 473.784,
+   "duration_s": 20.54,
    "template": "PhotoCard",
    "chapter": "5-collapse",
-   "line": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break. Hindshaw, Crossley, and Tracy were among the dead.",
+   "line": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break.",
    "narration": {
-    "text": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break. Hindshaw, Crossley, and Tracy were among the dead.",
-    "word_count": 71,
+    "text": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break.",
+    "word_count": 63,
     "paragraph_ids": [
      11
     ],
     "cue_ids": [
      "E09_S052",
-     "E09_S053",
+     "E09_S053"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.26: about 30 bolts removed from box 5 side of splice before collapse at 11.50 a.m.",
+   "asset": {
+    "file": "e09-004-unbolting-splice-page.jpg"
+   },
+   "asset_id": "e09-004-unbolting-splice-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ELEVEN FIFTY",
+     "subline": "THE COLLAPSE \u2014 REPORT P. 26",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 20.52
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_042",
+   "start": 473.784,
+   "end": 477.484,
+   "duration_s": 3.7,
+   "template": "PhotoCard",
+   "chapter": "5-collapse",
+   "line": "Hindshaw, Crossley, and Tracy were among the dead.",
+   "narration": {
+    "text": "Hindshaw, Crossley, and Tracy were among the dead.",
+    "word_count": 8,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
      "E09_S054"
     ]
    },
@@ -2996,13 +2880,13 @@
       0.05,
       0.25
      ],
-     "out": 24.22
+     "out": 3.68
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
-   "shot_id": "E09_042",
+   "shot_id": "E09_043",
    "start": 477.484,
    "end": 496.334,
    "duration_s": 18.85,
@@ -3087,7 +2971,7 @@
    }
   },
   {
-   "shot_id": "E09_043",
+   "shot_id": "E09_044",
    "start": 496.334,
    "end": 523.254,
    "duration_s": 26.92,
@@ -3109,9 +2993,9 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "Report p.105: Freeman Fox and Partners bear heavy burden, greater part of blame",
    "asset": {
-    "file": "e09-006-designers-blame-page.jpg"
+    "file": "e09-046-freeman-fox-blame-crop.jpg"
    },
-   "asset_id": "e09-006-designers-blame-page.jpg",
+   "asset_id": "e09-046-freeman-fox-blame-crop.jpg",
    "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
@@ -3140,11 +3024,11 @@
    }
   },
   {
-   "shot_id": "E09_044",
+   "shot_id": "E09_045",
    "start": 523.254,
    "end": 532.714,
    "duration_s": 9.46,
-   "template": "NumberCard2",
+   "template": "DocPage",
    "chapter": "ending-ledger",
    "line": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
    "narration": {
@@ -3157,15 +3041,14 @@
      "E09_S058"
     ]
    },
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Present-day Westgate Punt passing under West Gate Bridge",
+   "notes": "Report p.9: thorough check by an independent authority recommended before resumption",
    "asset": {
-    "file": "e09-036-present-punt-under-bridge.jpg",
-    "backing_dimmed": true
+    "file": "e09-047-independent-check-page.jpg"
    },
-   "asset_id": "e09-036-present-punt-under-bridge.jpg",
-   "credit": "Philip Mallis / Wikimedia Commons",
+   "asset_id": "e09-047-independent-check-page.jpg",
+   "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
      "name": "push-in-tilt-up",
@@ -3180,42 +3063,27 @@
      "x": 0.5,
      "y": 0.45
     },
-    "value": {
-     "text": "35",
-     "unit": "DEATHS",
+    "caption": {
+     "text": "INDEPENDENT CHECK \u2014 REPORT P. 9",
      "reveal": [
-      4.84,
-      5.34
+      0.2,
+      0.5
      ],
-     "out": 9.41,
-     "claim": "C32",
-     "sync": {
-      "word": "deaths",
-      "cue": "E09_S058",
-      "onset_s": 4.84
-     }
+     "out": 9.36
     },
-    "label": {
-     "text": "THIRTY-FIVE DEATHS",
-     "reveal": [
-      4.84,
-      5.14
-     ],
-     "out": 9.41
-    },
-    "title": {
-     "text": "THIRTY-FIVE DEATHS",
-     "reveal": [
-      4.84,
-      5.14
-     ],
-     "out": 9.41
-    },
-    "band_none": "number plate; no document passage"
+    "docAspect": 1.6735,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
    }
   },
   {
-   "shot_id": "E09_045",
+   "shot_id": "E09_046",
    "start": 532.714,
    "end": 543.274,
    "duration_s": 10.56,
@@ -3272,7 +3140,7 @@
    }
   },
   {
-   "shot_id": "E09_046",
+   "shot_id": "E09_047",
    "start": 543.274,
    "end": 560.734,
    "duration_s": 17.46,
@@ -3314,79 +3182,14 @@
     },
     "card": {
      "title": "THE LEDGER",
-     "subline": "PRESENT DAY \u2014 MEMORIAL PARK VIEW",
+     "subline": "TEN HOISTED, SEVEN PLACED",
      "reveal": [
       0.05,
       0.25
      ],
      "out": 17.44
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "THE LEDGER",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "TEN HOISTED"
-      },
-      {
-       "text": "SEVEN PLACED"
-      },
-      {
-       "text": "ONE BUCKLE"
-      },
-      {
-       "text": "BOLTS OUT"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.58,
-       "fray": 2.18
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 5.16,
-       "fray": 5.76
-      },
-      {
-       "from": 2,
-       "to": 3,
-       "at": 9.04,
-       "fray": 9.64
-      }
-     ],
-     "steps": [
-      0.2,
-      1.58,
-      5.16,
-      9.04
-     ],
-     "step_anchors": [
-      {
-       "word": "Ten",
-       "onset_s": 0.0
-      },
-      {
-       "word": "seven",
-       "onset_s": 1.58
-      },
-      {
-       "word": "buckle",
-       "onset_s": 5.16
-      },
-      {
-       "word": "bolts",
-       "onset_s": 9.04
-      }
-     ],
-     "out": 17.44
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
