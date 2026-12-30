@@ -45,9 +45,9 @@ export const HERO_PHASES = ['load', 'stress', 'crack', 'failure'];
 export const HERO_PROFILES = ['i_beam', 'box', 'slab', 'eyebar'];
 
 const PROP_KEYS = new Set(['source', 'title', 'chart', 'focal', 'camera', 'band_none']);
-const CS_KEYS = new Set(['kind', 'reveal', 'out', 'member', 'stages', 'crack_at']);
+const CS_KEYS = new Set(['kind', 'reveal', 'out', 'member', 'stages', 'crack_at', 'section_id', 'stage']);
 const MEMBER_KEYS = new Set(['label', 'profile']);
-const STAGE_KEYS = new Set(['phase', 'at', 'label', 'value', 'valueText', 'claim']);
+const STAGE_KEYS = new Set(['phase', 'at', 'label', 'value', 'valueText', 'claim', 'carried']);
 const LEDGER_KEYS = new Set(['kind', 'reveal', 'out', 'accounts', 'entries']);
 const ACCOUNT_KEYS = new Set(['label']);
 const ENTRY_KEYS = new Set(['at', 'from', 'to', 'label', 'value', 'valueText', 'claim']);
@@ -64,6 +64,9 @@ export function beatRamps(ats, re, rampMax) {
 export function beatProgress(geom, i, t) {
   const b = geom.beats[i];
   if (!b) return 0;
+  // A stage carried from an earlier appearance of the same
+  // section stands complete from the first frame.
+  if (b.carried) return 1;
   if (t <= b.at) return 0;
   if (b.ramp <= 0) return 1;
   return Math.min(1, (t - b.at) / b.ramp);
@@ -175,9 +178,30 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     if (!Array.isArray(stages) || stages.length < L.min_stages || stages.length > L.max_stages) {
       fail(shot, `cross_section needs ${L.min_stages}..${L.max_stages} stages (got ${Array.isArray(stages) ? stages.length : 'none'})`);
     }
+    // Recurring across the episode (owner 2026-12-30, PR #2): a
+    // cross_section with section_id + stage is one appearance of
+    // the episode's hero member. Stages reached in earlier
+    // appearances are carried (carried: true, no `at`, listed
+    // first) and stand complete from the first frame; the
+    // appearance adds >= 1 new stage on its own beat. The
+    // validator proves the appearances cumulative across shots.
+    const staged = chart.section_id !== undefined || chart.stage !== undefined;
+    if (staged) {
+      if (typeof chart.section_id !== 'string' || !chart.section_id.trim()) fail(shot, 'section_id must be a non-empty string (the hero member\'s identity across the episode)');
+      if (!Number.isInteger(chart.stage) || chart.stage < 1) fail(shot, 'stage must be an integer >= 1 (declared with section_id)');
+    }
     let prevPhase = -1;
+    let sawFresh = false;
     stages.forEach((st, i) => {
       strict(shot, st, STAGE_KEYS, `stage ${i}`);
+      if (st.carried !== undefined) {
+        if (st.carried !== true) fail(shot, `stage ${i} carried must be true when present`);
+        if (!staged) fail(shot, `stage ${i} is carried but the cross_section declares no section_id/stage`);
+        if (st.at !== undefined) fail(shot, `stage ${i} is carried from an earlier appearance — it stands from the first frame and carries no at`);
+        if (sawFresh) fail(shot, `stage ${i} is carried but follows a new stage — carried stages come first`);
+      } else {
+        sawFresh = true;
+      }
       const pi = HERO_PHASES.indexOf(st.phase);
       if (pi < 0) fail(shot, `stage ${i} phase must be one of ${HERO_PHASES.join(' | ')}`);
       if (pi <= prevPhase) fail(shot, `stage ${i} phase ${st.phase} breaks the canonical progression load -> stress -> crack -> failure`);
@@ -187,7 +211,11 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     });
     const crackAt = chart.crack_at ?? 0.62;
     if (typeof crackAt !== 'number' || crackAt < 0.2 || crackAt > 0.8) fail(shot, 'crack_at must be a span fraction in [0.2, 0.8]');
-    const bts = beats(shot, stages, rs, re, L, 'stage');
+    const fresh = stages.map((st, i) => [st, i]).filter(([st]) => st.carried !== true);
+    if (!fresh.length) fail(shot, 'every stage is carried — each appearance adds at least one new stage on its beat');
+    const freshBts = beats(shot, fresh.map(([st]) => st), rs, re, L, 'stage');
+    const bts = stages.map(() => ({ at: 0, ramp: 0, carried: true }));
+    fresh.forEach(([, i], k) => { bts[i] = freshBts[k]; });
 
     const labelSize = L.label_font_px_at_1080 * s;
     const valueSize = L.value_font_px_at_1080 * s;
@@ -283,6 +311,7 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     const rail = { x1: dots[0].cx, x2: dots[dots.length - 1].cx, y: dots[0].cy };
     return {
       kind: 'cross_section', profileKind: chart.member.profile,
+      ...(staged ? { sectionId: chart.section_id, stage: chart.stage } : {}),
       front, top, endFace, profile, flangeLines, supports, arrows,
       stress, crack: crackPts, hinge, dropDeg, dropY: r2(dropY), splitX: r2(cx),
       body, dots, rail,

@@ -52,6 +52,13 @@ film (frames + timing), before owner viewing.
    count), and 0:00-0:05 opens on an animated outcome/tension event.
    Floating icons and decorative stock banned; present-day imagery
    only for present-day lines.
+   **One recurring hero member (Hero Object PR #2):** plan the
+   episode's structural cross-section (HeroObject `cross_section`)
+   as one object that returns at each act turn — same
+   `chart.section_id`, `chart.stage` 1, 2, 3 ...; earlier stages
+   `carried: true` (no `at`, complete from frame one), at least one
+   new stage animating in per appearance, never stepping back, and
+   nothing after failure (docs/SCENE-AS-EVENT.md "Hero Object").
 
 9. **Retention upgrades (owner 2026-12-25; narration half in
    docs/STORY_FORMAT.md, scene half in docs/SCENE-AS-EVENT.md).**
