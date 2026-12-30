@@ -90,8 +90,8 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(up.UploadError, "no title"):
             up.parse_publication_package("## 3. Video description\n\ntext\n")
 
-    def test_title_over_60_chars_is_advisory_not_blocking(self):
-        # Story-first cap (STAGE_RULES P4, RULES K24): a 61+
+    def test_title_over_55_chars_is_advisory_not_blocking(self):
+        # Story-first cap (STAGE_RULES P4, RULES K24): a 56+
         # char title warns at upload (RULES C03 — only core
         # evidence blocks a consumer); the thumbnail proof is
         # the packaging-stage refusal.
@@ -105,10 +105,10 @@ class PackageTests(unittest.TestCase):
         with contextlib.redirect_stderr(err):
             meta = up.parse_publication_package(package)
         self.assertEqual(meta["title"], long_title)
-        self.assertTrue(any("60-char" in a
+        self.assertTrue(any("55-char" in a
                             for a in meta["title_advisories"]))
         self.assertIn("advisory:", err.getvalue())
-        self.assertIn("60-char", err.getvalue())
+        self.assertIn("55-char", err.getvalue())
         with contextlib.redirect_stderr(io.StringIO()):
             short = up.parse_publication_package(PACKAGE)
         self.assertEqual(short["title_advisories"], [])

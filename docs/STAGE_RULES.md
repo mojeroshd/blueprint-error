@@ -127,7 +127,7 @@ it unblocks.
 - D2 — Carry the series motif: the Blueprint Error navy + amber identity, the recurring schematic/DocPage evidence look, and the closing accountability Ledger in the same card style every episode. [advisory] Source: docs/CHANNEL.md; docs/STORY_FORMAT.md. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. Image-stage discovery: search Arkivism (arkivism.com) as the discovery front-end before archive-by-archive hunting and record `arkivism_searched: Y/N` in the pool record (N only with the reason); Arkivism's public-domain label is a pre-filter, never proof — every image's licence binds from the ORIGINAL source page only, never from Arkivism's label. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [S06]; docs/DECISIONS.md, 2026-12-05 (Arkivism adopted) and 2026-12-10 (image-stage checklist).
-- D5 — Credit external archival evidence on screen on its own shot; decorative stock / generic atmosphere art is banned (S23); never use AI images of real people, of real places presented as real, or of documents. [advisory] Source: docs/RULES.md [S23]; docs/RULES.md [S06]. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
+- D5 — Credit external archival evidence on screen on its own shot; decorative stock / generic atmosphere art is banned (S23); never use AI images of real people, of real places presented as real, or of documents. A document quote is the verbatim line typeset large in code on a QuoteCard (exact match to the proof-checked source quote) plus a small source-scan chip with its citation (`props.source_chip {file, citation}`); never a full-frame or reading-size page scan (S23 amendment 2026-12-30; validator-enforced from Episode 10). [advisory] Source: docs/RULES.md [S23]; docs/RULES.md [S06]. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [machine] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum); tag changed [attestation] → [machine] by the post-E8 fix build (شورا decision, 2026-11-24): the gate reads the hold from the preflight window-gate results bound into the stage record — the hold computation the validator already runs over the sealed shot list.
 - D7 — Highlight exactly the spoken words and lines, on body text only — never chapter titles, running headers or whole-section bands — and set typography over busy backgrounds on a backing plate. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (highlight rule tightened); docs/LESSONS.md, L356. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D8 — Give each scene one explanatory job — initial state, meaningful action, readable payoff — with at least three labeled parts attached to the objects they name, understandable with the sound muted. [advisory] Source: docs/RULES.md [S25]. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
@@ -179,7 +179,9 @@ the music balance (REL −21.0 dB ±1.0).
   `shot.transition_in` (dissolve/push/wipe) at chapter and section
   shifts, and a multi-keyframe `props.camera_path` where one photo
   carries several focal beats; `DocPage` with a `props.passage`
-  highlight band and auto-zoom on real, legible archival documents.
+  highlight band and auto-zoom on real, legible archival documents
+  (episodes before 10; from Episode 10 documents use the QuoteCard
+  + source-chip format below).
 - Cinematic floor (owner priority override 2026-12-29, HARD pre-render
   gate from Episode 8; E01–E06 closed and E07 in flight, never re-judged) —
   `validate_shotlist.check_cinematic_floor` plus the photo cap in
@@ -218,6 +220,44 @@ the music balance (REL −21.0 dB ±1.0).
   a photo template). Photos are measured on disk: run the validator
   with `--assets-dir` (still_preflight does); a missing directory or
   file is INCOMPLETE, never a pass.
+- Positive visual spec (owner order 2026-12-30, HARD pre-render gate
+  from Episode 10; E09 West Gate is the latest episode, E01–E09 keep
+  the rules they were judged under, closed episodes never re-judged) —
+  `validate_shotlist.check_visual_pacing`, `check_document_format`,
+  the photo cap in `check_template_diversity` (core check
+  validator.template_contracts) and `check_hero_photo_quality`
+  (validator.asset_binding_audit, with `--assets-dir`) block the
+  shotlist unless, over the non-EndCard shots:
+  (1) document format — no DocPage shot and no pool `document` asset
+  as any shot's full-frame `asset`; a document quote is a QuoteCard
+  whose verbatim line (`props.quote`, held to the locked narration by
+  the text-fidelity gate) is typeset large in code, with the scan as
+  a small top-right chip `props.source_chip {file, citation}` (file
+  in the pool, citation non-empty) — provenance, never the reading;
+  (2) pacing — no gap longer than 6.0 s between consecutive visual
+  events from 0:00 to the end of the last non-EndCard shot (the
+  silent EndCard is exempt), where a visual event is a shot start or
+  an in-shot SCENE-AS-EVENT beat: a qualified diagram's `at`/`steps`/
+  edge `at` and a real compare's item/delta `at` (seconds or
+  `{word: i}`); camera moves (`camera`, `camera_path`, `parallax`)
+  and text reveals do not reset the gap;
+  (3) opening — the first shot starts at 0:00 and carries a diagram/
+  compare beat before 5.0 s or is an animated data template (charts,
+  MapShot, NumberCard2, AreaCompare — not a slideshow), and a visual
+  event lands inside (0, 5.0) s: never a static PhotoFull/PhotoCard
+  with only a Ken Burns camera or camera_path;
+  (4) photo cap — PhotoCard/PhotoFull/DocPage at most 30% (the
+  channel mix is ~80% coded visuals / ~20% hero archival photos;
+  55% for E08–E09, 70% before E08); the director pass's asset-backed
+  runtime >=55% floor applies only before Episode 10;
+  (5) hero photo quality — each PhotoCard/PhotoFull asset file is at
+  least 1200 px wide, has at least 32 populated grey levels (a level
+  is populated when it holds >= 0.1% of the pixels) and at least 15%
+  of its pixels in the midtones (luminance 64–191) — stricter than,
+  and in addition to, the visual allowlist's photo floor; the
+  allowlist types DocPage as non-photo, but (1) refuses it from
+  Episode 10.
+  Proof suite: `tools/visual_spec_negative_tests.py` (CI).
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
@@ -255,11 +295,11 @@ Data-to-template map — which data goes to which template:
 | two magnitudes compared as areas | AreaCompare |
 | dated events in sequence | TimelineChart2 |
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
-| a document is the evidence | DocPage |
+| a document is the evidence | QuoteCard + `props.source_chip` (verbatim line typeset, scan as a small chip; DocPage only before Episode 10) |
 | verbatim words are the evidence | QuoteCard |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
-| the named person, place or object | PhotoCard or PhotoFull (70% cap) |
+| the named person, place or object | PhotoCard or PhotoFull (30% cap from Episode 10; 55% E08–E09; 70% before) |
 | the next episode's question | EndCard (silent, last) |
 
 ## Full render (state stage: full_render)
@@ -285,7 +325,7 @@ RENDER CAP (owner order 2026-12-26, hard operational rule): maximum 2 renders pe
 - P1 — Upload as private, then schedule in the next free cadence slot (docs/RULES.md C16, one home); never upload directly as public. [machine] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P2 — Verify with `channels.list` that the upload token sees the Blueprint Error channel (`@BlueprintError`, channel ID `UCnws7pyKBB_3JG5Dzx0PxBA`) before any upload; never upload with a token bound to another channel. [machine] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [machine] Source: docs/RUNBOOK.md (captions delivered as separate captions.srt, verified by read-back); docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
-- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one story-first title (K24; HANDOFF.md packaging) — a recognizable anchor/name inside the first ~40 characters plus a twist, at most 60 characters, never a dry textbook frame ("Explained", "What Was ..."); the query's subject words are the anchor, its question frame is never required (Phase 2B packaging order, 2026-12-26, replacing the former query-led title wording). One Flow prompt x4 composed for the phone (docs/skills/channel-taste/SKILL.md), best image picked, typeset exactly 1280×720 with at most 3 words of thumbnail text sharing under 50% of the title's words; the thumbnail proof (`thumbnail_contract.py proof`) refuses a title over 60 characters or with a banned frame and writes real 320×180 and 160×90 previews beside the proof, which the reviewer inspects; the uploader reports an over-cap title as an advisory (docs/RULES.md [C03]). Validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md.
+- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one story-first title (K24; HANDOFF.md packaging) — a recognizable disaster/entity anchor inside the first ~40 characters plus a specific number or contrast as the twist, at most 55 characters (K24 amendment 2026-12-30), never a dry textbook frame ("Explained", "What Was ..."); the query's subject words are the anchor, its question frame is never required (Phase 2B packaging order, 2026-12-26, replacing the former query-led title wording). One Flow prompt x4 composed for the phone (docs/skills/channel-taste/SKILL.md), best image picked, typeset exactly 1280×720 with at most 3 words of thumbnail text sharing under 50% of the title's words; the focal subject covers at least 40% of the frame; the thumbnail proof (`thumbnail_contract.py proof --anchor A --focal-bbox x0,y0,x1,y1`) refuses a title over 55 characters, without its anchor or a digit/spelled number/contrast marker, or with a banned frame, and a focal box under 40% of the frame, and writes real 320×180 and 160×90 previews beside the proof, which the reviewer inspects; the uploader reports an over-cap title as an advisory (docs/RULES.md [C03]). Validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md.
 - P5 — Before publication the final film stands on its final checks and the independent cold pass over the exact delivered file (F6/F7), inside the six-category release decision (docs/RULES.md [C03]); the one reviewer is Gemini web (`Neon`, `Thinking level: High`) (docs/RULES.md [A15], owner ruling 2026-12-29), every route actually run recorded by name in `routes`. Audit finding 5a (owner order, 2026-12-10): the final_package seal stands only with the same typed F7 evidence — its entry carries `cold_review` {`file_sha256` equal to the full_render film hash it packages, `routes` (the reviewer route actually run), `triage_ref`, `triage_sha256`} — and the triage hash is mandatory in the typed artifact at both stages; earlier final_package entries are never re-judged. The former Gemini API machine-QC mandate and its upload accounting block are deleted entirely, legacy route included (scatter-audit Batch B, 2026-12-10; verification round-2 Batch 1, 2026-12-11); waiver rows W6/W8 are deleted as dead (E12/E13 are closed, hash-only packets). [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/DECISIONS.md, 2026-12-10 (THE FLIP; scatter-audit Batch B); docs/RUNBOOK.md (Video review).
 - P6 — Publish verified handoffs as versioned GitHub releases under K09 (repo public only while the Actions quota requires it, private again when it resets; the K09 never-list never enters a public release); never replace an existing release. Evidence/design packs live in GitHub, never as chat attachments: every pack for external agents is committed into the repo (docs/packs/<pack-name>/), the prompt names the repo path and commit and tells the agents to fetch the files themselves, and pack files or zips are never attached to the owner. [advisory] Source: docs/RULES.md [K09]; docs/DECISIONS.md, 2026-12-10 (visibility ruling). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - P7 — Set the video language and the title/description language to English in the upload metadata. [machine] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.

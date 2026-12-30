@@ -1134,6 +1134,8 @@ const ELEMENT_REGISTRATION_ROLES = {
   backdrop: 'face-carrier', plate: 'occluder',
   band: 'occluder', matte: 'occluder', map: 'occluder',
   credit: 'occluder', chart: 'chart-host', path: 'route',
+  // QuoteCard source-scan chip (S23 amendment 2026-12-30).
+  chip: 'occluder',
   // scene-as-event kinds (motion prototype): present only on shots
   // that declare an event prop.
   icon: 'event-icon', 'diagram-node': 'event-node', 'diagram-edge': 'event-edge',
@@ -6047,6 +6049,57 @@ export function layoutShot(shot, env) {
           bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + (shot.asset ? 52 : 14) * s), w: round2(attrFit.width), h: round2(attrFit.height) },
           frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
+      }
+      // SOURCE-SCAN CHIP (RULES S23 amendment, owner 2026-12-30):
+      // a document quote is the verbatim line typeset large in
+      // code (props.quote above) plus the scan shown SMALL as
+      // provenance — top-right, with its citation under it. The
+      // chip never carries the reading: a full-frame or
+      // reading-size scan is refused by the validator from
+      // Episode 10. Optional; absent = layout unchanged.
+      const chip = shot.props.source_chip;
+      if (chip !== undefined && chip !== null) {
+        if (typeof chip !== 'object' || typeof chip.file !== 'string' || !chip.file.trim()
+            || typeof chip.citation !== 'string' || !chip.citation.trim()) {
+          throw new LimitError(`${shot.shot_id}: QuoteCard source_chip must be {file, citation} with both non-empty`);
+        }
+        if (chip.citation.length > L.chip_citation_max_chars) {
+          throw new LimitError(`${shot.shot_id}: source_chip citation over ${L.chip_citation_max_chars} chars`);
+        }
+        const chipW = W * L.chip_width_frac;
+        const chipH = chipW * L.chip_aspect;
+        const chipX = W - safe.x - chipW;
+        const chipY = H * G.safe_margin_top_frac;
+        const citeSize = G.essential_text_min_px_at_1080 * s;
+        const citeFit = fitText(chip.citation, {
+          fontKey: 'garamond400', startSize: citeSize, minSize: citeSize,
+          maxWidth: W * L.chip_citation_width_frac, maxLines: 2,
+        });
+        const citeW = citeFit.width + inkOverhang('garamond400', citeFit.size);
+        const chipEl = {
+          id: `${shot.shot_id}:source-chip`, shot_id: shot.shot_id, kind: 'chip', plate: false,
+          file: chip.file,
+          bbox: { x: round2(chipX), y: round2(chipY), w: round2(chipW), h: round2(chipH) },
+          frames: frames(env.fps, win.rs, win.out),
+        };
+        const citeEl = {
+          id: `${shot.shot_id}:source-chip-citation`, shot_id: shot.shot_id, kind: 'text', role: 'chip-citation',
+          text: chip.citation, fontKey: 'garamond400', fontSize: round2(citeFit.size), plate: false,
+          lines: citeFit.lines, align: 'right',
+          bbox: { x: round2(chipX - 16 * s - citeW), y: round2(chipY + chipH - citeFit.height), w: round2(citeW), h: round2(citeFit.height) },
+          frames: frames(env.fps, win.rs, win.out),
+        };
+        for (const e of elements) {
+          if (e.shot_id !== shot.shot_id || !['text', 'plate'].includes(e.kind)) continue;
+          for (const c of [chipEl, citeEl]) {
+            const dx = Math.min(c.bbox.x + c.bbox.w, e.bbox.x + e.bbox.w) - Math.max(c.bbox.x, e.bbox.x);
+            const dy = Math.min(c.bbox.y + c.bbox.h, e.bbox.y + e.bbox.h) - Math.max(c.bbox.y, e.bbox.y);
+            if (dx > 0.01 && dy > 0.01) {
+              throw new LimitError(`${shot.shot_id}: source_chip ${c.id} overlaps ${e.id} — shorten the quote or seat it lower (quote.zone)`);
+            }
+          }
+        }
+        elements.push(chipEl, citeEl);
       }
       break;
     }

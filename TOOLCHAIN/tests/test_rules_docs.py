@@ -979,7 +979,7 @@ class RulesDocumentation(unittest.TestCase):
         # test_superseded_phrases_absent_from_active_prose.
         # Phase 2B packaging (2026-12-26): STAGE_RULES P4 and the
         # production line carry the K24 story-first rule (anchor
-        # + twist, <= 60 chars, no "Explained"/"What Was"), the
+        # + number/contrast, <= 55 chars, no "Explained"/"What Was"), the
         # Flow template is mobile-composed at 1 prompt x4, the
         # CTR verdict feeds packaging, and the single reviewer
         # (Gemini web Neon, owner ruling 2026-12-29) keeps its one
@@ -988,7 +988,7 @@ class RulesDocumentation(unittest.TestCase):
         k24 = next(l for l in rules.splitlines()
                    if l.startswith('- [K24] '))
         self.assertIn('story-first', k24)
-        self.assertIn('at most 60 characters', k24)
+        self.assertIn('at most 55 characters', k24)
         self.assertTrue(any(l.startswith('- [A15] ')
                             for l in rules.splitlines()))
         a15 = next(l for l in rules.splitlines()
@@ -1005,7 +1005,7 @@ class RulesDocumentation(unittest.TestCase):
         stage = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
         p4 = next(l for l in stage.splitlines() if l.startswith('- P4 '))
         for needle in ('story-first', 'first ~40 characters',
-                       'at most 60 characters', '"Explained"',
+                       'at most 55 characters', '"Explained"',
                        '"What Was ..."', 'at most 3 words',
                        '320×180 and 160×90'):
             self.assertIn(needle, p4)

@@ -68,7 +68,8 @@ class ThumbnailContractTests(unittest.TestCase):
 
 class PackagingRulesTests(unittest.TestCase):
     """Phase 2 packaging (STAGE_RULES P4; RULES K24): story-first
-    title <= 60 chars without textbook frames, <= 3 words of
+    title <= 55 chars without textbook frames (K24 amendment
+    2026-12-30: anchor + number/contrast, focal box >= 40%), <= 3 words of
     thumbnail text sharing < 50% of the title words, and real
     320x180 / 160x90 previews beside the proof."""
 
@@ -84,10 +85,10 @@ class PackagingRulesTests(unittest.TestCase):
 
     def test_title_cap_and_banned_frames(self):
         self.assertEqual(tc.story_title_problems(self.GOOD_TITLE), [])
-        long = "Fort Knox " + "x" * 60
-        self.assertTrue(any("60-char" in p for p in
+        long = "Fort Knox " + "x" * 46   # 56 chars
+        self.assertTrue(any("55-char" in p for p in
                             tc.story_title_problems(long)))
-        self.assertEqual([], tc.story_title_problems("y" * 60))
+        self.assertEqual([], tc.story_title_problems("y" * 55))
         for bad in ("The Fort Knox Audit Explained",
                     "What Was the Fort Knox Audit?"):
             self.assertTrue(any("banned" in p for p in
@@ -138,8 +139,8 @@ class PackagingRulesTests(unittest.TestCase):
                             for p in tc.validate_proof(stale)))
 
     def test_proof_refuses_packaging_violations(self):
-        with self.assertRaisesRegex(ValueError, "60-char"):
-            tc.build_proof(self.image, self.PROMPT, "T" * 61)
+        with self.assertRaisesRegex(ValueError, "55-char"):
+            tc.build_proof(self.image, self.PROMPT, "T" * 56)
         with self.assertRaisesRegex(ValueError, "banned"):
             tc.build_proof(self.image, self.PROMPT,
                            "Fort Knox Explained")
@@ -151,24 +152,71 @@ class PackagingRulesTests(unittest.TestCase):
                            "FORT KNOX")
         problems = tc.validate_proof(dict(
             tc.build_proof(self.image, self.PROMPT, self.GOOD_TITLE),
-            title="Y" * 61))
-        self.assertTrue(any("60-char" in p for p in problems))
+            title="Y" * 56))
+        self.assertTrue(any("55-char" in p for p in problems))
 
     def test_cli_proof_requires_text_and_writes_previews(self):
         out = self.dir / "rec" / "thumbnail-proof.json"
         rc = tc.main(["proof", "--image", str(self.image),
                       "--prompt", self.PROMPT,
                       "--title", self.GOOD_TITLE,
-                      "--thumbnail-text", "", "--out", str(out)])
+                      "--thumbnail-text", "", "--anchor", "Fort Knox",
+                      "--focal-bbox", "0.1,0.1,0.8,0.8",
+                      "--out", str(out)])
         self.assertEqual(rc, 0)
         self.assertTrue((out.parent / "thumb-preview-320x180.png")
                         .is_file())
         self.assertTrue((out.parent / "thumb-preview-160x90.png")
                         .is_file())
         rc = tc.main(["proof", "--image", str(self.image),
-                      "--prompt", self.PROMPT, "--title", "Z" * 61,
-                      "--thumbnail-text", "", "--out", str(out)])
+                      "--prompt", self.PROMPT, "--title", "Z" * 56,
+                      "--thumbnail-text", "", "--anchor", "Z",
+                      "--focal-bbox", "0,0,1,1", "--out", str(out)])
         self.assertEqual(rc, 2)
+        # --anchor and --focal-bbox are required arguments.
+        with self.assertRaises(SystemExit):
+            tc.main(["proof", "--image", str(self.image),
+                     "--prompt", self.PROMPT,
+                     "--title", self.GOOD_TITLE,
+                     "--thumbnail-text", "", "--out", str(out)])
+
+    def test_anchor_number_contrast_and_focal_area(self):
+        # K24 amendment 2026-12-30.
+        t = self.GOOD_TITLE
+        self.assertEqual(tc.anchor_title_problems(t, "Fort Knox"), [])
+        self.assertTrue(any("anchor" in p for p in
+                            tc.anchor_title_problems(t, "Hindenburg")))
+        self.assertTrue(tc.anchor_title_problems(t, ""))
+        self.assertTrue(any("number or contrast" in p for p in
+                            tc.anchor_title_problems(
+                                "Fort Knox Has A Secret Door",
+                                "Fort Knox")))
+        self.assertEqual(tc.anchor_title_problems(
+            "Fort Knox Looked Safe But Was Not", "fort knox"), [])
+        self.assertEqual(tc.focal_bbox_problems("0.1,0.1,0.8,0.8"), [])
+        self.assertEqual(tc.focal_bbox_problems([0, 0, 0.5, 0.8]), [])
+        self.assertTrue(any("under 40%" in p for p in
+                            tc.focal_bbox_problems("0.2,0.2,0.7,0.7")))
+        self.assertTrue(tc.focal_bbox_problems("0.5,0.5,0.4,0.9"))
+        self.assertTrue(tc.focal_bbox_problems("a,b,c,d"))
+        proof = tc.build_proof(self.image, self.PROMPT, t,
+                               anchor="Fort Knox",
+                               focal_bbox="0.1,0.1,0.8,0.8")
+        self.assertEqual(proof["anchor"], "Fort Knox")
+        self.assertEqual(proof["focal_area"], 0.49)
+        self.assertEqual(tc.validate_proof(proof), [])
+        self.assertTrue(tc.validate_proof(dict(proof,
+                                               anchor="Hindenburg")))
+        self.assertTrue(tc.validate_proof(
+            dict(proof, focal_bbox=[0.4, 0.4, 0.6, 0.6])))
+        with self.assertRaisesRegex(ValueError, "anchor"):
+            tc.build_proof(self.image, self.PROMPT, t,
+                           anchor="Hindenburg",
+                           focal_bbox="0,0,1,1")
+        with self.assertRaisesRegex(ValueError, "under 40%"):
+            tc.build_proof(self.image, self.PROMPT, t,
+                           anchor="Fort Knox",
+                           focal_bbox="0.3,0.3,0.6,0.6")
 
 
 if __name__ == "__main__":

@@ -74,7 +74,20 @@ fails is fixed in the work, not argued away.
 - [ ] Does the **final value hold for its reading time** — long enough to be read —
       instead of vanishing or cutting away the instant it lands?
 
-## DocPage zooms — visible push-in, centre, readable throughout
+## Document quotes — typeset line + small source chip (S23 amendment, 2026-12-30)
+
+- [ ] Is every document quote the **verbatim line typeset large and crisp in
+      code** (QuoteCard `props.quote`), word for word the proof-checked source
+      quote?
+- [ ] Does the scan appear **only as a small source chip** with its citation
+      (`props.source_chip {file, citation}`, top-right) — provenance, never the
+      thing the viewer reads?
+- [ ] Is there **no full-frame or reading-size page scan** anywhere (E09: 28 of
+      41 assets were illegible photocopy plates)? From Episode 10 the validator
+      refuses DocPage and any document used as a full-frame asset; the
+      DocPage/highlight checks below apply to earlier episodes only.
+
+## DocPage zooms — visible push-in, centre, readable throughout (before Episode 10)
 
 - [ ] Is the zoom **visibly a push-in of about 1.6–2×** — a real zoom the viewer
       can see, not a token scale change? (The binding figures live in
@@ -85,7 +98,7 @@ fails is fixed in the work, not argued away.
 - [ ] Does it **hold at the final size for the spoken lines' reading time**, so the
       lines can actually be read before the shot ends?
 
-## Highlights — draw on, exactly the spoken lines, body text only
+## Highlights — draw on, exactly the spoken lines, body text only (DocPage, before Episode 10)
 
 - [ ] Does each highlight **draw on progressively across the line**, like a marker
       stroke, as the line is spoken — never popping in as a full rectangle?

@@ -158,7 +158,11 @@
    "block_width_frac": 0.62,
    "quote_font_px_at_1080": 42,
    "quote_max_chars": 180,
-   "quote_min_font_px_at_1080": 36
+   "quote_min_font_px_at_1080": 36,
+   "chip_width_frac": 0.12,
+   "chip_aspect": 1.0,
+   "chip_citation_max_chars": 60,
+   "chip_citation_width_frac": 0.26
   },
   "ShareDonut": {
    "label_font_px_at_1080": 36,

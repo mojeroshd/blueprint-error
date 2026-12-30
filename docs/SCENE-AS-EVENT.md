@@ -35,7 +35,20 @@ cinematic typography; no decorative images; abstract lines get diagrams.
   continuity transition carrying the object across the cut.
 
 Beats (`at`) are seconds or `{word: i}` against `props.words` from the
-sealed narration alignment. A shot without event props lays out and paints
+sealed narration alignment.
+
+Pacing gate (owner 2026-12-30, hard from Episode 10;
+`validate_shotlist.check_visual_pacing`): a **visual event** is a shot
+start or a meaningful in-shot beat — a qualified diagram's `at`,
+`steps[]` and `edges[].at`, and a real compare's `items[].at` and
+`delta.at` (`in_shot_event_beats`). No gap between consecutive visual
+events may exceed 6.0 s from 0:00 to the end of the last non-EndCard
+shot (the silent EndCard is exempt). Camera moves (`props.camera`,
+`camera_path` keys, `parallax`) and text reveals are motion, not
+events, and never reset the gap. The opening shot starts at 0:00 and
+carries an event beat before 5.0 s or is an animated data template
+(not a slideshow); a static photo with only a camera move never opens
+the film. A shot without event props lays out and paints
 exactly as before. Overlap is refused at layout, never silently moved;
 proof suite: `tools/event_overlap_negative_tests.py` (CI).
 
@@ -75,7 +88,9 @@ docs/STORY_FORMAT.md, "Retention upgrades"), for every episode from E2:
 - **Just-in-time hardware:** a mechanical cutaway (The Machine) is
   30–45 s, placed at the moment its part fails in the live timeline —
   never a multi-minute parts block after the hook.
-- **`DocPage` for schematics and memos:** 3–5 `DocPage` shots per
+- **`DocPage` for schematics and memos (before Episode 10; from E10
+  memos are QuoteCard + source chip and schematics are rebuilt in
+  code):** 3–5 `DocPage` shots per
   episode for dense engineering diagrams, schematics and official
   memos, each pushing in 1.5–2.0× (limits.json
   `docpage_min_end_zoom`/`docpage_max_end_zoom`) with a highlight band
@@ -113,11 +128,11 @@ same-template run), that machine check also applies.
 |---|---|---:|---:|---:|---|
 | PhotoFull | kept-used | 0 | 0 | 2 | named place/object fills the frame, camera move |
 | PhotoCard | kept-used | 6 | 8 | 2 | named person/place + name card |
-| DocPage | kept-used | 4 | 1 | 0 | document/schematic/memo is the evidence; 3–5 per episode, 1.5–2.0× push-in + highlight band |
+| DocPage | kept-used | 4 | 1 | 0 | before Episode 10 only: document/schematic/memo is the evidence; 3–5 per episode, 1.5–2.0× push-in + highlight band (from E10 refused: QuoteCard + `props.source_chip`) |
 | MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map |
 | NumberCard | kept-unused | 0 | 0 | 0 | static number, or count whose sweep fits its plate |
 | NumberCard2 | successor-used | 20 | 27 | 11 | real magnitude with comparison anchor; ~5 max, dimmed photo backing |
-| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words from the record; 1–2 per episode (slideshow unless event) |
+| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words from the record; 1–2 per episode (slideshow unless event); from E10 also every document quote, typeset, with a small `props.source_chip {file, citation}` |
 | KineticStatement | kept-used | 49 | 54 | 55 | claim text only with a qualifying event, else slideshow; dimmed photo backing |
 | EndCard | kept-used | 1 | 1 | 1 | next-episode question, once |
 | LineChart | kept-used | 0 | 0 | 2 | one series over time |

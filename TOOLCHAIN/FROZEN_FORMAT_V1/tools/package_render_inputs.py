@@ -855,6 +855,11 @@ def main() -> int:
             for layer in ((s["shot"].get("props") or {}).get("parallax") or {}).get("layers") or []:
                 if layer.get("file"):
                     needed.add(layer["file"])
+            # QuoteCard source-scan chip (S23 amendment 2026-12-30):
+            # loaded via staticFile, named only in props.source_chip.
+            chip = (s["shot"].get("props") or {}).get("source_chip")
+            if isinstance(chip, dict) and chip.get("file"):
+                needed.add(chip["file"])
     for g in data.get("goldens", []):
         if g["shot"].get("asset"):
             needed.add(g["shot"]["asset"]["file"])

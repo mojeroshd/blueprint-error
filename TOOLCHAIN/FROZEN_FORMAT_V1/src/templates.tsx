@@ -856,6 +856,22 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
+const ChipEl: React.FC<{ el: El }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{
+      ...box(el), overflow: 'hidden', borderRadius: 4, background: BP_NAVY,
+      outline: `2px solid ${BP_AMBER}`, boxShadow: '0 12px 36px rgba(0,0,0,0.5)',
+      opacity: elOpacity(frame, el, 6, 4),
+    }}>
+      <Img src={staticFile(`img/${(el as any).file}`)} style={{
+        width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%',
+        filter: GRADE_FILTER,
+      }} />
+    </div>
+  );
+};
+
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   // Per-element plates (post-E8 fix build): quote and attribution
@@ -865,6 +881,10 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const quote = pick(elements, 'text', 'quote');
   const attr = pick(elements, 'text', 'attribution');
   const credit = pick(elements, 'credit');
+  // Source-scan chip (RULES S23 amendment 2026-12-30): the scan
+  // small, as provenance, with its citation — never the reading.
+  const chip = elements.find((e) => e.kind === 'chip');
+  const cite = pick(elements, 'text', 'chip-citation');
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} />
@@ -873,6 +893,8 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={BP_AMBER} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
+      {chip ? <ChipEl el={chip} /> : null}
+      {cite ? <TextEl el={cite} color={MUTED} align="right" /> : null}
       <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>

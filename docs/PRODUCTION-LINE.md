@@ -116,7 +116,7 @@ must bind.
 - [ ] `packaging` — packaging decided at the topic
       station, BEFORE research: one
       story-first title (docs/STAGE_RULES.md P4: anchor/name
-      in the first ~40 chars plus a twist, <= 60 chars, no
+      in the first ~40 chars plus a number or contrast, <= 55 chars, no
       "Explained" / "What Was"), the thumbnail prompt, and
       the opening hook (evidence: `packaging.md` with
       `Title:` / `Thumbnail:` / `Hook:` lines; the
@@ -165,7 +165,7 @@ must bind.
       and a `Hook:` line identical to packaging.md's
       Hook (packaging is the hook single home, from
       E21; present-day stakes first; evidence: that file).
-- [ ] `title` — 1 story-first title, <= 60 chars
+- [ ] `title` — 1 story-first title, <= 55 chars
       (docs/STAGE_RULES.md P4; evidence: the titles file
       itself, 1 distinct numbered quoted title).
 - [ ] `thumbnail` — 1 thumbnail made by the agent in
@@ -178,7 +178,8 @@ must bind.
       image file, >=1280×720 decodable PNG/JPEG; from
       Episode 22 plus its thumbnail proof record —
       `thumbnail_contract.py proof` binding image hash,
-      prompt, title (<= 60 chars) and thumbnail text (<= 3
+      prompt, title (<= 55 chars, carrying its --anchor),
+      focal box (--focal-bbox, >= 40% of frame) and thumbnail text (<= 3
       words, < 50% shared with the title), with the real
       320×180 / 160×90 previews written beside the proof and
       verified by the seal).
@@ -291,7 +292,8 @@ voice stage seals.
       from the voice record (split + measured breath
       1.4-1.8s; pull-list images exist in pool), hero
       holds listed, transitions only cut/dissolve/wipe,
-      archival/asset-backed runtime >=55%, bare
+      archival/asset-backed runtime >=55% (before
+      Episode 10 only), bare
       text-on-matte <=12% of shots, diagrams <=12 and
       only number/flow/time/place, same-template run <=3.
       Evidence: packet `build/direction.json` (after
