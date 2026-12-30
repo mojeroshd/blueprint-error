@@ -227,6 +227,24 @@ export const LIMITS = {
    "totals_tolerance_frac": 0.005,
    "value_font_px_at_1080": 36,
    "value_max_chars": 10
+  },
+  "HeroObject": {
+   "beat_ramp_s": 0.8,
+   "label_font_px_at_1080": 36,
+   "label_max_chars": 20,
+   "max_accounts": 4,
+   "max_entries": 5,
+   "max_stages": 4,
+   "min_accounts": 2,
+   "min_entries": 1,
+   "min_final_hold_s": 1.5,
+   "min_last_beat_s": 0.3,
+   "min_stages": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 36,
+   "value_font_px_at_1080": 40,
+   "value_max_chars": 10
   }
  },
  "version": "2.11",

@@ -122,6 +122,7 @@ same-template run), that machine check also applies.
 | EndCard | kept-used | 1 | 1 | 1 | next-episode question, once |
 | LineChart | kept-used | 0 | 0 | 2 | one series over time |
 | AnimatedLineChart | kept-used | 2 | 0 | 0 | series drawn on its spoken beats |
+| HeroObject | kept-unused | 0 | 0 | 0 | the episode's hero object, 2.5D: a structural cross-section walking load -> stress -> crack -> failure, or a Living Ledger whose claim-bound entries flow between accounts |
 | AreaCompare | kept-unused | 0 | 0 | 0 | two magnitudes as areas (promised vs present) |
 | MoneyFlow2 | successor-unused | 0 | 0 | 0 | money flowing between named parties (Sankey) |
 | DualLineChart2 | successor-unused | 0 | 0 | 0 | two series diverging/converging |
@@ -141,8 +142,8 @@ same-template run), that machine check also applies.
 | UnitGrid | superseded | 0 | 0 | 0 | never from E14; use UnitGrid2 |
 | TimelineChart | superseded | 0 | 0 | 0 | never from E14; use TimelineChart2 |
 
-Kept templates: 20 (11 kept + 9 successors); banned 1,
-superseded 8 — 29 total. No kept template is deleted: the
+Kept templates: 21 (12 kept + 9 successors); banned 1,
+superseded 8 — 30 total. No kept template is deleted: the
 unused nine (MapShot, NumberCard, AreaCompare, MoneyFlow2,
 DualLineChart2, WaterfallChart2, SlopeChart2, ShareDonut2,
 TimeBreakdown2) each render from their golden sample (layout
@@ -176,3 +177,33 @@ rectangle overlap (layout.mjs assertEventClearance, mirrored in
 tools/event_overlap.py). The one motion gate (asset_mix) counts a
 connected hero diagram as motion/data-viz. First use: E21 S9 loop,
 S31 chain, S78 web (S74 dials is a deleted class, to be rebuilt).
+
+## Hero Object template (HeroObject, owner order 2026-12-30)
+
+`HeroObject` is the reusable hero-object template (chart scaffold
+family; builder `src/hero-object.mjs`, contract + limits entries,
+validator mirror, edge-grid cases, `tools/hero_object_tests.py`
+in CI). One template, two kinds, chosen by `props.chart.kind`:
+
+- `cross_section` — a 2.5D structural member (`member.profile`
+  i_beam | box | slab | eyebar, drawn on its end face) walking a
+  failure progression in canonical order: `load` (arrows press on
+  the top face) -> `stress` (a heat field on the front face at
+  `crack_at`) -> `crack` (climbs from the tension face) ->
+  `failure` (the member splits and the far piece swings down
+  about the crack hinge). 2..4 stages, any strictly increasing
+  subset; a skipped crack rides the failure beat.
+- `ledger` — the Living Ledger: an open 2.5D account book with
+  2..4 account columns; each of 1..5 entries
+  `{at, from, to, label, value, valueText, claim}` is written as a
+  row on its own beat while a money-flow arc carries a pulse from
+  the paying account to the receiving one, where its amount lands.
+  No running balance: every figure on screen is a declared,
+  claim-bound entry (a `balance` key is refused by name).
+
+Shape: `props = {source, title?, chart: {kind, reveal, out, ...}}`.
+Beats (`stage.at` / `entry.at`) are shot-local seconds inside
+`chart.reveal`, strictly increasing, the last >= 0.3 s before the
+reveal end; the completed object holds >= 1.5 s. A figure carries
+value + valueText + claim together. This channel's primary kind:
+`cross_section`.
