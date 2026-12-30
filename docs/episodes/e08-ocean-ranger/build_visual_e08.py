@@ -97,7 +97,7 @@ G(50,52,card(64,"SEVERE LIST","DYNAMIC STABILITY CURVE",camera=GENTLE,diagram=dg
 G(53,54,number("15","DEGREES","C27","fifteen","TEN TO FIFTEEN DEGREES","fifteen",asset=68,count=False))
 G(55,56,card(66,"PUMPING MADE IT WORSE","PUMP SUCTION AND BOW TRIM",camera=GENTLE))
 G(57,58,card(15,"EIGHTEEN RODS INSERTED","MEANT TO CLOSE VALVES",camera=GENTLE,diagram=dg("chain+fray",("EIGHTEEN RODS","Eighteen"),("MEANT TO","CLOSE","close"),("OPENED FIFTEEN","VALVES","fifteen"))))
-G(59,59,photo(44,"ST. JOHN'S HARBOUR — PRESENT DAY",camera_path=True))
+G(59,59,photo(44,"ST. JOHN'S HARBOR — PRESENT DAY",camera_path=True))
 G(60,61,card(67,"CHAIN LOCKERS FLOODED","CHAIN LOCKER — FIG. 5",camera=GENTLE,diagram=dg("chain+fray",("SEA REACHED","OPENINGS","reached"),("LOCKERS FLOODED","flooded"),("PROBABLE CAUSE","probable"))))
 G(62,63,chart("AreaCompare","NO EXPOSURE SUITS",{"before":{"label":"SEA, DEGREES F","value":31,"valueText":"31","claim":"C11"},"after":{"label":"AIR, DEGREES F","value":24,"valueText":"24","claim":"C11"}}))
 G(64,65,card(65,"LIFEBOAT UNDER POWER","LIFEBOAT — TYPE EXAMPLE",camera=GENTLE,diagram=dg("chain+fray",("FLARES GOING UP","flares"),("LINE MADE FAST","fast"),("MEN STOOD OUTSIDE","stood"))))

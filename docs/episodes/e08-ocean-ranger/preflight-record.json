@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-30T01:27:24.583235+00:00",
+ "created": "2026-12-30T01:36:39.828712+00:00",
  "episode": 8,
- "shotlist_sha256": "152b9d5a609c04eb59d56adbce7f6691889db47a65b448512d5e5b5f14997ca5",
- "data_sha256": "3095d88e420b6ccb612d2ac9b2ccac679800171d4b0f8e13d0f41501a83a017a",
+ "shotlist_sha256": "1c18bd59e6e6759d69f6608529c48e19827bf408d9e8b0c98031e7592cf7b2bb",
+ "data_sha256": "1de427aa436b318066e4b350575a260b219fb4e06bf08731a37b6f013de188ac",
  "pool_sha256": "9e096df4bb65bdc52cd6b122d7d01acd1407d44a21ebb6c35708c692143db96a",
  "cues_sha256": "7a24be0c53144a3f209edf12b872929bc76020de1317ae5fa9b6939fbb392f3c",
- "manifest_sha256": "9e5904eb4592aeec4506a15cb47d7f01ed139e48b5d15ce3f1d9558da9d51aef",
- "manifest_540p_sha256": "db82da50e0df7bd053304f0c66c8a4a0699cc33eb20ffffbd10352bec793750b",
- "pack_sha256": "314926412caaf0cd5576010e39c526c8e8bb526cbee9792b9808b66eadd39bb8",
+ "manifest_sha256": "eb6117b7baccf145d56b91aafb5b4f6483af349e5db00b175e667abeae02ee69",
+ "manifest_540p_sha256": "f4d3c9309213218ef01ca03930608c845712c589b79f45eef7411358502bb7c5",
+ "pack_sha256": "ac6d28c82b5f94ef9c2a9a400ae1db447b5a03b0c594f23568631671efc205b0",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stills",
  "fps": 30,
@@ -912,7 +912,7 @@
  },
  "acoustic_onsets": {
   "master_file": "narration-stem.wav",
-  "master_sha256": "252aeb80f5ca972c11dbc9ad75b0e49bb90c4498f7a156a1a820b80562e8cd1a",
+  "master_sha256": "158217528b802b0933feda37493223a911e13943469a1739379ffd3d6aa49c12",
   "silences_measured": 283,
   "reveals_checked": 0
  },
@@ -929,31 +929,31 @@
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/audio-master.wav",
-    "sha256": "2c1f6ab86b29c7571eb540af3cfbd13616ae8e8cd950fa6f8181d652051eca52"
+    "sha256": "ad7aac48262315424376385ca78aa6d3c4a6d448528f7fa51456ea58437c62fd"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/mix-premaster.wav",
-    "sha256": "830e0b49e3683a70e3e15dc8bc0807c8ca4ae1c3ccec6d4694868868b615ec33"
+    "sha256": "5cd107a79ce5112389225153b4dd47d96d6efb19bc478786b030a9d4b307b4ce"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/narration-part1-clean.wav",
-    "sha256": "52c85d9a2c8092c7d97920a1bfb0ec053d28e0a70831bc62ddb3484717c4a9c0"
+    "sha256": "fe0b80a5ab85d6153e4d6bcaa7db6a480904e2593fa7b650da8a07f42520683f"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/narration-part2-clean.wav",
-    "sha256": "3f940d219daeda7aae9729efa26c5b151510676e92ce655577a131272aa47e46"
+    "sha256": "afe3d067bf810fda1cff20c465ecbdfd674b65e095330692e499ece67542daec"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/narration-stem.wav",
-    "sha256": "252aeb80f5ca972c11dbc9ad75b0e49bb90c4498f7a156a1a820b80562e8cd1a"
+    "sha256": "158217528b802b0933feda37493223a911e13943469a1739379ffd3d6aa49c12"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/review-audio.mp3",
-    "sha256": "b18424773079d9d7bc5c15ab0978798a274967af6f8ccd4086eb5313457ae5ba"
+    "sha256": "52e16660994ec521a0cfd204e848de49824641dd9a15ecd4bf16464d595cf026"
    },
    {
-    "file": "stage2/audio-master.wav",
-    "sha256": "2c1f6ab86b29c7571eb540af3cfbd13616ae8e8cd950fa6f8181d652051eca52"
+    "file": "stage2/narration-stem.wav",
+    "sha256": "158217528b802b0933feda37493223a911e13943469a1739379ffd3d6aa49c12"
    }
   ],
   "hits": [],
@@ -1304,7 +1304,7 @@
   {
    "shot_id": "E08_036",
    "key_still": "E08_036-final.png",
-   "key_still_sha256": "6d2371285d1df9665900e5a6589879c31e6254a137a599ba14b3341351f6c4d2",
+   "key_still_sha256": "4bec5fee6c31ce0b548d9606249c67e4d2236b003e23298125002dc222cbd40a",
    "frame_in_shot": 225,
    "fps": 30
   },
@@ -5926,7 +5926,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 144,
-  "fingerprint": "74666834cbff3e689dcba4e071b900672195d2a941de1d5a8a3d8f8995d7da78",
+  "fingerprint": "fd9e5a66c205f6f64b112fca6adb97fd397b9bc5de0baa9c3978509b16f01160",
   "files": [
    {
     "name": "E08_001-final.png",
@@ -6350,15 +6350,15 @@
    },
    {
     "name": "E08_036-final.png",
-    "sha256": "6d2371285d1df9665900e5a6589879c31e6254a137a599ba14b3341351f6c4d2"
+    "sha256": "4bec5fee6c31ce0b548d9606249c67e4d2236b003e23298125002dc222cbd40a"
    },
    {
     "name": "E08_036-mid.png",
-    "sha256": "29fb71195c345c617400afdd1875e58f9ccc1279bc15f53c5e90d79089219ace"
+    "sha256": "af4096d7616f7ae5f78e3fe582430f6de732ef4db1ffc444698734ebe470c01e"
    },
    {
     "name": "E08_036-start.png",
-    "sha256": "04ebaf4129dd915eea3e8dee7191ebeb7d8c019e8701069b8b73318d2c352fda"
+    "sha256": "13e7d919be222869ced7ea6f771640de24a558d31631082356c7821560b7ba45"
    },
    {
     "name": "E08_037-final.png",
@@ -6507,7 +6507,7 @@
   ]
  },
  "receipt": {
-  "run_id": "43bc7278be529e68",
+  "run_id": "2d3e53bc85f90fbc",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -6531,7 +6531,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "76a1f63d8f05b7c78cbb1d410d4f7fa8aab396cc",
+   "commit": "3007237da6ebc71280dea91ad15cb7cf39f801fc",
    "dirty": false
   },
   "exit_status": "complete"
@@ -6540,8 +6540,8 @@
  "banned_sha256": "7ebf7ab0dc50b2d5cfd9c006ff0880e225bdfa71a3d566226a130e6def101c0f",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "68de08c19acedc3ffa194bf59f672704a471806dbd6d6ed22dfc55ae28103a0a",
- "tool_commit": "76a1f63d8f05b7c78cbb1d410d4f7fa8aab396cc",
+ "inputs_sha256": "8eb915962afe766517e7112ff00c97dc31dc51e621d086eea5897b579eb5b144",
+ "tool_commit": "3007237da6ebc71280dea91ad15cb7cf39f801fc",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -6608,5 +6608,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "211582fe0eafde8f80162143d46c0bd72e59b38a2bc1ecef8569e560cea966d9"
+ "record_sha256": "772877d37ee8596df06b83018ca05981ef514c147a18d654305073d169028fa4"
 }
