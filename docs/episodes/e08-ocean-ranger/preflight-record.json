@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-30T01:36:39.828712+00:00",
+ "created": "2026-12-30T02:37:13.920392+00:00",
  "episode": 8,
- "shotlist_sha256": "1c18bd59e6e6759d69f6608529c48e19827bf408d9e8b0c98031e7592cf7b2bb",
- "data_sha256": "1de427aa436b318066e4b350575a260b219fb4e06bf08731a37b6f013de188ac",
+ "shotlist_sha256": "bae5ce6d0589902bcd2f81ad2cf97ef1186abb504d7d1a4c139d1c8b9db1acfa",
+ "data_sha256": "e6d2ceda64ce8855b1c1b1e563441375dcaef90a7dcdf3d6c67c83c48b2361e1",
  "pool_sha256": "9e096df4bb65bdc52cd6b122d7d01acd1407d44a21ebb6c35708c692143db96a",
  "cues_sha256": "7a24be0c53144a3f209edf12b872929bc76020de1317ae5fa9b6939fbb392f3c",
- "manifest_sha256": "eb6117b7baccf145d56b91aafb5b4f6483af349e5db00b175e667abeae02ee69",
- "manifest_540p_sha256": "f4d3c9309213218ef01ca03930608c845712c589b79f45eef7411358502bb7c5",
- "pack_sha256": "ac6d28c82b5f94ef9c2a9a400ae1db447b5a03b0c594f23568631671efc205b0",
+ "manifest_sha256": "74f0f92038fcbaf163ca7c2f1e3bcdea7434ca5bbed47970bf2d24c2b17df7ac",
+ "manifest_540p_sha256": "7466b551307e1fc4adeeb948819213e299958a4afb3ffabe03b18b9f0bcd2a53",
+ "pack_sha256": "ef92ddf8ead985696611807f8677da4714ec4b2b28b8bd52a9b877f74f2d75f1",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stage2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stills",
  "fps": 30,
@@ -595,7 +595,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "THREE RIGS, ONE LOST",
-    "subline": "HIBERNIA FIELD",
+    "subline": "8 AND 19 NAUTICAL MILES AWAY",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -901,12 +901,12 @@
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
   "labels_checked": 0,
-  "labels_other_kinds": 20
+  "labels_other_kinds": 23
  },
  "spec_parity": {
   "episode": 8,
   "parity_from_episode": 2,
-  "fields_checked": 378,
+  "fields_checked": 358,
   "divergences": [],
   "status": "PASS"
  },
@@ -952,8 +952,8 @@
     "sha256": "52e16660994ec521a0cfd204e848de49824641dd9a15ecd4bf16464d595cf026"
    },
    {
-    "file": "stage2/narration-stem.wav",
-    "sha256": "158217528b802b0933feda37493223a911e13943469a1739379ffd3d6aa49c12"
+    "file": "stage2/audio-master.wav",
+    "sha256": "ad7aac48262315424376385ca78aa6d3c4a6d448528f7fa51456ea58437c62fd"
    }
   ],
   "hits": [],
@@ -1059,7 +1059,7 @@
   {
    "shot_id": "E08_002",
    "key_still": "E08_002-final.png",
-   "key_still_sha256": "60723c31bc0d493e1ebd5ef1979ad953b81829b9088269126a2699d746d314f1",
+   "key_still_sha256": "258269030390107136101ee08dae819c1549425628dddbb3d3bfb7240bc174b3",
    "frame_in_shot": 167,
    "fps": 30
   },
@@ -1115,7 +1115,7 @@
   {
    "shot_id": "E08_010",
    "key_still": "E08_010-final.png",
-   "key_still_sha256": "7287a3797a2fb62c12ed4ecc96eeff60927b7aae66ffab298cbdac58a7776ace",
+   "key_still_sha256": "28b0f608eb83588c2c9e2496303a50437000eedb21c6ee611c312ffc1dc840e3",
    "frame_in_shot": 397,
    "fps": 30
   },
@@ -1461,50 +1461,7 @@
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 478.93,
-       "y": 289.99,
-       "w": 11.05,
-       "h": 13.49,
-       "score": 0.3021,
-       "landmarks": {
-        "right_eye": [
-         480.8,
-         294.58
-        ],
-        "left_eye": [
-         485.84,
-         294.58
-        ],
-        "nose": [
-         483.51,
-         297.34
-        ],
-        "right_mouth": [
-         481.75,
-         299.93
-        ],
-        "left_mouth": [
-         485.28,
-         299.97
-        ]
-       },
-       "mouth": [
-        [
-         481.75,
-         299.93
-        ],
-        [
-         485.28,
-         299.97
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -4009,49 +3966,6 @@
   "violations": [],
   "review_faces": [
    {
-    "shot_id": "E08_002",
-    "kind": "review_band",
-    "face": {
-     "x": 478.93,
-     "y": 289.99,
-     "w": 11.05,
-     "h": 13.49,
-     "score": 0.3021,
-     "landmarks": {
-      "right_eye": [
-       480.8,
-       294.58
-      ],
-      "left_eye": [
-       485.84,
-       294.58
-      ],
-      "nose": [
-       483.51,
-       297.34
-      ],
-      "right_mouth": [
-       481.75,
-       299.93
-      ],
-      "left_mouth": [
-       485.28,
-       299.97
-      ]
-     },
-     "mouth": [
-      [
-       481.75,
-       299.93
-      ],
-      [
-       485.28,
-       299.97
-      ]
-     ]
-    }
-   },
-   {
     "shot_id": "E08_003",
     "kind": "review_band",
     "face": {
@@ -5793,7 +5707,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 58,
+   "checked_pairs": 59,
    "worst": {
     "shot_id": "E08_003",
     "plate": "E08_003:label-plate",
@@ -5806,7 +5720,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 170,
+   "checked": 163,
    "min_margin_s": 0.117,
    "skipped": [],
    "violations": []
@@ -5894,7 +5808,7 @@
   "template_motion": {
    "shots": 47,
    "templates": {
-    "AreaCompare": 3,
+    "AreaCompare": 4,
     "DocPage": 5,
     "KineticStatement": 3,
     "MapShot": 1,
@@ -5903,13 +5817,13 @@
     "PhotoFull": 6,
     "QuoteCard": 3,
     "ShareDonut2": 1,
-    "UnitGrid2": 2
+    "UnitGrid2": 1
    },
-   "slideshow_shots": 3,
-   "slideshow_pct": 6.383,
-   "slideshow_seconds_pct": 6.306,
-   "event_qualified_shots": 13,
-   "diagram_qualified_shots": 11,
+   "slideshow_shots": 4,
+   "slideshow_pct": 8.511,
+   "slideshow_seconds_pct": 7.301,
+   "event_qualified_shots": 11,
+   "diagram_qualified_shots": 9,
    "diagram_fake_shots": 0,
    "near_duplicate_diagram_pairs": [],
    "text_on_matte_shots": 3,
@@ -5926,7 +5840,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e08-ocean-ranger/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 144,
-  "fingerprint": "fd9e5a66c205f6f64b112fca6adb97fd397b9bc5de0baa9c3978509b16f01160",
+  "fingerprint": "b421321216cb40ead4253bbc89a1d02c3abde86516db17d1150cef0ddabff3e7",
   "files": [
    {
     "name": "E08_001-final.png",
@@ -5942,15 +5856,15 @@
    },
    {
     "name": "E08_002-final.png",
-    "sha256": "60723c31bc0d493e1ebd5ef1979ad953b81829b9088269126a2699d746d314f1"
+    "sha256": "258269030390107136101ee08dae819c1549425628dddbb3d3bfb7240bc174b3"
    },
    {
     "name": "E08_002-mid.png",
-    "sha256": "615c1678ae0efb41d14f751637f687b0cbe98da15e5f0fbd14ee4d76f15a7560"
+    "sha256": "7aef7934ca4e182b167ceae26e004d56461156de6e91ee0d8190f4e551173501"
    },
    {
     "name": "E08_002-start.png",
-    "sha256": "a7fcebe80e01a5871968d755779b8b5a7449fcc00d14cc2e47d6ba671130e06a"
+    "sha256": "70f61fb18cabfc6f076e8ea401a5800e160d07717e4a601207c5b4b7383ac04e"
    },
    {
     "name": "E08_003-final.png",
@@ -6018,11 +5932,11 @@
    },
    {
     "name": "E08_008-mid.png",
-    "sha256": "fbec6da172f7bf060c65f5103bfedfabe89c8c9c46f7f33ac4150a49fba4c11e"
+    "sha256": "54567ee7e66119c8c6da625bf7a166c98352539e54f920546d33a09ee4a47980"
    },
    {
     "name": "E08_008-start.png",
-    "sha256": "1b7d1bec0ef19457362e264e94a34879efad33f2b9c34e7369e65125a3c922fc"
+    "sha256": "4d71f6de541020a5d7e3f81cb6d2a812f8f5891bd9016e8b8673210ab43419c1"
    },
    {
     "name": "E08_009-final.png",
@@ -6038,15 +5952,15 @@
    },
    {
     "name": "E08_010-final.png",
-    "sha256": "7287a3797a2fb62c12ed4ecc96eeff60927b7aae66ffab298cbdac58a7776ace"
+    "sha256": "28b0f608eb83588c2c9e2496303a50437000eedb21c6ee611c312ffc1dc840e3"
    },
    {
     "name": "E08_010-mid.png",
-    "sha256": "3844f16bfc1a8af056c0db9b38029346cec3a72aac0d312e0e9a3bed4bd0808f"
+    "sha256": "63870ab18916a71a23729cb58b7ecb380cbaac18e77baaee3d3f0dafa58cad70"
    },
    {
     "name": "E08_010-start.png",
-    "sha256": "02e5cdefed606339d2e9db2d4607c327b529eb0ad4f73ed94c8619633012228c"
+    "sha256": "975661f444e6dd1011cbe89c4cbb75dfcb2325e74760b06a29dd8aa6e815e238"
    },
    {
     "name": "E08_011-final.png",
@@ -6462,11 +6376,11 @@
    },
    {
     "name": "E08_045-mid.png",
-    "sha256": "96471c9b77edea876bd3361934dc2fdf9297680e46f76edc2edb319780087f78"
+    "sha256": "8cfbac19bd1f99be2039f8c05d257d97f88431414e640dd22b0020f3a2eef431"
    },
    {
     "name": "E08_045-start.png",
-    "sha256": "a7da7f208f024d1eb5c9a5aaaeb3542dc4479c5e8601a6ff8805234572d52d11"
+    "sha256": "a11bc0cf3dc994ec504e9e2750a7ef6895982dc1301655eea8f2c81872e0c5c2"
    },
    {
     "name": "E08_046-final.png",
@@ -6507,7 +6421,7 @@
   ]
  },
  "receipt": {
-  "run_id": "2d3e53bc85f90fbc",
+  "run_id": "5b550f3aeb93cc9c",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -6531,17 +6445,17 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "3007237da6ebc71280dea91ad15cb7cf39f801fc",
+   "commit": "56dbd85e92add027a0c8a0470d111302ab0c3cc4",
    "dirty": false
   },
   "exit_status": "complete"
  },
- "claims_sha256": "55c9c8a0898f28d21bf7024a45d05349cf60caef78f1a4f871682034b0e67d68",
+ "claims_sha256": "0383f6b0d08fbc3037b25b6cdfe93f5d1cb899b42a0d4c7b7d392899ebb56c69",
  "banned_sha256": "7ebf7ab0dc50b2d5cfd9c006ff0880e225bdfa71a3d566226a130e6def101c0f",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "8eb915962afe766517e7112ff00c97dc31dc51e621d086eea5897b579eb5b144",
- "tool_commit": "3007237da6ebc71280dea91ad15cb7cf39f801fc",
+ "inputs_sha256": "d309b08d7c1739d88c5edd702fdc04b7aefc679ea7c6ec67c185779d533ee99d",
+ "tool_commit": "56dbd85e92add027a0c8a0470d111302ab0c3cc4",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -6608,5 +6522,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "772877d37ee8596df06b83018ca05981ef514c147a18d654305073d169028fa4"
+ "record_sha256": "50dd52a25090676e7b93c330b9a8124e800aefa7bdefe5f506a8f6ad505d1141"
 }

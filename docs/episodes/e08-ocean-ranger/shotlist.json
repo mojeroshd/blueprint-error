@@ -227,17 +227,17 @@
    "credit": "NTSB",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -6,
+     "txTo": 6,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.55
     },
     "statement": {
      "text": "WET CONTROL PANEL",
@@ -262,57 +262,6 @@
      ],
      "out": 5.25,
      "zone": "center"
-    },
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "WET PANEL",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "WET PANEL"
-      },
-      {
-       "text": "NEVER TRAINED"
-      },
-      {
-       "text": "RUN BY HAND"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.24,
-       "fray": 3.84
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.78,
-       "fray": 4.38
-      }
-     ],
-     "steps": [
-      1.22,
-      3.24,
-      3.78
-     ],
-     "step_anchors": [
-      {
-       "word": "wet",
-       "onset_s": 1.22
-      },
-      {
-       "word": "trained",
-       "onset_s": 3.24
-      },
-      {
-       "word": "run",
-       "onset_s": 3.78
-      }
-     ],
-     "out": 5.58
     },
     "band_none": "statement and diagram carry the mechanism; no document passage"
    }
@@ -682,65 +631,15 @@
     },
     "card": {
      "title": "THREE RIGS, ONE LOST",
-     "subline": "HIBERNIA FIELD",
+     "subline": "8 AND 19 NAUTICAL MILES AWAY",
      "reveal": [
       0.05,
       0.25
      ],
-     "out": 11.28
+     "out": 11.28,
+     "claim": "C05"
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "THREE RIGS",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "SAME FIELD"
-      },
-      {
-       "text": "EIGHT MILES AWAY"
-      },
-      {
-       "text": "ONLY ONE LOST"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.96,
-       "fray": 1.56
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.76,
-       "fray": 3.36
-      }
-     ],
-     "steps": [
-      0.2,
-      0.96,
-      2.76
-     ],
-     "step_anchors": [
-      {
-       "word": "field",
-       "onset_s": 0.0
-      },
-      {
-       "word": "eight",
-       "onset_s": 0.96
-      },
-      {
-       "word": "Only",
-       "onset_s": 2.76
-      }
-     ],
-     "out": 11.28
-    }
+    "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
@@ -830,12 +729,12 @@
    "credit": "Donald Bain / Wikimedia Commons",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -846,15 +745,15 @@
      "text": "408",
      "unit": "FEET",
      "reveal": [
-      0.78,
-      1.28
+      0.1,
+      0.6
      ],
      "out": 13.21,
      "claim": "C03",
      "sync": {
-      "word": "four",
+      "word": "Ocean",
       "cue": "E08_S007",
-      "onset_s": 0.78
+      "onset_s": 0.1
      }
     },
     "label": {
@@ -3447,7 +3346,7 @@
    "start": 527.074,
    "end": 545.194,
    "duration_s": 18.12,
-   "template": "UnitGrid2",
+   "template": "AreaCompare",
    "chapter": "6-reports",
    "line": "Afterward, recommendations wrote the missing pages into rules: licensed masters, certificated ballast operators, stability school, manuals covering accidental flooding, exposure suits for everyone aboard. ODECO ordered suits for one hundred fifty percent of the people on its rigs.",
    "narration": {
@@ -3472,7 +3371,7 @@
    "credit": null,
    "props": {
     "title": {
-     "text": "EXPOSURE SUITS ORDERED",
+     "text": "EXPOSURE SUITS ORDERED, % OF CREW",
      "reveal": [
       0.05,
       0.3
@@ -3481,22 +3380,23 @@
     },
     "source": "NTSB-MAR-83-2",
     "chart": {
-     "highlighted": 100,
-     "total": 100,
-     "countText": "150% OF CREW",
-     "value": 150,
-     "valueText": "150",
-     "reveal": [
-      16.04,
-      16.54
-     ],
-     "out": 17.97,
-     "sync": {
-      "word": "percent",
-      "cue": "E08_S079",
-      "onset_s": 16.04
+     "before": {
+      "label": "CREW",
+      "value": 100,
+      "valueText": "100",
+      "claim": "C50"
      },
-     "claim": "C50"
+     "after": {
+      "label": "SUITS ORDERED",
+      "value": 150,
+      "valueText": "150",
+      "claim": "C50"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 17.97
     },
     "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
    }

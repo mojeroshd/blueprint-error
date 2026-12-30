@@ -52,7 +52,7 @@ def photo(n,caption,diagram=None,**opts):
 def card(n,title,sub,**opts): return ("card",F(n),title,sub,opts)
 def doc(n,caption,move="push-in",passage=None): return ("doc",F(n),caption,passage,move)
 def map2(n,label,points): return ("map2",F(n),label,points)
-def kinetic(n,statement,diagram): return ("kinetic",F(n) if n else None,statement,diagram)
+def kinetic(n,statement,diagram=None,**opts): return ("kinetic",F(n) if n else None,statement,diagram,opts)
 def quote(text,attribution,n=None,**opts): return ("quote",text,attribution,F(n) if n else None,opts)
 def number(value,unit,claim,syncword,label,labelword,asset=None,**opts):
     return ("number",F(asset) if asset else None,value,unit,claim,syncword,label,labelword,opts)
@@ -63,15 +63,15 @@ def dg(layout,*nodes): return (layout,"flow",[(n[0],n[1] if len(n)>2 else None,n
 GROUPS=[]
 def G(a,b,spec,**kw): GROUPS.append((a,b,spec,kw))
 G(1,1,photo(2,"OCEAN RANGER — NORTH ATLANTIC",camera_path=True),end_word="What")
-G(1,1,kinetic(48,"WET CONTROL PANEL",dg("chain+fray",("WET PANEL","wet"),("NEVER TRAINED","trained"),("RUN BY HAND","run"))),start_word="What")
+G(1,1,kinetic(48,"WET CONTROL PANEL",camera={"name":"slow-push-in","scaleFrom":1.0,"scaleTo":1.08,"txFrom":-6,"txTo":6,"tyFrom":0,"tyTo":0},focal={"x":0.5,"y":0.55}),start_word="What")
 G(2,2,map2(20,"EAST OF ST. JOHN'S",[[0.62,0.5],[0.8,0.56],[0.88,0.76]]),end_word="capsized")
 G(2,2,photo(43,"STANDBY VESSELS — TYPE EXAMPLE"),start_word="capsized")
 G(3,3,number("84","PEOPLE","C01","Eighty-four","EIGHTY-FOUR PEOPLE ABOARD","aboard",asset=49,count=False),end_word="Twenty-two")
 G(3,3,chart("ShareDonut2","RECOVERED AND NEVER FOUND",{"segments":[{"label":"RECOVERED","value":22,"valueText":"22","claim":"C01"},{"label":"NEVER FOUND","value":62,"valueText":"62","claim":"C01"}],"highlight":"NEVER FOUND","total":{"label":"PEOPLE ABOARD","value":84,"valueText":"84","claim":"C01"}}),start_word="Twenty-two")
 G(4,4,card(50,"NOT A STORM STORY","SAME FIELD, SAME NIGHT",camera=GENTLE),end_word="field")
-G(4,5,card(51,"THREE RIGS, ONE LOST","HIBERNIA FIELD",camera=GENTLE,diagram=dg("chain+fray",("SAME FIELD","field"),("EIGHT MILES AWAY","eight"),("ONLY ONE LOST","Only"))),start_word="field")
+G(4,5,card(51,"THREE RIGS, ONE LOST","8 AND 19 NAUTICAL MILES AWAY",camera=GENTLE,claim="C05"),start_word="field")
 G(6,6,quote("behind a window nobody had been told to cover","Blueprint Error"))
-G(7,8,number("408","FEET","C03","four","FOUR HUNDRED EIGHT FEET LONG","long",asset=42,count=False))
+G(7,8,number("408","FEET","C03","Ocean","FOUR HUNDRED EIGHT FEET LONG","long",asset=42,count=False,camera={"name":"slow-push-in","scaleFrom":1.02,"scaleTo":1.14,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0},focal={"x":0.5,"y":0.45}))
 G(9,9,card(52,"TWO HULLS, COLUMNS","STRUCTURAL COMPONENTS",camera=GENTLE))
 G(10,10,card(53,"BALLAST TANKS","PORT AND STARBOARD",camera=GENTLE))
 G(11,11,doc(54,"BALLAST CONTROL ROOM — FIG. 4","push-in"))
@@ -106,7 +106,7 @@ G(69,70,chart("UnitGrid2","NEWFOUNDLANDERS ABOARD",{"highlighted":56,"total":100
 G(71,72,card(71,"TWO INVESTIGATIONS","NTSB AND ROYAL COMMISSION",camera=GENTLE))
 G(73,74,doc(46,"USCG CONCLUSIONS — PORTLIGHT FAILURE","push-in",passage=[25,26]))
 G(75,77,quote("Closing the deadlights before the storm intensified would clearly have prevented the loss","Royal Commission Report One"))
-G(78,79,chart("UnitGrid2","EXPOSURE SUITS ORDERED",{"highlighted":100,"total":100,"countText":"150% OF CREW","syncword":"percent","claim":"C50","value":150,"valueText":"150"},asset=73))
+G(78,79,chart("AreaCompare","EXPOSURE SUITS ORDERED, % OF CREW",{"before":{"label":"CREW","value":100,"valueText":"100","claim":"C50"},"after":{"label":"SUITS ORDERED","value":150,"valueText":"150","claim":"C50"}},asset=73))
 G(80,81,card(5,"THE MISSING MANUAL","THE STORM WAS SURVIVABLE",camera=GENTLE))
 _cov=[x for a,b,_,_ in GROUPS for x in range(a,b+1)]
 assert sorted(set(_cov))==list(range(1,82)) and _cov==sorted(_cov), "groups must tile cues 1-81 in order"
@@ -244,7 +244,7 @@ def build_one(n,spec,start=None,end=None,sid=None,cue_ids=None):
     elif kind=="card":
         _,key,title,sub = spec[:4]; opts = spec[4] if len(spec)>4 else {}
         asset_fields(shot,key)
-        props["card"]={"title":title,"subline":sub,"reveal":[0.05,0.25],"out":round(dur-0.02,3)}
+        props["card"]={"title":title,"subline":sub,"reveal":[0.05,0.25],"out":round(dur-0.02,3),**( {"claim":opts["claim"]} if opts.get("claim") else {})}
         props["band_none"]="shown whole; no passage highlight applies"
         # diagram assets are portrait/square: focal centre keeps schematic crisp in card
         if registry[f"{key}.jpg"]["content_class"]=="diagram":
