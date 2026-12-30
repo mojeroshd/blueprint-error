@@ -1,0 +1,20 @@
+The biggest rig in the world survived the storm. What it could not survive was a wet control panel — and a crew never trained to run it by hand.
+
+At about 3 a.m. on February 15, 1982, the Ocean Ranger capsized in the North Atlantic, 166 nautical miles east of St. John's, Newfoundland. All 84 people aboard were lost. Two other rigs worked the same field that night and survived, and investigators found the Ocean Ranger had enough stability to withstand the storm — provided nothing else was pushing it over. Something else was: seawater through a broken portlight, 28 feet above the waterline, short-circuiting the ballast console so valves opened on their own. The steel deadlight covers existed, but no instruction or standing order said to close them. The operators had no formal training, the operating manual had no page for running ballast by hand, and the brass-rod backup they had been taught to use to close valves in fact opened them — 18 rods, up to 15 valves, water gravitating forward until the chain lockers flooded.
+
+Chapters:
+00:00 Survived the Storm
+00:46 The Biggest Rig
+01:55 Riding Out the Storm
+03:17 No Manual
+05:18 Twelve Degrees
+07:08 The Lifeboat
+07:57 The Reports
+
+Sources:
+- U.S. National Transportation Safety Board, Marine Accident Report NTSB-MAR-83-2, capsizing and sinking of the MODU Ocean Ranger (1983) — probable cause, stability finding, list progression, and recommendations are grounded in this report.
+- Royal Commission on the Ocean Ranger Marine Disaster, Report One (1984), chaired by Chief Justice T. Alexander Hickman — training, deadlight instructions, brass-rod misunderstanding, and the closing conclusions are grounded in this report. No Royal Commission report images are used; its closing conclusion is quoted on an asset-less card.
+- U.S. Coast Guard Marine Board of Investigation report on the Ocean Ranger (1982) — report cover, console and control-room figures, and conclusions, credited on screen to the U.S. Coast Guard.
+- Archival diagrams and photographs: U.S. Coast Guard Marine Board report and NTSB-MAR-83-2 (both U.S. federal government works, public domain), credited on screen to the U.S. Coast Guard and NTSB; generic storm, map, rig, porthole, lifeboat, exposure-suit, and present-day harbour images from Wikimedia Commons (public domain / CC BY / CC BY-SA, credited on screen) are captioned as generic, type-example, or present-day where they appear.
+
+Blueprint Error investigates the paperwork, design assumptions, and missing safeguards behind engineering failures.

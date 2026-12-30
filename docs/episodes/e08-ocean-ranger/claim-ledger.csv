@@ -1,0 +1,52 @@
+claim_id,claim,status,source,claim_value
+C01,Capsized about 0300 Feb 15 1982; 166 nmi east of St. John's; 84 aboard; 22 bodies recovered; 62 missing; inverted in about 260 ft; value $125M,confirmed,NTSB-MAR-83-2 Synopsis p.1,0300;15;1982;166;84;22;62;260;125
+C02,Capsized and sank between 0305 and 0310 Feb 15 1982 (RC: approximately 3:15 a.m.),confirmed,NTSB-MAR-83-2 / Royal Commission Report One Finding 1 p.74 / RC p.98,0305;0310;15;1982;3
+C03,408 ft long; self-propelled; ODECO-owned; drilling for Mobil Oil of Canada; largest semisubmersible in the world; entered service June 1976; built Mitsubishi Hiroshima,confirmed,NTSB-MAR-83-2 pp.2; 12,408;1976
+C04,15 U.S.; 68 Canadian; 1 British aboard (NTSB); 56 of 69 Canadians were Newfoundland residents (RC),confirmed,NTSB-MAR-83-2 / Royal Commission Report One p.2 / Preface,15;68;1;56;69
+C05,SEDCO 706 about 8 nmi NE and Zapata Ugland 19 nmi north; only Ocean Ranger of three rigs lost,confirmed,NTSB-MAR-83-2 / Royal Commission Report One p.2 / RC p.99,706;8;19
+C06,Forecast 1330 Feb 14: sustained 70 kt gusting 90 kt; 20 ft significant waves,confirmed,NTSB-MAR-83-2 p.2,1330;14;70;90;20
+C07,Hung off/sheared/riser disconnected by 1847; 20 ft heaves; riding out storm,confirmed,NTSB-MAR-83-2 pp.3-4,1847;20
+C08,2044 report: 50 ft+ seas; winds 90/100 kt; window out of control room; no problem reported,confirmed,NTSB-MAR-83-2 p.5,2044;50;90;100
+C09,2200 report: 55 ft seas; odd wave 65 ft; all equipment normal; 2330 weather report no problems,confirmed,NTSB-MAR-83-2 p.6,2200;55;65;2330
+C10,Max gust 88 kt 1630 Feb 14; significant wave about 33 ft; swell 23 ft at 2330; SEDCO max sea 59 ft 0300 Feb 15,confirmed,NTSB-MAR-83-2 p.30,88;1630;14;33;23;2330;59;0300;15
+C11,Sea 31F and air 24F morning Feb 15,confirmed,NTSB-MAR-83-2 p.29,31;24;15
+C12,Adequate intact stability to withstand storm provided no other overturning forces,confirmed,NTSB-MAR-83-2 Finding 7 p.74,
+C13,Ballast control room deck about 28 ft above waterline at 80 ft draft; chain locker openings about 71.5 ft,confirmed,NTSB-MAR-83-2 p.20,28;80;71.5
+C14,Four portlights; tempered glass; metal deadlights with securing devices; fixed 3/8-inch glass,confirmed,NTSB-MAR-83-2 pp.21; 73,3;8
+C15,Draft read from outside gauges via portholes; searchlight at night; no internal draft gauges,confirmed,NTSB-MAR-83-2 p.28,
+C16,Lack of remote draft reading made deadlights open as routine; dangerous habit,confirmed,Royal Commission Report One Ch.10 Conclusions,
+C17,No instructions for deadlights and no standing orders to close them in storm conditions,confirmed,Royal Commission Report One p.88,
+C18,Portlight #4 broke 7:45-8:00 p.m.; uniform pressure not debris; glass under specified thickness (RC); NTSB cause undetermined; one or two broke 1900-2200,confirmed,Royal Commission Report One / NTSB-MAR-83-2 RC p.88 / NTSB pp.54-55,4;7;45;8;00;1900;2200
+C19,Two broken portlights and all four deadlights found closed on wreck,confirmed,NTSB-MAR-83-2 p.11,
+C20,Water ingress estimates half a ton to over 20 tons; sufficient to wet panel across entire surface,confirmed,Royal Commission Report One p.88,20
+C21,Overheard: wet panel; shocks; mopping water and glass; valves opening on portside; gas/PA knocked out,confirmed,NTSB-MAR-83-2 pp.4-5,
+C22,Overheard about 2100: valves opening on their own; ET requested; positive electric shock in panel,confirmed,NTSB-MAR-83-2 p.5,2100
+C23,Seawater at switches/relays could open valves by themselves and kill indicator lights,confirmed,NTSB-MAR-83-2 p.73,
+C24,RC reconstruction: power restored 12:30-12:45 a.m.; short circuits opened sea chest/crossover/forward tank valves; sudden port bow list; pumping drew from aft tanks,confirmed,Royal Commission Report One pp.94-97,12;30;45
+C25,0052 distress severe list; about 0100 Jacobsen to Graham 8-10 degrees; isolate problem; 84 men,confirmed,NTSB-MAR-83-2 pp.6-7,0052;0100;8;10;84
+C26,0105 to Seaforth Highlander: listing to port; all countermeasures ineffective,confirmed,NTSB-MAR-83-2 p.7,0105
+C27,0109-0112 telex: severe list 10-15 degrees; 12 degrees and progressing; winds about 75 kt,confirmed,NTSB-MAR-83-2 pp.8-9,0109;0112;10;15;12;75
+C28,0130 crew to lifeboat stations / evacuation,confirmed,NTSB-MAR-83-2 / Royal Commission Report One p.6 / RC p.105,0130
+C29,About 0230 deckhands saw about 35 degree list; rig dark/no contact by about 0245,confirmed,NTSB-MAR-83-2 p.10,0230;35;0245
+C30,List from forward tank filling via ballast system not structural failure; chain locker flooding caused capsize,confirmed,NTSB-MAR-83-2 Findings 2-5 p.74,
+C31,Chain locker openings: three 6 sq ft chain pipes + three 25 sq ft wire rope trunks per corner column; trunks not shown in operating manual,confirmed,NTSB-MAR-83-2 p.16,6;25
+C32,Brass rod threaded into solenoid overrides spring; admits air; opens valve; release closes it,confirmed,NTSB-MAR-83-2 pp.26-27,
+C33,No evidence anyone aboard Feb 15 had used rods or any operating instructions for rods aboard,confirmed,NTSB-MAR-83-2 pp.28; 73,15
+C34,Former 1976-1981 senior operator did not know manual method; source switches only cut indicator power,confirmed,NTSB-MAR-83-2 pp.28; 73,1976;1981
+C35,Jennings 5.5 years no knowledge of rods; Porter notebook said rod closes stuck valve; Rathbun taught that; in fact it would open,confirmed,Royal Commission Report One p.34,5.5
+C36,18 manual rods inserted night of loss; up to 15 ballast tank valves opened; gravitation forward accelerated trim,confirmed,Royal Commission Report One pp.34; 98; Ch.10,18;15
+C37,Rathbun roustabout Jan 1980; operator Mar 1980; no formal training; Dyke promoted Dec 31 1981; no formal training,confirmed,Royal Commission Report One p.32,1980;31;1981
+C38,Policy 80 weeks + 24 weeks vs Rathbun 12 weeks; no courses/tests; fail-safe assumption,confirmed,Royal Commission Report One pp.32-34,80;24;12
+C39,Thompson toolpusher no marine qualifications/no ballast knowledge; Hauss master from Jan 26 1982; 20 days; insufficient ballast knowledge,confirmed,Royal Commission Report One / NTSB-MAR-83-2 RC pp.37-38 / NTSB Finding 15 p.75,26;1982;20
+C40,Manual deficient: chain locker downflooding; deadlight closure; manual control after console damage; ballast limits,confirmed,Royal Commission Report One Ch.1 Regulatory Structure,
+C41,Operating Manual lacked emergency electrical-malfunction and accidental-flooding/chain-locker guidance,confirmed,NTSB-MAR-83-2 Findings 17-18 p.75,
+C42,ODECO duties/training/SOP/emergency guidance/master indoctrination deficiencies,confirmed,NTSB-MAR-83-2 p.72; Findings 24-25 p.76,
+C43,Lifeboats 2x50 Harding + 2x58 Watercraft; No.3 lashed with no provisions; ten 20-person rafts; no exposure suits aboard,confirmed,NTSB-MAR-83-2 pp.28-29,2;50;58;3;20
+C44,Seaforth Highlander lifeboat alongside about 0150; capsized; 8-9 clinging; let go in about 1.5-2 min; raft ignored,confirmed,NTSB-MAR-83-2 pp.9-10,0150;8;9;1.5;2
+C45,Lifeboat capsize free-surface/bow hole + persons moving to one side; hypothermia immobilization,confirmed,NTSB-MAR-83-2 Findings 10 and 13 pp.74-75,
+C46,Probable cause quote: crew inability to manually control valves; ODECO training failure,confirmed,NTSB-MAR-83-2 p.77,
+C47,Quote: Closing deadlights before storm intensified would clearly have prevented loss,confirmed,Royal Commission Report One p.99,
+C48,Quote: closed deadlights + shut off electrical/air + clean up + retire = survived storm that night,confirmed,Royal Commission Report One Ch.10 Conclusions,
+C49,Recommendations M-83-8/9/13/14/23/25/27 licensing; certificated operators; manuals; portlights,confirmed,NTSB-MAR-83-2 pp.78-82,83;8;9;13;14;23;25;27
+C50,ODECO ordered exposure suits 150 percent of crew complement (100 percent baseline) May 19 1982; cold-water units by July 1982,confirmed,NTSB-MAR-83-2 p.78,150;100;19;1982
+C51,Derived: 84 aboard minus 56 Newfoundlanders = 28 all others,confirmed,NTSB-MAR-83-2 / Royal Commission Report One (derived),28;56;84

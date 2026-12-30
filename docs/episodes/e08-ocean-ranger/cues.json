@@ -1,0 +1,814 @@
+{
+ "spans": [
+  {
+   "id": "E08_S001",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "The biggest rig in the world survived the storm. What it could not survive was a wet control panel \u2014 and a crew never trained to run it by hand.",
+   "span_start": 0.0,
+   "span_end": 8.48,
+   "cue_start": 0.0,
+   "cue_end": 8.48
+  },
+  {
+   "id": "E08_S002",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "At about three in the morning on February fifteenth, nineteen eighty-two, the Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles east of St.",
+   "span_start": 8.48,
+   "span_end": 16.62,
+   "cue_start": 8.48,
+   "cue_end": 16.62
+  },
+  {
+   "id": "E08_S003",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "John's, Newfoundland. Eighty-four people were aboard. There were no survivors. Twenty-two bodies were recovered. Sixty-two were never found.",
+   "span_start": 16.62,
+   "span_end": 26.68,
+   "cue_start": 16.62,
+   "cue_end": 26.68
+  },
+  {
+   "id": "E08_S004",
+   "para": "3",
+   "beat": "cold-open",
+   "text": "That sounds like a storm story. It is not. Two other rigs worked the same field that night, eight and nineteen nautical miles away.",
+   "span_start": 26.68,
+   "span_end": 32.84,
+   "cue_start": 26.68,
+   "cue_end": 32.84
+  },
+  {
+   "id": "E08_S005",
+   "para": "3",
+   "beat": "cold-open",
+   "text": "Only the Ocean Ranger was lost. Investigators would say it had enough stability to withstand that storm \u2014 provided nothing else was pushing it over.",
+   "span_start": 32.84,
+   "span_end": 41.38,
+   "cue_start": 32.84,
+   "cue_end": 41.38
+  },
+  {
+   "id": "E08_S006",
+   "para": "4",
+   "beat": "cold-open",
+   "text": "Something else was, inside the rig, behind a window nobody had been told to cover.",
+   "span_start": 41.38,
+   "span_end": 46.42,
+   "cue_start": 41.38,
+   "cue_end": 46.42
+  },
+  {
+   "id": "E08_S007",
+   "para": "5",
+   "beat": "1-biggest-rig",
+   "text": "The Ocean Ranger was four hundred eight feet long, self-propelled, owned by ODECO of New Orleans and drilling a well for Mobil Oil of Canada on the Grand Banks.",
+   "span_start": 46.42,
+   "span_end": 54.38,
+   "cue_start": 46.42,
+   "cue_end": 54.38
+  },
+  {
+   "id": "E08_S008",
+   "para": "5",
+   "beat": "1-biggest-rig",
+   "text": "When it entered service in nineteen seventy-six, it was the largest semisubmersible drilling rig in the world.",
+   "span_start": 54.38,
+   "span_end": 59.68,
+   "cue_start": 54.38,
+   "cue_end": 59.68
+  },
+  {
+   "id": "E08_S009",
+   "para": "6",
+   "beat": "1-biggest-rig",
+   "text": "A semisubmersible floats on two submerged hulls, held up by columns. To stay level, you move ballast water between tanks in those hulls.",
+   "span_start": 59.68,
+   "span_end": 67.08,
+   "cue_start": 59.68,
+   "cue_end": 67.08
+  },
+  {
+   "id": "E08_S010",
+   "para": "6",
+   "beat": "1-biggest-rig",
+   "text": "That job belonged to two ballast control operators, working twelve-hour shifts, in a control room inside one of the columns.",
+   "span_start": 67.08,
+   "span_end": 72.768,
+   "cue_start": 67.08,
+   "cue_end": 72.768
+  },
+  {
+   "id": "E08_S011",
+   "para": "7",
+   "beat": "1-biggest-rig",
+   "text": "Here is the first problem. The deck of that room was about twenty-eight feet above the waterline. It had four portlights \u2014 round windows, each with a steel cover called a deadlight that could be lowered and secured over the glass.",
+   "span_start": 72.768,
+   "span_end": 84.328,
+   "cue_start": 72.768,
+   "cue_end": 84.328
+  },
+  {
+   "id": "E08_S012",
+   "para": "8",
+   "beat": "1-biggest-rig",
+   "text": "Why windows that low? The operator read the rig's draft from gauges mounted outside, on the columns. There were no internal draft gauges.",
+   "span_start": 84.328,
+   "span_end": 92.188,
+   "cue_start": 84.328,
+   "cue_end": 92.188
+  },
+  {
+   "id": "E08_S013",
+   "para": "8",
+   "beat": "1-biggest-rig",
+   "text": "At night, he used a portable searchlight. So the deadlights stayed open as a routine matter: a dangerous habit, the Royal Commission said, created by the design itself.",
+   "span_start": 92.188,
+   "span_end": 100.948,
+   "cue_start": 92.188,
+   "cue_end": 100.948
+  },
+  {
+   "id": "E08_S014",
+   "para": "9",
+   "beat": "1-biggest-rig",
+   "text": "And nobody had written down the obvious order. The Commission found there were no instructions for the use of these deadlights, and no standing orders that they be closed during storm conditions.",
+   "span_start": 100.948,
+   "span_end": 111.408,
+   "cue_start": 100.948,
+   "cue_end": 111.408
+  },
+  {
+   "id": "E08_S015",
+   "para": "9",
+   "beat": "1-biggest-rig",
+   "text": "The cover existed. The rule to close it did not.",
+   "span_start": 111.408,
+   "span_end": 115.208,
+   "cue_start": 111.408,
+   "cue_end": 115.208
+  },
+  {
+   "id": "E08_S016",
+   "para": "10",
+   "beat": "2-riding-storm",
+   "text": "On February fourteenth, the forecast called for sustained winds of seventy knots, gusting to ninety. By early evening the crew had hung off the drill pipe, sheared it, disconnected the riser, and settled in to ride out the storm.",
+   "span_start": 115.208,
+   "span_end": 127.348,
+   "cue_start": 115.208,
+   "cue_end": 127.348
+  },
+  {
+   "id": "E08_S017",
+   "para": "10",
+   "beat": "2-riding-storm",
+   "text": "Twenty-foot heaves.",
+   "span_start": 127.348,
+   "span_end": 129.588,
+   "cue_start": 127.348,
+   "cue_end": 129.588
+  },
+  {
+   "id": "E08_S018",
+   "para": "11",
+   "beat": "2-riding-storm",
+   "text": "Between a quarter to eight and eight that evening, one of the portlights in the ballast control room broke.",
+   "span_start": 129.588,
+   "span_end": 134.797,
+   "cue_start": 129.588,
+   "cue_end": 134.797
+  },
+  {
+   "id": "E08_S019",
+   "para": "12",
+   "beat": "2-riding-storm",
+   "text": "The neighboring rig, the SEDCO seven oh six, overheard the radio traffic. A wet panel. A man getting shocks off it.",
+   "span_start": 134.797,
+   "span_end": 141.537,
+   "cue_start": 134.797,
+   "cue_end": 141.537
+  },
+  {
+   "id": "E08_S020",
+   "para": "12",
+   "beat": "2-riding-storm",
+   "text": "Then, relief in their voices: mopping up water and picking up glass.",
+   "span_start": 141.537,
+   "span_end": 145.857,
+   "cue_start": 141.537,
+   "cue_end": 145.857
+  },
+  {
+   "id": "E08_S021",
+   "para": "13",
+   "beat": "2-riding-storm",
+   "text": "That night, Mobil's senior drilling foreman aboard, Jack Jacobsen, reported to his superintendent ashore, Merv Graham. Seas over fifty feet.",
+   "span_start": 145.857,
+   "span_end": 153.957,
+   "cue_start": 145.857,
+   "cue_end": 153.957
+  },
+  {
+   "id": "E08_S022",
+   "para": "13",
+   "beat": "2-riding-storm",
+   "text": "Winds in the ninety to one hundred knot range. A window taken out of the control room. And: no problem.",
+   "span_start": 153.957,
+   "span_end": 159.417,
+   "cue_start": 153.957,
+   "cue_end": 159.417
+  },
+  {
+   "id": "E08_S023",
+   "para": "13",
+   "beat": "2-riding-storm",
+   "text": "All equipment functioning properly.",
+   "span_start": 159.417,
+   "span_end": 161.817,
+   "cue_start": 159.417,
+   "cue_end": 161.817
+  },
+  {
+   "id": "E08_S024",
+   "para": "14",
+   "beat": "2-riding-storm",
+   "text": "But the overheard traffic told a different story. Water and glass on the floor. All valves opening on the port side.",
+   "span_start": 161.817,
+   "span_end": 168.077,
+   "cue_start": 161.817,
+   "cue_end": 168.077
+  },
+  {
+   "id": "E08_S025",
+   "para": "14",
+   "beat": "2-riding-storm",
+   "text": "Gas detection and public address knocked out. Electrical shocks. At about nine: valves are opening on their own.",
+   "span_start": 168.077,
+   "span_end": 174.937,
+   "cue_start": 168.077,
+   "cue_end": 174.937
+  },
+  {
+   "id": "E08_S026",
+   "para": "15",
+   "beat": "2-riding-storm",
+   "text": "By ten p.m. the report ashore was still reassuring \u2014 seas of fifty-five feet, the odd wave to sixty-five, all equipment normal.",
+   "span_start": 174.937,
+   "span_end": 182.277,
+   "cue_start": 174.937,
+   "cue_end": 182.277
+  },
+  {
+   "id": "E08_S027",
+   "para": "15",
+   "beat": "2-riding-storm",
+   "text": "At eleven thirty, a routine weather report mentioned no problems at all.",
+   "span_start": 182.277,
+   "span_end": 186.877,
+   "cue_start": 182.277,
+   "cue_end": 186.877
+  },
+  {
+   "id": "E08_S028",
+   "para": "16",
+   "beat": "2-riding-storm",
+   "text": "A window breaks. A panel gets wet. Valves open by themselves. For hours, everyone believes it is cleaned up and normal.",
+   "span_start": 186.877,
+   "span_end": 194.177,
+   "cue_start": 186.877,
+   "cue_end": 194.177
+  },
+  {
+   "id": "E08_S029",
+   "para": "16",
+   "beat": "2-riding-storm",
+   "text": "What was happening inside that console \u2014 and who was trained to stop it?",
+   "span_start": 194.177,
+   "span_end": 197.637,
+   "cue_start": 194.177,
+   "cue_end": 197.637
+  },
+  {
+   "id": "E08_S030",
+   "para": "17",
+   "beat": "3-no-manual",
+   "text": "Senior operator Donald Rathbun joined ODECO as a roustabout \u2014 the entry-level laborer \u2014 in January nineteen eighty, with no drilling or marine experience.",
+   "span_start": 197.637,
+   "span_end": 208.125,
+   "cue_start": 197.637,
+   "cue_end": 208.125
+  },
+  {
+   "id": "E08_S031",
+   "para": "17",
+   "beat": "3-no-manual",
+   "text": "Two months later he was a ballast control operator, learning on the job. The Royal Commission states it plainly: he had no formal training in his functions or responsibilities in the ballast control room.",
+   "span_start": 208.125,
+   "span_end": 219.745,
+   "cue_start": 208.125,
+   "cue_end": 219.745
+  },
+  {
+   "id": "E08_S032",
+   "para": "18",
+   "beat": "3-no-manual",
+   "text": "Junior operator Domenic Dyke, a Newfoundlander, was promoted on December thirty-first, nineteen eighty-one \u2014 about six weeks before the loss.",
+   "span_start": 219.745,
+   "span_end": 227.225,
+   "cue_start": 219.745,
+   "cue_end": 227.225
+  },
+  {
+   "id": "E08_S033",
+   "para": "18",
+   "beat": "3-no-manual",
+   "text": "He, too, received no formal training.",
+   "span_start": 227.225,
+   "span_end": 229.765,
+   "cue_start": 227.225,
+   "cue_end": 229.765
+  },
+  {
+   "id": "E08_S034",
+   "para": "19",
+   "beat": "3-no-manual",
+   "text": "ODECO's stated policy required eighty weeks of rig experience, then twenty-four weeks of training. Rathbun had twelve weeks.",
+   "span_start": 229.765,
+   "span_end": 237.225,
+   "cue_start": 229.765,
+   "cue_end": 237.225
+  },
+  {
+   "id": "E08_S035",
+   "para": "19",
+   "beat": "3-no-manual",
+   "text": "No courses. No tests. Nothing on the electrical system, or on how ballast water gravitates between tanks. The training rested, the Commission said, on the erroneous assumption that the ballast system was fail-safe.",
+   "span_start": 237.225,
+   "span_end": 251.605,
+   "cue_start": 237.225,
+   "cue_end": 251.605
+  },
+  {
+   "id": "E08_S036",
+   "para": "20",
+   "beat": "3-no-manual",
+   "text": "Above them, the chain of command was just as thin. Toolpusher Kent Thompson, the person in charge, had no marine qualifications and no knowledge of the ballasting system.",
+   "span_start": 251.605,
+   "span_end": 261.685,
+   "cue_start": 251.605,
+   "cue_end": 261.685
+  },
+  {
+   "id": "E08_S037",
+   "para": "20",
+   "beat": "3-no-manual",
+   "text": "Captain Clarence Hauss, the licensed master, had been aboard only twenty days, without sufficient knowledge of that system.",
+   "span_start": 261.685,
+   "span_end": 267.932,
+   "cue_start": 261.685,
+   "cue_end": 267.932
+  },
+  {
+   "id": "E08_S038",
+   "para": "21",
+   "beat": "3-no-manual",
+   "text": "And the operating manual? No guidance on chain-locker flooding. No direction to close the deadlights. No procedure for running ballast by hand if the console was damaged.",
+   "span_start": 267.932,
+   "span_end": 279.792,
+   "cue_start": 267.932,
+   "cue_end": 279.792
+  },
+  {
+   "id": "E08_S039",
+   "para": "21",
+   "beat": "3-no-manual",
+   "text": "Nothing on pump limits.",
+   "span_start": 279.792,
+   "span_end": 281.872,
+   "cue_start": 279.792,
+   "cue_end": 281.872
+  },
+  {
+   "id": "E08_S040",
+   "para": "22",
+   "beat": "3-no-manual",
+   "text": "There was a backup: brass rods in a box behind a panel, screwed into the solenoid valves to work them without electricity.",
+   "span_start": 281.872,
+   "span_end": 289.332,
+   "cue_start": 281.872,
+   "cue_end": 289.332
+  },
+  {
+   "id": "E08_S041",
+   "para": "22",
+   "beat": "3-no-manual",
+   "text": "But an operator who had worked that room five and a half years had no knowledge of their existence, let alone their purpose.",
+   "span_start": 289.332,
+   "span_end": 295.932,
+   "cue_start": 289.332,
+   "cue_end": 295.932
+  },
+  {
+   "id": "E08_S042",
+   "para": "22",
+   "beat": "3-no-manual",
+   "text": "No instructions for the rods existed aboard.",
+   "span_start": 295.932,
+   "span_end": 298.712,
+   "cue_start": 295.932,
+   "cue_end": 298.712
+  },
+  {
+   "id": "E08_S043",
+   "para": "23",
+   "beat": "3-no-manual",
+   "text": "Worse, the one explanation passed operator to operator was backwards. Trainee Bruce Porter wrote in his notebook: should a valve become stuck open, you can close it manually with the rod.",
+   "span_start": 298.712,
+   "span_end": 308.972,
+   "cue_start": 298.712,
+   "cue_end": 308.972
+  },
+  {
+   "id": "E08_S044",
+   "para": "23",
+   "beat": "3-no-manual",
+   "text": "Rathbun taught him that. The Commission's verdict is four words. In fact, it would open.",
+   "span_start": 308.972,
+   "span_end": 315.372,
+   "cue_start": 308.972,
+   "cue_end": 315.372
+  },
+  {
+   "id": "E08_S045",
+   "para": "24",
+   "beat": "3-no-manual",
+   "text": "Remember that. It is about to matter more than the storm.",
+   "span_start": 315.372,
+   "span_end": 318.852,
+   "cue_start": 315.372,
+   "cue_end": 318.852
+  },
+  {
+   "id": "E08_S046",
+   "para": "25",
+   "beat": "4-twelve-degrees",
+   "text": "Seawater completes circuits never meant to be completed. Water at the switch bases or on relay terminals could activate solenoid valves and open ballast valves by themselves.",
+   "span_start": 318.852,
+   "span_end": 328.712,
+   "cue_start": 318.852,
+   "cue_end": 328.712
+  },
+  {
+   "id": "E08_S047",
+   "para": "25",
+   "beat": "4-twelve-degrees",
+   "text": "It could also kill the red indicator lights \u2014 hiding which valves were truly open.",
+   "span_start": 328.712,
+   "span_end": 333.892,
+   "cue_start": 328.712,
+   "cue_end": 333.892
+  },
+  {
+   "id": "E08_S048",
+   "para": "26",
+   "beat": "4-twelve-degrees",
+   "text": "The Royal Commission reconstructed the final hours this way. After midnight, power was restored to the wet panel.",
+   "span_start": 333.892,
+   "span_end": 340.512,
+   "cue_start": 333.892,
+   "cue_end": 340.512
+  },
+  {
+   "id": "E08_S049",
+   "para": "26",
+   "beat": "4-twelve-degrees",
+   "text": "Short circuits opened valves, including the sea chest and a forward port tank. The rig took a sudden list by the port bow.",
+   "span_start": 340.512,
+   "span_end": 348.553,
+   "cue_start": 340.512,
+   "cue_end": 348.553
+  },
+  {
+   "id": "E08_S050",
+   "para": "27",
+   "beat": "4-twelve-degrees",
+   "text": "At twelve fifty-two a.m., distress: severe list, immediate assistance. At about one a.m., Jacobsen called Graham at home.",
+   "span_start": 348.553,
+   "span_end": 357.193,
+   "cue_start": 348.553,
+   "cue_end": 357.193
+  },
+  {
+   "id": "E08_S051",
+   "para": "27",
+   "beat": "4-twelve-degrees",
+   "text": "Down eight to ten degrees. Trying to isolate the problem. They did not know what the problem was.",
+   "span_start": 357.193,
+   "span_end": 362.633,
+   "cue_start": 357.193,
+   "cue_end": 362.633
+  },
+  {
+   "id": "E08_S052",
+   "para": "27",
+   "beat": "4-twelve-degrees",
+   "text": "Eighty-four men aboard.",
+   "span_start": 362.633,
+   "span_end": 364.573,
+   "cue_start": 362.633,
+   "cue_end": 364.573
+  },
+  {
+   "id": "E08_S053",
+   "para": "28",
+   "beat": "4-twelve-degrees",
+   "text": "At one oh five, the standby boat Seaforth Highlander was asked to come closer: we are listing to port, and all countermeasures are ineffective.",
+   "span_start": 364.573,
+   "span_end": 372.253,
+   "cue_start": 364.573,
+   "cue_end": 372.253
+  },
+  {
+   "id": "E08_S054",
+   "para": "28",
+   "beat": "4-twelve-degrees",
+   "text": "At one oh nine, a telex to the U.S. Coast Guard in New York: severe list, ten to fifteen degrees \u2014 twelve degrees and progressing.",
+   "span_start": 372.253,
+   "span_end": 379.873,
+   "cue_start": 372.253,
+   "cue_end": 379.873
+  },
+  {
+   "id": "E08_S055",
+   "para": "29",
+   "beat": "4-twelve-degrees",
+   "text": "The crew closed the manual sea chest valves and pumped to empty the forward tanks. But if aft tank valves stood open \u2014 opened by the same short circuits \u2014 the pumps drew from the stern first.",
+   "span_start": 379.873,
+   "span_end": 390.573,
+   "cue_start": 379.873,
+   "cue_end": 390.573
+  },
+  {
+   "id": "E08_S056",
+   "para": "29",
+   "beat": "4-twelve-degrees",
+   "text": "Pumping made the bow trim worse. Every correct-looking action pushed the rig further over.",
+   "span_start": 390.573,
+   "span_end": 395.973,
+   "cue_start": 390.573,
+   "cue_end": 395.973
+  },
+  {
+   "id": "E08_S057",
+   "para": "30",
+   "beat": "4-twelve-degrees",
+   "text": "Then, the rods. Eighteen were found inserted in the console, in an effort to close valves thought stuck open.",
+   "span_start": 395.973,
+   "span_end": 402.073,
+   "cue_start": 395.973,
+   "cue_end": 402.073
+  },
+  {
+   "id": "E08_S058",
+   "para": "30",
+   "beat": "4-twelve-degrees",
+   "text": "In fact, insertion opened the valves \u2014 up to fifteen ballast tank valves \u2014 letting water gravitate forward.",
+   "span_start": 402.073,
+   "span_end": 408.553,
+   "cue_start": 402.073,
+   "cue_end": 408.553
+  },
+  {
+   "id": "E08_S059",
+   "para": "31",
+   "beat": "4-twelve-degrees",
+   "text": "The men were not careless. They did what they had been taught. What they had been taught was wrong, and nobody had written down the right way.",
+   "span_start": 408.553,
+   "span_end": 416.094,
+   "cue_start": 408.553,
+   "cue_end": 416.094
+  },
+  {
+   "id": "E08_S060",
+   "para": "32",
+   "beat": "4-twelve-degrees",
+   "text": "At that list, the sea reached openings atop the forward columns, into the anchor chain lockers \u2014 some not even shown in the operating manual.",
+   "span_start": 416.094,
+   "span_end": 423.374,
+   "cue_start": 416.094,
+   "cue_end": 423.374
+  },
+  {
+   "id": "E08_S061",
+   "para": "32",
+   "beat": "4-twelve-degrees",
+   "text": "The lockers flooded. That flooding is what the Safety Board named as the probable cause of the capsize.",
+   "span_start": 423.374,
+   "span_end": 428.934,
+   "cue_start": 423.374,
+   "cue_end": 428.934
+  },
+  {
+   "id": "E08_S062",
+   "para": "33",
+   "beat": "4-twelve-degrees",
+   "text": "At one thirty, the crew went to lifeboat stations.",
+   "span_start": 428.934,
+   "span_end": 431.634,
+   "cue_start": 428.934,
+   "cue_end": 431.634
+  },
+  {
+   "id": "E08_S063",
+   "para": "34",
+   "beat": "5-lifeboat",
+   "text": "There were no exposure suits aboard the Ocean Ranger. The sea that morning was thirty-one degrees Fahrenheit. The air was twenty-four.",
+   "span_start": 431.634,
+   "span_end": 438.154,
+   "cue_start": 431.634,
+   "cue_end": 438.154
+  },
+  {
+   "id": "E08_S064",
+   "para": "35",
+   "beat": "5-lifeboat",
+   "text": "At about one fifty, the Seaforth Highlander found a lifeboat under power, flares going up. Lines were thrown.",
+   "span_start": 438.154,
+   "span_end": 443.774,
+   "cue_start": 438.154,
+   "cue_end": 443.774
+  },
+  {
+   "id": "E08_S065",
+   "para": "35",
+   "beat": "5-lifeboat",
+   "text": "One was made fast. Men came out of the enclosed boat and stood on its side, ready to transfer.",
+   "span_start": 443.774,
+   "span_end": 449.174,
+   "cue_start": 443.774,
+   "cue_end": 449.174
+  },
+  {
+   "id": "E08_S066",
+   "para": "36",
+   "beat": "5-lifeboat",
+   "text": "The boat capsized, slowly, in front of the rescue ship. Eight or nine men clung to it in lifejackets.",
+   "span_start": 449.174,
+   "span_end": 455.134,
+   "cue_start": 449.174,
+   "cue_end": 455.134
+  },
+  {
+   "id": "E08_S067",
+   "para": "36",
+   "beat": "5-lifeboat",
+   "text": "Within about two minutes, they let go. The Highlander threw a liferaft that inflated right beside them. The captain testified that no man in the water made any effort to grab it.",
+   "span_start": 455.134,
+   "span_end": 464.234,
+   "cue_start": 455.134,
+   "cue_end": 464.234
+  },
+  {
+   "id": "E08_S068",
+   "para": "36",
+   "beat": "5-lifeboat",
+   "text": "Hypothermia had already taken that ability away.",
+   "span_start": 464.234,
+   "span_end": 467.114,
+   "cue_start": 464.234,
+   "cue_end": 467.114
+  },
+  {
+   "id": "E08_S069",
+   "para": "37",
+   "beat": "5-lifeboat",
+   "text": "The Ocean Ranger capsized and sank between three oh five and three ten that morning, upside down, in about two hundred sixty feet of water.",
+   "span_start": 467.114,
+   "span_end": 473.854,
+   "cue_start": 467.114,
+   "cue_end": 473.854
+  },
+  {
+   "id": "E08_S070",
+   "para": "37",
+   "beat": "5-lifeboat",
+   "text": "Of the eighty-four people aboard, fifty-six were Newfoundlanders.",
+   "span_start": 473.854,
+   "span_end": 477.374,
+   "cue_start": 473.854,
+   "cue_end": 477.374
+  },
+  {
+   "id": "E08_S071",
+   "para": "38",
+   "beat": "6-reports",
+   "text": "Two investigations followed: the U.S. National Transportation Safety Board, and a Royal Commission chaired by Chief Justice T.",
+   "span_start": 477.374,
+   "span_end": 483.234,
+   "cue_start": 477.374,
+   "cue_end": 483.234
+  },
+  {
+   "id": "E08_S072",
+   "para": "38",
+   "beat": "6-reports",
+   "text": "Alexander Hickman.",
+   "span_start": 483.234,
+   "span_end": 485.114,
+   "cue_start": 483.234,
+   "cue_end": 485.114
+  },
+  {
+   "id": "E08_S073",
+   "para": "39",
+   "beat": "6-reports",
+   "text": "The Safety Board named the chain-locker flooding as probable cause, from a list caused by the console malfunction and the crew's inability to control the valves by hand.",
+   "span_start": 485.114,
+   "span_end": 495.494,
+   "cue_start": 485.114,
+   "cue_end": 495.494
+  },
+  {
+   "id": "E08_S074",
+   "para": "39",
+   "beat": "6-reports",
+   "text": "Contributing: ODECO management's failure to provide sufficient training.",
+   "span_start": 495.494,
+   "span_end": 500.114,
+   "cue_start": 495.494,
+   "cue_end": 500.114
+  },
+  {
+   "id": "E08_S075",
+   "para": "40",
+   "beat": "6-reports",
+   "text": "The Royal Commission was blunter. Closing the deadlights before the storm intensified would clearly have prevented the loss.",
+   "span_start": 500.114,
+   "span_end": 506.934,
+   "cue_start": 500.114,
+   "cue_end": 506.934
+  },
+  {
+   "id": "E08_S076",
+   "para": "40",
+   "beat": "6-reports",
+   "text": "Had the crew only closed the deadlights, shut off the electrical and air supplies, cleaned up the water and glass, and retired for the evening, the Ocean Ranger and its crew would have survived the storm that night.",
+   "span_start": 506.934,
+   "span_end": 518.234,
+   "cue_start": 506.934,
+   "cue_end": 518.234
+  },
+  {
+   "id": "E08_S077",
+   "para": "41",
+   "beat": "6-reports",
+   "text": "The fix was to turn it off and go to bed. Nobody aboard knew that, because nobody had been trained, and the manual had no page for it.",
+   "span_start": 518.234,
+   "span_end": 527.074,
+   "cue_start": 518.234,
+   "cue_end": 527.074
+  },
+  {
+   "id": "E08_S078",
+   "para": "42",
+   "beat": "6-reports",
+   "text": "Afterward, recommendations wrote the missing pages into rules: licensed masters, certificated ballast operators, stability school, manuals covering accidental flooding, exposure suits for everyone aboard.",
+   "span_start": 527.074,
+   "span_end": 540.954,
+   "cue_start": 527.074,
+   "cue_end": 540.954
+  },
+  {
+   "id": "E08_S079",
+   "para": "42",
+   "beat": "6-reports",
+   "text": "ODECO ordered suits for one hundred fifty percent of the people on its rigs.",
+   "span_start": 540.954,
+   "span_end": 545.194,
+   "cue_start": 540.954,
+   "cue_end": 545.194
+  },
+  {
+   "id": "E08_S080",
+   "para": "43",
+   "beat": "6-reports",
+   "text": "The ledger is short. One broken window, twenty-eight feet above the sea. One wet panel. Eighteen brass rods, turned the wrong way by men taught the wrong lesson.",
+   "span_start": 545.194,
+   "span_end": 556.714,
+   "cue_start": 545.194,
+   "cue_end": 556.714
+  },
+  {
+   "id": "E08_S081",
+   "para": "43",
+   "beat": "6-reports",
+   "text": "Eighty-four people. The storm was survivable. The missing manual was not.",
+   "span_start": 556.714,
+   "span_end": 562.674,
+   "cue_start": 556.714,
+   "cue_end": 562.674
+  }
+ ]
+}

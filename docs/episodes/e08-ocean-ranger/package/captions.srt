@@ -1,0 +1,672 @@
+1
+00:00:00,000 --> 00:00:02,620
+The biggest rig in the world survived the storm.
+
+2
+00:00:02,880 --> 00:00:05,660
+What it could not survive was a wet control panel — and
+
+3
+00:00:05,660 --> 00:00:07,460
+a crew never trained to run it by hand.
+
+4
+00:00:08,480 --> 00:00:11,600
+At about three in the morning on February fifteenth, nineteen eighty-two, the
+
+5
+00:00:11,600 --> 00:00:15,960
+Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles
+
+6
+00:00:15,960 --> 00:00:17,080
+east of St. John's, Newfoundland.
+
+7
+00:00:17,080 --> 00:00:21,080
+Eighty-four people were aboard. There were no survivors.
+
+8
+00:00:22,400 --> 00:00:25,380
+Twenty-two bodies were recovered. Sixty-two were never found.
+
+9
+00:00:26,680 --> 00:00:27,780
+That sounds like a storm story.
+
+10
+00:00:27,780 --> 00:00:31,040
+It is not. Two other rigs worked the same field that night,
+
+11
+00:00:31,040 --> 00:00:32,800
+eight and nineteen nautical miles away.
+
+12
+00:00:32,840 --> 00:00:34,800
+Only the Ocean Ranger was lost.
+
+13
+00:00:35,440 --> 00:00:38,650
+Investigators would say it had enough stability to withstand that storm —
+
+14
+00:00:38,700 --> 00:00:40,680
+provided nothing else was pushing it over.
+
+15
+00:00:41,380 --> 00:00:44,780
+Something else was, inside the rig, behind a window nobody had been
+
+16
+00:00:44,780 --> 00:00:48,460
+told to cover. The Ocean Ranger was four hundred eight feet long,
+
+17
+00:00:48,460 --> 00:00:51,760
+self-propelled, owned by ODECO of New Orleans and drilling a well for
+
+18
+00:00:51,760 --> 00:00:53,460
+Mobil Oil of Canada on the Grand Banks.
+
+19
+00:00:54,380 --> 00:00:57,500
+When it entered service in nineteen seventy-six, it was the largest semisubmersible
+
+20
+00:00:57,500 --> 00:00:59,120
+drilling rig in the world.
+
+21
+00:00:59,680 --> 00:01:02,760
+A semisubmersible floats on two submerged hulls, held up by columns.
+
+22
+00:01:03,380 --> 00:01:06,180
+To stay level, you move ballast water between tanks in those hulls.
+
+23
+00:01:07,080 --> 00:01:10,188
+That job belonged to two ballast control operators, working twelve-hour shifts, in
+
+24
+00:01:10,188 --> 00:01:12,768
+a control room inside one of the columns.
+
+25
+00:01:12,768 --> 00:01:14,248
+Here is the first problem.
+
+26
+00:01:14,248 --> 00:01:17,748
+The deck of that room was about twenty-eight feet above the waterline.
+
+27
+00:01:17,748 --> 00:01:20,728
+It had four portlights — round windows, each with a steel cover
+
+28
+00:01:20,728 --> 00:01:24,328
+called a deadlight that could be lowered and secured over the glass.
+
+29
+00:01:24,328 --> 00:01:27,868
+Why windows that low? The operator read the rig's draft from gauges
+
+30
+00:01:27,868 --> 00:01:30,048
+mounted outside, on the columns.
+
+31
+00:01:30,048 --> 00:01:31,868
+There were no internal draft gauges.
+
+32
+00:01:32,188 --> 00:01:34,188
+At night, he used a portable searchlight.
+
+33
+00:01:34,528 --> 00:01:37,668
+So the deadlights stayed open as a routine matter: a dangerous habit,
+
+34
+00:01:37,668 --> 00:01:40,068
+the Royal Commission said, created by the design itself.
+
+35
+00:01:40,948 --> 00:01:43,608
+And nobody had written down the obvious order.
+
+36
+00:01:43,828 --> 00:01:46,908
+The Commission found there were no instructions for the use of these
+
+37
+00:01:46,908 --> 00:01:51,288
+deadlights, and no standing orders that they be closed during storm conditions.
+
+38
+00:01:51,408 --> 00:01:53,988
+The cover existed. The rule to close it did not.
+
+39
+00:01:55,208 --> 00:01:59,588
+On February fourteenth, the forecast called for sustained winds of seventy knots,
+
+40
+00:01:59,588 --> 00:02:03,048
+gusting to ninety. By early evening the crew had hung off the
+
+41
+00:02:03,048 --> 00:02:06,768
+drill pipe, sheared it, disconnected the riser, and settled in to ride
+
+42
+00:02:06,768 --> 00:02:09,768
+out the storm. Twenty-foot heaves.
+
+43
+00:02:09,588 --> 00:02:12,228
+Between a quarter to eight and eight that evening, one of the
+
+44
+00:02:12,228 --> 00:02:14,497
+portlights in the ballast control room broke.
+
+45
+00:02:14,797 --> 00:02:18,697
+The neighboring rig, the SEDCO seven oh six, overheard the radio traffic.
+
+46
+00:02:18,777 --> 00:02:20,997
+A wet panel. A man getting shocks off it.
+
+47
+00:02:21,537 --> 00:02:25,297
+Then, relief in their voices: mopping up water and picking up glass.
+
+48
+00:02:25,857 --> 00:02:29,957
+That night, Mobil's senior drilling foreman aboard, Jack Jacobsen, reported to his
+
+49
+00:02:29,957 --> 00:02:33,397
+superintendent ashore, Merv Graham. Seas over fifty feet.
+
+50
+00:02:33,957 --> 00:02:36,097
+Winds in the ninety to one hundred knot range.
+
+51
+00:02:36,097 --> 00:02:38,017
+A window taken out of the control room.
+
+52
+00:02:37,917 --> 00:02:41,817
+And: no problem. All equipment functioning properly.
+
+53
+00:02:41,817 --> 00:02:44,257
+But the overheard traffic told a different story.
+
+54
+00:02:44,417 --> 00:02:45,937
+Water and glass on the floor.
+
+55
+00:02:45,937 --> 00:02:48,077
+All valves opening on the port side.
+
+56
+00:02:48,077 --> 00:02:50,437
+Gas detection and public address knocked out.
+
+57
+00:02:50,437 --> 00:02:54,937
+Electrical shocks. At about nine: valves are opening on their own.
+
+58
+00:02:54,937 --> 00:02:58,197
+By ten p.m. the report ashore was still reassuring — seas of
+
+59
+00:02:58,197 --> 00:03:01,537
+fifty-five feet, the odd wave to sixty-five, all equipment normal.
+
+60
+00:03:02,277 --> 00:03:06,877
+At eleven thirty, a routine weather report mentioned no problems at all.
+
+61
+00:03:06,877 --> 00:03:09,497
+A window breaks. A panel gets wet.
+
+62
+00:03:09,497 --> 00:03:13,097
+Valves open by themselves. For hours, everyone believes it is cleaned up
+
+63
+00:03:13,097 --> 00:03:16,917
+and normal. What was happening inside that console — and who was
+
+64
+00:03:16,917 --> 00:03:21,485
+trained to stop it? Senior operator Donald Rathbun joined ODECO as a
+
+65
+00:03:21,485 --> 00:03:25,625
+roustabout — the entry-level laborer — in January nineteen eighty, with no
+
+66
+00:03:25,625 --> 00:03:30,145
+drilling or marine experience. Two months later he was a ballast control
+
+67
+00:03:30,145 --> 00:03:31,785
+operator, learning on the job.
+
+68
+00:03:32,585 --> 00:03:36,265
+The Royal Commission states it plainly: he had no formal training in
+
+69
+00:03:36,265 --> 00:03:38,905
+his functions or responsibilities in the ballast control room.
+
+70
+00:03:39,745 --> 00:03:44,475
+Junior operator Domenic Dyke, a Newfoundlander, was promoted on December thirty-first, nineteen
+
+71
+00:03:44,475 --> 00:03:47,225
+eighty-one — about six weeks before the loss.
+
+72
+00:03:47,225 --> 00:03:48,765
+He, too, received no formal training.
+
+73
+00:03:49,765 --> 00:03:54,525
+ODECO's stated policy required eighty weeks of rig experience, then twenty-four weeks
+
+74
+00:03:54,525 --> 00:03:57,225
+of training. Rathbun had twelve weeks.
+
+75
+00:03:57,225 --> 00:04:01,885
+No courses. No tests. Nothing on the electrical system, or on how
+
+76
+00:04:01,785 --> 00:04:04,645
+ballast water gravitates between tanks.
+
+77
+00:04:04,645 --> 00:04:08,765
+The training rested, the Commission said, on the erroneous assumption that the
+
+78
+00:04:08,765 --> 00:04:13,545
+ballast system was fail-safe. Above them, the chain of command was just
+
+79
+00:04:13,545 --> 00:04:18,045
+as thin. Toolpusher Kent Thompson, the person in charge, had no marine
+
+80
+00:04:18,045 --> 00:04:21,685
+qualifications and no knowledge of the ballasting system.
+
+81
+00:04:21,685 --> 00:04:25,845
+Captain Clarence Hauss, the licensed master, had been aboard only twenty days,
+
+82
+00:04:25,845 --> 00:04:28,185
+without sufficient knowledge of that system.
+
+83
+00:04:29,532 --> 00:04:33,472
+And the operating manual? No guidance on chain-locker flooding.
+
+84
+00:04:33,552 --> 00:04:35,652
+No direction to close the deadlights.
+
+85
+00:04:35,772 --> 00:04:39,452
+No procedure for running ballast by hand if the console was damaged.
+
+86
+00:04:39,792 --> 00:04:44,072
+Nothing on pump limits. There was a backup: brass rods in a
+
+87
+00:04:44,072 --> 00:04:47,572
+box behind a panel, screwed into the solenoid valves to work them
+
+88
+00:04:47,572 --> 00:04:51,592
+without electricity. But an operator who had worked that room five and
+
+89
+00:04:51,592 --> 00:04:54,732
+a half years had no knowledge of their existence, let alone their
+
+90
+00:04:54,732 --> 00:04:58,432
+purpose. No instructions for the rods existed aboard.
+
+91
+00:04:58,712 --> 00:05:02,832
+Worse, the one explanation passed operator to operator was backwards.
+
+92
+00:05:03,052 --> 00:05:06,232
+Trainee Bruce Porter wrote in his notebook: should a valve become stuck
+
+93
+00:05:06,232 --> 00:05:08,852
+open, you can close it manually with the rod.
+
+94
+00:05:08,972 --> 00:05:12,872
+Rathbun taught him that. The Commission's verdict is four words.
+
+95
+00:05:13,072 --> 00:05:14,592
+In fact, it would open.
+
+96
+00:05:15,372 --> 00:05:18,472
+Remember that. It is about to matter more than the storm.
+
+97
+00:05:18,852 --> 00:05:21,792
+Seawater completes circuits never meant to be completed.
+
+98
+00:05:22,032 --> 00:05:25,492
+Water at the switch bases or on relay terminals could activate solenoid
+
+99
+00:05:25,492 --> 00:05:27,732
+valves and open ballast valves by themselves.
+
+100
+00:05:28,712 --> 00:05:31,712
+It could also kill the red indicator lights — hiding which valves
+
+101
+00:05:31,712 --> 00:05:37,012
+were truly open. The Royal Commission reconstructed the final hours this way.
+
+102
+00:05:37,432 --> 00:05:40,512
+After midnight, power was restored to the wet panel.
+
+103
+00:05:40,512 --> 00:05:44,033
+Short circuits opened valves, including the sea chest and a forward port
+
+104
+00:05:44,033 --> 00:05:47,893
+tank. The rig took a sudden list by the port bow.
+
+105
+00:05:48,553 --> 00:05:53,053
+At twelve fifty-two a.m., distress: severe list, immediate assistance.
+
+106
+00:05:54,033 --> 00:05:57,193
+At about one a.m., Jacobsen called Graham at home.
+
+107
+00:05:57,193 --> 00:05:58,553
+Down eight to ten degrees.
+
+108
+00:05:58,553 --> 00:06:00,113
+Trying to isolate the problem.
+
+109
+00:06:00,393 --> 00:06:01,873
+They did not know what the problem was.
+
+110
+00:06:02,633 --> 00:06:07,093
+Eighty-four men aboard. At one oh five, the standby boat Seaforth Highlander
+
+111
+00:06:07,093 --> 00:06:10,153
+was asked to come closer: we are listing to port, and all
+
+112
+00:06:10,153 --> 00:06:14,193
+countermeasures are ineffective. At one oh nine, a telex to the U.S.
+
+113
+00:06:14,193 --> 00:06:17,523
+Coast Guard in New York: severe list, ten to fifteen degrees —
+
+114
+00:06:18,193 --> 00:06:21,953
+twelve degrees and progressing. The crew closed the manual sea chest valves
+
+115
+00:06:21,953 --> 00:06:24,013
+and pumped to empty the forward tanks.
+
+116
+00:06:24,273 --> 00:06:27,193
+But if aft tank valves stood open — opened by the same
+
+117
+00:06:27,193 --> 00:06:29,753
+short circuits — the pumps drew from the stern first.
+
+118
+00:06:30,573 --> 00:06:32,273
+Pumping made the bow trim worse.
+
+119
+00:06:32,413 --> 00:06:35,693
+Every correct-looking action pushed the rig further over.
+
+120
+00:06:35,973 --> 00:06:39,713
+Then, the rods. Eighteen were found inserted in the console, in an
+
+121
+00:06:39,713 --> 00:06:41,853
+effort to close valves thought stuck open.
+
+122
+00:06:42,073 --> 00:06:45,893
+In fact, insertion opened the valves — up to fifteen ballast tank
+
+123
+00:06:45,893 --> 00:06:48,153
+valves — letting water gravitate forward.
+
+124
+00:06:48,553 --> 00:06:50,013
+The men were not careless.
+
+125
+00:06:50,113 --> 00:06:51,953
+They did what they had been taught.
+
+126
+00:06:52,233 --> 00:06:54,933
+What they had been taught was wrong, and nobody had written down
+
+127
+00:06:54,934 --> 00:06:58,534
+the right way. At that list, the sea reached openings atop the
+
+128
+00:06:58,534 --> 00:07:01,854
+forward columns, into the anchor chain lockers — some not even shown
+
+129
+00:07:01,854 --> 00:07:05,034
+in the operating manual. The lockers flooded.
+
+130
+00:07:05,034 --> 00:07:07,534
+That flooding is what the Safety Board named as the probable cause
+
+131
+00:07:07,534 --> 00:07:11,634
+of the capsize. At one thirty, the crew went to lifeboat stations.
+
+132
+00:07:11,634 --> 00:07:14,034
+There were no exposure suits aboard the Ocean Ranger.
+
+133
+00:07:14,034 --> 00:07:16,454
+The sea that morning was thirty-one degrees Fahrenheit.
+
+134
+00:07:16,454 --> 00:07:20,274
+The air was twenty-four. At about one fifty, the Seaforth Highlander found
+
+135
+00:07:20,274 --> 00:07:22,654
+a lifeboat under power, flares going up.
+
+136
+00:07:22,654 --> 00:07:25,314
+Lines were thrown. One was made fast.
+
+137
+00:07:25,314 --> 00:07:27,594
+Men came out of the enclosed boat and stood on its side,
+
+138
+00:07:27,594 --> 00:07:31,614
+ready to transfer. The boat capsized, slowly, in front of the rescue
+
+139
+00:07:31,614 --> 00:07:34,114
+ship. Eight or nine men clung to it in lifejackets.
+
+140
+00:07:35,134 --> 00:07:37,434
+Within about two minutes, they let go.
+
+141
+00:07:37,434 --> 00:07:40,334
+The Highlander threw a liferaft that inflated right beside them.
+
+142
+00:07:40,334 --> 00:07:42,974
+The captain testified that no man in the water made any effort
+
+143
+00:07:42,974 --> 00:07:47,114
+to grab it. Hypothermia had already taken that ability away.
+
+144
+00:07:47,114 --> 00:07:50,134
+The Ocean Ranger capsized and sank between three oh five and three
+
+145
+00:07:50,134 --> 00:07:52,914
+ten that morning, upside down, in about two hundred sixty feet of
+
+146
+00:07:52,914 --> 00:07:57,374
+water. Of the eighty-four people aboard, fifty-six were Newfoundlanders.
+
+147
+00:07:57,374 --> 00:07:59,194
+Two investigations followed: the U.S.
+
+148
+00:07:59,194 --> 00:08:02,934
+National Transportation Safety Board, and a Royal Commission chaired by Chief Justice
+
+149
+00:08:02,934 --> 00:08:08,114
+T. Alexander Hickman. The Safety Board named the chain-locker flooding as probable
+
+150
+00:08:08,114 --> 00:08:12,414
+cause, from a list caused by the console malfunction and the crew's
+
+151
+00:08:12,414 --> 00:08:14,434
+inability to control the valves by hand.
+
+152
+00:08:15,494 --> 00:08:20,114
+Contributing: ODECO management's failure to provide sufficient training.
+
+153
+00:08:20,114 --> 00:08:22,214
+The Royal Commission was blunter.
+
+154
+00:08:22,214 --> 00:08:25,994
+Closing the deadlights before the storm intensified would clearly have prevented the
+
+155
+00:08:25,994 --> 00:08:29,834
+loss. Had the crew only closed the deadlights, shut off the electrical
+
+156
+00:08:29,834 --> 00:08:33,314
+and air supplies, cleaned up the water and glass, and retired for
+
+157
+00:08:33,314 --> 00:08:36,614
+the evening, the Ocean Ranger and its crew would have survived the
+
+158
+00:08:36,614 --> 00:08:40,354
+storm that night. The fix was to turn it off and go
+
+159
+00:08:40,354 --> 00:08:44,774
+to bed. Nobody aboard knew that, because nobody had been trained, and
+
+160
+00:08:44,774 --> 00:08:46,154
+the manual had no page for it.
+
+161
+00:08:47,074 --> 00:08:53,434
+Afterward, recommendations wrote the missing pages into rules: licensed masters, certificated ballast
+
+162
+00:08:53,434 --> 00:09:00,694
+operators, stability school, manuals covering accidental flooding, exposure suits for everyone aboard.
+
+163
+00:09:00,954 --> 00:09:03,834
+ODECO ordered suits for one hundred fifty percent of the people on
+
+164
+00:09:03,834 --> 00:09:06,454
+its rigs. The ledger is short.
+
+165
+00:09:06,714 --> 00:09:09,674
+One broken window, twenty-eight feet above the sea.
+
+166
+00:09:10,074 --> 00:09:14,674
+One wet panel. Eighteen brass rods, turned the wrong way by men
+
+167
+00:09:14,674 --> 00:09:17,834
+taught the wrong lesson. Eighty-four people.
+
+168
+00:09:18,254 --> 00:09:21,674
+The storm was survivable. The missing manual was not.
+

@@ -1,0 +1,3503 @@
+{
+ "episode": "E8",
+ "title": "The Storm Didn't Sink It. The Control Panel Did",
+ "version": "stage2-shotlist-2026-12-29",
+ "total_s": 567.353,
+ "narration_words": 1632,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "cold-open",
+   "title": "Survived the Storm",
+   "question": "What sank the biggest rig in the world?",
+   "hero_shot": "E08_001",
+   "hero_hold_s": 2.88
+  },
+  {
+   "id": "1-biggest-rig",
+   "title": "The Biggest Rig",
+   "question": "Why were the windows so low?",
+   "hero_shot": "E08_010",
+   "hero_hold_s": 13.26
+  },
+  {
+   "id": "2-riding-storm",
+   "title": "Riding Out the Storm",
+   "question": "What did the wet panel do?",
+   "hero_shot": "E08_016",
+   "hero_hold_s": 14.38
+  },
+  {
+   "id": "3-no-manual",
+   "title": "No Manual",
+   "question": "Who was trained to run it by hand?",
+   "hero_shot": "E08_022",
+   "hero_hold_s": 22.108
+  },
+  {
+   "id": "4-twelve-degrees",
+   "title": "Twelve Degrees",
+   "question": "Why did every fix push it further over?",
+   "hero_shot": "E08_031",
+   "hero_hold_s": 14.661
+  },
+  {
+   "id": "5-lifeboat",
+   "title": "The Lifeboat",
+   "question": "Why could nobody hold on?",
+   "hero_shot": "E08_038",
+   "hero_hold_s": 9.22
+  },
+  {
+   "id": "6-reports",
+   "title": "The Reports",
+   "question": "What would have saved the crew?",
+   "hero_shot": "E08_042",
+   "hero_hold_s": 7.74
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "cold-open",
+    "title": "Survived the Storm",
+    "question": "What sank the biggest rig in the world?",
+    "hero_shot": "E08_001",
+    "hero_hold_s": 2.88
+   },
+   {
+    "id": "1-biggest-rig",
+    "title": "The Biggest Rig",
+    "question": "Why were the windows so low?",
+    "hero_shot": "E08_010",
+    "hero_hold_s": 13.26
+   },
+   {
+    "id": "2-riding-storm",
+    "title": "Riding Out the Storm",
+    "question": "What did the wet panel do?",
+    "hero_shot": "E08_016",
+    "hero_hold_s": 14.38
+   },
+   {
+    "id": "3-no-manual",
+    "title": "No Manual",
+    "question": "Who was trained to run it by hand?",
+    "hero_shot": "E08_022",
+    "hero_hold_s": 22.108
+   },
+   {
+    "id": "4-twelve-degrees",
+    "title": "Twelve Degrees",
+    "question": "Why did every fix push it further over?",
+    "hero_shot": "E08_031",
+    "hero_hold_s": 14.661
+   },
+   {
+    "id": "5-lifeboat",
+    "title": "The Lifeboat",
+    "question": "Why could nobody hold on?",
+    "hero_shot": "E08_038",
+    "hero_hold_s": 9.22
+   },
+   {
+    "id": "6-reports",
+    "title": "The Reports",
+    "question": "What would have saved the crew?",
+    "hero_shot": "E08_042",
+    "hero_hold_s": 7.74
+   }
+  ],
+  "seam": {
+   "shot_id": "E08_SEAM",
+   "hold_s": 1.6
+  },
+  "audio_seam": {
+   "shot_id": "E08_SEAM",
+   "start_s": 267.932,
+   "end_s": 269.532
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E08_001",
+   "start": 0.0,
+   "end": 2.88,
+   "duration_s": 2.88,
+   "template": "PhotoFull",
+   "chapter": "cold-open",
+   "line": "The biggest rig in the world survived the storm. What it could not survive was a wet control panel \u2014 and a crew never trained to run it by hand.",
+   "narration": {
+    "text": "The biggest rig in the world survived the storm. What it could not survive was a wet control panel \u2014 and a crew never trained to run it by hand.",
+    "word_count": 30,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E08_S001"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ocean Ranger aerial photograph in USCG report",
+   "asset": {
+    "file": "e08-002-rig-aerial-uscg.jpg"
+   },
+   "asset_id": "e08-002-rig-aerial-uscg.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "OCEAN RANGER \u2014 NORTH ATLANTIC",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 2.86
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.44,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 2.78,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E08_002",
+   "start": 2.88,
+   "end": 8.48,
+   "duration_s": 5.6,
+   "template": "KineticStatement",
+   "chapter": "cold-open",
+   "line": "The biggest rig in the world survived the storm. What it could not survive was a wet control panel \u2014 and a crew never trained to run it by hand.",
+   "narration": {
+    "text": "The biggest rig in the world survived the storm. What it could not survive was a wet control panel \u2014 and a crew never trained to run it by hand.",
+    "word_count": 30,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E08_S001"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ballast control console photograph, port and starboard mimic boards (NTSB Fig. 5)",
+   "asset": {
+    "file": "e08-048-ntsb-console-photo-fig5.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-048-ntsb-console-photo-fig5.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -6,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    },
+    "statement": {
+     "text": "WET CONTROL PANEL",
+     "headline": true,
+     "groups": [
+      {
+       "text": "WET",
+       "at": 0.35
+      },
+      {
+       "text": "CONTROL",
+       "at": 0.63
+      },
+      {
+       "text": "PANEL",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 5.25,
+     "zone": "center"
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_003",
+   "start": 8.48,
+   "end": 12.24,
+   "duration_s": 3.76,
+   "template": "MapShot",
+   "chapter": "cold-open",
+   "line": "At about three in the morning on February fifteenth, nineteen eighty-two, the Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles east of St.",
+   "narration": {
+    "text": "At about three in the morning on February fifteenth, nineteen eighty-two, the Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles east of St.",
+    "word_count": 27,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E08_S002"
+    ]
+   },
+   "visual_kind": "map",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Map of the Grand Banks off Newfoundland",
+   "asset": {
+    "file": "e08-020-grand-banks-map.jpg"
+   },
+   "asset_id": "e08-020-grand-banks-map.jpg",
+   "credit": "Treeman / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "EAST OF ST. JOHN'S",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.41
+    },
+    "path": {
+     "points": [
+      [
+       0.62,
+       0.5
+      ],
+      [
+       0.8,
+       0.56
+      ],
+      [
+       0.88,
+       0.76
+      ]
+     ],
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 3.41
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.6
+     ],
+     "out": 3.41
+    },
+    "band_none": "map shown whole; traced route path carries the geography"
+   }
+  },
+  {
+   "shot_id": "E08_004",
+   "start": 12.24,
+   "end": 16.62,
+   "duration_s": 4.38,
+   "template": "PhotoFull",
+   "chapter": "cold-open",
+   "line": "At about three in the morning on February fifteenth, nineteen eighty-two, the Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles east of St.",
+   "narration": {
+    "text": "At about three in the morning on February fifteenth, nineteen eighty-two, the Ocean Ranger capsized in the North Atlantic, one hundred sixty-six nautical miles east of St.",
+    "word_count": 27,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E08_S002"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Offshore supply and anchor-handling vessels in Bergen (standby-vessel type example)",
+   "asset": {
+    "file": "e08-043-supply-vessels-bergen.jpg"
+   },
+   "asset_id": "e08-043-supply-vessels-bergen.jpg",
+   "credit": "Bjoertvedt / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STANDBY VESSELS \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.36
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_005",
+   "start": 16.62,
+   "end": 22.4,
+   "duration_s": 5.78,
+   "template": "NumberCard2",
+   "chapter": "cold-open",
+   "line": "John's, Newfoundland. Eighty-four people were aboard. There were no survivors. Twenty-two bodies were recovered. Sixty-two were never found.",
+   "narration": {
+    "text": "John's, Newfoundland. Eighty-four people were aboard. There were no survivors. Twenty-two bodies were recovered. Sixty-two were never found.",
+    "word_count": 18,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E08_S003"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB injuries-to-persons table: 84 fatal, and damage to vessel (NTSB-MAR-83-2 p.11)",
+   "asset": {
+    "file": "e08-049-ntsb-injuries-table.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-049-ntsb-injuries-table.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "84",
+     "unit": "PEOPLE",
+     "reveal": [
+      0.46,
+      0.96
+     ],
+     "out": 5.73,
+     "claim": "C01",
+     "sync": {
+      "word": "Eighty-four",
+      "cue": "E08_S003",
+      "onset_s": 0.46
+     }
+    },
+    "label": {
+     "text": "EIGHTY-FOUR PEOPLE ABOARD",
+     "reveal": [
+      2.5,
+      2.8
+     ],
+     "out": 5.73
+    },
+    "title": {
+     "text": "EIGHTY-FOUR PEOPLE ABOARD",
+     "reveal": [
+      2.5,
+      2.8
+     ],
+     "out": 5.73
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_006",
+   "start": 22.4,
+   "end": 26.68,
+   "duration_s": 4.28,
+   "template": "ShareDonut2",
+   "chapter": "cold-open",
+   "line": "John's, Newfoundland. Eighty-four people were aboard. There were no survivors. Twenty-two bodies were recovered. Sixty-two were never found.",
+   "narration": {
+    "text": "John's, Newfoundland. Eighty-four people were aboard. There were no survivors. Twenty-two bodies were recovered. Sixty-two were never found.",
+    "word_count": 18,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E08_S003"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "RECOVERED AND NEVER FOUND",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 4.13
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "segments": [
+      {
+       "label": "RECOVERED",
+       "value": 22,
+       "valueText": "22",
+       "claim": "C01"
+      },
+      {
+       "label": "NEVER FOUND",
+       "value": 62,
+       "valueText": "62",
+       "claim": "C01"
+      }
+     ],
+     "highlight": "NEVER FOUND",
+     "total": {
+      "label": "PEOPLE ABOARD",
+      "value": 84,
+      "valueText": "84",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 4.13
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_007",
+   "start": 26.68,
+   "end": 30.08,
+   "duration_s": 3.4,
+   "template": "PhotoCard",
+   "chapter": "cold-open",
+   "line": "That sounds like a storm story. It is not. Two other rigs worked the same field that night, eight and nineteen nautical miles away.",
+   "narration": {
+    "text": "That sounds like a storm story. It is not. Two other rigs worked the same field that night, eight and nineteen nautical miles away.",
+    "word_count": 24,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E08_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Atlantic cyclone storm track February 13-16 1982, Ocean Ranger capsized marked (USCG Fig. 13)",
+   "asset": {
+    "file": "e08-050-uscg-storm-track-fig13.jpg"
+   },
+   "asset_id": "e08-050-uscg-storm-track-fig13.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NOT A STORM STORY",
+     "subline": "SAME FIELD, SAME NIGHT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.38
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_008",
+   "start": 30.08,
+   "end": 41.38,
+   "duration_s": 11.3,
+   "template": "PhotoCard",
+   "chapter": "cold-open",
+   "line": "That sounds like a storm story. It is not. Two other rigs worked the same field that night, eight and nineteen nautical miles away. Only the Ocean Ranger was lost. Investigators would say it had enough stability to withstand that storm \u2014 provided nothing else was pushing it over.",
+   "narration": {
+    "text": "That sounds like a storm story. It is not. Two other rigs worked the same field that night, eight and nineteen nautical miles away. Only the Ocean Ranger was lost. Investigators would say it had enough stability to withstand that storm \u2014 provided nothing else was pushing it over.",
+    "word_count": 49,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E08_S004",
+     "E08_S005"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Grand Banks rig positions: Ocean Ranger, SEDCO 706 and Zapata Ugland east of St. John's (USCG Fig. 12)",
+   "asset": {
+    "file": "e08-051-uscg-rig-positions-fig12.jpg"
+   },
+   "asset_id": "e08-051-uscg-rig-positions-fig12.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THREE RIGS, ONE LOST",
+     "subline": "8 AND 19 NAUTICAL MILES AWAY",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.28,
+     "claim": "C05"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_009",
+   "start": 41.38,
+   "end": 46.42,
+   "duration_s": 5.04,
+   "template": "QuoteCard",
+   "chapter": "cold-open",
+   "line": "Something else was, inside the rig, behind a window nobody had been told to cover.",
+   "narration": {
+    "text": "Something else was, inside the rig, behind a window nobody had been told to cover.",
+    "word_count": 15,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E08_S006"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "behind a window nobody had been told to cover",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 4.99,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Blueprint Error",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 4.99
+    }
+   }
+  },
+  {
+   "shot_id": "E08_010",
+   "start": 46.42,
+   "end": 59.68,
+   "duration_s": 13.26,
+   "template": "NumberCard2",
+   "chapter": "1-biggest-rig",
+   "line": "The Ocean Ranger was four hundred eight feet long, self-propelled, owned by ODECO of New Orleans and drilling a well for Mobil Oil of Canada on the Grand Banks. When it entered service in nineteen seventy-six, it was the largest semisubmersible drilling rig in the world.",
+   "narration": {
+    "text": "The Ocean Ranger was four hundred eight feet long, self-propelled, owned by ODECO of New Orleans and drilling a well for Mobil Oil of Canada on the Grand Banks. When it entered service in nineteen seventy-six, it was the largest semisubmersible drilling rig in the world.",
+    "word_count": 46,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E08_S007",
+     "E08_S008"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "SEDCO 704 semisubmersible rig at Nigg (SEDCO-type example, not SEDCO 706)",
+   "asset": {
+    "file": "e08-042-sedco-type-rig.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-042-sedco-type-rig.jpg",
+   "credit": "Donald Bain / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "408",
+     "unit": "FEET",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 13.21,
+     "claim": "C03",
+     "sync": {
+      "word": "Ocean",
+      "cue": "E08_S007",
+      "onset_s": 0.1
+     }
+    },
+    "label": {
+     "text": "FOUR HUNDRED EIGHT FEET LONG",
+     "reveal": [
+      1.58,
+      1.88
+     ],
+     "out": 13.21
+    },
+    "title": {
+     "text": "FOUR HUNDRED EIGHT FEET LONG",
+     "reveal": [
+      1.58,
+      1.88
+     ],
+     "out": 13.21
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_011",
+   "start": 59.68,
+   "end": 67.08,
+   "duration_s": 7.4,
+   "template": "PhotoCard",
+   "chapter": "1-biggest-rig",
+   "line": "A semisubmersible floats on two submerged hulls, held up by columns. To stay level, you move ballast water between tanks in those hulls.",
+   "narration": {
+    "text": "A semisubmersible floats on two submerged hulls, held up by columns. To stay level, you move ballast water between tanks in those hulls.",
+    "word_count": 23,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E08_S009"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ocean Ranger starboard profile: hulls, columns, chain lockers and ballast control room (NTSB Fig. 2)",
+   "asset": {
+    "file": "e08-052-ntsb-starboard-profile-fig2.jpg"
+   },
+   "asset_id": "e08-052-ntsb-starboard-profile-fig2.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "TWO HULLS, COLUMNS",
+     "subline": "STRUCTURAL COMPONENTS",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 7.38
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_012",
+   "start": 67.08,
+   "end": 72.768,
+   "duration_s": 5.688,
+   "template": "PhotoCard",
+   "chapter": "1-biggest-rig",
+   "line": "That job belonged to two ballast control operators, working twelve-hour shifts, in a control room inside one of the columns.",
+   "narration": {
+    "text": "That job belonged to two ballast control operators, working twelve-hour shifts, in a control room inside one of the columns.",
+    "word_count": 20,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E08_S010"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Arrangement of ballast tanks in the Ocean Ranger lower hulls (NTSB Fig. B-1)",
+   "asset": {
+    "file": "e08-053-ntsb-tank-arrangement-figb1.jpg"
+   },
+   "asset_id": "e08-053-ntsb-tank-arrangement-figb1.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "BALLAST TANKS",
+     "subline": "PORT AND STARBOARD",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 5.668
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_013",
+   "start": 72.768,
+   "end": 84.328,
+   "duration_s": 11.56,
+   "template": "DocPage",
+   "chapter": "1-biggest-rig",
+   "line": "Here is the first problem. The deck of that room was about twenty-eight feet above the waterline. It had four portlights \u2014 round windows, each with a steel cover called a deadlight that could be lowered and secured over the glass.",
+   "narration": {
+    "text": "Here is the first problem. The deck of that room was about twenty-eight feet above the waterline. It had four portlights \u2014 round windows, each with a steel cover called a deadlight that could be lowered and secured over the glass.",
+    "word_count": 41,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E08_S011"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ballast control room arrangement with portlights A-D marked (NTSB Fig. 4)",
+   "asset": {
+    "file": "e08-054-ntsb-control-room-fig4.jpg"
+   },
+   "asset_id": "e08-054-ntsb-control-room-fig4.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BALLAST CONTROL ROOM \u2014 FIG. 4",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 11.46
+    },
+    "docAspect": 1.2616,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E08_014",
+   "start": 84.328,
+   "end": 100.948,
+   "duration_s": 16.62,
+   "template": "PhotoCard",
+   "chapter": "1-biggest-rig",
+   "line": "Why windows that low? The operator read the rig's draft from gauges mounted outside, on the columns. There were no internal draft gauges. At night, he used a portable searchlight. So the deadlights stayed open as a routine matter: a dangerous habit, the Royal Commission said, created by the design itself.",
+   "narration": {
+    "text": "Why windows that low? The operator read the rig's draft from gauges mounted outside, on the columns. There were no internal draft gauges. At night, he used a portable searchlight. So the deadlights stayed open as a routine matter: a dangerous habit, the Royal Commission said, created by the design itself.",
+    "word_count": 51,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E08_S012",
+     "E08_S013"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ship porthole with steel deadlight cover open (type example, HMS Gannet, not Ocean Ranger)",
+   "asset": {
+    "file": "e08-055-porthole-deadlight-type.jpg"
+   },
+   "asset_id": "e08-055-porthole-deadlight-type.jpg",
+   "credit": "Mark.murphy / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "DEADLIGHTS STAYED OPEN",
+     "subline": "PORTHOLE \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 16.6
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_015",
+   "start": 100.948,
+   "end": 115.208,
+   "duration_s": 14.26,
+   "template": "KineticStatement",
+   "chapter": "1-biggest-rig",
+   "line": "And nobody had written down the obvious order. The Commission found there were no instructions for the use of these deadlights, and no standing orders that they be closed during storm conditions. The cover existed. The rule to close it did not.",
+   "narration": {
+    "text": "And nobody had written down the obvious order. The Commission found there were no instructions for the use of these deadlights, and no standing orders that they be closed during storm conditions. The cover existed. The rule to close it did not.",
+    "word_count": 42,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E08_S014",
+     "E08_S015"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Percentage of liquids in Ocean Ranger pontoon ballast tanks, morning of 14 February 1982 (USCG Fig. 15)",
+   "asset": {
+    "file": "e08-056-uscg-tank-percentages-fig15.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-056-uscg-tank-percentages-fig15.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NO CLOSING ORDER",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO",
+       "at": 0.35
+      },
+      {
+       "text": "CLOSING",
+       "at": 0.63
+      },
+      {
+       "text": "ORDER",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 13.91,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "NO CLOSING ORDER",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "NO INSTRUCTIONS"
+      },
+      {
+       "text": "NO STANDING",
+       "sub": "ORDERS"
+      },
+      {
+       "text": "COVER EXISTED"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.64,
+       "fray": 8.24
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 10.6,
+       "fray": 11.2
+      }
+     ],
+     "steps": [
+      4.56,
+      7.64,
+      10.6
+     ],
+     "step_anchors": [
+      {
+       "word": "instructions",
+       "onset_s": 4.56
+      },
+      {
+       "word": "orders",
+       "onset_s": 7.64
+      },
+      {
+       "word": "cover",
+       "onset_s": 10.6
+      }
+     ],
+     "out": 14.24
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_016",
+   "start": 115.208,
+   "end": 129.588,
+   "duration_s": 14.38,
+   "template": "AreaCompare",
+   "chapter": "2-riding-storm",
+   "line": "On February fourteenth, the forecast called for sustained winds of seventy knots, gusting to ninety. By early evening the crew had hung off the drill pipe, sheared it, disconnected the riser, and settled in to ride out the storm. Twenty-foot heaves.",
+   "narration": {
+    "text": "On February fourteenth, the forecast called for sustained winds of seventy knots, gusting to ninety. By early evening the crew had hung off the drill pipe, sheared it, disconnected the riser, and settled in to ride out the storm. Twenty-foot heaves.",
+    "word_count": 41,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E08_S016",
+     "E08_S017"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "FORECAST WINDS, KNOTS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 14.23
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "before": {
+      "label": "SUSTAINED, KT",
+      "value": 70,
+      "valueText": "70",
+      "claim": "C06"
+     },
+     "after": {
+      "label": "GUSTS, KT",
+      "value": 90,
+      "valueText": "90",
+      "claim": "C06"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 14.23
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_017",
+   "start": 129.588,
+   "end": 145.857,
+   "duration_s": 16.269,
+   "template": "PhotoFull",
+   "chapter": "2-riding-storm",
+   "line": "Between a quarter to eight and eight that evening, one of the portlights in the ballast control room broke. The neighboring rig, the SEDCO seven oh six, overheard the radio traffic. A wet panel. A man getting shocks off it. Then, relief in their voices: mopping up water and picking up glass.",
+   "narration": {
+    "text": "Between a quarter to eight and eight that evening, one of the portlights in the ballast control room broke. The neighboring rig, the SEDCO seven oh six, overheard the radio traffic. A wet panel. A man getting shocks off it. Then, relief in their voices: mopping up water and picking up glass.",
+    "word_count": 52,
+    "paragraph_ids": [
+     11,
+     12
+    ],
+    "cue_ids": [
+     "E08_S018",
+     "E08_S019",
+     "E08_S020"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Winter North Atlantic storm Beaufort 10 from ship bridge (generic storm seas, 1957)",
+   "asset": {
+    "file": "e08-024-north-atlantic-storm-beaufort10.jpg"
+   },
+   "asset_id": "e08-024-north-atlantic-storm-beaufort10.jpg",
+   "credit": "Buonasera / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NORTH ATLANTIC STORM \u2014 GENERIC SEAS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 16.249
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "WET PANEL",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "PORTHOLE BROKE"
+      },
+      {
+       "text": "WET PANEL"
+      },
+      {
+       "text": "MOPPING UP GLASS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 9.249,
+       "fray": 9.849
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 13.629,
+       "fray": 14.229
+      }
+     ],
+     "steps": [
+      4.209,
+      9.249,
+      13.629
+     ],
+     "step_anchors": [
+      {
+       "word": "broke",
+       "onset_s": 4.209
+      },
+      {
+       "word": "wet",
+       "onset_s": 9.249
+      },
+      {
+       "word": "mopping",
+       "onset_s": 13.629
+      }
+     ],
+     "out": 16.249
+    }
+   }
+  },
+  {
+   "shot_id": "E08_018",
+   "start": 145.857,
+   "end": 161.817,
+   "duration_s": 15.96,
+   "template": "PhotoCard",
+   "chapter": "2-riding-storm",
+   "line": "That night, Mobil's senior drilling foreman aboard, Jack Jacobsen, reported to his superintendent ashore, Merv Graham. Seas over fifty feet. Winds in the ninety to one hundred knot range. A window taken out of the control room. And: no problem. All equipment functioning properly.",
+   "narration": {
+    "text": "That night, Mobil's senior drilling foreman aboard, Jack Jacobsen, reported to his superintendent ashore, Merv Graham. Seas over fifty feet. Winds in the ninety to one hundred knot range. A window taken out of the control room. And: no problem. All equipment functioning properly.",
+    "word_count": 44,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E08_S021",
+     "E08_S022",
+     "E08_S023"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Winter North Atlantic storm, water over deck and hatches (generic storm seas, 1958)",
+   "asset": {
+    "file": "e08-023-north-atlantic-storm-deck.jpg"
+   },
+   "asset_id": "e08-023-north-atlantic-storm-deck.jpg",
+   "credit": "Buonasera / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "REPORTED: NO PROBLEM",
+     "subline": "MOBIL REPORT ASHORE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.94
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "WINDOW TAKEN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "WINDOW TAKEN",
+       "sub": "OUT"
+      },
+      {
+       "text": "NO PROBLEM"
+      },
+      {
+       "text": "FUNCTIONING",
+       "sub": "PROPERLY"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 12.72,
+       "fray": 13.32
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 14.0,
+       "fray": 14.6
+      }
+     ],
+     "steps": [
+      10.26,
+      12.72,
+      14.0
+     ],
+     "step_anchors": [
+      {
+       "word": "window",
+       "onset_s": 10.26
+      },
+      {
+       "word": "problem",
+       "onset_s": 12.72
+      },
+      {
+       "word": "functioning",
+       "onset_s": 14.0
+      }
+     ],
+     "out": 15.94
+    }
+   }
+  },
+  {
+   "shot_id": "E08_019",
+   "start": 161.817,
+   "end": 174.937,
+   "duration_s": 13.12,
+   "template": "DocPage",
+   "chapter": "2-riding-storm",
+   "line": "But the overheard traffic told a different story. Water and glass on the floor. All valves opening on the port side. Gas detection and public address knocked out. Electrical shocks. At about nine: valves are opening on their own.",
+   "narration": {
+    "text": "But the overheard traffic told a different story. Water and glass on the floor. All valves opening on the port side. Gas detection and public address knocked out. Electrical shocks. At about nine: valves are opening on their own.",
+    "word_count": 39,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "E08_S024",
+     "E08_S025"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ballast control console photograph: port/starboard mimic boards, solenoid valves, source switch (USCG Fig. 10)",
+   "asset": {
+    "file": "e08-010-ballast-console-photo-fig10.jpg"
+   },
+   "asset_id": "e08-010-ballast-console-photo-fig10.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BALLAST CONSOLE \u2014 MIMIC PANELS",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 13.02
+    },
+    "docAspect": 1.4092,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E08_020",
+   "start": 174.937,
+   "end": 186.877,
+   "duration_s": 11.94,
+   "template": "AreaCompare",
+   "chapter": "2-riding-storm",
+   "line": "By ten p.m. the report ashore was still reassuring \u2014 seas of fifty-five feet, the odd wave to sixty-five, all equipment normal. At eleven thirty, a routine weather report mentioned no problems at all.",
+   "narration": {
+    "text": "By ten p.m. the report ashore was still reassuring \u2014 seas of fifty-five feet, the odd wave to sixty-five, all equipment normal. At eleven thirty, a routine weather report mentioned no problems at all.",
+    "word_count": 34,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "E08_S026",
+     "E08_S027"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "SEAS REPORTED, FEET",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 11.79
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "before": {
+      "label": "REPORTED SEAS, FT",
+      "value": 55,
+      "valueText": "55",
+      "claim": "C09"
+     },
+     "after": {
+      "label": "ODD WAVE, FT",
+      "value": 65,
+      "valueText": "65",
+      "claim": "C09"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 11.79
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_021",
+   "start": 186.877,
+   "end": 197.637,
+   "duration_s": 10.76,
+   "template": "KineticStatement",
+   "chapter": "2-riding-storm",
+   "line": "A window breaks. A panel gets wet. Valves open by themselves. For hours, everyone believes it is cleaned up and normal. What was happening inside that console \u2014 and who was trained to stop it?",
+   "narration": {
+    "text": "A window breaks. A panel gets wet. Valves open by themselves. For hours, everyone believes it is cleaned up and normal. What was happening inside that console \u2014 and who was trained to stop it?",
+    "word_count": 35,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "E08_S028",
+     "E08_S029"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Port mimic board schematic: ballast valves, pumps and tank switches (NTSB Fig. 5)",
+   "asset": {
+    "file": "e08-057-ntsb-mimic-schematic-fig5.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-057-ntsb-mimic-schematic-fig5.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "VALVES OPENED THEMSELVES",
+     "headline": true,
+     "groups": [
+      {
+       "text": "VALVES",
+       "at": 0.35
+      },
+      {
+       "text": "OPENED",
+       "at": 0.63
+      },
+      {
+       "text": "THEMSELVES",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 10.41,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "loop",
+     "purpose": "flow",
+     "title": "VALVES OPEN ALONE",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "WINDOW BREAKS"
+      },
+      {
+       "text": "PANEL GETS WET"
+      },
+      {
+       "text": "OPEN BY",
+       "sub": "THEMSELVES"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.66,
+       "fray": 2.26
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.1,
+       "fray": 3.7
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 0.32,
+       "fray": 0.92
+      }
+     ],
+     "steps": [
+      0.32,
+      1.66,
+      3.1
+     ],
+     "step_anchors": [
+      {
+       "word": "breaks",
+       "onset_s": 0.32
+      },
+      {
+       "word": "wet",
+       "onset_s": 1.66
+      },
+      {
+       "word": "themselves",
+       "onset_s": 3.1
+      }
+     ],
+     "out": 10.74
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_022",
+   "start": 197.637,
+   "end": 219.745,
+   "duration_s": 22.108,
+   "template": "PhotoCard",
+   "chapter": "3-no-manual",
+   "line": "Senior operator Donald Rathbun joined ODECO as a roustabout \u2014 the entry-level laborer \u2014 in January nineteen eighty, with no drilling or marine experience. Two months later he was a ballast control operator, learning on the job. The Royal Commission states it plainly: he had no formal training in his functions or responsibilities in the ballast control room.",
+   "narration": {
+    "text": "Senior operator Donald Rathbun joined ODECO as a roustabout \u2014 the entry-level laborer \u2014 in January nineteen eighty, with no drilling or marine experience. Two months later he was a ballast control operator, learning on the job. The Royal Commission states it plainly: he had no formal training in his functions or responsibilities in the ballast control room.",
+    "word_count": 58,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "E08_S030",
+     "E08_S031"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ocean Ranger organization for drilling: toolpusher, master and ballast control room operators (USCG Fig. 8)",
+   "asset": {
+    "file": "e08-058-uscg-organization-fig8.jpg"
+   },
+   "asset_id": "e08-058-uscg-organization-fig8.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "NO FORMAL TRAINING",
+     "subline": "BALLAST CONTROL OPERATORS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 22.088
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_023",
+   "start": 219.745,
+   "end": 229.765,
+   "duration_s": 10.02,
+   "template": "PhotoCard",
+   "chapter": "3-no-manual",
+   "line": "Junior operator Domenic Dyke, a Newfoundlander, was promoted on December thirty-first, nineteen eighty-one \u2014 about six weeks before the loss. He, too, received no formal training.",
+   "narration": {
+    "text": "Junior operator Domenic Dyke, a Newfoundlander, was promoted on December thirty-first, nineteen eighty-one \u2014 about six weeks before the loss. He, too, received no formal training.",
+    "word_count": 26,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "E08_S032",
+     "E08_S033"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Semisubmersible drilling rig on columns over submerged hulls (type example, not Ocean Ranger)",
+   "asset": {
+    "file": "e08-059-semisubmersible-type.jpg"
+   },
+   "asset_id": "e08-059-semisubmersible-type.jpg",
+   "credit": "juan.aguere / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "SIX WEEKS BEFORE",
+     "subline": "RIG \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 10.0
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_024",
+   "start": 229.765,
+   "end": 251.605,
+   "duration_s": 21.84,
+   "template": "NumberCard2",
+   "chapter": "3-no-manual",
+   "line": "ODECO's stated policy required eighty weeks of rig experience, then twenty-four weeks of training. Rathbun had twelve weeks. No courses. No tests. Nothing on the electrical system, or on how ballast water gravitates between tanks. The training rested, the Commission said, on the erroneous assumption that the ballast system was fail-safe.",
+   "narration": {
+    "text": "ODECO's stated policy required eighty weeks of rig experience, then twenty-four weeks of training. Rathbun had twelve weeks. No courses. No tests. Nothing on the electrical system, or on how ballast water gravitates between tanks. The training rested, the Commission said, on the erroneous assumption that the ballast system was fail-safe.",
+    "word_count": 51,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "E08_S034",
+     "E08_S035"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "U.S. Coast Guard Certificate of Inspection for Ocean Ranger (NTSB Fig. 7)",
+   "asset": {
+    "file": "e08-060-ntsb-certificate-inspection-fig7.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-060-ntsb-certificate-inspection-fig7.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "12",
+     "unit": "WEEKS",
+     "reveal": [
+      6.72,
+      7.22
+     ],
+     "out": 21.79,
+     "claim": "C38",
+     "sync": {
+      "word": "twelve",
+      "cue": "E08_S034",
+      "onset_s": 6.72
+     }
+    },
+    "label": {
+     "text": "TWELVE WEEKS, NO COURSES",
+     "reveal": [
+      8.12,
+      8.42
+     ],
+     "out": 21.79
+    },
+    "title": {
+     "text": "TWELVE WEEKS, NO COURSES",
+     "reveal": [
+      8.12,
+      8.42
+     ],
+     "out": 21.79
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_025",
+   "start": 251.605,
+   "end": 267.932,
+   "duration_s": 16.327,
+   "template": "NumberCard2",
+   "chapter": "3-no-manual",
+   "line": "Above them, the chain of command was just as thin. Toolpusher Kent Thompson, the person in charge, had no marine qualifications and no knowledge of the ballasting system. Captain Clarence Hauss, the licensed master, had been aboard only twenty days, without sufficient knowledge of that system.",
+   "narration": {
+    "text": "Above them, the chain of command was just as thin. Toolpusher Kent Thompson, the person in charge, had no marine qualifications and no knowledge of the ballasting system. Captain Clarence Hauss, the licensed master, had been aboard only twenty days, without sufficient knowledge of that system.",
+    "word_count": 46,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "E08_S036",
+     "E08_S037"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Drilling scheme: riser, drill string, subsea stack (USCG Fig. 6)",
+   "asset": {
+    "file": "e08-007-drilling-scheme-fig6.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-007-drilling-scheme-fig6.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "20",
+     "unit": "DAYS",
+     "reveal": [
+      13.48,
+      13.98
+     ],
+     "out": 16.277,
+     "claim": "C39",
+     "sync": {
+      "word": "twenty",
+      "cue": "E08_S037",
+      "onset_s": 13.48
+     }
+    },
+    "label": {
+     "text": "TWENTY DAYS ABOARD",
+     "reveal": [
+      13.84,
+      14.14
+     ],
+     "out": 16.277
+    },
+    "title": {
+     "text": "TWENTY DAYS ABOARD",
+     "reveal": [
+      13.84,
+      14.14
+     ],
+     "out": 16.277
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_SEAM",
+   "start": 267.932,
+   "end": 269.532,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "3-no-manual",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E08_S038"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "USCG Marine Casualty Report cover, MODU Ocean Ranger capsizing 15 February 1982",
+   "asset": {
+    "file": "e08-001-uscg-report-cover.jpg"
+   },
+   "asset_id": "e08-001-uscg-report-cover.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MARINE CASUALTY REPORT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_026",
+   "start": 269.532,
+   "end": 281.872,
+   "duration_s": 12.34,
+   "template": "DocPage",
+   "chapter": "3-no-manual",
+   "line": "And the operating manual? No guidance on chain-locker flooding. No direction to close the deadlights. No procedure for running ballast by hand if the console was damaged. Nothing on pump limits.",
+   "narration": {
+    "text": "And the operating manual? No guidance on chain-locker flooding. No direction to close the deadlights. No procedure for running ballast by hand if the console was damaged. Nothing on pump limits.",
+    "word_count": 31,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "E08_S038",
+     "E08_S039"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ballast control room arrangement plan, portlights marked found broken (USCG Fig. 9)",
+   "asset": {
+    "file": "e08-009-control-room-plan-fig9.jpg"
+   },
+   "asset_id": "e08-009-control-room-plan-fig9.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CONTROL ROOM PLAN \u2014 FIG. 9",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 12.24
+    },
+    "docAspect": 0.9956,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E08_027",
+   "start": 281.872,
+   "end": 298.712,
+   "duration_s": 16.84,
+   "template": "DocPage",
+   "chapter": "3-no-manual",
+   "line": "There was a backup: brass rods in a box behind a panel, screwed into the solenoid valves to work them without electricity. But an operator who had worked that room five and a half years had no knowledge of their existence, let alone their purpose. No instructions for the rods existed aboard.",
+   "narration": {
+    "text": "There was a backup: brass rods in a box behind a panel, screwed into the solenoid valves to work them without electricity. But an operator who had worked that room five and a half years had no knowledge of their existence, let alone their purpose. No instructions for the rods existed aboard.",
+    "word_count": 52,
+    "paragraph_ids": [
+     22
+    ],
+    "cue_ids": [
+     "E08_S040",
+     "E08_S041",
+     "E08_S042"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Brass operating rod and solenoid valve with manufacturer operating device (USCG Fig. 14b)",
+   "asset": {
+    "file": "e08-061-uscg-brass-rod-fig14b.jpg"
+   },
+   "asset_id": "e08-061-uscg-brass-rod-fig14b.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BRASS OPERATING ROD \u2014 FIG. 14B",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 16.74
+    },
+    "docAspect": 0.7845,
+    "camera_move": "pan-v",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E08_028",
+   "start": 298.712,
+   "end": 315.372,
+   "duration_s": 16.66,
+   "template": "PhotoCard",
+   "chapter": "3-no-manual",
+   "line": "Worse, the one explanation passed operator to operator was backwards. Trainee Bruce Porter wrote in his notebook: should a valve become stuck open, you can close it manually with the rod. Rathbun taught him that. The Commission's verdict is four words. In fact, it would open.",
+   "narration": {
+    "text": "Worse, the one explanation passed operator to operator was backwards. Trainee Bruce Porter wrote in his notebook: should a valve become stuck open, you can close it manually with the rod. Rathbun taught him that. The Commission's verdict is four words. In fact, it would open.",
+    "word_count": 46,
+    "paragraph_ids": [
+     23
+    ],
+    "cue_ids": [
+     "E08_S043",
+     "E08_S044"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Brass operating rod and solenoid valve components (USCG Fig. 14c)",
+   "asset": {
+    "file": "e08-062-uscg-rod-valve-fig14c.jpg"
+   },
+   "asset_id": "e08-062-uscg-rod-valve-fig14c.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "TAUGHT BACKWARDS",
+     "subline": "BRUCE PORTER NOTEBOOK",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 16.64
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "TAUGHT BACKWARDS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "CLOSE IT",
+       "sub": "MANUALLY"
+      },
+      {
+       "text": "TAUGHT THAT WAY"
+      },
+      {
+       "text": "IN FACT, OPENS"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 10.56,
+       "fray": 11.16
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 14.54,
+       "fray": 15.14
+      }
+     ],
+     "steps": [
+      8.3,
+      10.56,
+      14.54
+     ],
+     "step_anchors": [
+      {
+       "word": "close",
+       "onset_s": 8.3
+      },
+      {
+       "word": "taught",
+       "onset_s": 10.56
+      },
+      {
+       "word": "fact",
+       "onset_s": 14.54
+      }
+     ],
+     "out": 16.64
+    }
+   }
+  },
+  {
+   "shot_id": "E08_029",
+   "start": 315.372,
+   "end": 318.852,
+   "duration_s": 3.48,
+   "template": "QuoteCard",
+   "chapter": "3-no-manual",
+   "line": "Remember that. It is about to matter more than the storm.",
+   "narration": {
+    "text": "Remember that. It is about to matter more than the storm.",
+    "word_count": 11,
+    "paragraph_ids": [
+     24
+    ],
+    "cue_ids": [
+     "E08_S045"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "matter more than the storm",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 3.43,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Blueprint Error",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 3.43
+    }
+   }
+  },
+  {
+   "shot_id": "E08_030",
+   "start": 318.852,
+   "end": 333.892,
+   "duration_s": 15.04,
+   "template": "PhotoCard",
+   "chapter": "3-no-manual",
+   "line": "Seawater completes circuits never meant to be completed. Water at the switch bases or on relay terminals could activate solenoid valves and open ballast valves by themselves. It could also kill the red indicator lights \u2014 hiding which valves were truly open.",
+   "narration": {
+    "text": "Seawater completes circuits never meant to be completed. Water at the switch bases or on relay terminals could activate solenoid valves and open ballast valves by themselves. It could also kill the red indicator lights \u2014 hiding which valves were truly open.",
+    "word_count": 42,
+    "paragraph_ids": [
+     25
+    ],
+    "cue_ids": [
+     "E08_S046",
+     "E08_S047"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Power line circuits for ballast control console, solenoid valves and relays (USCG Fig. 11)",
+   "asset": {
+    "file": "e08-016-ballast-electrical-circuit-fig11.jpg"
+   },
+   "asset_id": "e08-016-ballast-electrical-circuit-fig11.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "SEAWATER COMPLETES CIRCUITS",
+     "subline": "SWITCHES AND RELAYS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 15.02
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_031",
+   "start": 333.892,
+   "end": 348.553,
+   "duration_s": 14.661,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-degrees",
+   "line": "The Royal Commission reconstructed the final hours this way. After midnight, power was restored to the wet panel. Short circuits opened valves, including the sea chest and a forward port tank. The rig took a sudden list by the port bow.",
+   "narration": {
+    "text": "The Royal Commission reconstructed the final hours this way. After midnight, power was restored to the wet panel. Short circuits opened valves, including the sea chest and a forward port tank. The rig took a sudden list by the port bow.",
+    "word_count": 41,
+    "paragraph_ids": [
+     26
+    ],
+    "cue_ids": [
+     "E08_S048",
+     "E08_S049"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB findings: electrical malfunction in ballast console from water through broken portlights (NTSB-MAR-83-2 p.75)",
+   "asset": {
+    "file": "e08-063-ntsb-findings-electrical.jpg"
+   },
+   "asset_id": "e08-063-ntsb-findings-electrical.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "POWER RESTORED",
+     "subline": "NTSB FINDINGS",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 14.641
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_032",
+   "start": 348.553,
+   "end": 364.573,
+   "duration_s": 16.02,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-degrees",
+   "line": "At twelve fifty-two a.m., distress: severe list, immediate assistance. At about one a.m., Jacobsen called Graham at home. Down eight to ten degrees. Trying to isolate the problem. They did not know what the problem was. Eighty-four men aboard.",
+   "narration": {
+    "text": "At twelve fifty-two a.m., distress: severe list, immediate assistance. At about one a.m., Jacobsen called Graham at home. Down eight to ten degrees. Trying to isolate the problem. They did not know what the problem was. Eighty-four men aboard.",
+    "word_count": 39,
+    "paragraph_ids": [
+     27
+    ],
+    "cue_ids": [
+     "E08_S050",
+     "E08_S051",
+     "E08_S052"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Dynamic stability curve: righting moment, heeling moment and downflooding angle (NTSB Fig. 3.1)",
+   "asset": {
+    "file": "e08-064-ntsb-stability-curve-fig31.jpg"
+   },
+   "asset_id": "e08-064-ntsb-stability-curve-fig31.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "SEVERE LIST",
+     "subline": "DYNAMIC STABILITY CURVE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 16.0
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "SEVERE LIST",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SEVERE LIST"
+      },
+      {
+       "text": "EIGHT TO TEN",
+       "sub": "DEGREES"
+      },
+      {
+       "text": "DID NOT KNOW"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 8.78,
+       "fray": 9.38
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.28,
+       "fray": 12.88
+      }
+     ],
+     "steps": [
+      2.78,
+      8.78,
+      12.28
+     ],
+     "step_anchors": [
+      {
+       "word": "severe",
+       "onset_s": 2.78
+      },
+      {
+       "word": "eight",
+       "onset_s": 8.78
+      },
+      {
+       "word": "know",
+       "onset_s": 12.28
+      }
+     ],
+     "out": 16.0
+    }
+   }
+  },
+  {
+   "shot_id": "E08_033",
+   "start": 364.573,
+   "end": 379.873,
+   "duration_s": 15.3,
+   "template": "NumberCard2",
+   "chapter": "4-twelve-degrees",
+   "line": "At one oh five, the standby boat Seaforth Highlander was asked to come closer: we are listing to port, and all countermeasures are ineffective. At one oh nine, a telex to the U.S. Coast Guard in New York: severe list, ten to fifteen degrees \u2014 twelve degrees and progressing.",
+   "narration": {
+    "text": "At one oh five, the standby boat Seaforth Highlander was asked to come closer: we are listing to port, and all countermeasures are ineffective. At one oh nine, a telex to the U.S. Coast Guard in New York: severe list, ten to fifteen degrees \u2014 twelve degrees and progressing.",
+    "word_count": 49,
+    "paragraph_ids": [
+     28
+    ],
+    "cue_ids": [
+     "E08_S053",
+     "E08_S054"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Enclosed lifeboat on davits aboard ship (type example, not Ocean Ranger or Seaforth Highlander)",
+   "asset": {
+    "file": "e08-068-enclosed-lifeboat-davit-type.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-068-enclosed-lifeboat-davit-type.jpg",
+   "credit": "~riley / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "15",
+     "unit": "DEGREES",
+     "reveal": [
+      12.24,
+      12.74
+     ],
+     "out": 15.25,
+     "claim": "C27",
+     "sync": {
+      "word": "fifteen",
+      "cue": "E08_S054",
+      "onset_s": 12.24
+     }
+    },
+    "label": {
+     "text": "TEN TO FIFTEEN DEGREES",
+     "reveal": [
+      12.24,
+      12.54
+     ],
+     "out": 15.25
+    },
+    "title": {
+     "text": "TEN TO FIFTEEN DEGREES",
+     "reveal": [
+      12.24,
+      12.54
+     ],
+     "out": 15.25
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E08_034",
+   "start": 379.873,
+   "end": 395.973,
+   "duration_s": 16.1,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-degrees",
+   "line": "The crew closed the manual sea chest valves and pumped to empty the forward tanks. But if aft tank valves stood open \u2014 opened by the same short circuits \u2014 the pumps drew from the stern first. Pumping made the bow trim worse. Every correct-looking action pushed the rig further over.",
+   "narration": {
+    "text": "The crew closed the manual sea chest valves and pumped to empty the forward tanks. But if aft tank valves stood open \u2014 opened by the same short circuits \u2014 the pumps drew from the stern first. Pumping made the bow trim worse. Every correct-looking action pushed the rig further over.",
+    "word_count": 51,
+    "paragraph_ids": [
+     29
+    ],
+    "cue_ids": [
+     "E08_S055",
+     "E08_S056"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB ballast pump analysis: bow trim limits pump suction in forward tanks (NTSB-MAR-83-2 p.39)",
+   "asset": {
+    "file": "e08-066-ntsb-pump-trim-analysis.jpg"
+   },
+   "asset_id": "e08-066-ntsb-pump-trim-analysis.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "PUMPING MADE IT WORSE",
+     "subline": "PUMP SUCTION AND BOW TRIM",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 16.08
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_035",
+   "start": 395.973,
+   "end": 408.553,
+   "duration_s": 12.58,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-degrees",
+   "line": "Then, the rods. Eighteen were found inserted in the console, in an effort to close valves thought stuck open. In fact, insertion opened the valves \u2014 up to fifteen ballast tank valves \u2014 letting water gravitate forward.",
+   "narration": {
+    "text": "Then, the rods. Eighteen were found inserted in the console, in an effort to close valves thought stuck open. In fact, insertion opened the valves \u2014 up to fifteen ballast tank valves \u2014 letting water gravitate forward.",
+    "word_count": 37,
+    "paragraph_ids": [
+     30
+    ],
+    "cue_ids": [
+     "E08_S057",
+     "E08_S058"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Manual operating rod screwed into solenoid valve, actuating position (USCG Fig. 14a)",
+   "asset": {
+    "file": "e08-015-solenoid-actuating-rod-photo.jpg"
+   },
+   "asset_id": "e08-015-solenoid-actuating-rod-photo.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "EIGHTEEN RODS INSERTED",
+     "subline": "MEANT TO CLOSE VALVES",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.56
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "EIGHTEEN RODS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "EIGHTEEN RODS"
+      },
+      {
+       "text": "MEANT TO",
+       "sub": "CLOSE"
+      },
+      {
+       "text": "OPENED FIFTEEN",
+       "sub": "VALVES"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.08,
+       "fray": 4.68
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.02,
+       "fray": 9.62
+      }
+     ],
+     "steps": [
+      1.64,
+      4.08,
+      9.02
+     ],
+     "step_anchors": [
+      {
+       "word": "Eighteen",
+       "onset_s": 1.64
+      },
+      {
+       "word": "close",
+       "onset_s": 4.08
+      },
+      {
+       "word": "fifteen",
+       "onset_s": 9.02
+      }
+     ],
+     "out": 12.56
+    }
+   }
+  },
+  {
+   "shot_id": "E08_036",
+   "start": 408.553,
+   "end": 416.094,
+   "duration_s": 7.541,
+   "template": "PhotoFull",
+   "chapter": "4-twelve-degrees",
+   "line": "The men were not careless. They did what they had been taught. What they had been taught was wrong, and nobody had written down the right way.",
+   "narration": {
+    "text": "The men were not careless. They did what they had been taught. What they had been taught was wrong, and nobody had written down the right way.",
+    "word_count": 27,
+    "paragraph_ids": [
+     31
+    ],
+    "cue_ids": [
+     "E08_S059"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "St. John's harbour, Newfoundland (present day)",
+   "asset": {
+    "file": "e08-044-st-johns-harbour.jpg"
+   },
+   "asset_id": "e08-044-st-johns-harbour.jpg",
+   "credit": "Mike from Vancouver / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "ST. JOHN'S HARBOR \u2014 PRESENT DAY",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.521
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 3.77,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 7.44,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E08_037",
+   "start": 416.094,
+   "end": 428.934,
+   "duration_s": 12.84,
+   "template": "PhotoCard",
+   "chapter": "4-twelve-degrees",
+   "line": "At that list, the sea reached openings atop the forward columns, into the anchor chain lockers \u2014 some not even shown in the operating manual. The lockers flooded. That flooding is what the Safety Board named as the probable cause of the capsize.",
+   "narration": {
+    "text": "At that list, the sea reached openings atop the forward columns, into the anchor chain lockers \u2014 some not even shown in the operating manual. The lockers flooded. That flooding is what the Safety Board named as the probable cause of the capsize.",
+    "word_count": 43,
+    "paragraph_ids": [
+     32
+    ],
+    "cue_ids": [
+     "E08_S060",
+     "E08_S061"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Corner column chain pipe and wire trunk openings above chain locker (USCG Fig. 5)",
+   "asset": {
+    "file": "e08-067-uscg-chain-locker-fig5.jpg"
+   },
+   "asset_id": "e08-067-uscg-chain-locker-fig5.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "CHAIN LOCKERS FLOODED",
+     "subline": "CHAIN LOCKER \u2014 FIG. 5",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 12.82
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "CHAIN LOCKERS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "SEA REACHED",
+       "sub": "OPENINGS"
+      },
+      {
+       "text": "LOCKERS FLOODED"
+      },
+      {
+       "text": "PROBABLE CAUSE"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.72,
+       "fray": 8.32
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 10.76,
+       "fray": 11.36
+      }
+     ],
+     "steps": [
+      1.32,
+      7.72,
+      10.76
+     ],
+     "step_anchors": [
+      {
+       "word": "reached",
+       "onset_s": 1.32
+      },
+      {
+       "word": "flooded",
+       "onset_s": 7.72
+      },
+      {
+       "word": "probable",
+       "onset_s": 10.76
+      }
+     ],
+     "out": 12.82
+    }
+   }
+  },
+  {
+   "shot_id": "E08_038",
+   "start": 428.934,
+   "end": 438.154,
+   "duration_s": 9.22,
+   "template": "AreaCompare",
+   "chapter": "5-lifeboat",
+   "line": "At one thirty, the crew went to lifeboat stations. There were no exposure suits aboard the Ocean Ranger. The sea that morning was thirty-one degrees Fahrenheit. The air was twenty-four.",
+   "narration": {
+    "text": "At one thirty, the crew went to lifeboat stations. There were no exposure suits aboard the Ocean Ranger. The sea that morning was thirty-one degrees Fahrenheit. The air was twenty-four.",
+    "word_count": 30,
+    "paragraph_ids": [
+     33,
+     34
+    ],
+    "cue_ids": [
+     "E08_S062",
+     "E08_S063"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "NO EXPOSURE SUITS",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 9.07
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "before": {
+      "label": "SEA, DEGREES F",
+      "value": 31,
+      "valueText": "31",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "AIR, DEGREES F",
+      "value": 24,
+      "valueText": "24",
+      "claim": "C11"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 9.07
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_039",
+   "start": 438.154,
+   "end": 449.174,
+   "duration_s": 11.02,
+   "template": "PhotoCard",
+   "chapter": "5-lifeboat",
+   "line": "At about one fifty, the Seaforth Highlander found a lifeboat under power, flares going up. Lines were thrown. One was made fast. Men came out of the enclosed boat and stood on its side, ready to transfer.",
+   "narration": {
+    "text": "At about one fifty, the Seaforth Highlander found a lifeboat under power, flares going up. Lines were thrown. One was made fast. Men came out of the enclosed boat and stood on its side, ready to transfer.",
+    "word_count": 37,
+    "paragraph_ids": [
+     35
+    ],
+    "cue_ids": [
+     "E08_S064",
+     "E08_S065"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Totally enclosed lifeboat in harbour (type example, not Ocean Ranger)",
+   "asset": {
+    "file": "e08-065-enclosed-lifeboat-type.jpg"
+   },
+   "asset_id": "e08-065-enclosed-lifeboat-type.jpg",
+   "credit": "Tintazul / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "LIFEBOAT UNDER POWER",
+     "subline": "LIFEBOAT \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.0
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "FLARES GOING UP",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "FLARES GOING UP"
+      },
+      {
+       "text": "LINE MADE FAST"
+      },
+      {
+       "text": "MEN STOOD OUTSIDE"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 6.04,
+       "fray": 6.64
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.48,
+       "fray": 9.08
+      }
+     ],
+     "steps": [
+      3.38,
+      6.04,
+      8.48
+     ],
+     "step_anchors": [
+      {
+       "word": "flares",
+       "onset_s": 3.38
+      },
+      {
+       "word": "fast",
+       "onset_s": 6.04
+      },
+      {
+       "word": "stood",
+       "onset_s": 8.48
+      }
+     ],
+     "out": 11.0
+    }
+   }
+  },
+  {
+   "shot_id": "E08_040",
+   "start": 449.174,
+   "end": 467.114,
+   "duration_s": 17.94,
+   "template": "PhotoFull",
+   "chapter": "5-lifeboat",
+   "line": "The boat capsized, slowly, in front of the rescue ship. Eight or nine men clung to it in lifejackets. Within about two minutes, they let go. The Highlander threw a liferaft that inflated right beside them. The captain testified that no man in the water made any effort to grab it. Hypothermia had already taken that ability away.",
+   "narration": {
+    "text": "The boat capsized, slowly, in front of the rescue ship. Eight or nine men clung to it in lifejackets. Within about two minutes, they let go. The Highlander threw a liferaft that inflated right beside them. The captain testified that no man in the water made any effort to grab it. Hypothermia had already taken that ability away.",
+    "word_count": 58,
+    "paragraph_ids": [
+     36
+    ],
+    "cue_ids": [
+     "E08_S066",
+     "E08_S067",
+     "E08_S068"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Lifeboat on davits beside ship hull at sea (type example, not the Ocean Ranger lifeboat)",
+   "asset": {
+    "file": "e08-069-lifeboat-beside-ship-type.jpg"
+   },
+   "asset_id": "e08-069-lifeboat-beside-ship-type.jpg",
+   "credit": "Pmarshal / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "LIFEBOAT \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.92
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_041",
+   "start": 467.114,
+   "end": 477.374,
+   "duration_s": 10.26,
+   "template": "ShareDonut2",
+   "chapter": "5-lifeboat",
+   "line": "The Ocean Ranger capsized and sank between three oh five and three ten that morning, upside down, in about two hundred sixty feet of water. Of the eighty-four people aboard, fifty-six were Newfoundlanders.",
+   "narration": {
+    "text": "The Ocean Ranger capsized and sank between three oh five and three ten that morning, upside down, in about two hundred sixty feet of water. Of the eighty-four people aboard, fifty-six were Newfoundlanders.",
+    "word_count": 33,
+    "paragraph_ids": [
+     37
+    ],
+    "cue_ids": [
+     "E08_S069",
+     "E08_S070"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Side-scan sonar survey of Ocean Ranger wreck and debris on seabed, March 8 1982 (NTSB Fig. 6)",
+   "asset": {
+    "file": "e08-070-ntsb-wreck-sonar-fig6.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-070-ntsb-wreck-sonar-fig6.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "NEWFOUNDLANDERS ABOARD",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 10.11
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "segments": [
+      {
+       "label": "NEWFOUNDLANDERS",
+       "value": 56,
+       "valueText": "56",
+       "claim": "C04"
+      },
+      {
+       "label": "ALL OTHERS",
+       "value": 28,
+       "valueText": "28",
+       "claim": "C51"
+      }
+     ],
+     "highlight": "NEWFOUNDLANDERS",
+     "total": {
+      "label": "PEOPLE ABOARD",
+      "value": 84,
+      "valueText": "84",
+      "claim": "C01"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 10.11
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_042",
+   "start": 477.374,
+   "end": 485.114,
+   "duration_s": 7.74,
+   "template": "PhotoCard",
+   "chapter": "6-reports",
+   "line": "Two investigations followed: the U.S. National Transportation Safety Board, and a Royal Commission chaired by Chief Justice T. Alexander Hickman.",
+   "narration": {
+    "text": "Two investigations followed: the U.S. National Transportation Safety Board, and a Royal Commission chaired by Chief Justice T. Alexander Hickman.",
+    "word_count": 20,
+    "paragraph_ids": [
+     38
+    ],
+    "cue_ids": [
+     "E08_S071",
+     "E08_S072"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "NTSB Marine Accident Report cover, capsizing and sinking of Ocean Ranger, NTSB-MAR-83-2",
+   "asset": {
+    "file": "e08-071-ntsb-report-cover.jpg"
+   },
+   "asset_id": "e08-071-ntsb-report-cover.jpg",
+   "credit": "NTSB",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "TWO INVESTIGATIONS",
+     "subline": "NTSB AND ROYAL COMMISSION",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 7.72
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_043",
+   "start": 485.114,
+   "end": 500.114,
+   "duration_s": 15.0,
+   "template": "DocPage",
+   "chapter": "6-reports",
+   "line": "The Safety Board named the chain-locker flooding as probable cause, from a list caused by the console malfunction and the crew's inability to control the valves by hand. Contributing: ODECO management's failure to provide sufficient training.",
+   "narration": {
+    "text": "The Safety Board named the chain-locker flooding as probable cause, from a list caused by the console malfunction and the crew's inability to control the valves by hand. Contributing: ODECO management's failure to provide sufficient training.",
+    "word_count": 36,
+    "paragraph_ids": [
+     39
+    ],
+    "cue_ids": [
+     "E08_S073",
+     "E08_S074"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "USCG conclusions: not structural failure, portlight failure initiated chain of events",
+   "asset": {
+    "file": "e08-046-uscg-conclusions-page.jpg"
+   },
+   "asset_id": "e08-046-uscg-conclusions-page.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "USCG CONCLUSIONS \u2014 PORTLIGHT FAILURE",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 14.9
+    },
+    "docAspect": 0.9547,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      25,
+      26
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "0f797025f802b9892190d54f86b1f1f8f41312005211ec50c40039e294d2dabb",
+     "passage": [
+      25,
+      26
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.1491,
+       0.75,
+       0.9598,
+       0.801
+      ],
+      [
+       0.1464,
+       0.801,
+       0.9624,
+       0.8328
+      ]
+     ],
+     "rect": [
+      0.1464,
+      0.75,
+      0.9624,
+      0.8328
+     ]
+    }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E08_044",
+   "start": 500.114,
+   "end": 527.074,
+   "duration_s": 26.96,
+   "template": "QuoteCard",
+   "chapter": "6-reports",
+   "line": "The Royal Commission was blunter. Closing the deadlights before the storm intensified would clearly have prevented the loss. Had the crew only closed the deadlights, shut off the electrical and air supplies, cleaned up the water and glass, and retired for the evening, the Ocean Ranger and its crew would have survived the storm that night. The fix was to turn it off and go to bed. Nobody aboard knew that, because nobody had been trained, and the manual had no page for it.",
+   "narration": {
+    "text": "The Royal Commission was blunter. Closing the deadlights before the storm intensified would clearly have prevented the loss. Had the crew only closed the deadlights, shut off the electrical and air supplies, cleaned up the water and glass, and retired for the evening, the Ocean Ranger and its crew would have survived the storm that night. The fix was to turn it off and go to bed. Nobody aboard knew that, because nobody had been trained, and the manual had no page for it.",
+    "word_count": 84,
+    "paragraph_ids": [
+     40,
+     41
+    ],
+    "cue_ids": [
+     "E08_S075",
+     "E08_S076",
+     "E08_S077"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "Closing the deadlights before the storm intensified would clearly have prevented the loss",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 26.91,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Royal Commission Report One",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 26.91
+    }
+   }
+  },
+  {
+   "shot_id": "E08_045",
+   "start": 527.074,
+   "end": 545.194,
+   "duration_s": 18.12,
+   "template": "AreaCompare",
+   "chapter": "6-reports",
+   "line": "Afterward, recommendations wrote the missing pages into rules: licensed masters, certificated ballast operators, stability school, manuals covering accidental flooding, exposure suits for everyone aboard. ODECO ordered suits for one hundred fifty percent of the people on its rigs.",
+   "narration": {
+    "text": "Afterward, recommendations wrote the missing pages into rules: licensed masters, certificated ballast operators, stability school, manuals covering accidental flooding, exposure suits for everyone aboard. ODECO ordered suits for one hundred fifty percent of the people on its rigs.",
+    "word_count": 38,
+    "paragraph_ids": [
+     42
+    ],
+    "cue_ids": [
+     "E08_S078",
+     "E08_S079"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Imperial anti-exposure suit on display (type example, 1987)",
+   "asset": {
+    "file": "e08-073-anti-exposure-suit-type.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e08-073-anti-exposure-suit-type.jpg",
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "EXPOSURE SUITS ORDERED, % OF CREW",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 17.97
+    },
+    "source": "NTSB-MAR-83-2",
+    "chart": {
+     "before": {
+      "label": "CREW",
+      "value": 100,
+      "valueText": "100",
+      "claim": "C50"
+     },
+     "after": {
+      "label": "SUITS ORDERED",
+      "value": 150,
+      "valueText": "150",
+      "claim": "C50"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 17.97
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E08_046",
+   "start": 545.194,
+   "end": 562.674,
+   "duration_s": 17.48,
+   "template": "PhotoCard",
+   "chapter": "6-reports",
+   "line": "The ledger is short. One broken window, twenty-eight feet above the sea. One wet panel. Eighteen brass rods, turned the wrong way by men taught the wrong lesson. Eighty-four people. The storm was survivable. The missing manual was not.",
+   "narration": {
+    "text": "The ledger is short. One broken window, twenty-eight feet above the sea. One wet panel. Eighteen brass rods, turned the wrong way by men taught the wrong lesson. Eighty-four people. The storm was survivable. The missing manual was not.",
+    "word_count": 39,
+    "paragraph_ids": [
+     43
+    ],
+    "cue_ids": [
+     "E08_S080",
+     "E08_S081"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-28",
+   "notes": "Ocean Ranger side elevation drawing (USCG Fig. 1), rotated upright",
+   "asset": {
+    "file": "e08-005-side-elevation-fig1.jpg"
+   },
+   "asset_id": "e08-005-side-elevation-fig1.jpg",
+   "credit": "U.S. Coast Guard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "THE MISSING MANUAL",
+     "subline": "THE STORM WAS SURVIVABLE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.46
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E08_END",
+   "start": 562.674,
+   "end": 567.353,
+   "duration_s": 4.679,
+   "template": "EndCard",
+   "chapter": "6-reports",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     43
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "Concrete endcard title (West Gate Bridge 1970), never placeholder",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "WEST GATE BRIDGE \u2014 1970",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}
