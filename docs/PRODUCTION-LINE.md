@@ -309,6 +309,13 @@ voice stage seals.
       whose hash the entry's review record binds).
 
 ### 6. Render + final checks + cold review (`full_render`)
+Fast path (`max-r2`, 2026-12-29; docs/STAGE_RULES.md "Render
+fast path"): Render #1 at `540p` (`render.yml` input
+`resolution: 540p`; draft film `final-540p-draft.mp4`, sent
+straight to Gemini web `Neon`, `Thinking level: High` — no
+480p proxy) → fix sweep → Render #2 at `1080p` (final Neon High
+review + YouTube Private upload). A 540p draft never uploads
+and never seals; the ticks below bind the 1080p film.
 - [ ] `render_complete` — full render via GitHub Actions,
       deterministic encode (evidence: the full-render
       record the stage entry binds, naming the film

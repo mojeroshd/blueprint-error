@@ -98,6 +98,37 @@ def main() -> int:
         cmd = rc.render_command("remotion", "url",
                                 {"segment": "S", "start": 0,
                                  "end": 9}, "d", 1)
+        # 540p draft mode (2026-12-29): 1080p (default)
+        # carries no --scale; RENDER_RESOLUTION=540p adds
+        # exactly --scale=0.5 and halves the expected dims;
+        # any other value fails closed.
+        _old_res = os.environ.pop("RENDER_RESOLUTION", None)
+        try:
+            expect("1080p render carries no --scale",
+                   not any(a.startswith("--scale") for a in cmd)
+                   and rc.render_dims(1920, 1080) == (1920, 1080),
+                   " ".join(cmd))
+            os.environ["RENDER_RESOLUTION"] = "540p"
+            _dcmd = rc.render_command(
+                "remotion", "url",
+                {"segment": "S", "start": 0, "end": 9}, "d", 1)
+            expect("540p draft adds --scale=0.5 and nothing else",
+                   _dcmd == cmd + ["--scale=0.5"]
+                   and rc.render_dims(1920, 1080) == (960, 540)
+                   and rc.is_draft_render(),
+                   " ".join(_dcmd))
+            os.environ["RENDER_RESOLUTION"] = "720p"
+            try:
+                rc.render_scale()
+                _bad_ok = False
+            except SystemExit:
+                _bad_ok = True
+            expect("unknown RENDER_RESOLUTION fails closed",
+                   _bad_ok, "accepted 720p")
+        finally:
+            os.environ.pop("RENDER_RESOLUTION", None)
+            if _old_res is not None:
+                os.environ["RENDER_RESOLUTION"] = _old_res
         expect("render_command carries the 9M pin",
                "--video-bitrate" in cmd
                and cmd[cmd.index("--video-bitrate") + 1] == "9M",

@@ -1709,11 +1709,56 @@ def pin_render_thread():
     return cpu
 
 
+# 540p draft mode (owner-approved toolchain exception,
+# 2026-12-29): render.yml's `resolution` input reaches every
+# render_chunks invocation of the run as RENDER_RESOLUTION.
+# 1080p (default) renders exactly as before; 540p adds
+# Remotion --scale=0.5 to EVERY render (chunks, band-off
+# references, clean-compare/hostile probes), so the whole
+# run shares one 960x540 geometry with the identical 16:9
+# layout and the unchanged audio. Every dims check judges
+# against the scaled dims; check_render's 1080p pixel
+# verdicts and final_gates' sharpness/OCR legs are advisory
+# on a draft. A draft film is never uploadable.
+RENDER_RESOLUTIONS = {"1080p": 1.0, "540p": 0.5}
+DEFAULT_RENDER_RESOLUTION = "1080p"
+
+
+def render_resolution():
+    """The run's render resolution (RENDER_RESOLUTION env,
+    default 1080p). Anything else fails closed."""
+    res = (os.environ.get("RENDER_RESOLUTION")
+           or DEFAULT_RENDER_RESOLUTION).strip()
+    if res not in RENDER_RESOLUTIONS:
+        raise SystemExit(
+            f"RENDER_RESOLUTION={res!r} is not one of "
+            f"{sorted(RENDER_RESOLUTIONS)} — failing closed")
+    return res
+
+
+def render_scale():
+    return RENDER_RESOLUTIONS[render_resolution()]
+
+
+def is_draft_render():
+    return render_resolution() != DEFAULT_RENDER_RESOLUTION
+
+
+def render_dims(w, h):
+    """The dims a render at this run's scale produces from
+    a segment declaring w x h (Remotion --scale)."""
+    s = render_scale()
+    return (int(round(w * s)), int(round(h * s)))
+
+
 def render_command(remotion, serve_url, item, dest,
                    concurrency):
     """The full render argv for one chunk, with the
     pinned encode applied. Extracted (Batch 13) so the
-    pin is assertable without a browser render."""
+    pin is assertable without a browser render. A 540p
+    draft run appends --scale=0.5 (nothing else changes)."""
+    scale = render_scale()
+    extra = [] if scale == 1.0 else [f"--scale={scale}"]
     return [str(remotion), "render", serve_url,
             item["segment"], str(dest),
             f"--frames={item['start']}-{item['end']}",
@@ -1724,7 +1769,7 @@ def render_command(remotion, serve_url, item, dest,
             "--buffer-size", ENCODE_BUFFER_SIZE,
             "--pixel-format", ENCODE_PIXEL_FORMAT,
             "--color-space", ENCODE_COLOR_SPACE,
-            "--x264-preset", ENCODE_X264_PRESET]
+            "--x264-preset", ENCODE_X264_PRESET] + extra
 # The structural media contract (OQ11-RULING item 1) has
 # ONE home: the deliverable spec's media group, read
 # through the shared loader at evidence time. The
@@ -3119,8 +3164,9 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
                 if stream.get(k) != rec0.get(k)]
         count_ok = actual_hashes is not None and \
             len(actual_hashes) == seg["frames"]
+        _want = render_dims(seg["w"], seg["h"])
         dims_ok = (stream.get("width"), stream.get("height")) == \
-            (seg["w"], seg["h"])
+            _want
         # Batch 16 (Class A, verify-e E5): EVERY chunk's
         # evidence dims must agree with the segment's
         # declared dims — the mixed-resolution join
@@ -3132,7 +3178,7 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
             evidence)
             if (rec["probe"].get("width"),
                 rec["probe"].get("height")) !=
-            (seg["w"], seg["h"])]
+            _want]
         if mism or not count_ok or not dims_ok or ev_dims_bad:
             entry("container", "FAIL",
                   f"joined container disagrees with the chunk "
@@ -3140,7 +3186,7 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
                   f"{None if actual_hashes is None else len(actual_hashes)}"
                   f" vs {seg['frames']} frames; dims "
                   f"{stream.get('width')}x{stream.get('height')} "
-                  f"vs {seg['w']}x{seg['h']}; chunk evidence "
+                  f"vs {_want[0]}x{_want[1]}; chunk evidence "
                   f"dims disagreeing at {ev_dims_bad})")
         else:
             entry("container", "PASS",
@@ -4273,7 +4319,11 @@ def main() -> int:
             raise SystemExit(
                 f"segment {seg.get('id')}: data.json declares no w/h — every "
                 f"segment must carry its render dimensions (root-fix build)")
-    seg_dims = {s["id"]: (s["w"], s["h"]) for s in segments}
+    seg_dims = {s["id"]: render_dims(s["w"], s["h"])
+                for s in segments}
+    if is_draft_render():
+        print(f"render resolution {render_resolution()} (DRAFT, "
+              f"--scale={render_scale()}): never uploadable")
     # Phase 2 item 7 (2026-12-26): --plan-frames is checked
     # against data.json at driver START — fail in seconds,
     # not after the join and assembly (run 51768518197
@@ -5074,8 +5124,8 @@ def main() -> int:
         _spec_media, _ = _evidence_spec(args.spec)
         asm_entries = assemble_final(
             out, segments, joined, master, record_path, fps,
-            spec_dims=(_spec_media["width"],
-                       _spec_media["height"]),
+            spec_dims=render_dims(_spec_media["width"],
+                                  _spec_media["height"]),
             gate_trio_bound=True)
         record_gate_outcomes(record_path, asm_entries)
         # Round 3 #14: assembly FAILs are core and
@@ -5145,6 +5195,11 @@ def main() -> int:
                    "--spec", args.spec
                    or str(DEFAULT_SPEC_PATH),
                    "--receipt-out", str(_fg_receipt_path)]
+        if is_draft_render():
+            # 540p draft: final_gates judges the scaled
+            # geometry and demotes its pixel/OCR legs to
+            # advisory (named in its receipt argv).
+            _fg_cmd += ["--resolution", render_resolution()]
         # Advisory shadow inputs (2026-12-10 verifier item):
         # forwarded when supplied; final_gates records
         # NOT_RUN with the reason when they are absent, and
@@ -5465,7 +5520,15 @@ def main() -> int:
             # stay in the record.
             blocking = check_render_blocking_entries(
                 entries)
-            fails += len(blocking)
+            if is_draft_render():
+                # 540p draft: check_render's verdicts are
+                # 1080p pixel measurements — recorded in
+                # the run record, never blocking a draft.
+                print(f"check_render: {len(blocking)} core "
+                      f"line(s) ADVISORY on the "
+                      f"{render_resolution()} draft")
+            else:
+                fails += len(blocking)
             _core_secs = {e.get("section") for e in entries
                           if e.get("section")
                           in CHECK_RENDER_CORE_SECTIONS}

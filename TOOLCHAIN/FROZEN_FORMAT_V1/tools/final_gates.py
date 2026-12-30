@@ -103,6 +103,50 @@ CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
 # and sync_offset/eye_framing/counter_film is core.
 ADVISORY_CHECKS = frozenset({"loudness"})
 
+# 540p draft mode (owner-approved toolchain exception,
+# 2026-12-29): Render #1 of an episode may run at 540p
+# (Remotion --scale=0.5, 960x540, same 16:9 layout,
+# full-quality audio) for the first-pass review. On a
+# draft the 1080p pixel-sharpness/OCR legs cannot be
+# judged honestly, so they are DEMOTED to advisory —
+# recorded, never blocking. Audio, duration and
+# film-integrity legs (frame_count, av_parity, silence,
+# black, media with the geometry scaled, sync_offset)
+# stay blocking. A 1080p run is unchanged; a draft can
+# never upload (youtube_upload refuses it).
+RESOLUTIONS = {"1080p": 1.0, "540p": 0.5}
+DEFAULT_RESOLUTION = "1080p"
+DRAFT_ADVISORY_CHECKS = frozenset({"eye_framing",
+                                   "counter_film"})
+DRAFT_DEMOTED_ADVISORY_IDS = frozenset({"unexpected_text_scan"})
+_DRAFT = {"on": False}
+
+
+def enable_draft_mode(resolution):
+    """Switch this process to the draft verdict set.
+    Returns the render scale. 1080p leaves every set
+    untouched."""
+    global ADVISORY_CHECKS
+    if resolution not in RESOLUTIONS:
+        raise ValueError(f"unknown resolution {resolution!r}")
+    if resolution != DEFAULT_RESOLUTION:
+        _DRAFT["on"] = True
+        ADVISORY_CHECKS = ADVISORY_CHECKS | DRAFT_ADVISORY_CHECKS
+    return RESOLUTIONS[resolution]
+
+
+def draft_media_spec(mspec, scale):
+    """The media contract a draft is judged against: the
+    spec's geometry scaled; every other field (codec,
+    profile, level, pix_fmt, colour, fps, bitrate floors,
+    audio contract, faststart) unchanged."""
+    if scale == 1.0:
+        return mspec
+    out = dict(mspec)
+    out["width"] = int(round(mspec["width"] * scale))
+    out["height"] = int(round(mspec["height"] * scale))
+    return out
+
 # Advisory shadow checks (see module docstring): recorded
 # in the output, never part of the blocking verdict.
 ADVISORY_CHECK_IDS = ("small_speaker_check",
@@ -165,6 +209,10 @@ def print_advisory_check_details(checks, check_ids):
     for cid in check_ids:
         if cid in ADVISORY_CHECKS:
             for x in checks[cid]:
+                if _DRAFT["on"] and cid in DRAFT_ADVISORY_CHECKS:
+                    print(f"ADVISORY (540p draft, report-only, "
+                          f"does not block): {x}")
+                    continue
                 print(f"ADVISORY (owner ruling 2026-11-30, "
                       f"report-only, does not block): {x}")
 
@@ -410,7 +458,9 @@ def advisory_blocking_fails(results, require=False):
     return [f"{r.get('id')}: {r.get('detail', '')}"
             for r in results
             if r.get("blocking")
-            and r.get("verdict") == "FAIL"]
+            and r.get("verdict") == "FAIL"
+            and not (_DRAFT["on"] and r.get("id")
+                     in DRAFT_DEMOTED_ADVISORY_IDS)]
 
 
 def run_counter_film_check(film, shotlist, manifest,
@@ -2019,6 +2069,11 @@ def main() -> int:
                          "scan (default %(default)s stills, "
                          "evenly sampled; 26 s/sheet "
                          "measured 2026-12-10)")
+    ap.add_argument("--resolution", default=DEFAULT_RESOLUTION,
+                    choices=sorted(RESOLUTIONS),
+                    help="render resolution of the film: 1080p "
+                         "(final, default) or 540p (draft — "
+                         "pixel-sharpness/OCR legs advisory)")
     ap.add_argument("--receipt-out",
                     help="write the machine run receipt "
                          "(JSON: per-check verdicts, exit "
@@ -2028,6 +2083,11 @@ def main() -> int:
                          "the run record")
     args = ap.parse_args()
     f = args.file
+    _scale = enable_draft_mode(args.resolution)
+    if _DRAFT["on"]:
+        print(f"resolution={args.resolution} (DRAFT: "
+              f"{', '.join(sorted(DRAFT_ADVISORY_CHECKS | DRAFT_DEMOTED_ADVISORY_IDS))} "
+              f"advisory; never uploadable)")
 
     def finish(code, verdicts=None, fails=None,
                film_sha256=None, spec_sha256=None):
@@ -2215,7 +2275,9 @@ def main() -> int:
         "aprobe": _legs.submit(run, _aprobe_cmd),
         "sil": _legs.submit(run, _sil_cmd),
         "black": _legs.submit(run, _black_cmd),
-        "media": _legs.submit(media_check, f, spec["media"],
+        "media": _legs.submit(media_check, f,
+                              draft_media_spec(spec["media"],
+                                               _scale),
                               parity_max),
         "advisory": _legs.submit(run_advisory_checks, args,
                                  args.spec, film=f,
