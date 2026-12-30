@@ -1,0 +1,3231 @@
+{
+ "episode": "E9",
+ "title": "They Piled 80 Tons on a Bridge. Then Unbolted It",
+ "version": "stage2-shotlist-2026-12-30",
+ "total_s": 565.903,
+ "narration_words": 1528,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "chapters": [
+  {
+   "id": "cold-open",
+   "title": "Eighty Tons, Then Bolts Out",
+   "question": "Why pile concrete on buckling steel, then unbolt it?",
+   "hero_shot": "E09_001",
+   "hero_hold_s": 3.0
+  },
+  {
+   "id": "1-two-halves",
+   "title": "Two Halves",
+   "question": "Why would the two halves not meet?",
+   "hero_shot": "E09_011",
+   "hero_hold_s": 10.36
+  },
+  {
+   "id": "2-warning",
+   "title": "The East-Side Warning",
+   "question": "What did the east span already prove?",
+   "hero_shot": "E09_019",
+   "hero_hold_s": 24.62
+  },
+  {
+   "id": "3-eighty-tons",
+   "title": "Eighty Tons",
+   "question": "Why push a bridge down with concrete blocks?",
+   "hero_shot": "E09_025",
+   "hero_hold_s": 7.88
+  },
+  {
+   "id": "4-unbolting",
+   "title": "Unbolting the Splice",
+   "question": "Who decided to take the bolts out?",
+   "hero_shot": "E09_034",
+   "hero_hold_s": 7.68
+  },
+  {
+   "id": "5-collapse",
+   "title": "Fifty Minutes",
+   "question": "How long did the damaged span hold?",
+   "hero_shot": "E09_040",
+   "hero_hold_s": 16.36
+  },
+  {
+   "id": "ending-ledger",
+   "title": "The Ledger",
+   "question": "What should have stopped it?",
+   "hero_shot": "E09_043",
+   "hero_hold_s": 18.85
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "cold-open",
+    "title": "Eighty Tons, Then Bolts Out",
+    "question": "Why pile concrete on buckling steel, then unbolt it?",
+    "hero_shot": "E09_001",
+    "hero_hold_s": 3.0
+   },
+   {
+    "id": "1-two-halves",
+    "title": "Two Halves",
+    "question": "Why would the two halves not meet?",
+    "hero_shot": "E09_011",
+    "hero_hold_s": 10.36
+   },
+   {
+    "id": "2-warning",
+    "title": "The East-Side Warning",
+    "question": "What did the east span already prove?",
+    "hero_shot": "E09_019",
+    "hero_hold_s": 24.62
+   },
+   {
+    "id": "3-eighty-tons",
+    "title": "Eighty Tons",
+    "question": "Why push a bridge down with concrete blocks?",
+    "hero_shot": "E09_025",
+    "hero_hold_s": 7.88
+   },
+   {
+    "id": "4-unbolting",
+    "title": "Unbolting the Splice",
+    "question": "Who decided to take the bolts out?",
+    "hero_shot": "E09_034",
+    "hero_hold_s": 7.68
+   },
+   {
+    "id": "5-collapse",
+    "title": "Fifty Minutes",
+    "question": "How long did the damaged span hold?",
+    "hero_shot": "E09_040",
+    "hero_hold_s": 16.36
+   },
+   {
+    "id": "ending-ledger",
+    "title": "The Ledger",
+    "question": "What should have stopped it?",
+    "hero_shot": "E09_043",
+    "hero_hold_s": 18.85
+   }
+  ],
+  "seam": {
+   "shot_id": "E09_SEAM",
+   "hold_s": 1.6
+  },
+  "audio_seam": {
+   "shot_id": "E09_SEAM",
+   "start_s": 267.642,
+   "end_s": 269.242
+  }
+ },
+ "shots": [
+  {
+   "shot_id": "E09_001",
+   "start": 0.0,
+   "end": 3.0,
+   "duration_s": 3.0,
+   "template": "PhotoFull",
+   "chapter": "cold-open",
+   "line": "To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling.",
+   "narration": {
+    "text": "To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling.",
+    "word_count": 20,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E09_S001"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 7: buckle on inner upper panel 10-11 north, kentledge blocks top left, seam 4-5",
+   "asset": {
+    "file": "e09-025-plate7-buckle-kentledge-10-11.jpg"
+   },
+   "asset_id": "e09-025-plate7-buckle-kentledge-10-11.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SPAN 10-11 NORTH \u2014 BUCKLE AND KENTLEDGE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 2.98
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.5,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 2.9,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E09_002",
+   "start": 3.0,
+   "end": 6.88,
+   "duration_s": 3.88,
+   "template": "KineticStatement",
+   "chapter": "cold-open",
+   "line": "To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling.",
+   "narration": {
+    "text": "To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling.",
+    "word_count": 20,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E09_S001"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 8: transverse splice 4-5 inner upper panel after collapse, bolts undone 15 October",
+   "asset": {
+    "file": "e09-026-plate8-splice-bolts-undone.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-026-plate8-splice-bolts-undone.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "EIGHTY TONS. BOLTS OUT.",
+     "headline": true,
+     "groups": [
+      {
+       "text": "EIGHTY",
+       "at": 0.35
+      },
+      {
+       "text": "TONS.",
+       "at": 0.63
+      },
+      {
+       "text": "BOLTS",
+       "at": 0.91
+      },
+      {
+       "text": "OUT.",
+       "at": 1.19
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.47
+     ],
+     "out": 3.53,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "EIGHTY TONS",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "EIGHTY TONS"
+      },
+      {
+       "text": "CONCRETE ON STEEL"
+      },
+      {
+       "text": "ALREADY BUCKLING"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.34,
+       "fray": 1.94
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.02,
+       "fray": 2.62
+      }
+     ],
+     "steps": [
+      0.2,
+      1.34,
+      2.02
+     ],
+     "step_anchors": [
+      {
+       "word": "tons",
+       "onset_s": 0.0
+      },
+      {
+       "word": "steel",
+       "onset_s": 1.34
+      },
+      {
+       "word": "already",
+       "onset_s": 2.02
+      }
+     ],
+     "out": 3.86
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_003",
+   "start": 6.88,
+   "end": 9.16,
+   "duration_s": 2.28,
+   "template": "PhotoCard",
+   "chapter": "cold-open",
+   "line": "Then they took the bolts out.",
+   "narration": {
+    "text": "Then they took the bolts out.",
+    "word_count": 6,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "E09_S002"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 12: detail of 4-5 north splice cut out from wreck, overdrilled holes",
+   "asset": {
+    "file": "e09-028-plate12-splice-overdrilling.jpg"
+   },
+   "asset_id": "e09-028-plate12-splice-overdrilling.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THEN THE BOLTS CAME OUT",
+     "subline": "TRANSVERSE SPLICE 4-5",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 2.26
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_004",
+   "start": 9.16,
+   "end": 12.7,
+   "duration_s": 3.54,
+   "template": "PhotoCard",
+   "chapter": "cold-open",
+   "line": "At eleven fifty in the morning on October fifteenth, nineteen seventy, span ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.",
+   "narration": {
+    "text": "At eleven fifty in the morning on October fifteenth, nineteen seventy, span ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.",
+    "word_count": 22,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S003"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.1 site plan: piers 10-11 west of Yarra River, main span and approaches",
+   "asset": {
+    "file": "e09-008-site-plan-fig1.jpg"
+   },
+   "asset_id": "e09-008-site-plan-fig1.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ELEVEN FIFTY IN THE MORNING",
+     "subline": "OCTOBER 15, 1970 \u2014 SPAN 10-11",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.52
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_005",
+   "start": 12.7,
+   "end": 17.64,
+   "duration_s": 4.94,
+   "template": "PhotoFull",
+   "chapter": "cold-open",
+   "line": "At eleven fifty in the morning on October fifteenth, nineteen seventy, span ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.",
+   "narration": {
+    "text": "At eleven fifty in the morning on October fifteenth, nineteen seventy, span ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.",
+    "word_count": 22,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S003"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "West Gate Bridge span after collapse, date unknown on Commons",
+   "asset": {
+    "file": "e09-029-collapsed-span-commons.jpg"
+   },
+   "asset_id": "e09-029-collapsed-span-commons.jpg",
+   "credit": "Petersod / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SPAN 10-11 \u2014 AFTER THE FALL",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.92
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 2.47,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 4.84,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E09_006",
+   "start": 17.64,
+   "end": 21.26,
+   "duration_s": 3.62,
+   "template": "NumberCard2",
+   "chapter": "cold-open",
+   "line": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+   "narration": {
+    "text": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+    "word_count": 38,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S004"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 3: span 10-11 shortly before the collapse",
+   "asset": {
+    "file": "e09-021-plate3-before-collapse.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-021-plate3-before-collapse.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "367",
+     "unit": "FEET",
+     "reveal": [
+      0.3,
+      0.8
+     ],
+     "out": 3.57,
+     "claim": "C01",
+     "sync": {
+      "word": "sixty-seven",
+      "cue": "E09_S004",
+      "onset_s": 0.3
+     }
+    },
+    "label": {
+     "text": "THREE HUNDRED SIXTY-SEVEN FEET",
+     "reveal": [
+      1.47,
+      1.77
+     ],
+     "out": 3.57
+    },
+    "title": {
+     "text": "THREE HUNDRED SIXTY-SEVEN FEET",
+     "reveal": [
+      1.47,
+      1.77
+     ],
+     "out": 3.57
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_007",
+   "start": 21.26,
+   "end": 25.54,
+   "duration_s": 4.28,
+   "template": "PhotoCard",
+   "chapter": "cold-open",
+   "line": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+   "narration": {
+    "text": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+    "word_count": 38,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S004"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Single West Gate Bridge column during construction",
+   "asset": {
+    "file": "e09-030-column-during-construction.jpg"
+   },
+   "asset_id": "e09-030-column-during-construction.jpg",
+   "credit": "Dgtlwiki / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "STILL UNDER CONSTRUCTION",
+     "subline": "OVER THE YARRA RIVER",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 4.26
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_008",
+   "start": 25.54,
+   "end": 30.18,
+   "duration_s": 4.64,
+   "template": "NumberCard2",
+   "chapter": "cold-open",
+   "line": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+   "narration": {
+    "text": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+    "word_count": 38,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S004"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 9: transverse splice 4-5 north outer panels after collapse, folding and fire area",
+   "asset": {
+    "file": "e09-027-plate9-splice-outer-panels-fire.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-027-plate9-splice-outer-panels-fire.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "50",
+     "unit": "METERS",
+     "reveal": [
+      0.58,
+      1.08
+     ],
+     "out": 4.59,
+     "claim": "C03",
+     "sync": {
+      "word": "fifty",
+      "cue": "E09_S004",
+      "onset_s": 0.58
+     }
+    },
+    "label": {
+     "text": "ABOUT 50 METERS DOWN",
+     "reveal": [
+      1.08,
+      1.38
+     ],
+     "out": 4.59
+    },
+    "title": {
+     "text": "ABOUT 50 METERS DOWN",
+     "reveal": [
+      1.08,
+      1.38
+     ],
+     "out": 4.59
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_009",
+   "start": 30.18,
+   "end": 40.38,
+   "duration_s": 10.2,
+   "template": "AreaCompare",
+   "chapter": "cold-open",
+   "line": "Thirty-five men were killed. Eighteen others were injured. It remains Australia's worst industrial accident. But there was no storm and no bad steel.",
+   "narration": {
+    "text": "Thirty-five men were killed. Eighteen others were injured. It remains Australia's worst industrial accident. But there was no storm and no bad steel.",
+    "word_count": 23,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S005"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "KILLED AND INJURED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 10.05
+    },
+    "source": "Royal Commission, 1971; Museums Victoria",
+    "chart": {
+     "before": {
+      "label": "KILLED",
+      "value": 35,
+      "valueText": "35",
+      "claim": "C02"
+     },
+     "after": {
+      "label": "INJURED",
+      "value": 18,
+      "valueText": "18",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 10.05
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E09_010",
+   "start": 40.38,
+   "end": 55.76,
+   "duration_s": 15.38,
+   "template": "KineticStatement",
+   "chapter": "cold-open",
+   "line": "The span fell at the end of a chain: too little design margin, an untried erection method, two halves that would not meet, concrete blocks as a shortcut, a buckle treated as a nuisance, and bolts removed from a joint holding damaged steel together.",
+   "narration": {
+    "text": "The span fell at the end of a chain: too little design margin, an untried erection method, two halves that would not meet, concrete blocks as a shortcut, a buckle treated as a nuisance, and bolts removed from a joint holding damaged steel together.",
+    "word_count": 44,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "E09_S006"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 1: view of collapsed span from top of pier 10, longitudinal splice open",
+   "asset": {
+    "file": "e09-019-plate1-collapsed-span-pier10.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-019-plate1-collapsed-span-pier10.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NO STORM. NO BAD STEEL.",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO",
+       "at": 0.35
+      },
+      {
+       "text": "STORM.",
+       "at": 0.63
+      },
+      {
+       "text": "NO",
+       "at": 0.91
+      },
+      {
+       "text": "BAD",
+       "at": 1.19
+      },
+      {
+       "text": "STEEL.",
+       "at": 1.47
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.75
+     ],
+     "out": 15.03,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "END OF A CHAIN",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "LOW MARGIN"
+      },
+      {
+       "text": "UNTRIED"
+      },
+      {
+       "text": "NOT MEETING"
+      },
+      {
+       "text": "BOLTS OUT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.2,
+       "fray": 4.8
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.84,
+       "fray": 7.44
+      },
+      {
+       "from": 2,
+       "to": 3,
+       "at": 11.62,
+       "fray": 12.22
+      }
+     ],
+     "steps": [
+      3.3,
+      4.2,
+      6.84,
+      11.62
+     ],
+     "step_anchors": [
+      {
+       "word": "margin",
+       "onset_s": 3.3
+      },
+      {
+       "word": "untried",
+       "onset_s": 4.2
+      },
+      {
+       "word": "meet",
+       "onset_s": 6.84
+      },
+      {
+       "word": "bolts",
+       "onset_s": 11.62
+      }
+     ],
+     "out": 15.36
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_011",
+   "start": 55.76,
+   "end": 66.12,
+   "duration_s": 10.36,
+   "template": "DocPage",
+   "chapter": "1-two-halves",
+   "line": "The bridge was to carry a highway across the lower Yarra toward Melbourne's western suburbs: a cable-stayed steel box girder, a wide hollow box stiffened inside by plates and ribs.",
+   "narration": {
+    "text": "The bridge was to carry a highway across the lower Yarra toward Melbourne's western suburbs: a cable-stayed steel box girder, a wide hollow box stiffened inside by plates and ribs.",
+    "word_count": 30,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E09_S007"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.2 general arrangement of bridge, elevation and plan",
+   "asset": {
+    "file": "e09-009-general-arrangement-fig2.jpg"
+   },
+   "asset_id": "e09-009-general-arrangement-fig2.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "GENERAL ARRANGEMENT \u2014 FIG. 2",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 10.26
+    },
+    "docAspect": 1.6523,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_012",
+   "start": 66.12,
+   "end": 83.796,
+   "duration_s": 17.676,
+   "template": "PhotoCard",
+   "chapter": "1-two-halves",
+   "line": "The Lower Yarra Crossing Authority owned it. Freeman Fox and Partners, celebrated London designers, worked with Maunsell and Partners of Melbourne as joint consultants. Steelwork went to World Services and Construction, Australian subsidiary of the Dutch firm Werkspoor. On paper, the best team money could buy.",
+   "narration": {
+    "text": "The Lower Yarra Crossing Authority owned it. Freeman Fox and Partners, celebrated London designers, worked with Maunsell and Partners of Melbourne as joint consultants. Steelwork went to World Services and Construction, Australian subsidiary of the Dutch firm Werkspoor. On paper, the best team money could buy.",
+    "word_count": 46,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E09_S008",
+     "E09_S009"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Design calculation activity timeline 1966-1970, Freeman Fox and Partners and others",
+   "asset": {
+    "file": "e09-017-design-calculation-timeline.jpg"
+   },
+   "asset_id": "e09-017-design-calculation-timeline.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "FREEMAN FOX AND MAUNSELL",
+     "subline": "DESIGN CALCULATIONS, 1966-1970",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.656
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_013",
+   "start": 83.796,
+   "end": 95.276,
+   "duration_s": 11.48,
+   "template": "PhotoCard",
+   "chapter": "1-two-halves",
+   "line": "The Royal Commission, chaired by Justice Edward Barber, later concluded the designers had failed to give proper and careful regard to structural design itself, leaving margins inadequate in erection and in service alike.",
+   "narration": {
+    "text": "The Royal Commission, chaired by Justice Edward Barber, later concluded the designers had failed to give proper and careful regard to structural design itself, leaving margins inadequate in erection and in service alike.",
+    "word_count": 33,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "E09_S010"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Royal Commission report cover, Failure of West Gate Bridge, Victoria 1971",
+   "asset": {
+    "file": "e09-001-royal-commission-cover.jpg"
+   },
+   "asset_id": "e09-001-royal-commission-cover.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ROYAL COMMISSION REPORT",
+     "subline": "VICTORIA, 1971",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 11.46
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_014",
+   "start": 95.276,
+   "end": 104.556,
+   "duration_s": 9.28,
+   "template": "DocPage",
+   "chapter": "1-two-halves",
+   "line": "The trouble began with how the end spans were built. World Services proposed building each span in two longitudinal halves on the ground, full length and half width, jacking each half to the pier tops, rolling it into place, and only then, high in the air, pulling the halves together and bolting the center line.",
+   "narration": {
+    "text": "The trouble began with how the end spans were built. World Services proposed building each span in two longitudinal halves on the ground, full length and half width, jacking each half to the pier tops, rolling it into place, and only then, high in the air, pulling the halves together and bolting the center line.",
+    "word_count": 55,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E09_S011"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.4 box girder assembly diagram, cutaway showing cells, diaphragms and cantilevers",
+   "asset": {
+    "file": "e09-011-box-girder-assembly-fig4.jpg"
+   },
+   "asset_id": "e09-011-box-girder-assembly-fig4.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BOX GIRDER ASSEMBLY \u2014 FIG. 4",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 9.18
+    },
+    "docAspect": 1.6523,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E09_015",
+   "start": 104.556,
+   "end": 112.916,
+   "duration_s": 8.36,
+   "template": "PhotoCard",
+   "chapter": "1-two-halves",
+   "line": "The trouble began with how the end spans were built. World Services proposed building each span in two longitudinal halves on the ground, full length and half width, jacking each half to the pier tops, rolling it into place, and only then, high in the air, pulling the halves together and bolting the center line.",
+   "narration": {
+    "text": "The trouble began with how the end spans were built. World Services proposed building each span in two longitudinal halves on the ground, full length and half width, jacking each half to the pier tops, rolling it into place, and only then, high in the air, pulling the halves together and bolting the center line.",
+    "word_count": 55,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E09_S011"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 2: span 10-11 south half span being jacked up, diaphragms projecting",
+   "asset": {
+    "file": "e09-020-plate2-south-half-jacked.jpg"
+   },
+   "asset_id": "e09-020-plate2-south-half-jacked.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "JACKED AND ROLLED IN",
+     "subline": "HALVES BOLTED IN THE AIR",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.34
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_016",
+   "start": 112.916,
+   "end": 121.816,
+   "duration_s": 8.9,
+   "template": "PhotoCard",
+   "chapter": "1-two-halves",
+   "line": "Each half was asymmetric, bowing outward about fourteen inches at midspan. Its top flange, in compression, projected toward its partner with little support.",
+   "narration": {
+    "text": "Each half was asymmetric, bowing outward about fourteen inches at midspan. Its top flange, in compression, projected toward its partner with little support.",
+    "word_count": 23,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E09_S012"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.5 half cross-section of bridge, typical cross section of main span box girder",
+   "asset": {
+    "file": "e09-012-half-cross-section-fig5.jpg"
+   },
+   "asset_id": "e09-012-half-cross-section-fig5.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "BOWING ABOUT 14 INCHES",
+     "subline": "ASYMMETRIC HALF \u2014 FIG. 5",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.88
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_017",
+   "start": 121.816,
+   "end": 128.236,
+   "duration_s": 6.42,
+   "template": "PhotoCard",
+   "chapter": "1-two-halves",
+   "line": "And each half's upward curve, its camber, had to match the other within about an inch, preferably half an inch.",
+   "narration": {
+    "text": "And each half's upward curve, its camber, had to match the other within about an inch, preferably half an inch.",
+    "word_count": 20,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E09_S013"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.6 box girder setting out drawing",
+   "asset": {
+    "file": "e09-013-box-girder-setting-out-fig6.jpg"
+   },
+   "asset_id": "e09-013-box-girder-setting-out-fig6.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "CAMBER WITHIN ABOUT 1 INCH",
+     "subline": "PREFERABLY HALF AN INCH \u2014 FIG. 6",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 6.4
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_018",
+   "start": 128.236,
+   "end": 137.632,
+   "duration_s": 9.396,
+   "template": "KineticStatement",
+   "chapter": "1-two-halves",
+   "line": "The Commission found no evidence this had ever been attempted before, anywhere, under similar conditions. It needed very careful forethought. That care never arrived.",
+   "narration": {
+    "text": "The Commission found no evidence this had ever been attempted before, anywhere, under similar conditions. It needed very careful forethought. That care never arrived.",
+    "word_count": 24,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "E09_S014",
+     "E09_S015"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Yarra River and Melbourne skyline at Alexandra Gardens, present day",
+   "asset": {
+    "file": "e09-041-melbourne-yarra-river.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-041-melbourne-yarra-river.jpg",
+   "credit": "Donaldytong / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NEVER TRIED BEFORE",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NEVER",
+       "at": 0.35
+      },
+      {
+       "text": "TRIED",
+       "at": 0.63
+      },
+      {
+       "text": "BEFORE",
+       "at": 0.91
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.19
+     ],
+     "out": 9.046,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "NEVER TRIED BEFORE",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "NEVER ATTEMPTED"
+      },
+      {
+       "text": "SIMILAR CONDITIONS"
+      },
+      {
+       "text": "FORETHOUGHT"
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.1,
+       "fray": 4.7
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.196,
+       "fray": 6.796
+      }
+     ],
+     "steps": [
+      2.02,
+      4.1,
+      6.196
+     ],
+     "step_anchors": [
+      {
+       "word": "attempted",
+       "onset_s": 2.02
+      },
+      {
+       "word": "conditions",
+       "onset_s": 4.1
+      },
+      {
+       "word": "forethought",
+       "onset_s": 6.196
+      }
+     ],
+     "out": 9.376
+    },
+    "band_none": "statement and diagram carry the mechanism; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_019",
+   "start": 137.632,
+   "end": 162.252,
+   "duration_s": 24.62,
+   "template": "PhotoFull",
+   "chapter": "2-warning",
+   "line": "The warning came on the east side, span fourteen-fifteen. Lifted off temporary staging, its north half buckled severely at the inner upper flange edge, as much as fifteen inches deep. The proper course was to lower it, repair it, and fit adequate bracing. Instead World Services lifted the damaged half into place, Freeman Fox not opposing, on a calculation built on a false premise, with an arithmetic error besides.",
+   "narration": {
+    "text": "The warning came on the east side, span fourteen-fifteen. Lifted off temporary staging, its north half buckled severely at the inner upper flange edge, as much as fifteen inches deep. The proper course was to lower it, repair it, and fit adequate bracing. Instead World Services lifted the damaged half into place, Freeman Fox not opposing, on a calculation built on a false premise, with an arithmetic error besides.",
+    "word_count": 69,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E09_S016",
+     "E09_S017"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 6: buckle on inner upper panel 14-15 north, diagonal bracing not fitted",
+   "asset": {
+    "file": "e09-024-plate6-buckle-14-15-north.jpg"
+   },
+   "asset_id": "e09-024-plate6-buckle-14-15-north.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SPAN 14-15 NORTH \u2014 BUCKLE, LIFTED DAMAGED",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 24.6
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 12.31,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 24.52,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_020",
+   "start": 162.252,
+   "end": 169.612,
+   "duration_s": 7.36,
+   "template": "AreaCompare",
+   "chapter": "2-warning",
+   "line": "Then the east halves differed in camber by about three and a half inches, forced into line by jacking one end up about seven inches.",
+   "narration": {
+    "text": "Then the east halves differed in camber by about three and a half inches, forced into line by jacking one end up about seven inches.",
+    "word_count": 25,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E09_S018"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "EAST CAMBER, INCHES",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.21
+    },
+    "source": "Royal Commission, 1971",
+    "chart": {
+     "before": {
+      "label": "EAST CAMBER, IN",
+      "value": 3.5,
+      "valueText": "3.5",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "JACKED UP, IN",
+      "value": 7,
+      "valueText": "7",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 7.21
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E09_021",
+   "start": 169.612,
+   "end": 179.552,
+   "duration_s": 9.94,
+   "template": "PhotoCard",
+   "chapter": "2-warning",
+   "line": "It worked, after a fashion, and damaged the plate edges. Everyone now knew what could go wrong on the west. The lesson was recorded, then repeated, larger.",
+   "narration": {
+    "text": "It worked, after a fashion, and damaged the plate edges. Everyone now knew what could go wrong on the west. The lesson was recorded, then repeated, larger.",
+    "word_count": 27,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E09_S019",
+     "E09_S020"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day West Gate Bridge over Yarra River from Fishermans Bend",
+   "asset": {
+    "file": "e09-031-present-fishermans-bend.jpg"
+   },
+   "asset_id": "e09-031-present-fishermans-bend.jpg",
+   "credit": "Philip Mallis / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THE LESSON WAS RECORDED",
+     "subline": "THEN REPEATED, LARGER \u2014 PRESENT DAY",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 9.92
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_022",
+   "start": 179.552,
+   "end": 199.072,
+   "duration_s": 19.52,
+   "template": "PhotoCard",
+   "chapter": "2-warning",
+   "line": "Meanwhile, World Services fell behind amid strikes, and in March nineteen seventy erection passed to John Holland Constructions, experienced in concrete, not this steelwork. Holland inherited the method and a job badly behind schedule; Freeman Fox accepted greater responsibility, with nobody clearly defining who owned what.",
+   "narration": {
+    "text": "Meanwhile, World Services fell behind amid strikes, and in March nineteen seventy erection passed to John Holland Constructions, experienced in concrete, not this steelwork. Holland inherited the method and a job badly behind schedule; Freeman Fox accepted greater responsibility, with nobody clearly defining who owned what.",
+    "word_count": 46,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E09_S021",
+     "E09_S022"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 4: typical box ready for bolting to half span 10-11 north",
+   "asset": {
+    "file": "e09-022-plate4-typical-box-bolting.jpg"
+   },
+   "asset_id": "e09-022-plate4-typical-box-bolting.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "HOLLAND TAKES OVER",
+     "subline": "MARCH 1970 \u2014 BEHIND SCHEDULE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 19.5
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_023",
+   "start": 199.072,
+   "end": 207.508,
+   "duration_s": 8.436,
+   "template": "PhotoFull",
+   "chapter": "2-warning",
+   "line": "Then, on June second, nineteen seventy, the Milford Haven Bridge in Wales, another Freeman Fox box girder, collapsed during construction.",
+   "narration": {
+    "text": "Then, on June second, nineteen seventy, the Milford Haven Bridge in Wales, another Freeman Fox box girder, collapsed during construction.",
+    "word_count": 20,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E09_S023"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Milford Haven (Cleddau) bridge under construction with span missing after collapse, Cleddau King ferry foreground, described 1971 on Commons",
+   "asset": {
+    "file": "e09-042-milford-haven-collapsed-span.jpg"
+   },
+   "asset_id": "e09-042-milford-haven-collapsed-span.jpg",
+   "credit": "Johnragla / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MILFORD HAVEN \u2014 SPAN MISSING",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 8.416
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_024",
+   "start": 207.508,
+   "end": 224.388,
+   "duration_s": 16.88,
+   "template": "NumberCard2",
+   "chapter": "2-warning",
+   "line": "West Gate checks found high stresses; strengthening added about one hundred sixty tons of steel and stopped erection for a month, much of it called belt and braces. Most of that steel, the Commission found, was essential. Trust was wearing thin. Pressure to speed up was constant.",
+   "narration": {
+    "text": "West Gate checks found high stresses; strengthening added about one hundred sixty tons of steel and stopped erection for a month, much of it called belt and braces. Most of that steel, the Commission found, was essential. Trust was wearing thin. Pressure to speed up was constant.",
+    "word_count": 47,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E09_S024",
+     "E09_S025"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day Westgate Punt passing under West Gate Bridge",
+   "asset": {
+    "file": "e09-036-present-punt-under-bridge.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-036-present-punt-under-bridge.jpg",
+   "credit": "Philip Mallis / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "160",
+     "unit": "TONS",
+     "reveal": [
+      3.24,
+      3.74
+     ],
+     "out": 16.83,
+     "claim": "C12",
+     "sync": {
+      "word": "sixty",
+      "cue": "E09_S024",
+      "onset_s": 3.24
+     }
+    },
+    "label": {
+     "text": "ABOUT 160 TONS OF STEEL ADDED",
+     "reveal": [
+      4.56,
+      4.86
+     ],
+     "out": 16.83
+    },
+    "title": {
+     "text": "ABOUT 160 TONS OF STEEL ADDED",
+     "reveal": [
+      4.56,
+      4.86
+     ],
+     "out": 16.83
+    },
+    "band_none": "number plate; no document passage"
+   }
+  },
+  {
+   "shot_id": "E09_025",
+   "start": 224.388,
+   "end": 232.268,
+   "duration_s": 7.88,
+   "template": "PhotoCard",
+   "chapter": "3-eighty-tons",
+   "line": "On the west side, the north half of span ten-eleven went up in May and June; the south half was rolled into place by September first.",
+   "narration": {
+    "text": "On the west side, the north half of span ten-eleven went up in May and June; the south half was rolled into place by September first.",
+    "word_count": 26,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E09_S026"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.3 main span general arrangement of steelwork, cable stays and half plan of deck",
+   "asset": {
+    "file": "e09-010-main-span-steelwork-fig3.jpg"
+   },
+   "asset_id": "e09-010-main-span-steelwork-fig3.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "card": {
+     "title": "NORTH HALF UP",
+     "subline": "SOUTH ROLLED IN BY SEPTEMBER 1",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 7.86
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_026",
+   "start": 232.268,
+   "end": 241.868,
+   "duration_s": 9.6,
+   "template": "AreaCompare",
+   "chapter": "3-eighty-tons",
+   "line": "Brought close together in the air, their camber difference was established beyond doubt: about four and a half inches, eleven point four centimeters, north sitting higher than south.",
+   "narration": {
+    "text": "Brought close together in the air, their camber difference was established beyond doubt: about four and a half inches, eleven point four centimeters, north sitting higher than south.",
+    "word_count": 28,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E09_S027"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "CAMBER MISMATCH, INCHES",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 9.45
+    },
+    "source": "Royal Commission, 1971",
+    "chart": {
+     "before": {
+      "label": "MISMATCH, IN",
+      "value": 4.5,
+      "valueText": "4.5",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "TOLERANCE, IN",
+      "value": 1,
+      "valueText": "1",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 9.45
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E09_027",
+   "start": 241.868,
+   "end": 249.708,
+   "duration_s": 7.84,
+   "template": "DocPage",
+   "chapter": "3-eighty-tons",
+   "line": "An approved method existed: ten-ton jacks at the diaphragms, pushing down on the north half and up on the south, sharing the correction.",
+   "narration": {
+    "text": "An approved method existed: ten-ton jacks at the diaphragms, pushing down on the north half and up on the south, sharing the correction.",
+    "word_count": 23,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E09_S028"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.15 box section and diaphragm detail drawing",
+   "asset": {
+    "file": "e09-018-box-section-detail-fig15.jpg"
+   },
+   "asset_id": "e09-018-box-section-detail-fig15.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BOX SECTION AND DIAPHRAGM \u2014 FIG. 15",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 7.74
+    },
+    "docAspect": 1.6481,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E09_028",
+   "start": 249.708,
+   "end": 267.642,
+   "duration_s": 17.934,
+   "template": "PhotoCard",
+   "chapter": "3-eighty-tons",
+   "line": "The jacks were supposed to carry load gauges. None were ever fitted. Moving the derrick crane from box seven to box eight would alone have removed about one and a half inches, as most parties knew. It was not done. Instead Holland proposed saving time with weight: pile concrete on the higher half and push it down.",
+   "narration": {
+    "text": "The jacks were supposed to carry load gauges. None were ever fitted. Moving the derrick crane from box seven to box eight would alone have removed about one and a half inches, as most parties knew. It was not done. Instead Holland proposed saving time with weight: pile concrete on the higher half and push it down.",
+    "word_count": 57,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "E09_S029",
+     "E09_S030"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.21: crane caused about 1.2 inches of camber difference, logical step move derrick from box 7 to box 8, this was not done; jacks fitted with no gauges",
+   "asset": {
+    "file": "e09-048-derrick-box7-8-page.jpg"
+   },
+   "asset_id": "e09-048-derrick-box7-8-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "PUSH IT DOWN WITH WEIGHT",
+     "subline": "NO GAUGES \u2014 CRANE NOT MOVED",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.914
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_SEAM",
+   "start": 267.642,
+   "end": 269.242,
+   "duration_s": 1.6,
+   "template": "PhotoFull",
+   "chapter": "3-eighty-tons",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S031"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day West Gate Bridge, cable stays and box girder deck",
+   "asset": {
+    "file": "e09-033-present-bridge-close.jpg"
+   },
+   "asset_id": "e09-033-present-bridge-close.jpg",
+   "credit": "a.canvas.of.light",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PRESENT DAY",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 1.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_029",
+   "start": 269.242,
+   "end": 277.802,
+   "duration_s": 8.56,
+   "template": "ShareDonut2",
+   "chapter": "3-eighty-tons",
+   "line": "Ten concrete blocks, each about eight tons, happened to be on site. That is the eighty tons: ten blocks hoisted onto the span.",
+   "narration": {
+    "text": "Ten concrete blocks, each about eight tons, happened to be on site. That is the eighty tons: ten blocks hoisted onto the span.",
+    "word_count": 23,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S031"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "TEN HOISTED",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 8.41
+    },
+    "source": "Royal Commission, 1971",
+    "chart": {
+     "segments": [
+      {
+       "label": "PLACED MIDSPAN",
+       "value": 7,
+       "valueText": "7",
+       "claim": "C18"
+      },
+      {
+       "label": "PARKED AT BOX 8",
+       "value": 3,
+       "valueText": "3",
+       "claim": "C18"
+      }
+     ],
+     "highlight": "PLACED MIDSPAN",
+     "total": {
+      "label": "BLOCKS HOISTED",
+      "value": 10,
+      "valueText": "10",
+      "claim": "C18"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 8.41
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E09_030",
+   "start": 277.802,
+   "end": 296.242,
+   "duration_s": 18.44,
+   "template": "PhotoCard",
+   "chapter": "3-eighty-tons",
+   "line": "Freeman Fox's resident engineer, John Hindshaw, unenthusiastic but unable to raise rational objections, gave his reluctant approval. Holland made no supporting calculation. Hindshaw had none for how these asymmetric halves actually bent. Nobody told London kentledge, engineers' dead weight, was being used at all.",
+   "narration": {
+    "text": "Freeman Fox's resident engineer, John Hindshaw, unenthusiastic but unable to raise rational objections, gave his reluctant approval. Holland made no supporting calculation. Hindshaw had none for how these asymmetric halves actually bent. Nobody told London kentledge, engineers' dead weight, was being used at all.",
+    "word_count": 44,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S032",
+     "E09_S033"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.22: kentledge proposal, Hindshaw reluctant approval, seven blocks positioned and three parked",
+   "asset": {
+    "file": "e09-044-kentledge-approval-page.jpg"
+   },
+   "asset_id": "e09-044-kentledge-approval-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "RELUCTANT APPROVAL",
+     "subline": "KENTLEDGE \u2014 REPORT P. 22",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 18.42
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_031",
+   "start": 296.242,
+   "end": 302.482,
+   "duration_s": 6.24,
+   "template": "DocPage",
+   "chapter": "3-eighty-tons",
+   "line": "Seven blocks were finally positioned near midspan, on boxes four and five; three stayed parked around box eight.",
+   "narration": {
+    "text": "Seven blocks were finally positioned near midspan, on boxes four and five; three stayed parked around box eight.",
+    "word_count": 18,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S034"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.22: camber difference, kentledge and major buckle at 4-5 splice discovered",
+   "asset": {
+    "file": "e09-003-kentledge-buckle-page.jpg"
+   },
+   "asset_id": "e09-003-kentledge-buckle-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE KENTLEDGE \u2014 REPORT P. 22",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 6.14
+    },
+    "docAspect": 0.6055,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      14,
+      14
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "75c1167d596cbfbb3792aa9da4a8d6fbbbf513578aae95da8c109d899f019f5c",
+     "passage": [
+      14,
+      14
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0749,
+       0.6311,
+       0.9403,
+       0.681
+      ]
+     ],
+     "rect": [
+      0.0749,
+      0.6311,
+      0.9403,
+      0.681
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "E09_032",
+   "start": 302.482,
+   "end": 312.042,
+   "duration_s": 9.56,
+   "template": "PhotoCard",
+   "chapter": "3-eighty-tons",
+   "line": "Loading finished Saturday morning, September fifth. Sunday night, the night shift found a major buckle in the north half's inner upper panel, at the splice between boxes four and five.",
+   "narration": {
+    "text": "Loading finished Saturday morning, September fifth. Sunday night, the night shift found a major buckle in the north half's inner upper panel, at the splice between boxes four and five.",
+    "word_count": 30,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S035"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Plate 7 detail: buckle on inner upper panel 10-11 north at splice 4-5, kentledge blocks visible",
+   "asset": {
+    "file": "e09-043-plate7-buckle-detail-10-11.jpg"
+   },
+   "asset_id": "e09-043-plate7-buckle-detail-10-11.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "MAJOR BUCKLE FOUND",
+     "subline": "INNER UPPER PANEL, BOXES 4-5",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 9.54
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_033",
+   "start": 312.042,
+   "end": 329.042,
+   "duration_s": 17.0,
+   "template": "QuoteCard",
+   "chapter": "3-eighty-tons",
+   "line": "Hindshaw wrote in his diary: \"Obvious overstress due to concrete kentledge.\" The spare blocks came down, jacks closed the last inch, the halves were connected. But the steel had yielded. The buckle meant partial failure had occurred, and the margin against complete collapse must then have been small.",
+   "narration": {
+    "text": "Hindshaw wrote in his diary: \"Obvious overstress due to concrete kentledge.\" The spare blocks came down, jacks closed the last inch, the halves were connected. But the steel had yielded. The buckle meant partial failure had occurred, and the margin against complete collapse must then have been small.",
+    "word_count": 48,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "E09_S036",
+     "E09_S037"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "Obvious overstress due to concrete kentledge.",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 16.95,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Hindshaw diary \u2014 September 1970",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 16.95
+    }
+   }
+  },
+  {
+   "shot_id": "E09_034",
+   "start": 329.042,
+   "end": 336.722,
+   "duration_s": 7.68,
+   "template": "NumberCard2",
+   "chapter": "4-unbolting",
+   "line": "A concentrated load on one girder caused about two and a half times the bending stress of the approved jacking, which shared force between both halves.",
+   "narration": {
+    "text": "A concentrated load on one girder caused about two and a half times the bending stress of the approved jacking, which shared force between both halves.",
+    "word_count": 26,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E09_S038"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day West Gate Bridge viewed from Spotswood",
+   "asset": {
+    "file": "e09-034-present-from-spotswood.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "e09-034-present-from-spotswood.jpg",
+   "credit": "Rexness / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2.5",
+     "unit": "TIMES",
+     "reveal": [
+      2.2,
+      2.7
+     ],
+     "out": 7.63,
+     "claim": "C20",
+     "sync": {
+      "word": "two",
+      "cue": "E09_S038",
+      "onset_s": 2.2
+     }
+    },
+    "label": {
+     "text": "ABOUT 2.5 TIMES THE BENDING STRESS",
+     "reveal": [
+      3.44,
+      3.74
+     ],
+     "out": 7.63
+    },
+    "title": {
+     "text": "ABOUT 2.5 TIMES THE BENDING STRESS",
+     "reveal": [
+      3.44,
+      3.74
+     ],
+     "out": 7.63
+    },
+    "band_none": "number plate; no document passage"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_035",
+   "start": 336.722,
+   "end": 353.993,
+   "duration_s": 17.271,
+   "template": "DocPage",
+   "chapter": "4-unbolting",
+   "line": "That top-flange panel was already near its limit: low safety factors, poor detail in the small K-plates splicing its stiffeners. Tests later put its failure stress little above what the kentledge created. The buckle, three and a half inches out of plane, displaced the beam so the box four diaphragm could not be bolted up.",
+   "narration": {
+    "text": "That top-flange panel was already near its limit: low safety factors, poor detail in the small K-plates splicing its stiffeners. Tests later put its failure stress little above what the kentledge created. The buckle, three and a half inches out of plane, displaced the beam so the box four diaphragm could not be bolted up.",
+    "word_count": 55,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E09_S039",
+     "E09_S040"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Diagonal brace structural arrangement and details",
+   "asset": {
+    "file": "e09-015-diagonal-brace-arrangement.jpg"
+   },
+   "asset_id": "e09-015-diagonal-brace-arrangement.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "DIAGONAL BRACE ARRANGEMENT",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 17.171
+    },
+    "docAspect": 1.6523,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E09_036",
+   "start": 353.993,
+   "end": 375.733,
+   "duration_s": 21.74,
+   "template": "PhotoCard",
+   "chapter": "4-unbolting",
+   "line": "That blocked everything: no lowering onto permanent bearings, no cantilevering the next boxes, until the buckle was straightened. For weeks Hindshaw, David Ward, Peter Crossley, and Holland's William Tracy agreed to wait until box nine was cantilevered out, relieving compression at the joint. Hindshaw also did not want the Authority's Charles Wilson, already angry over strengthening, to see it.",
+   "narration": {
+    "text": "That blocked everything: no lowering onto permanent bearings, no cantilevering the next boxes, until the buckle was straightened. For weeks Hindshaw, David Ward, Peter Crossley, and Holland's William Tracy agreed to wait until box nine was cantilevered out, relieving compression at the joint. Hindshaw also did not want the Authority's Charles Wilson, already angry over strengthening, to see it.",
+    "word_count": 59,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "E09_S041",
+     "E09_S042",
+     "E09_S043"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.24: agreement to wait until box 9 cantilevered out before removing buckle",
+   "asset": {
+    "file": "e09-045-box9-deferral-page.jpg"
+   },
+   "asset_id": "e09-045-box9-deferral-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "BLOCKED EVERYTHING",
+     "subline": "WAIT UNTIL BOX 9 WAS OUT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 21.72
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_037",
+   "start": 375.733,
+   "end": 401.333,
+   "duration_s": 25.6,
+   "template": "PhotoCard",
+   "chapter": "4-unbolting",
+   "line": "Around October thirteenth, something changed. Ward later testified Hindshaw told him to remove the buckle as soon as possible, undoing bolts in groups of six or eight, inspecting after each group. Hindshaw and Crossley died in the collapse; Ward survived with severe head injuries. The Commission could not positively find Hindshaw authorized the October fifteenth action, but rejected any idea Ward and Tracy acted on a frolic of their own.",
+   "narration": {
+    "text": "Around October thirteenth, something changed. Ward later testified Hindshaw told him to remove the buckle as soon as possible, undoing bolts in groups of six or eight, inspecting after each group. Hindshaw and Crossley died in the collapse; Ward survived with severe head injuries. The Commission could not positively find Hindshaw authorized the October fifteenth action, but rejected any idea Ward and Tracy acted on a frolic of their own.",
+    "word_count": 70,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E09_S044",
+     "E09_S045"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Inside a box girder bridge (generic type example, not West Gate)",
+   "asset": {
+    "file": "e09-039-inside-box-girder-type.jpg"
+   },
+   "asset_id": "e09-039-inside-box-girder-type.jpg",
+   "credit": "Larusso / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "GROUPS OF SIX OR EIGHT",
+     "subline": "INSPECT EACH GROUP \u2014 TYPE EXAMPLE",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 25.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_038",
+   "start": 401.333,
+   "end": 420.104,
+   "duration_s": 18.771,
+   "template": "PhotoCard",
+   "chapter": "4-unbolting",
+   "line": "On October fourteenth, Tracy, surprised and concerned, asked Ward for formal written instructions, which he did not customarily do. Ward gave them, promising to supervise. Work began about eight thirty next morning: unbolt the transverse splice near midspan, let the plate flatten, bolt it back.",
+   "narration": {
+    "text": "On October fourteenth, Tracy, surprised and concerned, asked Ward for formal written instructions, which he did not customarily do. Ward gave them, promising to supervise. Work began about eight thirty next morning: unbolt the transverse splice near midspan, let the plate flatten, bolt it back.",
+    "word_count": 45,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E09_S046",
+     "E09_S047"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day aerial along Yarra River to Melbourne CBD with West Gate Bridge",
+   "asset": {
+    "file": "e09-032-present-aerial-yarra-city.jpg"
+   },
+   "asset_id": "e09-032-present-aerial-yarra-city.jpg",
+   "credit": "Orderinchaos / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "BOLT IT BACK",
+     "subline": "WRITTEN ORDER \u2014 FLATTEN IT",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 18.751
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_039",
+   "start": 420.104,
+   "end": 436.884,
+   "duration_s": 16.78,
+   "template": "ShareDonut2",
+   "chapter": "4-unbolting",
+   "line": "After about sixteen bolts loosened, the plates slipped and jammed them; on inspector Ernest Enness's suggestion, bolts were tightened with an air gun until they broke. About thirty came out on the box five side, about seven on box four. The bulge flattened to about one and a half inches.",
+   "narration": {
+    "text": "After about sixteen bolts loosened, the plates slipped and jammed them; on inspector Ernest Enness's suggestion, bolts were tightened with an air gun until they broke. About thirty came out on the box five side, about seven on box four. The bulge flattened to about one and a half inches.",
+    "word_count": 50,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "E09_S048",
+     "E09_S049"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "title": {
+     "text": "BOLTS REMOVED, OCTOBER 15",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 16.63
+    },
+    "source": "Royal Commission, 1971",
+    "chart": {
+     "segments": [
+      {
+       "label": "BOX 5 SIDE",
+       "value": 30,
+       "valueText": "30",
+       "claim": "C27"
+      },
+      {
+       "label": "BOX 4 SIDE",
+       "value": 7,
+       "valueText": "7",
+       "claim": "C27"
+      }
+     ],
+     "highlight": "BOX 5 SIDE",
+     "total": {
+      "label": "ABOUT, IN TOTAL",
+      "value": 37,
+      "valueText": "37",
+      "claim": "C27"
+     },
+     "reveal": [
+      0.25,
+      0.9
+     ],
+     "out": 16.63
+    },
+    "band_none": "chart carries the numbers; dimmed report backing, no single passage highlighted"
+   }
+  },
+  {
+   "shot_id": "E09_040",
+   "start": 436.884,
+   "end": 453.244,
+   "duration_s": 16.36,
+   "template": "DocPage",
+   "chapter": "5-collapse",
+   "line": "Then distress arrived at once. The buckle spread into the adjacent outer panels, the inner web buckled, and the north half settled gently. It could no longer carry its own weight; it survived roughly fifty minutes only by bearing on the south half, while yielding crept across the structure.",
+   "narration": {
+    "text": "Then distress arrived at once. The buckle spread into the adjacent outer panels, the inner web buckled, and the north half settled gently. It could no longer carry its own weight; it survived roughly fifty minutes only by bearing on the south half, while yielding crept across the structure.",
+    "word_count": 49,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E09_S050",
+     "E09_S051"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Fig.13 dynamics of failure, sequence of falling span boxes 1-8 and pier 11",
+   "asset": {
+    "file": "e09-016-dynamics-of-failure-fig13.jpg"
+   },
+   "asset_id": "e09-016-dynamics-of-failure-fig13.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "DYNAMICS OF FAILURE \u2014 FIG. 13",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 16.26
+    },
+    "docAspect": 0.6058,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_041",
+   "start": 453.244,
+   "end": 473.784,
+   "duration_s": 20.54,
+   "template": "PhotoCard",
+   "chapter": "5-collapse",
+   "line": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break.",
+   "narration": {
+    "text": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off. Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break.",
+    "word_count": 63,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E09_S052",
+     "E09_S053"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.26: about 30 bolts removed from box 5 side of splice before collapse at 11.50 a.m.",
+   "asset": {
+    "file": "e09-004-unbolting-splice-page.jpg"
+   },
+   "asset_id": "e09-004-unbolting-splice-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ELEVEN FIFTY",
+     "subline": "THE COLLAPSE \u2014 REPORT P. 26",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 20.52
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_042",
+   "start": 473.784,
+   "end": 477.484,
+   "duration_s": 3.7,
+   "template": "PhotoCard",
+   "chapter": "5-collapse",
+   "line": "Hindshaw, Crossley, and Tracy were among the dead.",
+   "narration": {
+    "text": "Hindshaw, Crossley, and Tracy were among the dead.",
+    "word_count": 8,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "E09_S054"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Appendix G p.122: list of men who lost their lives in the disaster",
+   "asset": {
+    "file": "e09-007-names-of-the-dead.jpg"
+   },
+   "asset_id": "e09-007-names-of-the-dead.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "HINDSHAW, CROSSLEY, TRACY",
+     "subline": "AMONG THE DEAD \u2014 APPENDIX G",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.68
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_043",
+   "start": 477.484,
+   "end": 496.334,
+   "duration_s": 18.85,
+   "template": "DocPage",
+   "chapter": "ending-ledger",
+   "line": "The Commission sat eighty days, heard fifty-two witnesses, and reported in July nineteen seventy-one. Unbolting was the immediate cause; behind it stood the kentledge, behind that camber errors that should never have been allowed, on a span built by a method demanding exceptional care.",
+   "narration": {
+    "text": "The Commission sat eighty days, heard fifty-two witnesses, and reported in July nineteen seventy-one. Unbolting was the immediate cause; behind it stood the kentledge, behind that camber errors that should never have been allowed, on a span built by a method demanding exceptional care.",
+    "word_count": 44,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E09_S055"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.97: disaster utterly unnecessary, no sudden natural forces or untested material",
+   "asset": {
+    "file": "e09-005-responsibility-page.jpg"
+   },
+   "asset_id": "e09-005-responsibility-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RESPONSIBILITY \u2014 REPORT P. 97",
+     "reveal": [
+      0.75,
+      1.05
+     ],
+     "out": 18.75
+    },
+    "docAspect": 0.6055,
+    "camera_move": "push-in",
+    "passage": {
+     "lines": [
+      4,
+      4
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "dbd752765546c873698d88e556a3f71e0c014b064a4d0f667631a389597e2a26",
+     "passage": [
+      4,
+      4
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0597,
+       0.142,
+       0.9202,
+       0.1838
+      ]
+     ],
+     "rect": [
+      0.0597,
+      0.142,
+      0.9202,
+      0.1838
+     ]
+    }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6
+   }
+  },
+  {
+   "shot_id": "E09_044",
+   "start": 496.334,
+   "end": 523.254,
+   "duration_s": 26.92,
+   "template": "PhotoCard",
+   "chapter": "ending-ledger",
+   "line": "Primarily Freeman Fox failed in design and in checking erection, leaving margins too low. Secondarily, World Services' method set the trap; neither they nor Holland appreciated its demands, and consultants failed to stop dangerous procedures. The Authority, which never defined the new responsibilities and never learned of the kentledge or buckle from consultants' reports, shared blame, as did strife leaving the longitudinal splice less than a third complete.",
+   "narration": {
+    "text": "Primarily Freeman Fox failed in design and in checking erection, leaving margins too low. Secondarily, World Services' method set the trap; neither they nor Holland appreciated its demands, and consultants failed to stop dangerous procedures. The Authority, which never defined the new responsibilities and never learned of the kentledge or buckle from consultants' reports, shared blame, as did strife leaving the longitudinal splice less than a third complete.",
+    "word_count": 68,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E09_S056",
+     "E09_S057"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.105: Freeman Fox and Partners bear heavy burden, greater part of blame",
+   "asset": {
+    "file": "e09-046-freeman-fox-blame-crop.jpg"
+   },
+   "asset_id": "e09-046-freeman-fox-blame-crop.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "FREEMAN FOX \u2014 GREATER BLAME",
+     "subline": "ROYAL COMMISSION \u2014 REPORT P. 105",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 26.9
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_045",
+   "start": 523.254,
+   "end": 532.714,
+   "duration_s": 9.46,
+   "template": "DocPage",
+   "chapter": "ending-ledger",
+   "line": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
+   "narration": {
+    "text": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
+    "word_count": 45,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E09_S058"
+    ]
+   },
+   "visual_kind": "document",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Report p.9: thorough check by an independent authority recommended before resumption",
+   "asset": {
+    "file": "e09-047-independent-check-page.jpg"
+   },
+   "asset_id": "e09-047-independent-check-page.jpg",
+   "credit": "Royal Commission, 1971",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INDEPENDENT CHECK \u2014 REPORT P. 9",
+     "reveal": [
+      0.2,
+      0.5
+     ],
+     "out": 9.36
+    },
+    "docAspect": 1.6735,
+    "camera_move": "push-in",
+    "band_none": "figure shown whole; caption identifies it, no single printed line is highlighted",
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.1,
+     "x1": 0.95,
+     "y1": 0.9
+    }
+   }
+  },
+  {
+   "shot_id": "E09_046",
+   "start": 532.714,
+   "end": 543.274,
+   "duration_s": 10.56,
+   "template": "QuoteCard",
+   "chapter": "ending-ledger",
+   "line": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
+   "narration": {
+    "text": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
+    "word_count": 45,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "E09_S058"
+    ]
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.",
+     "reveal": [
+      0.2,
+      0.8
+     ],
+     "out": 10.51,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "Royal Commission, 1971",
+     "reveal": [
+      0.5,
+      1.1
+     ],
+     "out": 10.51
+    }
+   }
+  },
+  {
+   "shot_id": "E09_047",
+   "start": 543.274,
+   "end": 560.734,
+   "duration_s": 17.46,
+   "template": "PhotoCard",
+   "chapter": "ending-ledger",
+   "line": "Ten blocks hoisted, seven placed, no calculation. One buckle announcing partial failure, five weeks early. About thirty-seven bolts out. Thirty-five dead, eighteen injured. No storm was needed. Someone needed to stop.",
+   "narration": {
+    "text": "Ten blocks hoisted, seven placed, no calculation. One buckle announcing partial failure, five weeks early. About thirty-seven bolts out. Thirty-five dead, eighteen injured. No storm was needed. Someone needed to stop.",
+    "word_count": 31,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "E09_S059",
+     "E09_S060"
+    ]
+   },
+   "visual_kind": "photo",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "Present-day West Gate Bridge from walkway near West Gate Bridge Memorial Park",
+   "asset": {
+    "file": "e09-035-present-memorial-park-view.jpg"
+   },
+   "asset_id": "e09-035-present-memorial-park-view.jpg",
+   "credit": "Kham Tran / Wikimedia Commons",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THE LEDGER",
+     "subline": "TEN HOISTED, SEVEN PLACED",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 17.44
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E09_END",
+   "start": 560.734,
+   "end": 565.903,
+   "duration_s": 5.169,
+   "template": "EndCard",
+   "chapter": "ending-ledger",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": []
+   },
+   "visual_kind": "generated-card",
+   "timing_status": "silent-endcard",
+   "notes": "Concrete endcard title (FIU Bridge 2018, unproduced future topic), never placeholder",
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "FIU BRIDGE \u2014 2018",
+     "subline": "Next on Blueprint Error",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.6
+    }
+   }
+  }
+ ]
+}

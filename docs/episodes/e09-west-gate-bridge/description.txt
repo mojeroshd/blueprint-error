@@ -1,0 +1,19 @@
+To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling. Then they took the bolts out.
+
+At 11:50 a.m. on October 15, 1970, span 10-11 of the West Gate Bridge in Melbourne, Australia, fell during construction. Thirty-five men were killed and eighteen were injured in Australia's worst industrial accident. There was no storm and no bad steel. The two halves of the span differed in camber by about 4.5 inches; instead of the approved jacking method, ten concrete blocks of about eight tons each were hoisted onto the span — seven finally positioned near midspan — and the load buckled the inner upper panel. Five weeks later, workers unbolted the transverse splice to straighten that buckle. About thirty bolts came out on the box 5 side and about seven on box 4. Roughly fifty minutes after the span began to settle, it collapsed onto the men working on it and into the huts below.
+
+Chapters:
+00:00 Eighty Tons, Then Bolts Out
+00:55 Two Halves
+02:17 The East-Side Warning
+03:44 Eighty Tons
+05:29 Unbolting the Splice
+07:16 Fifty Minutes
+07:57 The Ledger
+
+Sources:
+- Report of the Royal Commission into the Failure of West Gate Bridge (Victoria, 1971) — primary source for the collapse sequence, camber and kentledge findings, bolt counts, responsibility findings, report pages, figures, and plates used on screen, credited to the Royal Commission.
+- Museums Victoria and the National Film and Sound Archive (NFSA) West Gate story — 18 injured, about 2,000 tons falling about 50 meters, and worst industrial accident in Australia by lives lost; these figures are not stated in the Royal Commission report.
+- Present-day and type-example photographs from Wikimedia Commons (public domain / CC BY / CC BY-SA, credited on screen) are captioned as present-day or type-example where they appear; they do not depict the 1970 span.
+
+Blueprint Error investigates the paperwork, design assumptions, and missing safeguards behind engineering failures.

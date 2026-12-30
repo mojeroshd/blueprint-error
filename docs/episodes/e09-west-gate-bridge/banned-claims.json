@@ -1,0 +1,65 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "eighty tons were placed on the flange",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "ten blocks were placed",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "fifty-six tons",
+   "negated_by": []
+  },
+  {
+   "id": "B04",
+   "match": "thirty-six men",
+   "negated_by": []
+  },
+  {
+   "id": "B05",
+   "match": "eleven forty-five",
+   "negated_by": []
+  },
+  {
+   "id": "B06",
+   "match": "wind blew",
+   "negated_by": []
+  },
+  {
+   "id": "B07",
+   "match": "bad steel caused",
+   "negated_by": []
+  },
+  {
+   "id": "B08",
+   "match": "hindshaw ordered the bolts out that morning",
+   "negated_by": []
+  },
+  {
+   "id": "B09",
+   "match": "ward acted alone",
+   "negated_by": []
+  },
+  {
+   "id": "B10",
+   "match": "john holland designed the bridge",
+   "negated_by": []
+  },
+  {
+   "id": "B11",
+   "match": "world services removed the bolts",
+   "negated_by": []
+  },
+  {
+   "id": "B12",
+   "match": "one hundred twelve meters",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}
