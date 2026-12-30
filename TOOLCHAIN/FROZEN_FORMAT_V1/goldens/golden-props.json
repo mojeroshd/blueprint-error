@@ -1480,6 +1480,124 @@
      ]
     }
    }
+  },
+  {
+   "shot_id": "G-HeroObject-Ledger",
+   "template": "HeroObject",
+   "duration_s": 9,
+   "props": {
+    "source": "SEC complaint, 2008",
+    "title": {
+     "text": "WHERE THE MONEY WENT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 9
+    },
+    "chart": {
+     "kind": "ledger",
+     "reveal": [
+      0.5,
+      6.5
+     ],
+     "out": 9,
+     "accounts": [
+      {
+       "label": "INVESTORS"
+      },
+      {
+       "label": "THE FUND"
+      },
+      {
+       "label": "OLD CLIENTS"
+      }
+     ],
+     "entries": [
+      {
+       "at": 0.8,
+       "from": 0,
+       "to": 1,
+       "label": "NEW DEPOSITS",
+       "value": 5,
+       "valueText": "$5B",
+       "claim": "EG"
+      },
+      {
+       "at": 2.6,
+       "from": 1,
+       "to": 2,
+       "label": "PAID AS RETURNS",
+       "value": 3,
+       "valueText": "$3B",
+       "claim": "EG"
+      },
+      {
+       "at": 4.4,
+       "from": 2,
+       "to": 0,
+       "label": "REFERRALS",
+       "value": 2,
+       "valueText": "2",
+       "claim": "EG"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "shot_id": "G-HeroObject",
+   "template": "HeroObject",
+   "duration_s": 9,
+   "props": {
+    "source": "Royal Commission report, 1971",
+    "title": {
+     "text": "WHY THE BOX GIRDER FAILED",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 9
+    },
+    "chart": {
+     "kind": "cross_section",
+     "reveal": [
+      0.5,
+      6.5
+     ],
+     "out": 9,
+     "member": {
+      "label": "BOX GIRDER 10-11",
+      "profile": "box"
+     },
+     "crack_at": 0.6,
+     "stages": [
+      {
+       "phase": "load",
+       "at": 0.8,
+       "label": "KENTLEDGE"
+      },
+      {
+       "phase": "stress",
+       "at": 2.2,
+       "label": "BUCKLED PLATE",
+       "value": 112,
+       "valueText": "112",
+       "claim": "EG"
+      },
+      {
+       "phase": "crack",
+       "at": 3.8,
+       "label": "BOLTS OUT"
+      },
+      {
+       "phase": "failure",
+       "at": 5.4,
+       "label": "COLLAPSE"
+      }
+     ]
+    }
+   }
   }
  ]
 }

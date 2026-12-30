@@ -251,6 +251,20 @@ add('NumberCard2', 'decimal-count', 'the E8_09 case (library v2.3): a free count
 add('NumberCard2', 'decimal-anchored', 'the anchored twin of decimal-count (library v2.3): anchors landing on a decimal the declared text carries', (p) => { p.value = { text: '$64.5M', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 64.5 }], reveal: [0.4, 2.4], out: 5.8 }; });
 add('NumberCard2', 'count-unfittable', 'an anchored count swept through an intermediate so wide (1e24) that its widest enumerated string cannot fit the max width even at the minimum font — expect a clean fail-closed layout rejection at design time, never a static card (NumberCard2 worst-case fit, R8-F4 root fix)', (p) => { p.value = { text: '$1,000,000', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 1.4, value: 1e24 }, { at: 2.4, value: 1000000 }], reveal: [0.4, 2.4], out: 5.8 }; }, 1.6, 'reject-clean');
 
+// --- HeroObject (owner 2026-12-30): the reusable hero-object
+// template. Base = the cross_section golden; the ledger cases
+// swap the chart for the Living Ledger kind. Shots run 9 s (the
+// goldens' window).
+const HERO_LEDGER = () => clone(baseByTemplate.get('HeroObject') && goldens.shots.find((s) => s.shot_id === 'G-HeroObject-Ledger').props.chart);
+add('HeroObject', 'base', 'golden base (cross_section, box profile, 4 stages), unmutated', () => {}, 1.6, 'pass', 9);
+add('HeroObject', 'stages-min', 'cross_section at min_stages (load -> failure)', (p) => { p.chart.stages = [{ phase: 'load', at: 0.8, label: 'DESIGN LOAD' }, { phase: 'failure', at: 3.0, label: 'COLLAPSE' }]; }, 1.6, 'pass', 9);
+add('HeroObject', 'profile-ibeam', 'cross_section, i_beam profile, crack at the 0.2 envelope edge', (p) => { p.chart.member.profile = 'i_beam'; p.chart.crack_at = 0.2; }, 1.6, 'pass', 9);
+add('HeroObject', 'profile-eyebar', 'cross_section, eyebar profile, crack at the 0.8 envelope edge', (p) => { p.chart.member.profile = 'eyebar'; p.chart.crack_at = 0.8; }, 1.6, 'pass', 9);
+add('HeroObject', 'stage-labels-max', 'stage labels at max_chars in spaced widest glyphs — the stage slot is the binding width: expect a clean fail-closed layout rejection', (p) => { p.chart.stages = p.chart.stages.map((s) => ({ ...s, label: wspaced(L('HeroObject').label_max_chars) })); }, 1.6, 'reject-clean', 9);
+add('HeroObject', 'ledger-base', 'Living Ledger kind: 3 accounts, 3 entries', (p) => { p.chart = HERO_LEDGER(); }, 1.6, 'pass', 9);
+add('HeroObject', 'ledger-max', 'Living Ledger at max_accounts and max_entries', (p) => { p.chart = HERO_LEDGER(); p.chart.accounts = [{ label: 'SAVERS' }, { label: 'BANK' }, { label: 'BORROWERS' }, { label: 'TREASURY' }]; p.chart.entries = [0.8, 1.8, 2.8, 3.8, 4.8].map((at, i) => ({ at, from: i % 4, to: (i + 1) % 4, label: `ENTRY ${i + 1}`, value: 10 * (i + 1), valueText: `$${10 * (i + 1)}M`, claim: 'EG' })); }, 1.6, 'pass', 9);
+add('HeroObject', 'ledger-accounts-min', 'Living Ledger at min_accounts and min_entries', (p) => { p.chart = HERO_LEDGER(); p.chart.accounts = p.chart.accounts.slice(0, 2); p.chart.entries = [{ at: 1.0, from: 0, to: 1, label: 'NEW DEPOSITS', value: 5, valueText: '$5B', claim: 'EG' }]; }, 1.6, 'pass', 9);
+
 const missing = Object.keys(contracts.templates).filter((t) => !cases.some((c) => c.template === t));
 if (missing.length) throw new Error(`grid does not cover templates: ${missing.join(', ')}`);
 writeFileSync(out, JSON.stringify({ version: contracts.version, cases }, null, 1));

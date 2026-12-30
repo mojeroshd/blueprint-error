@@ -18,6 +18,7 @@ import {
   valueTextConsistent, anchoredCountValue,
 } from './format.mjs';
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
+import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
 import {
   ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
@@ -363,7 +364,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2', 'TimeBreakdown2', 'WaterfallChart2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2', 'TimeBreakdown2', 'WaterfallChart2', 'HeroObject']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -553,7 +554,7 @@ function chartWindow(shot, chart, label) {
   // AnimatedLineChart carries its own stricter final-state
   // hold (min_final_hold_s, animated-line-chart.mjs); the
   // generic settled floor must not preempt its message.
-  if (shot.template !== 'AnimatedLineChart'
+  if (shot.template !== 'AnimatedLineChart' && shot.template !== 'HeroObject'
       && out - re < G.settled_hold_min_s - 1e-6) {
     throw new LimitError(`${shot.shot_id}: completed chart rests ${round2(out - re)}s < ${G.settled_hold_min_s}s settled hold`);
   }
@@ -876,6 +877,10 @@ function chartLabel(text, x, y, w, fontKey, size, color, align = 'left', role = 
 // by injection — the lab core's zero-layout-import design, so the
 // module never imports layout.mjs back (no cycle).
 const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText, LimitError, chartLabel });
+// HeroObject (owner 2026-12-30): the reusable hero-object
+// template (2.5D cross_section failure progression / Living
+// Ledger money flow) lives in src/hero-object.mjs, same factory.
+const { buildHeroObject } = createHeroObjectBuilder({ measureText, LimitError, chartLabel });
 
 // Pushes photo + chart plate + optional title (+ optional bottom
 // caption), returns { plot, win } for the caller's geometry builder.
@@ -1353,6 +1358,31 @@ export function chartRegistration(shot, chartEl) {
           w: round2(Math.abs(ld.x1 - ld.x0) + 4),
           h: round2(Math.abs(ld.y1 - ld.y0) + 4),
         }, 'exact');
+      }
+      break;
+    }
+    case 'HeroObject': {
+      // The 2.5D body registers once as its full pose envelope
+      // (every frame of the failure swing / the open book with
+      // its page edges); its load arrows, stage rail and money
+      // flows are hairline/extent records; its text registers
+      // through g.labels above (clearance judges those).
+      add('chart-hero', 'hero-body', regBox(g.body), 'padded-extent');
+      if (g.kind === 'cross_section') {
+        for (const a of g.arrows) {
+          add('chart-hero-arrow', 'load-arrow', {
+            x: round2(a.x - a.head / 2), y: round2(a.y0),
+            w: round2(a.head), h: round2(a.y1 - a.y0),
+          }, 'padded-extent');
+        }
+        add('chart-axis', 'hero-rail', {
+          x: round2(g.rail.x1 - g.dots[0].r), y: round2(g.rail.y - g.dots[0].r),
+          w: round2(g.rail.x2 - g.rail.x1 + 2 * g.dots[0].r), h: round2(2 * g.dots[0].r),
+        }, 'padded-extent');
+      } else {
+        for (const f of g.flows) {
+          add('chart-flow-band', 'flow', regExtent([f.p0, f.c1, f.c2, f.p1], pad), 'padded-extent');
+        }
       }
       break;
     }
@@ -6406,6 +6436,11 @@ export function layoutShot(shot, env) {
     case 'AnimatedLineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'AnimatedLineChart', plot, win, buildAnimatedLineChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'HeroObject': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'HeroObject', plot, win, buildHeroObject(shot, ctx, plot, L));
       break;
     }
     case 'WaterfallChart': {

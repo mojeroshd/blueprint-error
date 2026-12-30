@@ -157,7 +157,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard", "KineticStatement"} | NUMBERCARD_TEMPL
 # photo is atmosphere — the PhotoCard position.
 CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "WaterfallChart2", "SlopeChart", "SlopeChart2",
                    "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
-                   "AnimatedLineChart"}
+                   "AnimatedLineChart", "HeroObject"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
@@ -1346,7 +1346,7 @@ REAL_IMAGE_TEMPLATES = {
     "AreaCompare", "ShareDonut", "ShareDonut2",
     "TimeBreakdown", "TimeBreakdown2", "UnitGrid",
     "UnitGrid2", "TimelineChart", "TimelineChart2",
-    "AnimatedLineChart"}
+    "AnimatedLineChart", "HeroObject"}
 
 # Templates whose layout dispatch calls chartScaffold with
 # caption: true (src/layout.mjs: AreaCompare and UnitGrid) —
@@ -1932,6 +1932,7 @@ PHOTO_SHARE_CAP_PCT_LEGACY = 70.0
 #: are kept animated chart templates in the same registry and
 #: count too.
 ANIMATED_TEMPLATES = frozenset({
+    "HeroObject",
     "BarChart", "LineChart", "DualLineChart2", "AnimatedLineChart",
     "WaterfallChart2", "SlopeChart2", "AreaCompare", "ShareDonut2",
     "UnitGrid2", "TimeBreakdown2", "MoneyFlow2", "MapShot",
@@ -3708,7 +3709,7 @@ def check_direction(v, shots, ep_num, director=None,
               check_id=cid)
 
 
-MOTION_TEMPLATES = {"MoneyFlow2","AnimatedLineChart","MapShot","UnitGrid2","ShareDonut2","TimelineChart2","WaterfallChart2","SlopeChart2","DualLineChart2","TimeBreakdown2","AreaCompare","LineChart"}
+MOTION_TEMPLATES = {"MoneyFlow2","AnimatedLineChart","HeroObject","MapShot","UnitGrid2","ShareDonut2","TimelineChart2","WaterfallChart2","SlopeChart2","DualLineChart2","TimeBreakdown2","AreaCompare","LineChart"}
 def _parse_value_text(text):
     """(numeric core, unit suffix, decimals) of a valueText, or
     None. The unit is the scale suffix (M/B/K or % or x); a
@@ -8697,6 +8698,108 @@ def _main_inner(v: Violations) -> int:
                                 if isinstance(p.get("value"), (int, float))]
                     if all_vals and max(all_vals) == min(all_vals):
                         v.add(f"{sid}: {tpl} of two flat series says nothing", check_id='validator.template_caps_totals')
+                elif tpl == "HeroObject":
+                    # HeroObject (owner 2026-12-30): validator
+                    # mirror of src/hero-object.mjs — same strict
+                    # grammar and envelopes, so a shotlist that
+                    # passes here cannot fail at layout for them.
+                    _ho = "HeroObject"
+                    for k in props:
+                        if k not in ("source", "title", "chart", "focal", "camera", "band_none"):
+                            v.add(f"{sid}: {_ho} undeclared prop {k!r} — strict grammar", check_id='validator.template_caps_totals')
+                    kind = chart.get("kind")
+                    rv = chart.get("reveal") or [None, None]
+                    rs_, re_ = (rv + [None, None])[:2]
+                    nums = all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (rs_, re_, chart.get("out")))
+                    if nums and chart["out"] - re_ < L["min_final_hold_s"] - 1e-6:
+                        v.add(f"{sid}: {_ho} final state holds {chart['out'] - re_:.2f}s < {L['min_final_hold_s']}s", check_id='validator.template_caps_totals')
+
+                    def _ho_value(el, what, required):
+                        has = [k for k in ("value", "valueText", "claim") if el.get(k) is not None]
+                        if not has and not required:
+                            return
+                        if len(has) != 3:
+                            v.add(f"{sid}: {_ho} {what} must carry value + valueText + claim together (has {has})", check_id='validator.template_caps_totals')
+                            return
+                        _num_check(v, sid, el.get("value"), f"{_ho} {what} value")
+                        _str_check(v, sid, el.get("valueText"), L["value_max_chars"], f"{_ho} {what} valueText")
+                        if isinstance(el.get("value"), (int, float)) and isinstance(el.get("valueText"), str) \
+                                and not value_text_consistent(el["value"], el["valueText"]):
+                            v.add(f"{sid}: {_ho} {what} valueText {el['valueText']!r} does not state value {el['value']}", check_id='validator.template_caps_totals')
+
+                    def _ho_beats(items, what):
+                        prev = None
+                        for i, x in enumerate(items):
+                            at = x.get("at") if isinstance(x, dict) else None
+                            if not isinstance(at, (int, float)) or isinstance(at, bool):
+                                v.add(f"{sid}: {_ho} {what} {i} at must be a number", check_id='validator.template_caps_totals')
+                                return
+                            if nums and not (rs_ - 1e-6 <= at <= re_ + 1e-6):
+                                v.add(f"{sid}: {_ho} {what} {i} at={at} outside the chart reveal [{rs_}, {re_}]", check_id='validator.template_caps_totals')
+                            if prev is not None and at <= prev + 1e-6:
+                                v.add(f"{sid}: {_ho} {what} {i} at={at} is not strictly after the previous beat", check_id='validator.template_caps_totals')
+                            prev = at
+                        if prev is not None and nums and re_ - prev < L["min_last_beat_s"] - 1e-6:
+                            v.add(f"{sid}: {_ho} last {what} at={prev} leaves {re_ - prev:.2f}s before the reveal end — needs >= {L['min_last_beat_s']}s", check_id='validator.template_caps_totals')
+
+                    if kind == "cross_section":
+                        for k in chart:
+                            if k not in ("kind", "reveal", "out", "member", "stages", "crack_at"):
+                                v.add(f"{sid}: {_ho} cross_section undeclared chart key {k!r}", check_id='validator.template_caps_totals')
+                        member = chart.get("member") or {}
+                        _str_check(v, sid, member.get("label"), L["label_max_chars"], f"{_ho} member label")
+                        if member.get("profile") not in ("i_beam", "box", "slab", "eyebar"):
+                            v.add(f"{sid}: {_ho} member profile must be i_beam | box | slab | eyebar", check_id='validator.template_caps_totals')
+                        ca = chart.get("crack_at", 0.62)
+                        if not isinstance(ca, (int, float)) or isinstance(ca, bool) or not 0.2 <= ca <= 0.8:
+                            v.add(f"{sid}: {_ho} crack_at must be a span fraction in [0.2, 0.8]", check_id='validator.template_caps_totals')
+                        stages = chart.get("stages") or []
+                        if not (L["min_stages"] <= len(stages) <= L["max_stages"]):
+                            v.add(f"{sid}: {_ho} cross_section needs {L['min_stages']}..{L['max_stages']} stages", check_id='validator.template_caps_totals')
+                        order = ("load", "stress", "crack", "failure")
+                        prev_pi = -1
+                        for i, st in enumerate(stages):
+                            if not isinstance(st, dict):
+                                v.add(f"{sid}: {_ho} stage {i} is not an object", check_id='validator.template_caps_totals')
+                                continue
+                            pi = order.index(st["phase"]) if st.get("phase") in order else None
+                            if pi is None:
+                                v.add(f"{sid}: {_ho} stage {i} phase must be one of {' | '.join(order)}", check_id='validator.template_caps_totals')
+                            elif pi <= prev_pi:
+                                v.add(f"{sid}: {_ho} stage {i} phase {st['phase']} breaks the canonical progression load -> stress -> crack -> failure", check_id='validator.template_caps_totals')
+                            else:
+                                prev_pi = pi
+                            _str_check(v, sid, st.get("label"), L["label_max_chars"], f"{_ho} stage {i} label")
+                            _ho_value(st, f"stage {i}", False)
+                        _ho_beats(stages, "stage")
+                    elif kind == "ledger":
+                        for k in chart:
+                            if k not in ("kind", "reveal", "out", "accounts", "entries"):
+                                v.add(f"{sid}: {_ho} ledger undeclared chart key {k!r} (no running balance: every figure is a declared, claim-bound entry)", check_id='validator.template_caps_totals')
+                        accounts = chart.get("accounts") or []
+                        if not (L["min_accounts"] <= len(accounts) <= L["max_accounts"]):
+                            v.add(f"{sid}: {_ho} ledger needs {L['min_accounts']}..{L['max_accounts']} accounts", check_id='validator.template_caps_totals')
+                        for i, a in enumerate(accounts):
+                            _str_check(v, sid, (a or {}).get("label"), L["label_max_chars"], f"{_ho} account {i} label")
+                        entries = chart.get("entries") or []
+                        if not (L["min_entries"] <= len(entries) <= L["max_entries"]):
+                            v.add(f"{sid}: {_ho} ledger needs {L['min_entries']}..{L['max_entries']} entries", check_id='validator.template_caps_totals')
+                        for i, e in enumerate(entries):
+                            if not isinstance(e, dict):
+                                v.add(f"{sid}: {_ho} entry {i} is not an object", check_id='validator.template_caps_totals')
+                                continue
+                            idx = [e.get("from"), e.get("to")]
+                            if not all(isinstance(x, int) and not isinstance(x, bool) and 0 <= x < len(accounts) for x in idx):
+                                v.add(f"{sid}: {_ho} entry {i} from/to must be account indices", check_id='validator.template_caps_totals')
+                            elif idx[0] == idx[1]:
+                                v.add(f"{sid}: {_ho} entry {i} moves money from an account to itself", check_id='validator.template_caps_totals')
+                            _str_check(v, sid, e.get("label"), L["label_max_chars"], f"{_ho} entry {i} label")
+                            _ho_value(e, f"entry {i}", True)
+                            if isinstance(e.get("value"), (int, float)) and e["value"] <= 0:
+                                v.add(f"{sid}: {_ho} entry {i} value must be > 0", check_id='validator.template_caps_totals')
+                        _ho_beats(entries, "entry")
+                    else:
+                        v.add(f"{sid}: {_ho} chart.kind must be cross_section | ledger", check_id='validator.template_caps_totals')
                 elif tpl == "AnimatedLineChart":
                     # v2.12 template expansion: the validator mirror
                     # of src/animated-line-chart.mjs — the same

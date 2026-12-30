@@ -13,6 +13,7 @@ import {
 import { layoutShot, validateTransitions } from './layout.mjs';
 import { MARKER_GEOMETRY, dl2LabelOpacity } from './chart.mjs';
 import { frontAt } from './animated-line-chart.mjs';
+import { flowPoint, heroStateAt } from './hero-object.mjs';
 // The count formatter comes from the ONE authoritative module
 // (src/format.mjs), the same module layout.mjs measures with —
 // rendered string = measured string by construction (post-E8
@@ -991,7 +992,7 @@ const ChartLabel: React.FC<{ l: any }> = ({ l }) => (
 
 const ChartEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps: heroFps } = useVideoConfig();
   const anyEl = el as any;
   const g = anyEl.geometry;
   const d = anyEl.drawFrames ?? el.frames;
@@ -1010,6 +1011,10 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
   // computed in its case below and read by the label painter
   // (exactly one state's count label is visible at a time).
   let ug2Active = -1;
+  // HeroObject (2026-12-30): per-beat progress at shot-local
+  // time, read by the label painter (a stage / entry label shows
+  // from its own beat).
+  let heroState: any = null;
   switch (anyEl.chartKind) {
     case 'MoneyFlow': {
       const clipW = el.bbox.x + u * el.bbox.w;
@@ -1315,6 +1320,119 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'HeroObject': {
+      // The hero object plays its beats on shot-local time (each
+      // stage / entry on its own declared second), not on the
+      // family's spring: heroStateAt is the builder module's one
+      // progression, the same call any gate samples.
+      const t = frame / heroFps;
+      const st = heroStateAt(g, t);
+      heroState = st;
+      const pts = (a: number[][]) => a.map((p) => p.join(',')).join(' ');
+      if (g.kind === 'cross_section') {
+        const ph = st.phase;
+        const ang = g.dropDeg * ph.failure;
+        const drop = g.dropY * ph.failure;
+        const hx = g.hinge[0];
+        const hy = g.hinge[1];
+        const crackLen = Math.max(0, Math.min(1, ph.crack));
+        const nC = g.crack.length;
+        const shown = Math.max(1, Math.round(crackLen * (nC - 1)));
+        const crackPts = g.crack.slice(0, shown + 1);
+        const member = (
+          <g>
+            <polygon points={pts(g.top)} fill="rgba(201,170,115,0.30)" stroke="rgba(242,236,225,0.55)" strokeWidth={2} />
+            <polygon points={pts(g.front)} fill="#24262c" stroke="rgba(242,236,225,0.75)" strokeWidth={2.5} />
+            {g.flangeLines.map((l: any, i: number) => (
+              <line key={`fl${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="rgba(242,236,225,0.35)" strokeWidth={1.5} />
+            ))}
+            <polygon points={pts(g.endFace)} fill="rgba(10,11,14,0.55)" stroke="rgba(242,236,225,0.45)" strokeWidth={1.5} />
+            <polygon points={pts(g.profile.outline)} fill={GOLD} opacity={0.85} />
+            {g.profile.hole ? <polygon points={pts(g.profile.hole)} fill="rgba(10,11,14,0.9)" /> : null}
+            <ellipse cx={g.stress.cx} cy={g.stress.cy} rx={g.stress.rx} ry={g.stress.ry}
+              fill="url(#hero-stress)" opacity={Math.max(ph.stress, ph.crack * 0.8, ph.failure)} />
+          </g>
+        );
+        svg = (
+          <g>
+            <defs>
+              <radialGradient id="hero-stress">
+                <stop offset="0%" stopColor="#b0563f" stopOpacity={0.9} />
+                <stop offset="55%" stopColor="#b0563f" stopOpacity={0.35} />
+                <stop offset="100%" stopColor="#b0563f" stopOpacity={0} />
+              </radialGradient>
+              <clipPath id={`${el.id}-near`}><rect x={0} y={0} width={g.splitX} height={height} /></clipPath>
+              <clipPath id={`${el.id}-far`}><rect x={g.splitX} y={0} width={width} height={height} /></clipPath>
+              <clipPath id={`${el.id}-face`}><polygon points={pts(g.front)} /></clipPath>
+            </defs>
+            {g.supports.map((sp: any, i: number) => (
+              <polygon key={`sp${i}`} points={pts(sp)} fill="rgba(184,176,160,0.55)" />
+            ))}
+            <g clipPath={`url(#${el.id}-near)`} transform={`rotate(${-ang * 0.35} ${hx} ${hy})`}>{member}</g>
+            <g clipPath={`url(#${el.id}-far)`} transform={`translate(0 ${drop}) rotate(${ang} ${hx} ${hy})`}>{member}</g>
+            {ph.crack > 0 ? (
+              <polyline points={pts(crackPts)} fill="none" stroke="#0a0b0e" strokeWidth={4.5}
+                strokeLinejoin="miter" clipPath={`url(#${el.id}-face)`} opacity={1 - ph.failure * 0.6} />
+            ) : null}
+            {g.arrows.map((a: any, i: number) => {
+              const p = Math.max(0, Math.min(1, ph.load * 1.4 - i * 0.08));
+              const y1 = a.y0 + (a.y1 - a.y0) * p;
+              return p > 0 ? (
+                <g key={`ar${i}`} opacity={p * (1 - 0.6 * ph.failure)}>
+                  <line x1={a.x} y1={a.y0} x2={a.x} y2={y1 - a.head * 0.6} stroke={GOLD} strokeWidth={4} />
+                  <polygon points={`${a.x - a.head / 2},${y1 - a.head} ${a.x + a.head / 2},${y1 - a.head} ${a.x},${y1}`} fill={GOLD} />
+                </g>
+              ) : null;
+            })}
+            <line x1={g.rail.x1} y1={g.rail.y} x2={g.rail.x2} y2={g.rail.y} stroke="rgba(184,176,160,0.35)" strokeWidth={3} />
+            {g.dots.map((d: any, i: number) => {
+              const p = st.beats[i] ?? 0;
+              const prev = i > 0 ? g.dots[i - 1] : null;
+              return (
+                <g key={`dt${i}`}>
+                  {prev ? <line x1={prev.cx} y1={g.rail.y} x2={prev.cx + (d.cx - prev.cx) * Math.min(1, p * 3)} y2={g.rail.y} stroke={GOLD} strokeWidth={3} opacity={p > 0 ? 1 : 0} /> : null}
+                  <circle cx={d.cx} cy={d.cy} r={d.r} fill={p > 0 ? (d.phase === 'failure' ? '#b0563f' : GOLD) : 'rgba(10,11,14,0.9)'}
+                    stroke={GOLD} strokeWidth={2} />
+                </g>
+              );
+            })}
+          </g>
+        );
+      } else {
+        svg = (
+          <g>
+            {g.edges.map((e: any, i: number) => (
+              <polygon key={`ed${i}`} points={pts(e)} fill="rgba(184,176,160,0.22)" stroke="rgba(184,176,160,0.35)" strokeWidth={1} />
+            ))}
+            <rect x={g.page.x} y={g.page.y} width={g.page.w} height={g.page.h} fill="rgba(242,236,225,0.07)"
+              stroke="rgba(201,170,115,0.55)" strokeWidth={2} rx={4} />
+            <line x1={g.page.x + 12} y1={g.ruleY} x2={g.page.x + g.page.w - 12} y2={g.ruleY} stroke={GOLD} strokeWidth={2} opacity={0.8} />
+            <line x1={g.leftX} y1={g.page.y + 10} x2={g.leftX} y2={g.page.y + g.page.h - 10} stroke="rgba(184,176,160,0.35)" strokeWidth={1.5} />
+            {g.cols.slice(1).map((c: any, i: number) => (
+              <line key={`cl${i}`} x1={c.x} y1={g.page.y + 10} x2={c.x} y2={g.page.y + g.page.h - 10} stroke="rgba(184,176,160,0.22)" strokeWidth={1} />
+            ))}
+            {g.rows.map((r: any, i: number) => (
+              <line key={`rw${i}`} x1={g.page.x + 12} y1={r.rule} x2={g.page.x + (g.page.w - 24) * Math.min(1, (st.beats[i] ?? 0) * 2) + 12} y2={r.rule}
+                stroke="rgba(184,176,160,0.30)" strokeWidth={1} />
+            ))}
+            {g.flows.map((f: any, i: number) => {
+              const p = st.beats[i] ?? 0;
+              if (p <= 0) return null;
+              const dot = flowPoint(f, p);
+              return (
+                <g key={`fw${i}`}>
+                  <path d={f.d} fill="none" stroke="#5f8a7d" strokeWidth={4} strokeLinecap="round"
+                    strokeDasharray={1000} strokeDashoffset={1000 * (1 - p)} pathLength={1000} />
+                  <circle cx={f.tick.x} cy={f.tick.y} r={6} fill="#b0563f" />
+                  <circle cx={dot[0]} cy={dot[1]} r={p < 1 ? 8 : 6} fill={GOLD} />
+                </g>
+              );
+            })}
+          </g>
+        );
+      }
+      break;
+    }
     case 'AreaCompare': {
       svg = (
         <g>
@@ -1550,6 +1668,9 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
         // count label is visible — the active state's. The
         // state's own mechWin fade (when bound) still applies
         // on top of the gate.
+        if (heroState && l.heroBeat !== undefined) {
+          op = baseO * Math.min(1, (heroState.beats[l.heroBeat] ?? 0) * 3);
+        }
         if (anyEl.chartKind === 'UnitGrid2' && l.stateIdx !== undefined) {
           op = l.stateIdx === ug2Active ? op : 0;
         }
@@ -1596,6 +1717,7 @@ export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AnimatedLineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const HeroObject: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1625,7 +1747,7 @@ export const NumberCard2: React.FC<{ shot: ShotData }> = NumberCard;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, HeroObject, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
 };
 

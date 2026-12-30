@@ -1329,7 +1329,7 @@ def run_face_stage(shotlist, pool_doc, assets_dir):
                 "TimelineChart", "AnimatedLineChart",
                 "MoneyFlow2", "DualLineChart2", "TimelineChart2",
                 "ShareDonut2", "UnitGrid2", "SlopeChart2",
-                "TimeBreakdown2", "WaterfallChart2"):
+                "TimeBreakdown2", "WaterfallChart2", "HeroObject"):
             chart_files.add(f)
     records = {}
     dispositions = []
