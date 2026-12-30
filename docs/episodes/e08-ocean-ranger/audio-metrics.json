@@ -1,0 +1,17 @@
+{
+ "film_seconds": 567.353,
+ "narration_words": 1632,
+ "voice": "Charon",
+ "model": "gemini-3.8-flash-tts",
+ "seam": [
+  267.932,
+  269.532
+ ],
+ "music_track": "EBB-Density-and-Time",
+ "music_rel_db": -21.0,
+ "master_lufs": -14.5,
+ "true_peak_db": -1.76,
+ "shots": null,
+ "cues": 81,
+ "assets": null
+}

@@ -1,0 +1,55 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "rogue wave",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "hurricane",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "three hundred ninety-six feet",
+   "negated_by": []
+  },
+  {
+   "id": "B04",
+   "match": "built in nineteen seventy-two",
+   "negated_by": []
+  },
+  {
+   "id": "B05",
+   "match": "fifty million dollars",
+   "negated_by": []
+  },
+  {
+   "id": "B06",
+   "match": "thirty men in the lifeboat",
+   "negated_by": []
+  },
+  {
+   "id": "B07",
+   "match": "eighty-seven",
+   "negated_by": []
+  },
+  {
+   "id": "B08",
+   "match": "the crew opened the valves",
+   "negated_by": []
+  },
+  {
+   "id": "B09",
+   "match": "sank at three oh seven",
+   "negated_by": []
+  },
+  {
+   "id": "B10",
+   "match": "sank at three fifteen",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

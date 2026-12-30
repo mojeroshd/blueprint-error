@@ -1,0 +1,51 @@
+{
+ "title": "The Storm Didn't Sink It. The Control Panel Did",
+ "thumbnail_text": "NO MANUAL",
+ "category": "Science & Technology",
+ "audience": "not made for kids",
+ "language": "en-US",
+ "duration_seconds": 567.353,
+ "tags": [
+  "Ocean Ranger",
+  "Grand Banks",
+  "Hibernia",
+  "ballast control",
+  "semisubmersible",
+  "NTSB-MAR-83-2",
+  "Royal Commission",
+  "offshore drilling",
+  "engineering failure",
+  "documentary",
+  "Blueprint Error"
+ ],
+ "chapters": [
+  {
+   "start": "00:00",
+   "title": "Survived the Storm"
+  },
+  {
+   "start": "00:46",
+   "title": "The Biggest Rig"
+  },
+  {
+   "start": "01:55",
+   "title": "Riding Out the Storm"
+  },
+  {
+   "start": "03:17",
+   "title": "No Manual"
+  },
+  {
+   "start": "05:18",
+   "title": "Twelve Degrees"
+  },
+  {
+   "start": "07:08",
+   "title": "The Lifeboat"
+  },
+  {
+   "start": "07:57",
+   "title": "The Reports"
+  }
+ ]
+}
