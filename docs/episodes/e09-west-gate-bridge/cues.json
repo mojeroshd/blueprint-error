@@ -1,0 +1,604 @@
+{
+ "spans": [
+  {
+   "id": "E09_S001",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "To make two halves of a bridge meet, they piled eighty tons of concrete on steel that was already buckling.",
+   "span_start": 0.0,
+   "span_end": 6.88,
+   "cue_start": 0.0,
+   "cue_end": 6.88
+  },
+  {
+   "id": "E09_S002",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "Then they took the bolts out.",
+   "span_start": 6.88,
+   "span_end": 9.16,
+   "cue_start": 6.88,
+   "cue_end": 9.16
+  },
+  {
+   "id": "E09_S003",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "At eleven fifty in the morning on October fifteenth, nineteen seventy, span ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.",
+   "span_start": 9.16,
+   "span_end": 17.64,
+   "cue_start": 9.16,
+   "cue_end": 17.64
+  },
+  {
+   "id": "E09_S004",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "It was three hundred sixty-seven feet of steel box girder, still under construction over the Yarra River, and about two thousand tons of steel and concrete dropped some fifty meters onto the mudflats and the site huts below.",
+   "span_start": 17.64,
+   "span_end": 30.18,
+   "cue_start": 17.64,
+   "cue_end": 30.18
+  },
+  {
+   "id": "E09_S005",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "Thirty-five men were killed. Eighteen others were injured. It remains Australia's worst industrial accident. But there was no storm and no bad steel.",
+   "span_start": 30.18,
+   "span_end": 40.38,
+   "cue_start": 30.18,
+   "cue_end": 40.38
+  },
+  {
+   "id": "E09_S006",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "The span fell at the end of a chain: too little design margin, an untried erection method, two halves that would not meet, concrete blocks as a shortcut, a buckle treated as a nuisance, and bolts removed from a joint holding damaged steel together.",
+   "span_start": 40.38,
+   "span_end": 55.76,
+   "cue_start": 40.38,
+   "cue_end": 55.76
+  },
+  {
+   "id": "E09_S007",
+   "para": "3",
+   "beat": "1-two-halves",
+   "text": "The bridge was to carry a highway across the lower Yarra toward Melbourne's western suburbs: a cable-stayed steel box girder, a wide hollow box stiffened inside by plates and ribs.",
+   "span_start": 55.76,
+   "span_end": 66.12,
+   "cue_start": 55.76,
+   "cue_end": 66.12
+  },
+  {
+   "id": "E09_S008",
+   "para": "3",
+   "beat": "1-two-halves",
+   "text": "The Lower Yarra Crossing Authority owned it. Freeman Fox and Partners, celebrated London designers, worked with Maunsell and Partners of Melbourne as joint consultants.",
+   "span_start": 66.12,
+   "span_end": 75.156,
+   "cue_start": 66.12,
+   "cue_end": 75.156
+  },
+  {
+   "id": "E09_S009",
+   "para": "3",
+   "beat": "1-two-halves",
+   "text": "Steelwork went to World Services and Construction, Australian subsidiary of the Dutch firm Werkspoor. On paper, the best team money could buy.",
+   "span_start": 75.156,
+   "span_end": 83.796,
+   "cue_start": 75.156,
+   "cue_end": 83.796
+  },
+  {
+   "id": "E09_S010",
+   "para": "3",
+   "beat": "1-two-halves",
+   "text": "The Royal Commission, chaired by Justice Edward Barber, later concluded the designers had failed to give proper and careful regard to structural design itself, leaving margins inadequate in erection and in service alike.",
+   "span_start": 83.796,
+   "span_end": 95.276,
+   "cue_start": 83.796,
+   "cue_end": 95.276
+  },
+  {
+   "id": "E09_S011",
+   "para": "4",
+   "beat": "1-two-halves",
+   "text": "The trouble began with how the end spans were built. World Services proposed building each span in two longitudinal halves on the ground, full length and half width, jacking each half to the pier tops, rolling it into place, and only then, high in the air, pulling the halves together and bolting the center line.",
+   "span_start": 95.276,
+   "span_end": 112.916,
+   "cue_start": 95.276,
+   "cue_end": 112.916
+  },
+  {
+   "id": "E09_S012",
+   "para": "4",
+   "beat": "1-two-halves",
+   "text": "Each half was asymmetric, bowing outward about fourteen inches at midspan. Its top flange, in compression, projected toward its partner with little support.",
+   "span_start": 112.916,
+   "span_end": 121.816,
+   "cue_start": 112.916,
+   "cue_end": 121.816
+  },
+  {
+   "id": "E09_S013",
+   "para": "4",
+   "beat": "1-two-halves",
+   "text": "And each half's upward curve, its camber, had to match the other within about an inch, preferably half an inch.",
+   "span_start": 121.816,
+   "span_end": 128.236,
+   "cue_start": 121.816,
+   "cue_end": 128.236
+  },
+  {
+   "id": "E09_S014",
+   "para": "4",
+   "beat": "1-two-halves",
+   "text": "The Commission found no evidence this had ever been attempted before, anywhere, under similar conditions. It needed very careful forethought.",
+   "span_start": 128.236,
+   "span_end": 135.492,
+   "cue_start": 128.236,
+   "cue_end": 135.492
+  },
+  {
+   "id": "E09_S015",
+   "para": "4",
+   "beat": "1-two-halves",
+   "text": "That care never arrived.",
+   "span_start": 135.492,
+   "span_end": 137.632,
+   "cue_start": 135.492,
+   "cue_end": 137.632
+  },
+  {
+   "id": "E09_S016",
+   "para": "5",
+   "beat": "2-warning",
+   "text": "The warning came on the east side, span fourteen-fifteen. Lifted off temporary staging, its north half buckled severely at the inner upper flange edge, as much as fifteen inches deep.",
+   "span_start": 137.632,
+   "span_end": 148.092,
+   "cue_start": 137.632,
+   "cue_end": 148.092
+  },
+  {
+   "id": "E09_S017",
+   "para": "5",
+   "beat": "2-warning",
+   "text": "The proper course was to lower it, repair it, and fit adequate bracing. Instead World Services lifted the damaged half into place, Freeman Fox not opposing, on a calculation built on a false premise, with an arithmetic error besides.",
+   "span_start": 148.092,
+   "span_end": 162.252,
+   "cue_start": 148.092,
+   "cue_end": 162.252
+  },
+  {
+   "id": "E09_S018",
+   "para": "5",
+   "beat": "2-warning",
+   "text": "Then the east halves differed in camber by about three and a half inches, forced into line by jacking one end up about seven inches.",
+   "span_start": 162.252,
+   "span_end": 169.612,
+   "cue_start": 162.252,
+   "cue_end": 169.612
+  },
+  {
+   "id": "E09_S019",
+   "para": "5",
+   "beat": "2-warning",
+   "text": "It worked, after a fashion, and damaged the plate edges. Everyone now knew what could go wrong on the west.",
+   "span_start": 169.612,
+   "span_end": 175.952,
+   "cue_start": 169.612,
+   "cue_end": 175.952
+  },
+  {
+   "id": "E09_S020",
+   "para": "5",
+   "beat": "2-warning",
+   "text": "The lesson was recorded, then repeated, larger.",
+   "span_start": 175.952,
+   "span_end": 179.552,
+   "cue_start": 175.952,
+   "cue_end": 179.552
+  },
+  {
+   "id": "E09_S021",
+   "para": "6",
+   "beat": "2-warning",
+   "text": "Meanwhile, World Services fell behind amid strikes, and in March nineteen seventy erection passed to John Holland Constructions, experienced in concrete, not this steelwork.",
+   "span_start": 179.552,
+   "span_end": 189.972,
+   "cue_start": 179.552,
+   "cue_end": 189.972
+  },
+  {
+   "id": "E09_S022",
+   "para": "6",
+   "beat": "2-warning",
+   "text": "Holland inherited the method and a job badly behind schedule; Freeman Fox accepted greater responsibility, with nobody clearly defining who owned what.",
+   "span_start": 189.972,
+   "span_end": 199.072,
+   "cue_start": 189.972,
+   "cue_end": 199.072
+  },
+  {
+   "id": "E09_S023",
+   "para": "6",
+   "beat": "2-warning",
+   "text": "Then, on June second, nineteen seventy, the Milford Haven Bridge in Wales, another Freeman Fox box girder, collapsed during construction.",
+   "span_start": 199.072,
+   "span_end": 207.508,
+   "cue_start": 199.072,
+   "cue_end": 207.508
+  },
+  {
+   "id": "E09_S024",
+   "para": "6",
+   "beat": "2-warning",
+   "text": "West Gate checks found high stresses; strengthening added about one hundred sixty tons of steel and stopped erection for a month, much of it called belt and braces.",
+   "span_start": 207.508,
+   "span_end": 217.068,
+   "cue_start": 207.508,
+   "cue_end": 217.068
+  },
+  {
+   "id": "E09_S025",
+   "para": "6",
+   "beat": "2-warning",
+   "text": "Most of that steel, the Commission found, was essential. Trust was wearing thin. Pressure to speed up was constant.",
+   "span_start": 217.068,
+   "span_end": 224.388,
+   "cue_start": 217.068,
+   "cue_end": 224.388
+  },
+  {
+   "id": "E09_S026",
+   "para": "7",
+   "beat": "3-eighty-tons",
+   "text": "On the west side, the north half of span ten-eleven went up in May and June; the south half was rolled into place by September first.",
+   "span_start": 224.388,
+   "span_end": 232.268,
+   "cue_start": 224.388,
+   "cue_end": 232.268
+  },
+  {
+   "id": "E09_S027",
+   "para": "7",
+   "beat": "3-eighty-tons",
+   "text": "Brought close together in the air, their camber difference was established beyond doubt: about four and a half inches, eleven point four centimeters, north sitting higher than south.",
+   "span_start": 232.268,
+   "span_end": 241.868,
+   "cue_start": 232.268,
+   "cue_end": 241.868
+  },
+  {
+   "id": "E09_S028",
+   "para": "7",
+   "beat": "3-eighty-tons",
+   "text": "An approved method existed: ten-ton jacks at the diaphragms, pushing down on the north half and up on the south, sharing the correction.",
+   "span_start": 241.868,
+   "span_end": 249.708,
+   "cue_start": 241.868,
+   "cue_end": 249.708
+  },
+  {
+   "id": "E09_S029",
+   "para": "7",
+   "beat": "3-eighty-tons",
+   "text": "The jacks were supposed to carry load gauges. None were ever fitted. Moving the derrick crane from box seven to box eight would alone have removed about one and a half inches, as most parties knew.",
+   "span_start": 249.708,
+   "span_end": 259.888,
+   "cue_start": 249.708,
+   "cue_end": 259.888
+  },
+  {
+   "id": "E09_S030",
+   "para": "7",
+   "beat": "3-eighty-tons",
+   "text": "It was not done. Instead Holland proposed saving time with weight: pile concrete on the higher half and push it down.",
+   "span_start": 259.888,
+   "span_end": 267.642,
+   "cue_start": 259.888,
+   "cue_end": 267.642
+  },
+  {
+   "id": "E09_S031",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Ten concrete blocks, each about eight tons, happened to be on site. That is the eighty tons: ten blocks hoisted onto the span.",
+   "span_start": 267.642,
+   "span_end": 277.802,
+   "cue_start": 267.642,
+   "cue_end": 277.802
+  },
+  {
+   "id": "E09_S032",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Freeman Fox's resident engineer, John Hindshaw, unenthusiastic but unable to raise rational objections, gave his reluctant approval. Holland made no supporting calculation.",
+   "span_start": 277.802,
+   "span_end": 287.782,
+   "cue_start": 277.802,
+   "cue_end": 287.782
+  },
+  {
+   "id": "E09_S033",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Hindshaw had none for how these asymmetric halves actually bent. Nobody told London kentledge, engineers' dead weight, was being used at all.",
+   "span_start": 287.782,
+   "span_end": 296.242,
+   "cue_start": 287.782,
+   "cue_end": 296.242
+  },
+  {
+   "id": "E09_S034",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Seven blocks were finally positioned near midspan, on boxes four and five; three stayed parked around box eight.",
+   "span_start": 296.242,
+   "span_end": 302.482,
+   "cue_start": 296.242,
+   "cue_end": 302.482
+  },
+  {
+   "id": "E09_S035",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Loading finished Saturday morning, September fifth. Sunday night, the night shift found a major buckle in the north half's inner upper panel, at the splice between boxes four and five.",
+   "span_start": 302.482,
+   "span_end": 312.042,
+   "cue_start": 302.482,
+   "cue_end": 312.042
+  },
+  {
+   "id": "E09_S036",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "Hindshaw wrote in his diary: \"Obvious overstress due to concrete kentledge.\" The spare blocks came down, jacks closed the last inch, the halves were connected.",
+   "span_start": 312.042,
+   "span_end": 321.482,
+   "cue_start": 312.042,
+   "cue_end": 321.482
+  },
+  {
+   "id": "E09_S037",
+   "para": "8",
+   "beat": "3-eighty-tons",
+   "text": "But the steel had yielded. The buckle meant partial failure had occurred, and the margin against complete collapse must then have been small.",
+   "span_start": 321.482,
+   "span_end": 329.042,
+   "cue_start": 321.482,
+   "cue_end": 329.042
+  },
+  {
+   "id": "E09_S038",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "A concentrated load on one girder caused about two and a half times the bending stress of the approved jacking, which shared force between both halves.",
+   "span_start": 329.042,
+   "span_end": 336.722,
+   "cue_start": 329.042,
+   "cue_end": 336.722
+  },
+  {
+   "id": "E09_S039",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "That top-flange panel was already near its limit: low safety factors, poor detail in the small K-plates splicing its stiffeners.",
+   "span_start": 336.722,
+   "span_end": 343.593,
+   "cue_start": 336.722,
+   "cue_end": 343.593
+  },
+  {
+   "id": "E09_S040",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "Tests later put its failure stress little above what the kentledge created. The buckle, three and a half inches out of plane, displaced the beam so the box four diaphragm could not be bolted up.",
+   "span_start": 343.593,
+   "span_end": 353.993,
+   "cue_start": 343.593,
+   "cue_end": 353.993
+  },
+  {
+   "id": "E09_S041",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "That blocked everything: no lowering onto permanent bearings, no cantilevering the next boxes, until the buckle was straightened.",
+   "span_start": 353.993,
+   "span_end": 360.633,
+   "cue_start": 353.993,
+   "cue_end": 360.633
+  },
+  {
+   "id": "E09_S042",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "For weeks Hindshaw, David Ward, Peter Crossley, and Holland's William Tracy agreed to wait until box nine was cantilevered out, relieving compression at the joint.",
+   "span_start": 360.633,
+   "span_end": 370.453,
+   "cue_start": 360.633,
+   "cue_end": 370.453
+  },
+  {
+   "id": "E09_S043",
+   "para": "9",
+   "beat": "4-unbolting",
+   "text": "Hindshaw also did not want the Authority's Charles Wilson, already angry over strengthening, to see it.",
+   "span_start": 370.453,
+   "span_end": 375.733,
+   "cue_start": 370.453,
+   "cue_end": 375.733
+  },
+  {
+   "id": "E09_S044",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "Around October thirteenth, something changed. Ward later testified Hindshaw told him to remove the buckle as soon as possible, undoing bolts in groups of six or eight, inspecting after each group.",
+   "span_start": 375.733,
+   "span_end": 387.253,
+   "cue_start": 375.733,
+   "cue_end": 387.253
+  },
+  {
+   "id": "E09_S045",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "Hindshaw and Crossley died in the collapse; Ward survived with severe head injuries. The Commission could not positively find Hindshaw authorized the October fifteenth action, but rejected any idea Ward and Tracy acted on a frolic of their own.",
+   "span_start": 387.253,
+   "span_end": 401.333,
+   "cue_start": 387.253,
+   "cue_end": 401.333
+  },
+  {
+   "id": "E09_S046",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "On October fourteenth, Tracy, surprised and concerned, asked Ward for formal written instructions, which he did not customarily do.",
+   "span_start": 401.333,
+   "span_end": 409.233,
+   "cue_start": 401.333,
+   "cue_end": 409.233
+  },
+  {
+   "id": "E09_S047",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "Ward gave them, promising to supervise. Work began about eight thirty next morning: unbolt the transverse splice near midspan, let the plate flatten, bolt it back.",
+   "span_start": 409.233,
+   "span_end": 420.104,
+   "cue_start": 409.233,
+   "cue_end": 420.104
+  },
+  {
+   "id": "E09_S048",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "After about sixteen bolts loosened, the plates slipped and jammed them; on inspector Ernest Enness's suggestion, bolts were tightened with an air gun until they broke.",
+   "span_start": 420.104,
+   "span_end": 429.504,
+   "cue_start": 420.104,
+   "cue_end": 429.504
+  },
+  {
+   "id": "E09_S049",
+   "para": "10",
+   "beat": "4-unbolting",
+   "text": "About thirty came out on the box five side, about seven on box four. The bulge flattened to about one and a half inches.",
+   "span_start": 429.504,
+   "span_end": 436.884,
+   "cue_start": 429.504,
+   "cue_end": 436.884
+  },
+  {
+   "id": "E09_S050",
+   "para": "11",
+   "beat": "5-collapse",
+   "text": "Then distress arrived at once. The buckle spread into the adjacent outer panels, the inner web buckled, and the north half settled gently.",
+   "span_start": 436.884,
+   "span_end": 445.164,
+   "cue_start": 436.884,
+   "cue_end": 445.164
+  },
+  {
+   "id": "E09_S051",
+   "para": "11",
+   "beat": "5-collapse",
+   "text": "It could no longer carry its own weight; it survived roughly fifty minutes only by bearing on the south half, while yielding crept across the structure.",
+   "span_start": 445.164,
+   "span_end": 453.244,
+   "cue_start": 445.164,
+   "cue_end": 453.244
+  },
+  {
+   "id": "E09_S052",
+   "para": "11",
+   "beat": "5-collapse",
+   "text": "More men were fetched. The race was to get bolts back in. About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get the men off.",
+   "span_start": 453.244,
+   "span_end": 465.244,
+   "cue_start": 453.244,
+   "cue_end": 465.244
+  },
+  {
+   "id": "E09_S053",
+   "para": "11",
+   "beat": "5-collapse",
+   "text": "Almost immediately after, at eleven fifty, the span collapsed onto men working on it and into the huts beneath, where others were on break.",
+   "span_start": 465.244,
+   "span_end": 473.784,
+   "cue_start": 465.244,
+   "cue_end": 473.784
+  },
+  {
+   "id": "E09_S054",
+   "para": "11",
+   "beat": "5-collapse",
+   "text": "Hindshaw, Crossley, and Tracy were among the dead.",
+   "span_start": 473.784,
+   "span_end": 477.484,
+   "cue_start": 473.784,
+   "cue_end": 477.484
+  },
+  {
+   "id": "E09_S055",
+   "para": "12",
+   "beat": "ending-ledger",
+   "text": "The Commission sat eighty days, heard fifty-two witnesses, and reported in July nineteen seventy-one. Unbolting was the immediate cause; behind it stood the kentledge, behind that camber errors that should never have been allowed, on a span built by a method demanding exceptional care.",
+   "span_start": 477.484,
+   "span_end": 496.334,
+   "cue_start": 477.484,
+   "cue_end": 496.334
+  },
+  {
+   "id": "E09_S056",
+   "para": "12",
+   "beat": "ending-ledger",
+   "text": "Primarily Freeman Fox failed in design and in checking erection, leaving margins too low. Secondarily, World Services' method set the trap; neither they nor Holland appreciated its demands, and consultants failed to stop dangerous procedures.",
+   "span_start": 496.334,
+   "span_end": 511.334,
+   "cue_start": 496.334,
+   "cue_end": 511.334
+  },
+  {
+   "id": "E09_S057",
+   "para": "12",
+   "beat": "ending-ledger",
+   "text": "The Authority, which never defined the new responsibilities and never learned of the kentledge or buckle from consultants' reports, shared blame, as did strife leaving the longitudinal splice less than a third complete.",
+   "span_start": 511.334,
+   "span_end": 523.254,
+   "cue_start": 511.334,
+   "cue_end": 523.254
+  },
+  {
+   "id": "E09_S058",
+   "para": "12",
+   "beat": "ending-ledger",
+   "text": "Before work resumed, an independent authority should check the whole design. The deaths were utterly unnecessary, and allowing them inexcusable: \"There was no sudden onslaught of natural forces, no unexpected failure of new or untested material.\" The ledger: four and a half inches of mismatch.",
+   "span_start": 523.254,
+   "span_end": 543.274,
+   "cue_start": 523.254,
+   "cue_end": 543.274
+  },
+  {
+   "id": "E09_S059",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Ten blocks hoisted, seven placed, no calculation. One buckle announcing partial failure, five weeks early. About thirty-seven bolts out.",
+   "span_start": 543.274,
+   "span_end": 552.874,
+   "cue_start": 543.274,
+   "cue_end": 552.874
+  },
+  {
+   "id": "E09_S060",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Thirty-five dead, eighteen injured. No storm was needed. Someone needed to stop.",
+   "span_start": 552.874,
+   "span_end": 560.734,
+   "cue_start": 552.874,
+   "cue_end": 560.734
+  }
+ ]
+}

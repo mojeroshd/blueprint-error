@@ -1,0 +1,4934 @@
+{
+ "tool": "still_preflight.py",
+ "created": "2026-12-30T09:07:14.899662+00:00",
+ "episode": 9,
+ "shotlist_sha256": "36eaf3082cb508c278bb03f77dea428106034857a5f8fd0624fac57faa996742",
+ "data_sha256": "ebbd0a21d8f0aec8e769481482d7ccaf7f6a34b09617ed2aaa5ba64904f0f557",
+ "pool_sha256": "4c4153d8e7677dba49e0ee142c0562ae5f67d316009af25a163e915740501d63",
+ "cues_sha256": "927f1244cf6238f46dcd86806c116bbf8a1a2603ccef1a872da150156acecdb0",
+ "manifest_sha256": "76dce6dd05e13b6ac50b4deeb159c9ef6e74f387d83162705434848707b585e2",
+ "manifest_540p_sha256": "3405504a88bc5043df19c7ba7ef51bf7cb9a8bace34d91f2621105c2f228b313",
+ "pack_sha256": "c9834e4d29af65ec520202f10b5cae2890d7feea8400d6e501289866e1d46375",
+ "pack_dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/preflight-work/stills-pack",
+ "stills_dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stills",
+ "fps": 30,
+ "layers": {
+  "validator": "PASS",
+  "layout": "PASS",
+  "geometry": "PASS",
+  "word_sync": "PASS",
+  "assembly": "PASS",
+  "window_gates": "PASS",
+  "stills_pack": "PASS",
+  "band_fit": "PASS",
+  "face_overlap": "PASS",
+  "face_stage": "PASS",
+  "zoom_framing": "PASS",
+  "endcard": "INCOMPLETE",
+  "chart_plate_margin": "PASS",
+  "spec_parity": "PASS",
+  "audio_denylist": "PASS"
+ },
+ "zoom_framing": {
+  "tool": "zoom_framing_check",
+  "basis": {
+   "tol_dy": 0.25,
+   "end_face_max_frac": 0.75,
+   "start_face_max_frac": 0.75,
+   "end_face_x_min_visible_frac": 0.5,
+   "asset_face_max_share": 0.6,
+   "engage_frac": 0.25,
+   "face_containment_tol_px": 24.0,
+   "face_containment_min_frac": 0.1,
+   "material_frac": 0.2,
+   "containment_scope": "the face stage's recorded faces for the asset plus the camera's target (round 9)",
+   "eye_target_scope": "the carrier's target face only (round 9)",
+   "end_state": "last rendered frame"
+  },
+  "shots": [
+   {
+    "shot_id": "E09_001",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-025-plate7-buckle-kentledge-10-11.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_002",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-026-plate8-splice-bolts-undone.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_003",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-028-plate12-splice-overdrilling.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_004",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-008-site-plan-fig1.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_005",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-029-collapsed-span-commons.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_006",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-021-plate3-before-collapse.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_007",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-030-column-during-construction.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_008",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-027-plate9-splice-outer-panels-fire.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_010",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-019-plate1-collapsed-span-pier10.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_011",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-009-general-arrangement-fig2.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_012",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-017-design-calculation-timeline.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_013",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-001-royal-commission-cover.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_014",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-011-box-girder-assembly-fig4.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_015",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-020-plate2-south-half-jacked.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_016",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-012-half-cross-section-fig5.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_017",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-013-box-girder-setting-out-fig6.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_018",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-041-melbourne-yarra-river.jpg",
+    "faces": [
+     {
+      "box": [
+       875.1400146484375,
+       594.5694630203616,
+       7.2353010177612305,
+       8.938898796044668
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.013330419832180656,
+      "start_h_frac": 0.011825780508385944,
+      "asset_share": 0.011593902459201905,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       904.8475680650721,
+       595.2635890205125,
+       5.662581137413099,
+       7.564325823300237
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.011280543752952663,
+      "start_h_frac": 0.010007279299307706,
+      "asset_share": 0.009811058136576184,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": false,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       937.3648006420782,
+       593.2644909844882,
+       6.313443257612903,
+       7.815777774018329
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.011655529547866927,
+      "start_h_frac": 0.010339939467572888,
+      "asset_share": 0.010137195556444007,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": false,
+      "incidental_findings": []
+     }
+    ],
+    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.013 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_019",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-024-plate6-buckle-14-15-north.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_021",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-031-present-fishermans-bend.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_022",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-022-plate4-typical-box-bolting.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_023",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-042-milford-haven-collapsed-span.jpg",
+    "faces": [
+     {
+      "box": [
+       952.8741883395013,
+       314.56352486712666,
+       9.833658248128017,
+       13.404661805076671
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.024719971984480556,
+      "start_h_frac": 0.0216903912703506,
+      "asset_share": 0.0216903912703506,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     }
+    ],
+    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.025 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_024",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-038-cleddau-bridge-present.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_025",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-010-main-span-steelwork-fig3.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_027",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-018-box-section-detail-fig15.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_028",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-040-box-girder-underside-type.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_SEAM",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-033-present-bridge-close.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_030",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-002-disaster-findings-page.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_031",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-003-kentledge-buckle-page.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_032",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-014-buckled-shape-live-load-fig10-11.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_034",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-034-present-from-spotswood.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_035",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-015-diagonal-brace-arrangement.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_036",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-004-unbolting-splice-page.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_037",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-039-inside-box-girder-type.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_038",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-032-present-aerial-yarra-city.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_040",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-016-dynamics-of-failure-fig13.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_041",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-007-names-of-the-dead.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_042",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-005-responsibility-page.jpg",
+    "faces": [],
+    "scope_reason": "document page carries no recorded portrait",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_043",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-006-designers-blame-page.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_044",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-036-present-punt-under-bridge.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   },
+   {
+    "shot_id": "E09_046",
+    "state": "OUT_OF_SCOPE",
+    "asset": "e09-035-present-memorial-park-view.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
+   }
+  ],
+  "shots_engaged": 0,
+  "violations": [],
+  "status": "PASS"
+ },
+ "validator": {
+  "status": "PASS",
+  "violations": [],
+  "findings": [],
+  "verdicts": {
+   "focal_face.contract_focal_required": "PASS",
+   "focal_face.eye_top_containment": "PASS",
+   "focal_face.face_box_shape": "PASS",
+   "focal_face.face_box_shape_mandate": "PASS",
+   "focal_face.face_in_frame": "PASS",
+   "focal_face.focal_face_proximity": "PASS",
+   "focal_face.focal_range_shape": "PASS",
+   "focal_face.mapshot_dead_focal": "PASS",
+   "focal_face.scoped_face_box_mandate": "PASS",
+   "validator.asset_binding_audit": "PASS",
+   "validator.asset_existence": "PASS",
+   "validator.banned_claims_scan": "PASS",
+   "validator.barchart_ban_superseded": "PASS",
+   "validator.camera_limits": "PASS",
+   "validator.claim_coverage": "PASS",
+   "validator.claim_value_binding": "PASS",
+   "validator.complexity_budgets": "PASS",
+   "validator.contract_aspect_envelope": "PASS",
+   "validator.credit_checks": "PASS",
+   "validator.display_precision": "PASS",
+   "validator.docpage_band_derivation": "PASS",
+   "validator.document_content_policy": "PASS",
+   "validator.dual_resolution": "PASS",
+   "validator.duplicate_claim_ids": "PASS",
+   "validator.duplicate_unknown_references": "PASS",
+   "validator.endcard_position": "PASS",
+   "validator.episode_identity": "PASS",
+   "validator.first_reveal_offset": "PASS",
+   "validator.input_load": "PASS",
+   "validator.licence_allowlist": "PASS",
+   "validator.mandatory_by_condition": "PASS",
+   "validator.mapshot_path_points": "NOT_APPLICABLE",
+   "validator.mechanism_bindings": "PASS",
+   "validator.motion_checklist": "PASS",
+   "validator.narration_binding": "PASS",
+   "validator.narration_coverage_tiling": "PASS",
+   "validator.real_backing_rule": "PASS",
+   "validator.rendered_string_audit": "PASS",
+   "validator.s6_plate_over_numeric": "PASS",
+   "validator.template_caps_totals": "PASS",
+   "validator.template_contracts": "PASS",
+   "validator.text_fidelity": "PASS",
+   "validator.value_valuetext_binding": "PASS"
+  }
+ },
+ "endcard": {
+  "tool": "endcard_check",
+  "state": "INCOMPLETE",
+  "status": "INCOMPLETE",
+  "cards": [
+   {
+    "shot_id": "E09_003",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "THEN THE BOLTS CAME OUT",
+    "subline": "TRANSVERSE SPLICE 4-5",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_004",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "ELEVEN FIFTY IN THE MORNING",
+    "subline": "OCTOBER 15, 1970 \u2014 SPAN 10-11",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_007",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "STILL UNDER CONSTRUCTION",
+    "subline": "OVER THE YARRA RIVER",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_012",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FREEMAN FOX AND MAUNSELL",
+    "subline": "DESIGN CALCULATIONS, 1966-1970",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_013",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "ROYAL COMMISSION REPORT",
+    "subline": "VICTORIA, 1971",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_015",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "JACKED AND ROLLED IN",
+    "subline": "HALVES BOLTED IN THE AIR",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_016",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "BOWING ABOUT 14 INCHES",
+    "subline": "ASYMMETRIC HALF \u2014 FIG. 5",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_017",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "CAMBER WITHIN ABOUT 1 INCH",
+    "subline": "PREFERABLY HALF AN INCH \u2014 FIG. 6",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_021",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "THE LESSON WAS RECORDED",
+    "subline": "THEN REPEATED, LARGER \u2014 PRESENT DAY",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_022",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "HOLLAND TAKES OVER",
+    "subline": "MARCH 1970 \u2014 BEHIND SCHEDULE",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_025",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "NORTH HALF UP",
+    "subline": "SOUTH ROLLED IN BY SEPTEMBER 1",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_028",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "PUSH IT DOWN WITH WEIGHT",
+    "subline": "BOX GIRDER UNDERSIDE \u2014 TYPE EXAMPLE",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_030",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "THE DISASTER",
+    "subline": "ROYAL COMMISSION \u2014 REPORT P. 9",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_032",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "MAJOR BUCKLE FOUND",
+    "subline": "INNER UPPER PANEL, BOXES 4-5",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_036",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "BLOCKED EVERYTHING",
+    "subline": "WAIT UNTIL BOX 9 WAS OUT",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_037",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "GROUPS OF SIX OR EIGHT",
+    "subline": "INSIDE A BOX GIRDER \u2014 TYPE EXAMPLE",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_038",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "WRITTEN ORDER",
+    "subline": "PRESENT DAY \u2014 YARRA RIVER AERIAL",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_041",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "HINDSHAW, CROSSLEY, TRACY",
+    "subline": "AMONG THE DEAD \u2014 APPENDIX G",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_043",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "FREEMAN FOX \u2014 GREATER BLAME",
+    "subline": "ROYAL COMMISSION \u2014 REPORT P. 105",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_046",
+    "template": "PhotoCard",
+    "is_next": false,
+    "is_closing": false,
+    "dead_field": null,
+    "kicker": null,
+    "title": "THE LEDGER",
+    "subline": "PRESENT DAY \u2014 MEMORIAL PARK VIEW",
+    "state": "PASS",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": null
+   },
+   {
+    "shot_id": "E09_END",
+    "template": "EndCard",
+    "is_next": true,
+    "is_closing": true,
+    "dead_field": null,
+    "kicker": "NEXT",
+    "title": "FIU BRIDGE \u2014 2018",
+    "subline": "Next on Blueprint Error",
+    "state": "INCOMPLETE",
+    "violations": [],
+    "matched_published": null,
+    "matched_field": null,
+    "matched_queue": null,
+    "expected_title": null,
+    "reason": "the NEXT card's raw title carries characters beyond letters, digits and spaces \u2014 the promise must be checkable exactly as printed"
+   }
+  ],
+  "untitled_endcards": 0,
+  "catalogue": "/home/hatch/workspace/blueprint-error-work/blueprint-error/docs/series-catalogue.json",
+  "catalogue_sha256": "c9e6030853c417d9ffd1b04bbb9ef106ed03d93e9758a58d14c1849b4537256f"
+ },
+ "chart_plate_margin": {
+  "margin_px_at_1080": 40,
+  "labels_checked": 0,
+  "labels_other_kinds": 24
+ },
+ "spec_parity": {
+  "episode": 9,
+  "parity_from_episode": 2,
+  "fields_checked": 329,
+  "divergences": [],
+  "status": "PASS"
+ },
+ "acoustic_onsets": {
+  "master_file": "narration-stem.wav",
+  "master_sha256": "48cdd17d5b9909b7cfa0c05bd94065e233956282734ffd3442b0bd61d3e6f0a3",
+  "silences_measured": 266,
+  "reveals_checked": 0
+ },
+ "audio_denylist": {
+  "state": "PASS",
+  "scanned": [
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/align-part1-main.json.mp3",
+    "sha256": "c69b5c89a70659b612269c9273f24535851727c6cb4d0f62bf0734ae4ff62fd7"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/align-part2-main.json.mp3",
+    "sha256": "ecba756f1f160dfa408d595b82df3b51b9c76e87270fae6c2e2b4e59c05f7319"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/audio-master.wav",
+    "sha256": "6cf4292f05b72b5ff829bff7b0b0354db56a51b3fba472bdee13e3e5a65d54e3"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/mix-premaster.wav",
+    "sha256": "46ce267703b05fef372b473750b0ced252ed2ee7a3cbc3ff3b265d814ec85a25"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-part1-clean.wav",
+    "sha256": "f4a09fe70175a91894a873e8b69e77610e02bd8dadf910815c0e99cf6cc959a9"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-part2-clean.wav",
+    "sha256": "a01972db896610d4cd8e9150c3322c9ad1ed89a72daec8358695dfe814eb9634"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-stem.wav",
+    "sha256": "48cdd17d5b9909b7cfa0c05bd94065e233956282734ffd3442b0bd61d3e6f0a3"
+   },
+   {
+    "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/review-audio.mp3",
+    "sha256": "5fed265a5cb21b1087724f66eb3b9e46be1dfff5fa1c23e6fe15875222d079cf"
+   },
+   {
+    "file": "stage2/audio-master.wav",
+    "sha256": "6cf4292f05b72b5ff829bff7b0b0354db56a51b3fba472bdee13e3e5a65d54e3"
+   }
+  ],
+  "hits": [],
+  "refused": [],
+  "tool": "audio_denylist"
+ },
+ "face_stage": {
+  "records_sha256": "08668418286be4dccbb31ca3a2425303a0bacd0f86ba6209249330d948a3c624",
+  "assets": [
+   "e09-001-royal-commission-cover.jpg",
+   "e09-002-disaster-findings-page.jpg",
+   "e09-003-kentledge-buckle-page.jpg",
+   "e09-004-unbolting-splice-page.jpg",
+   "e09-005-responsibility-page.jpg",
+   "e09-006-designers-blame-page.jpg",
+   "e09-007-names-of-the-dead.jpg",
+   "e09-008-site-plan-fig1.jpg",
+   "e09-009-general-arrangement-fig2.jpg",
+   "e09-010-main-span-steelwork-fig3.jpg",
+   "e09-011-box-girder-assembly-fig4.jpg",
+   "e09-012-half-cross-section-fig5.jpg",
+   "e09-013-box-girder-setting-out-fig6.jpg",
+   "e09-014-buckled-shape-live-load-fig10-11.jpg",
+   "e09-015-diagonal-brace-arrangement.jpg",
+   "e09-016-dynamics-of-failure-fig13.jpg",
+   "e09-017-design-calculation-timeline.jpg",
+   "e09-018-box-section-detail-fig15.jpg",
+   "e09-019-plate1-collapsed-span-pier10.jpg",
+   "e09-020-plate2-south-half-jacked.jpg",
+   "e09-021-plate3-before-collapse.jpg",
+   "e09-022-plate4-typical-box-bolting.jpg",
+   "e09-024-plate6-buckle-14-15-north.jpg",
+   "e09-025-plate7-buckle-kentledge-10-11.jpg",
+   "e09-026-plate8-splice-bolts-undone.jpg",
+   "e09-027-plate9-splice-outer-panels-fire.jpg",
+   "e09-028-plate12-splice-overdrilling.jpg",
+   "e09-029-collapsed-span-commons.jpg",
+   "e09-030-column-during-construction.jpg",
+   "e09-031-present-fishermans-bend.jpg",
+   "e09-032-present-aerial-yarra-city.jpg",
+   "e09-033-present-bridge-close.jpg",
+   "e09-034-present-from-spotswood.jpg",
+   "e09-035-present-memorial-park-view.jpg",
+   "e09-036-present-punt-under-bridge.jpg",
+   "e09-038-cleddau-bridge-present.jpg",
+   "e09-039-inside-box-girder-type.jpg",
+   "e09-040-box-girder-underside-type.jpg",
+   "e09-041-melbourne-yarra-river.jpg",
+   "e09-042-milford-haven-collapsed-span.jpg"
+  ],
+  "faces": {
+   "e09-025-plate7-buckle-kentledge-10-11.jpg": 0,
+   "e09-026-plate8-splice-bolts-undone.jpg": 0,
+   "e09-028-plate12-splice-overdrilling.jpg": 0,
+   "e09-008-site-plan-fig1.jpg": 0,
+   "e09-029-collapsed-span-commons.jpg": 0,
+   "e09-021-plate3-before-collapse.jpg": 0,
+   "e09-030-column-during-construction.jpg": 0,
+   "e09-027-plate9-splice-outer-panels-fire.jpg": 0,
+   "e09-019-plate1-collapsed-span-pier10.jpg": 0,
+   "e09-009-general-arrangement-fig2.jpg": 0,
+   "e09-017-design-calculation-timeline.jpg": 0,
+   "e09-001-royal-commission-cover.jpg": 0,
+   "e09-011-box-girder-assembly-fig4.jpg": 0,
+   "e09-020-plate2-south-half-jacked.jpg": 0,
+   "e09-012-half-cross-section-fig5.jpg": 0,
+   "e09-013-box-girder-setting-out-fig6.jpg": 0,
+   "e09-041-melbourne-yarra-river.jpg": 1,
+   "e09-024-plate6-buckle-14-15-north.jpg": 0,
+   "e09-031-present-fishermans-bend.jpg": 0,
+   "e09-022-plate4-typical-box-bolting.jpg": 0,
+   "e09-042-milford-haven-collapsed-span.jpg": 0,
+   "e09-038-cleddau-bridge-present.jpg": 0,
+   "e09-010-main-span-steelwork-fig3.jpg": 0,
+   "e09-018-box-section-detail-fig15.jpg": 0,
+   "e09-040-box-girder-underside-type.jpg": 0,
+   "e09-033-present-bridge-close.jpg": 0,
+   "e09-002-disaster-findings-page.jpg": 0,
+   "e09-003-kentledge-buckle-page.jpg": 0,
+   "e09-014-buckled-shape-live-load-fig10-11.jpg": 0,
+   "e09-034-present-from-spotswood.jpg": 0,
+   "e09-015-diagonal-brace-arrangement.jpg": 0,
+   "e09-004-unbolting-splice-page.jpg": 0,
+   "e09-039-inside-box-girder-type.jpg": 0,
+   "e09-032-present-aerial-yarra-city.jpg": 0,
+   "e09-016-dynamics-of-failure-fig13.jpg": 0,
+   "e09-007-names-of-the-dead.jpg": 0,
+   "e09-005-responsibility-page.jpg": 0,
+   "e09-006-designers-blame-page.jpg": 0,
+   "e09-036-present-punt-under-bridge.jpg": 0,
+   "e09-035-present-memorial-park-view.jpg": 0
+  },
+  "dispositions": []
+ },
+ "probes": [
+  {
+   "shot_id": "E09_001",
+   "key_still": "E09_001-final.png",
+   "key_still_sha256": "96123b4b85cacaaf9098a5a5bdd341e2682ddda6161ebf6f8f3873538c8610b6",
+   "frame_in_shot": 89,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_002",
+   "key_still": "E09_002-final.png",
+   "key_still_sha256": "7140133030db6e7b4668ad1948a85490f59b9cb1ea272a30e99563e0ab6d2590",
+   "frame_in_shot": 115,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_003",
+   "key_still": "E09_003-final.png",
+   "key_still_sha256": "0961282129b0be79bd4f787f866f5990b98e27f8588d47bf08cdbb67f8c4846f",
+   "frame_in_shot": 67,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_004",
+   "key_still": "E09_004-final.png",
+   "key_still_sha256": "3779c0c064e7b683e4fdc40be304e2d43d41889ee6201e640850f715b1843205",
+   "frame_in_shot": 105,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_005",
+   "key_still": "E09_005-final.png",
+   "key_still_sha256": "f64a046ccb9fb3baee145bb2a042bbcc1ec10f2bc54c8ca30ee0f313e4c03e2a",
+   "frame_in_shot": 147,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_006",
+   "key_still": "E09_006-final.png",
+   "key_still_sha256": "fafd5a92386461245268ff1d1e0baa676381fd02a1dcf278244594eacaecc6de",
+   "frame_in_shot": 108,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_007",
+   "key_still": "E09_007-final.png",
+   "key_still_sha256": "405c3ac2d5325181b7aa95d24eeb99a02ec3d7d2c4ffe6d0acf0bcf8b5e0dd54",
+   "frame_in_shot": 127,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_008",
+   "key_still": "E09_008-final.png",
+   "key_still_sha256": "17bc80ed734cb3267bc495c30a44e10ab71821f50a728d3c7ed30ea2c959e546",
+   "frame_in_shot": 138,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_009",
+   "key_still": "E09_009-final.png",
+   "key_still_sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b",
+   "frame_in_shot": 305,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_010",
+   "key_still": "E09_010-final.png",
+   "key_still_sha256": "b7cc66bb025079715765d560169494c63e201362a5d9084ec84cd87e64f9d1ed",
+   "frame_in_shot": 460,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_011",
+   "key_still": "E09_011-final.png",
+   "key_still_sha256": "c5166c1aa2afe10a06ee88708da062b81feb91fb0065525d689be6778e27c40a",
+   "frame_in_shot": 310,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_012",
+   "key_still": "E09_012-final.png",
+   "key_still_sha256": "a43573c9cd3ba15a719620c32fa41ef0aa4e7a249a834f53f7f642b315abebb3",
+   "frame_in_shot": 529,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_013",
+   "key_still": "E09_013-final.png",
+   "key_still_sha256": "f6c4c1e8f5bdb379dfda3a7f4046fd57e312e8100b012f31ede3109c1d67b727",
+   "frame_in_shot": 343,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_014",
+   "key_still": "E09_014-final.png",
+   "key_still_sha256": "2cb2800662f0cb678b26c6aefe6311ce3c8d341d44f6790c46967ba12cd8a768",
+   "frame_in_shot": 277,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_015",
+   "key_still": "E09_015-final.png",
+   "key_still_sha256": "0fcb62f449dc5d3aab0497306b013aef5fbc12dba5ff9cbb0ba0554439a249f0",
+   "frame_in_shot": 250,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_016",
+   "key_still": "E09_016-final.png",
+   "key_still_sha256": "26dce5503d0acccfe2efeb32caa05c14bfb55de5dc969b8a9003047125496920",
+   "frame_in_shot": 266,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_017",
+   "key_still": "E09_017-final.png",
+   "key_still_sha256": "bee5c02048034a0b348e83291e936dce7dfdb1b42d59559c62eb8c3ecabf3d8a",
+   "frame_in_shot": 192,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_018",
+   "key_still": "E09_018-final.png",
+   "key_still_sha256": "ab4f8bac253f870cbb818d2159183cb6b0870406bfe3e8fc5302479270412b0b",
+   "frame_in_shot": 281,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_019",
+   "key_still": "E09_019-final.png",
+   "key_still_sha256": "34d36d50b0eb75fe256ef7de47931aee26a51d0b10e4ced3b3426f52288e10c5",
+   "frame_in_shot": 738,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_020",
+   "key_still": "E09_020-final.png",
+   "key_still_sha256": "254b086061b5b3c7ddcb6ed1d3fd4c6954c229b6ecdec6f1d62727ff7336b55f",
+   "frame_in_shot": 220,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_021",
+   "key_still": "E09_021-final.png",
+   "key_still_sha256": "4700c88e7791562c8f3c13c6f82d30fffdc273a8914481e31c4f7cb387d5bc9d",
+   "frame_in_shot": 297,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_022",
+   "key_still": "E09_022-final.png",
+   "key_still_sha256": "6437f8238974feb4e5272e3434957a0e90fdd29ff07ba8b0deea6d496bb7845e",
+   "frame_in_shot": 585,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_023",
+   "key_still": "E09_023-final.png",
+   "key_still_sha256": "418d369232fcb4c036326cad8948b37de476c5421a50352636d6ae3be50772b9",
+   "frame_in_shot": 252,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_024",
+   "key_still": "E09_024-final.png",
+   "key_still_sha256": "8c2c27da611567ae1f0ec864b1752fe253f5a7d931508082936cdac8079ac62b",
+   "frame_in_shot": 505,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_025",
+   "key_still": "E09_025-final.png",
+   "key_still_sha256": "a4d2cabb3e5b4b3eae4bbf8ff47d0b834e4e307137625a6a95543bd0ef97961b",
+   "frame_in_shot": 235,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_026",
+   "key_still": "E09_026-final.png",
+   "key_still_sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b",
+   "frame_in_shot": 287,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_027",
+   "key_still": "E09_027-final.png",
+   "key_still_sha256": "f9605c48d087fc2a26ebc7eb60956b70d66a122dfeb1dae6c0171d55d0b59aa4",
+   "frame_in_shot": 234,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_028",
+   "key_still": "E09_028-final.png",
+   "key_still_sha256": "9e4ddd69387659f7dec8ca35c59ddeb87f5671d0f2887d7c827d4b5c24b92a17",
+   "frame_in_shot": 537,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_SEAM",
+   "key_still": "E09_SEAM-final.png",
+   "key_still_sha256": "0343e801a38d3958bac7593eb4951e1f1f0230421c17039401f27d19a919983d",
+   "frame_in_shot": 47,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_029",
+   "key_still": "E09_029-final.png",
+   "key_still_sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b",
+   "frame_in_shot": 256,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_030",
+   "key_still": "E09_030-final.png",
+   "key_still_sha256": "c8071ce0f211f5e4055efae1972f0397f41a8a496262959da78f4d3e804688ac",
+   "frame_in_shot": 552,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_031",
+   "key_still": "E09_031-final.png",
+   "key_still_sha256": "ca118660ca603e73f92e966a08a33d2d4f3f6725d68eadbfe3d0303700ec7bec",
+   "frame_in_shot": 186,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_032",
+   "key_still": "E09_032-final.png",
+   "key_still_sha256": "8be112d2a76ba4476d8314ef9fc7c71cf77f101bfe94e5d493dafcecf67c017d",
+   "frame_in_shot": 286,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_033",
+   "key_still": "E09_033-final.png",
+   "key_still_sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb",
+   "frame_in_shot": 509,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_034",
+   "key_still": "E09_034-final.png",
+   "key_still_sha256": "1883a3bec05f0a3b9c2732fbab7d1e4b24c66d35bd7b449f9aea5dd8e94ed8c8",
+   "frame_in_shot": 229,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_035",
+   "key_still": "E09_035-final.png",
+   "key_still_sha256": "08a60f20f5872ddf0468d491a438a5225040beaae4251c324d59719d16ed6e65",
+   "frame_in_shot": 517,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_036",
+   "key_still": "E09_036-final.png",
+   "key_still_sha256": "8760040f1215e021012e00eccdb11b8786a83ca37caf4518aed92f5916816aad",
+   "frame_in_shot": 651,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_037",
+   "key_still": "E09_037-final.png",
+   "key_still_sha256": "d3c7b271acc7a5abd0ab681e16516114ac2bc0aba867f36454e8e9014dce6819",
+   "frame_in_shot": 767,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_038",
+   "key_still": "E09_038-final.png",
+   "key_still_sha256": "dc417aeb7e06139895482ca324d31ab09fddd4741c1925de7385d6c96d2999fa",
+   "frame_in_shot": 562,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_039",
+   "key_still": "E09_039-final.png",
+   "key_still_sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b",
+   "frame_in_shot": 502,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_040",
+   "key_still": "E09_040-final.png",
+   "key_still_sha256": "b33f7b0afc1a7aac5b27ec5fe6ca69a83cf1e7d9383e536533debeea7798826e",
+   "frame_in_shot": 490,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_041",
+   "key_still": "E09_041-final.png",
+   "key_still_sha256": "e5620e77773c8f68ee9b6a3936d105b53e524ecef71e077ecdbc0e63e435f63f",
+   "frame_in_shot": 726,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_042",
+   "key_still": "E09_042-final.png",
+   "key_still_sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241",
+   "frame_in_shot": 565,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_043",
+   "key_still": "E09_043-final.png",
+   "key_still_sha256": "c49df141294ecd465b00d15c3d4383686badff5c0ec979d684309a9ae142bf9e",
+   "frame_in_shot": 807,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_044",
+   "key_still": "E09_044-final.png",
+   "key_still_sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb",
+   "frame_in_shot": 283,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_045",
+   "key_still": "E09_045-final.png",
+   "key_still_sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb",
+   "frame_in_shot": 316,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_046",
+   "key_still": "E09_046-final.png",
+   "key_still_sha256": "5e1b9d16c6d57601b8a3aefbdab6d462a33ab43f0480f6330296ebffa01fca21",
+   "frame_in_shot": 523,
+   "fps": 30
+  },
+  {
+   "shot_id": "E09_END",
+   "key_still": "E09_END-final.png",
+   "key_still_sha256": "72509163ba28e674e384b5a260c7183bff926003929822ceb26e58dd5b01df29",
+   "frame_in_shot": 154,
+   "fps": 30
+  }
+ ],
+ "missing_probe_shots": [],
+ "band_fit": {
+  "E09_031": {
+   "still": "E09_031-final.png",
+   "still_sha256": "ca118660ca603e73f92e966a08a33d2d4f3f6725d68eadbfe3d0303700ec7bec",
+   "bbox": {
+    "x": 737.61,
+    "y": 610.07,
+    "w": 452.74,
+    "h": 43.11
+   },
+   "crops": [
+    {
+     "side": "left",
+     "file": "E09_031_edge-left.png",
+     "sha256": "c0ee5539243e29285d651d6e059606de295a538cf2033cb441f136ed956b7c88"
+    },
+    {
+     "side": "right",
+     "file": "E09_031_edge-right.png",
+     "sha256": "577f88efa6b02e07da2bb0921beb483a1868586acd0f0dc5660428cc773ff19c"
+    },
+    {
+     "side": "top",
+     "file": "E09_031_edge-top.png",
+     "sha256": "f9c9b98402bd1baa947ce58035b4e1e0ea19dd90e36f58300aab18019e89be3c"
+    },
+    {
+     "side": "bottom",
+     "file": "E09_031_edge-bottom.png",
+     "sha256": "b5c205568a1f70e32b5b52f2de616125ec834b8b7412a1e31565b6440a8d7ce1"
+    }
+   ],
+   "sheet": {
+    "file": "E09_031_sheet.png",
+    "sha256": "f77639dbe60b051bf29cdb6d0b192372e20bec094273ddff5fa34c9d14f1e14f"
+   }
+  },
+  "E09_042": {
+   "still": "E09_042-final.png",
+   "still_sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241",
+   "bbox": {
+    "x": 729.66,
+    "y": 187.49,
+    "w": 450.17,
+    "h": 36.12
+   },
+   "crops": [
+    {
+     "side": "left",
+     "file": "E09_042_edge-left.png",
+     "sha256": "d3226c45e6502b5843d9198552be9f43c68bc94eff9130c45a3842ecf89537cb"
+    },
+    {
+     "side": "right",
+     "file": "E09_042_edge-right.png",
+     "sha256": "87156c04c79595236a53a75b037407e12e2c3a217b9b4a2b132798b36b4f84c8"
+    },
+    {
+     "side": "top",
+     "file": "E09_042_edge-top.png",
+     "sha256": "0acc56ce405262c8c883987517bef2a6b8da81535111bcf20e2c4219e9a1f342"
+    },
+    {
+     "side": "bottom",
+     "file": "E09_042_edge-bottom.png",
+     "sha256": "4bef8d917360af196e02fbfc85ddf27b3fb7b754f8c9bc8171de40c7e85a0261"
+    }
+   ],
+   "sheet": {
+    "file": "E09_042_sheet.png",
+    "sha256": "69cda0ba7078ebf3ba7bda0a68139a14373370d6ad1a163abc146adf5b0cc3d8"
+   }
+  }
+ },
+ "face_check": {
+  "tool": "face_overlap/2.11",
+  "detector": "yunet-2023mar",
+  "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "basis": {
+   "floor_frac": 0.02,
+   "glance_frac": 0.015,
+   "coverage_limit": 0.15,
+   "score_threshold": 0.5,
+   "review_band": [
+    0.3,
+    0.5
+   ],
+   "marginal_review_max": 0.7,
+   "eye_disk_radius_frac": 0.1,
+   "mouth_disk_radius_frac": 0.08,
+   "transform_error_bound_px": 24.0
+  },
+  "shots": [
+   {
+    "shot_id": "E09_001",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_002",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_003",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_004",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_005",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_006",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_007",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_008",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 187.89,
+       "y": 205.49,
+       "w": 91.59,
+       "h": 132.58,
+       "score": 0.4214,
+       "landmarks": {
+        "right_eye": [
+         236.65,
+         255.39
+        ],
+        "left_eye": [
+         262.2,
+         262.82
+        ],
+        "nose": [
+         252.26,
+         286.43
+        ],
+        "right_mouth": [
+         230.89,
+         300.67
+        ],
+        "left_mouth": [
+         250.57,
+         307.51
+        ]
+       },
+       "mouth": [
+        [
+         230.89,
+         300.67
+        ],
+        [
+         250.57,
+         307.51
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_009",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_010",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_011",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_012",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_013",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_014",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_015",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_016",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_017",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_018",
+    "state": "PASS",
+    "faces": [
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 875.14,
+       "y": 594.57,
+       "w": 7.24,
+       "h": 8.94,
+       "score": 0.7839,
+       "landmarks": {
+        "right_eye": [
+         876.68,
+         597.52
+        ],
+        "left_eye": [
+         879.05,
+         597.78
+        ],
+        "nose": [
+         876.97,
+         598.52
+        ],
+        "right_mouth": [
+         876.18,
+         599.97
+        ],
+        "left_mouth": [
+         878.42,
+         599.82
+        ]
+       },
+       "mouth": [
+        [
+         876.18,
+         599.97
+        ],
+        [
+         878.42,
+         599.82
+        ]
+       ]
+      },
+      "review": false,
+      "eye_path": "landmarks",
+      "mouth_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.4007782101167314,
+       "focal": [
+        0.5,
+        0.45
+       ]
+      },
+      "protected": false,
+      "violations": [],
+      "derived_at": {},
+      "max_width_px": 11.66,
+      "max_width_frac": 0.00607,
+      "max_width_frame": 282
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 904.85,
+       "y": 595.26,
+       "w": 5.66,
+       "h": 7.56,
+       "score": 0.7428,
+       "landmarks": {
+        "right_eye": [
+         905.83,
+         597.74
+        ],
+        "left_eye": [
+         908.29,
+         598.03
+        ],
+        "nose": [
+         906.61,
+         598.94
+        ],
+        "right_mouth": [
+         905.62,
+         599.72
+        ],
+        "left_mouth": [
+         907.93,
+         600.0
+        ]
+       },
+       "mouth": [
+        [
+         905.62,
+         599.72
+        ],
+        [
+         907.93,
+         600.0
+        ]
+       ]
+      },
+      "review": false,
+      "eye_path": "landmarks",
+      "mouth_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.4007782101167314,
+       "focal": [
+        0.5,
+        0.45
+       ]
+      },
+      "protected": false,
+      "violations": [],
+      "derived_at": {},
+      "max_width_px": 9.12,
+      "max_width_frac": 0.00475,
+      "max_width_frame": 282
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 937.36,
+       "y": 593.26,
+       "w": 6.31,
+       "h": 7.82,
+       "score": 0.5914,
+       "landmarks": {
+        "right_eye": [
+         939.75,
+         596.68
+        ],
+        "left_eye": [
+         942.79,
+         597.38
+        ],
+        "nose": [
+         940.87,
+         598.47
+        ],
+        "right_mouth": [
+         939.56,
+         598.39
+        ],
+        "left_mouth": [
+         942.14,
+         599.91
+        ]
+       },
+       "mouth": [
+        [
+         939.56,
+         598.39
+        ],
+        [
+         942.14,
+         599.91
+        ]
+       ]
+      },
+      "review": true,
+      "eye_path": "landmarks",
+      "mouth_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.4007782101167314,
+       "focal": [
+        0.5,
+        0.45
+       ]
+      },
+      "protected": false,
+      "violations": [],
+      "derived_at": {},
+      "max_width_px": 10.17,
+      "max_width_frac": 0.0053,
+      "max_width_frame": 282
+     }
+    ],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 837.22,
+       "y": 596.48,
+       "w": 5.81,
+       "h": 6.89,
+       "score": 0.4659,
+       "landmarks": {
+        "right_eye": [
+         839.46,
+         599.4
+        ],
+        "left_eye": [
+         841.74,
+         599.13
+        ],
+        "nose": [
+         840.32,
+         601.02
+        ],
+        "right_mouth": [
+         839.56,
+         602.5
+        ],
+        "left_mouth": [
+         841.2,
+         602.67
+        ]
+       },
+       "mouth": [
+        [
+         839.56,
+         602.5
+        ],
+        [
+         841.2,
+         602.67
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 788.37,
+       "y": 600.66,
+       "w": 5.43,
+       "h": 6.76,
+       "score": 0.3485,
+       "landmarks": {
+        "right_eye": [
+         789.97,
+         604.02
+        ],
+        "left_eye": [
+         793.0,
+         604.04
+        ],
+        "nose": [
+         791.09,
+         605.75
+        ],
+        "right_mouth": [
+         790.5,
+         606.56
+        ],
+        "left_mouth": [
+         792.57,
+         607.44
+        ]
+       },
+       "mouth": [
+        [
+         790.5,
+         606.56
+        ],
+        [
+         792.57,
+         607.44
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 942.56,
+       "y": 600.16,
+       "w": 6.33,
+       "h": 8.13,
+       "score": 0.341,
+       "landmarks": {
+        "right_eye": [
+         943.69,
+         602.68
+        ],
+        "left_eye": [
+         947.06,
+         603.48
+        ],
+        "nose": [
+         945.4,
+         604.73
+        ],
+        "right_mouth": [
+         944.09,
+         605.38
+        ],
+        "left_mouth": [
+         946.63,
+         606.43
+        ]
+       },
+       "mouth": [
+        [
+         944.09,
+         605.38
+        ],
+        [
+         946.63,
+         606.43
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_019",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_020",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_021",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 212.45,
+       "y": 751.78,
+       "w": 17.66,
+       "h": 22.12,
+       "score": 0.4498,
+       "landmarks": {
+        "right_eye": [
+         216.31,
+         759.47
+        ],
+        "left_eye": [
+         224.26,
+         758.87
+        ],
+        "nose": [
+         219.85,
+         763.94
+        ],
+        "right_mouth": [
+         217.7,
+         768.09
+        ],
+        "left_mouth": [
+         223.23,
+         768.86
+        ]
+       },
+       "mouth": [
+        [
+         217.7,
+         768.09
+        ],
+        [
+         223.23,
+         768.86
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 221.35,
+       "y": 741.46,
+       "w": 12.03,
+       "h": 14.85,
+       "score": 0.4205,
+       "landmarks": {
+        "right_eye": [
+         221.72,
+         748.39
+        ],
+        "left_eye": [
+         229.33,
+         748.11
+        ],
+        "nose": [
+         224.55,
+         752.64
+        ],
+        "right_mouth": [
+         223.05,
+         753.29
+        ],
+        "left_mouth": [
+         228.62,
+         755.76
+        ]
+       },
+       "mouth": [
+        [
+         223.05,
+         753.29
+        ],
+        [
+         228.62,
+         755.76
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 288.24,
+       "y": 745.9,
+       "w": 8.71,
+       "h": 10.1,
+       "score": 0.3785,
+       "landmarks": {
+        "right_eye": [
+         289.33,
+         750.52
+        ],
+        "left_eye": [
+         292.8,
+         750.57
+        ],
+        "nose": [
+         289.88,
+         752.82
+        ],
+        "right_mouth": [
+         289.07,
+         755.6
+        ],
+        "left_mouth": [
+         292.01,
+         754.55
+        ]
+       },
+       "mouth": [
+        [
+         289.07,
+         755.6
+        ],
+        [
+         292.01,
+         754.55
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 330.35,
+       "y": 746.57,
+       "w": 10.42,
+       "h": 13.24,
+       "score": 0.3734,
+       "landmarks": {
+        "right_eye": [
+         333.49,
+         750.28
+        ],
+        "left_eye": [
+         338.25,
+         751.46
+        ],
+        "nose": [
+         335.63,
+         754.38
+        ],
+        "right_mouth": [
+         334.02,
+         756.92
+        ],
+        "left_mouth": [
+         337.58,
+         757.57
+        ]
+       },
+       "mouth": [
+        [
+         334.02,
+         756.92
+        ],
+        [
+         337.58,
+         757.57
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 265.45,
+       "y": 744.9,
+       "w": 6.92,
+       "h": 8.39,
+       "score": 0.3645,
+       "landmarks": {
+        "right_eye": [
+         266.72,
+         748.34
+        ],
+        "left_eye": [
+         272.14,
+         748.46
+        ],
+        "nose": [
+         268.72,
+         751.15
+        ],
+        "right_mouth": [
+         267.29,
+         752.42
+        ],
+        "left_mouth": [
+         271.58,
+         752.98
+        ]
+       },
+       "mouth": [
+        [
+         267.29,
+         752.42
+        ],
+        [
+         271.58,
+         752.98
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 256.3,
+       "y": 760.95,
+       "w": 8.7,
+       "h": 11.4,
+       "score": 0.3609,
+       "landmarks": {
+        "right_eye": [
+         258.51,
+         765.24
+        ],
+        "left_eye": [
+         262.96,
+         765.25
+        ],
+        "nose": [
+         260.41,
+         768.4
+        ],
+        "right_mouth": [
+         259.28,
+         770.57
+        ],
+        "left_mouth": [
+         262.53,
+         771.29
+        ]
+       },
+       "mouth": [
+        [
+         259.28,
+         770.57
+        ],
+        [
+         262.53,
+         771.29
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1693.75,
+       "y": 911.79,
+       "w": 8.86,
+       "h": 10.81,
+       "score": 0.3423,
+       "landmarks": {
+        "right_eye": [
+         1694.68,
+         916.94
+        ],
+        "left_eye": [
+         1701.0,
+         916.89
+        ],
+        "nose": [
+         1697.63,
+         918.68
+        ],
+        "right_mouth": [
+         1695.78,
+         922.37
+        ],
+        "left_mouth": [
+         1700.81,
+         921.03
+        ]
+       },
+       "mouth": [
+        [
+         1695.78,
+         922.37
+        ],
+        [
+         1700.81,
+         921.03
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 678.01,
+       "y": 738.3,
+       "w": 8.22,
+       "h": 9.99,
+       "score": 0.3066,
+       "landmarks": {
+        "right_eye": [
+         680.45,
+         741.69
+        ],
+        "left_eye": [
+         685.11,
+         741.26
+        ],
+        "nose": [
+         682.42,
+         743.58
+        ],
+        "right_mouth": [
+         680.79,
+         747.7
+        ],
+        "left_mouth": [
+         684.63,
+         745.46
+        ]
+       },
+       "mouth": [
+        [
+         680.79,
+         747.7
+        ],
+        [
+         684.63,
+         745.46
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_022",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_023",
+    "state": "PASS",
+    "faces": [
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 952.87,
+       "y": 314.56,
+       "w": 9.83,
+       "h": 13.4,
+       "score": 0.6105,
+       "landmarks": {
+        "right_eye": [
+         954.72,
+         320.5
+        ],
+        "left_eye": [
+         958.61,
+         320.52
+        ],
+        "nose": [
+         955.35,
+         323.27
+        ],
+        "right_mouth": [
+         955.85,
+         325.87
+        ],
+        "left_mouth": [
+         958.4,
+         326.11
+        ]
+       },
+       "mouth": [
+        [
+         955.85,
+         325.87
+        ],
+        [
+         958.4,
+         326.11
+        ]
+       ]
+      },
+      "review": true,
+      "eye_path": "landmarks",
+      "mouth_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.7475728155339805,
+       "focal": [
+        0.5,
+        0.45
+       ]
+      },
+      "protected": false,
+      "violations": [],
+      "derived_at": {},
+      "max_width_px": 19.59,
+      "max_width_frac": 0.0102,
+      "max_width_frame": 253
+     }
+    ],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_024",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_025",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_026",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_027",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_028",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 583.62,
+       "y": 1553.61,
+       "w": 9.54,
+       "h": 11.85,
+       "score": 0.3781,
+       "landmarks": {
+        "right_eye": [
+         584.3,
+         1560.16
+        ],
+        "left_eye": [
+         590.1,
+         1560.79
+        ],
+        "nose": [
+         586.16,
+         1562.19
+        ],
+        "right_mouth": [
+         584.34,
+         1561.8
+        ],
+        "left_mouth": [
+         589.59,
+         1563.45
+        ]
+       },
+       "mouth": [
+        [
+         584.34,
+         1561.8
+        ],
+        [
+         589.59,
+         1563.45
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1441.42,
+       "y": 1333.05,
+       "w": 165.66,
+       "h": 237.36,
+       "score": 0.3273,
+       "landmarks": {
+        "right_eye": [
+         1493.68,
+         1431.02
+        ],
+        "left_eye": [
+         1546.03,
+         1433.85
+        ],
+        "nose": [
+         1509.36,
+         1480.0
+        ],
+        "right_mouth": [
+         1491.32,
+         1509.38
+        ],
+        "left_mouth": [
+         1529.37,
+         1513.65
+        ]
+       },
+       "mouth": [
+        [
+         1491.32,
+         1509.38
+        ],
+        [
+         1529.37,
+         1513.65
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 614.93,
+       "y": 1553.44,
+       "w": 7.71,
+       "h": 9.74,
+       "score": 0.3235,
+       "landmarks": {
+        "right_eye": [
+         616.35,
+         1557.5
+        ],
+        "left_eye": [
+         621.31,
+         1557.77
+        ],
+        "nose": [
+         618.17,
+         1559.26
+        ],
+        "right_mouth": [
+         616.94,
+         1562.39
+        ],
+        "left_mouth": [
+         621.09,
+         1561.23
+        ]
+       },
+       "mouth": [
+        [
+         616.94,
+         1562.39
+        ],
+        [
+         621.09,
+         1561.23
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_SEAM",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_029",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_030",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_031",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_032",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_033",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_034",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_035",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_036",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_037",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_038",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 889.81,
+       "y": 705.54,
+       "w": 7.53,
+       "h": 9.17,
+       "score": 0.4639,
+       "landmarks": {
+        "right_eye": [
+         891.78,
+         708.55
+        ],
+        "left_eye": [
+         895.96,
+         709.28
+        ],
+        "nose": [
+         894.38,
+         710.54
+        ],
+        "right_mouth": [
+         892.11,
+         711.81
+        ],
+        "left_mouth": [
+         895.81,
+         712.13
+        ]
+       },
+       "mouth": [
+        [
+         892.11,
+         711.81
+        ],
+        [
+         895.81,
+         712.13
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1373.08,
+       "y": 1325.58,
+       "w": 12.85,
+       "h": 16.08,
+       "score": 0.3773,
+       "landmarks": {
+        "right_eye": [
+         1377.38,
+         1332.16
+        ],
+        "left_eye": [
+         1382.81,
+         1332.16
+        ],
+        "nose": [
+         1380.43,
+         1335.45
+        ],
+        "right_mouth": [
+         1378.41,
+         1338.59
+        ],
+        "left_mouth": [
+         1382.14,
+         1338.58
+        ]
+       },
+       "mouth": [
+        [
+         1378.41,
+         1338.59
+        ],
+        [
+         1382.14,
+         1338.58
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 539.34,
+       "y": 350.42,
+       "w": 8.29,
+       "h": 10.32,
+       "score": 0.3481,
+       "landmarks": {
+        "right_eye": [
+         540.6,
+         355.12
+        ],
+        "left_eye": [
+         544.12,
+         355.36
+        ],
+        "nose": [
+         541.13,
+         356.36
+        ],
+        "right_mouth": [
+         540.64,
+         359.64
+        ],
+        "left_mouth": [
+         543.47,
+         358.45
+        ]
+       },
+       "mouth": [
+        [
+         540.64,
+         359.64
+        ],
+        [
+         543.47,
+         358.45
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1019.89,
+       "y": 283.69,
+       "w": 9.12,
+       "h": 11.84,
+       "score": 0.3414,
+       "landmarks": {
+        "right_eye": [
+         1021.97,
+         288.75
+        ],
+        "left_eye": [
+         1025.76,
+         288.67
+        ],
+        "nose": [
+         1023.3,
+         290.98
+        ],
+        "right_mouth": [
+         1022.45,
+         291.84
+        ],
+        "left_mouth": [
+         1025.69,
+         293.26
+        ]
+       },
+       "mouth": [
+        [
+         1022.45,
+         291.84
+        ],
+        [
+         1025.69,
+         293.26
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_039",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_040",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_041",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_042",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_043",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_044",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 651.25,
+       "y": 521.78,
+       "w": 17.11,
+       "h": 24.61,
+       "score": 0.3172,
+       "landmarks": {
+        "right_eye": [
+         655.72,
+         530.07
+        ],
+        "left_eye": [
+         664.07,
+         532.33
+        ],
+        "nose": [
+         659.67,
+         535.1
+        ],
+        "right_mouth": [
+         655.09,
+         539.66
+        ],
+        "left_mouth": [
+         660.86,
+         539.55
+        ]
+       },
+       "mouth": [
+        [
+         655.09,
+         539.66
+        ],
+        [
+         660.86,
+         539.55
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_045",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_046",
+    "state": "NO_FACES",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1051.92,
+       "y": 702.58,
+       "w": 14.12,
+       "h": 26.05,
+       "score": 0.3115,
+       "landmarks": {
+        "right_eye": [
+         1056.54,
+         710.27
+        ],
+        "left_eye": [
+         1064.18,
+         710.65
+        ],
+        "nose": [
+         1063.65,
+         716.06
+        ],
+        "right_mouth": [
+         1056.69,
+         723.63
+        ],
+        "left_mouth": [
+         1061.88,
+         721.54
+        ]
+       },
+       "mouth": [
+        [
+         1056.69,
+         723.63
+        ],
+        [
+         1061.88,
+         721.54
+        ]
+       ]
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E09_END",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   }
+  ],
+  "shots_checked": 42,
+  "subject_faces": 0,
+  "adjudicated": [],
+  "violations": [],
+  "review_faces": [
+   {
+    "shot_id": "E09_008",
+    "kind": "review_band",
+    "face": {
+     "x": 187.89,
+     "y": 205.49,
+     "w": 91.59,
+     "h": 132.58,
+     "score": 0.4214,
+     "landmarks": {
+      "right_eye": [
+       236.65,
+       255.39
+      ],
+      "left_eye": [
+       262.2,
+       262.82
+      ],
+      "nose": [
+       252.26,
+       286.43
+      ],
+      "right_mouth": [
+       230.89,
+       300.67
+      ],
+      "left_mouth": [
+       250.57,
+       307.51
+      ]
+     },
+     "mouth": [
+      [
+       230.89,
+       300.67
+      ],
+      [
+       250.57,
+       307.51
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_018",
+    "kind": "marginal",
+    "face": {
+     "x": 937.36,
+     "y": 593.26,
+     "w": 6.31,
+     "h": 7.82,
+     "score": 0.5914,
+     "landmarks": {
+      "right_eye": [
+       939.75,
+       596.68
+      ],
+      "left_eye": [
+       942.79,
+       597.38
+      ],
+      "nose": [
+       940.87,
+       598.47
+      ],
+      "right_mouth": [
+       939.56,
+       598.39
+      ],
+      "left_mouth": [
+       942.14,
+       599.91
+      ]
+     },
+     "mouth": [
+      [
+       939.56,
+       598.39
+      ],
+      [
+       942.14,
+       599.91
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_018",
+    "kind": "review_band",
+    "face": {
+     "x": 837.22,
+     "y": 596.48,
+     "w": 5.81,
+     "h": 6.89,
+     "score": 0.4659,
+     "landmarks": {
+      "right_eye": [
+       839.46,
+       599.4
+      ],
+      "left_eye": [
+       841.74,
+       599.13
+      ],
+      "nose": [
+       840.32,
+       601.02
+      ],
+      "right_mouth": [
+       839.56,
+       602.5
+      ],
+      "left_mouth": [
+       841.2,
+       602.67
+      ]
+     },
+     "mouth": [
+      [
+       839.56,
+       602.5
+      ],
+      [
+       841.2,
+       602.67
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_018",
+    "kind": "review_band",
+    "face": {
+     "x": 788.37,
+     "y": 600.66,
+     "w": 5.43,
+     "h": 6.76,
+     "score": 0.3485,
+     "landmarks": {
+      "right_eye": [
+       789.97,
+       604.02
+      ],
+      "left_eye": [
+       793.0,
+       604.04
+      ],
+      "nose": [
+       791.09,
+       605.75
+      ],
+      "right_mouth": [
+       790.5,
+       606.56
+      ],
+      "left_mouth": [
+       792.57,
+       607.44
+      ]
+     },
+     "mouth": [
+      [
+       790.5,
+       606.56
+      ],
+      [
+       792.57,
+       607.44
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_018",
+    "kind": "review_band",
+    "face": {
+     "x": 942.56,
+     "y": 600.16,
+     "w": 6.33,
+     "h": 8.13,
+     "score": 0.341,
+     "landmarks": {
+      "right_eye": [
+       943.69,
+       602.68
+      ],
+      "left_eye": [
+       947.06,
+       603.48
+      ],
+      "nose": [
+       945.4,
+       604.73
+      ],
+      "right_mouth": [
+       944.09,
+       605.38
+      ],
+      "left_mouth": [
+       946.63,
+       606.43
+      ]
+     },
+     "mouth": [
+      [
+       944.09,
+       605.38
+      ],
+      [
+       946.63,
+       606.43
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 212.45,
+     "y": 751.78,
+     "w": 17.66,
+     "h": 22.12,
+     "score": 0.4498,
+     "landmarks": {
+      "right_eye": [
+       216.31,
+       759.47
+      ],
+      "left_eye": [
+       224.26,
+       758.87
+      ],
+      "nose": [
+       219.85,
+       763.94
+      ],
+      "right_mouth": [
+       217.7,
+       768.09
+      ],
+      "left_mouth": [
+       223.23,
+       768.86
+      ]
+     },
+     "mouth": [
+      [
+       217.7,
+       768.09
+      ],
+      [
+       223.23,
+       768.86
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 221.35,
+     "y": 741.46,
+     "w": 12.03,
+     "h": 14.85,
+     "score": 0.4205,
+     "landmarks": {
+      "right_eye": [
+       221.72,
+       748.39
+      ],
+      "left_eye": [
+       229.33,
+       748.11
+      ],
+      "nose": [
+       224.55,
+       752.64
+      ],
+      "right_mouth": [
+       223.05,
+       753.29
+      ],
+      "left_mouth": [
+       228.62,
+       755.76
+      ]
+     },
+     "mouth": [
+      [
+       223.05,
+       753.29
+      ],
+      [
+       228.62,
+       755.76
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 288.24,
+     "y": 745.9,
+     "w": 8.71,
+     "h": 10.1,
+     "score": 0.3785,
+     "landmarks": {
+      "right_eye": [
+       289.33,
+       750.52
+      ],
+      "left_eye": [
+       292.8,
+       750.57
+      ],
+      "nose": [
+       289.88,
+       752.82
+      ],
+      "right_mouth": [
+       289.07,
+       755.6
+      ],
+      "left_mouth": [
+       292.01,
+       754.55
+      ]
+     },
+     "mouth": [
+      [
+       289.07,
+       755.6
+      ],
+      [
+       292.01,
+       754.55
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 330.35,
+     "y": 746.57,
+     "w": 10.42,
+     "h": 13.24,
+     "score": 0.3734,
+     "landmarks": {
+      "right_eye": [
+       333.49,
+       750.28
+      ],
+      "left_eye": [
+       338.25,
+       751.46
+      ],
+      "nose": [
+       335.63,
+       754.38
+      ],
+      "right_mouth": [
+       334.02,
+       756.92
+      ],
+      "left_mouth": [
+       337.58,
+       757.57
+      ]
+     },
+     "mouth": [
+      [
+       334.02,
+       756.92
+      ],
+      [
+       337.58,
+       757.57
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 265.45,
+     "y": 744.9,
+     "w": 6.92,
+     "h": 8.39,
+     "score": 0.3645,
+     "landmarks": {
+      "right_eye": [
+       266.72,
+       748.34
+      ],
+      "left_eye": [
+       272.14,
+       748.46
+      ],
+      "nose": [
+       268.72,
+       751.15
+      ],
+      "right_mouth": [
+       267.29,
+       752.42
+      ],
+      "left_mouth": [
+       271.58,
+       752.98
+      ]
+     },
+     "mouth": [
+      [
+       267.29,
+       752.42
+      ],
+      [
+       271.58,
+       752.98
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 256.3,
+     "y": 760.95,
+     "w": 8.7,
+     "h": 11.4,
+     "score": 0.3609,
+     "landmarks": {
+      "right_eye": [
+       258.51,
+       765.24
+      ],
+      "left_eye": [
+       262.96,
+       765.25
+      ],
+      "nose": [
+       260.41,
+       768.4
+      ],
+      "right_mouth": [
+       259.28,
+       770.57
+      ],
+      "left_mouth": [
+       262.53,
+       771.29
+      ]
+     },
+     "mouth": [
+      [
+       259.28,
+       770.57
+      ],
+      [
+       262.53,
+       771.29
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 1693.75,
+     "y": 911.79,
+     "w": 8.86,
+     "h": 10.81,
+     "score": 0.3423,
+     "landmarks": {
+      "right_eye": [
+       1694.68,
+       916.94
+      ],
+      "left_eye": [
+       1701.0,
+       916.89
+      ],
+      "nose": [
+       1697.63,
+       918.68
+      ],
+      "right_mouth": [
+       1695.78,
+       922.37
+      ],
+      "left_mouth": [
+       1700.81,
+       921.03
+      ]
+     },
+     "mouth": [
+      [
+       1695.78,
+       922.37
+      ],
+      [
+       1700.81,
+       921.03
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_021",
+    "kind": "review_band",
+    "face": {
+     "x": 678.01,
+     "y": 738.3,
+     "w": 8.22,
+     "h": 9.99,
+     "score": 0.3066,
+     "landmarks": {
+      "right_eye": [
+       680.45,
+       741.69
+      ],
+      "left_eye": [
+       685.11,
+       741.26
+      ],
+      "nose": [
+       682.42,
+       743.58
+      ],
+      "right_mouth": [
+       680.79,
+       747.7
+      ],
+      "left_mouth": [
+       684.63,
+       745.46
+      ]
+     },
+     "mouth": [
+      [
+       680.79,
+       747.7
+      ],
+      [
+       684.63,
+       745.46
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_023",
+    "kind": "marginal",
+    "face": {
+     "x": 952.87,
+     "y": 314.56,
+     "w": 9.83,
+     "h": 13.4,
+     "score": 0.6105,
+     "landmarks": {
+      "right_eye": [
+       954.72,
+       320.5
+      ],
+      "left_eye": [
+       958.61,
+       320.52
+      ],
+      "nose": [
+       955.35,
+       323.27
+      ],
+      "right_mouth": [
+       955.85,
+       325.87
+      ],
+      "left_mouth": [
+       958.4,
+       326.11
+      ]
+     },
+     "mouth": [
+      [
+       955.85,
+       325.87
+      ],
+      [
+       958.4,
+       326.11
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_028",
+    "kind": "review_band",
+    "face": {
+     "x": 583.62,
+     "y": 1553.61,
+     "w": 9.54,
+     "h": 11.85,
+     "score": 0.3781,
+     "landmarks": {
+      "right_eye": [
+       584.3,
+       1560.16
+      ],
+      "left_eye": [
+       590.1,
+       1560.79
+      ],
+      "nose": [
+       586.16,
+       1562.19
+      ],
+      "right_mouth": [
+       584.34,
+       1561.8
+      ],
+      "left_mouth": [
+       589.59,
+       1563.45
+      ]
+     },
+     "mouth": [
+      [
+       584.34,
+       1561.8
+      ],
+      [
+       589.59,
+       1563.45
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_028",
+    "kind": "review_band",
+    "face": {
+     "x": 1441.42,
+     "y": 1333.05,
+     "w": 165.66,
+     "h": 237.36,
+     "score": 0.3273,
+     "landmarks": {
+      "right_eye": [
+       1493.68,
+       1431.02
+      ],
+      "left_eye": [
+       1546.03,
+       1433.85
+      ],
+      "nose": [
+       1509.36,
+       1480.0
+      ],
+      "right_mouth": [
+       1491.32,
+       1509.38
+      ],
+      "left_mouth": [
+       1529.37,
+       1513.65
+      ]
+     },
+     "mouth": [
+      [
+       1491.32,
+       1509.38
+      ],
+      [
+       1529.37,
+       1513.65
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_028",
+    "kind": "review_band",
+    "face": {
+     "x": 614.93,
+     "y": 1553.44,
+     "w": 7.71,
+     "h": 9.74,
+     "score": 0.3235,
+     "landmarks": {
+      "right_eye": [
+       616.35,
+       1557.5
+      ],
+      "left_eye": [
+       621.31,
+       1557.77
+      ],
+      "nose": [
+       618.17,
+       1559.26
+      ],
+      "right_mouth": [
+       616.94,
+       1562.39
+      ],
+      "left_mouth": [
+       621.09,
+       1561.23
+      ]
+     },
+     "mouth": [
+      [
+       616.94,
+       1562.39
+      ],
+      [
+       621.09,
+       1561.23
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_038",
+    "kind": "review_band",
+    "face": {
+     "x": 889.81,
+     "y": 705.54,
+     "w": 7.53,
+     "h": 9.17,
+     "score": 0.4639,
+     "landmarks": {
+      "right_eye": [
+       891.78,
+       708.55
+      ],
+      "left_eye": [
+       895.96,
+       709.28
+      ],
+      "nose": [
+       894.38,
+       710.54
+      ],
+      "right_mouth": [
+       892.11,
+       711.81
+      ],
+      "left_mouth": [
+       895.81,
+       712.13
+      ]
+     },
+     "mouth": [
+      [
+       892.11,
+       711.81
+      ],
+      [
+       895.81,
+       712.13
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_038",
+    "kind": "review_band",
+    "face": {
+     "x": 1373.08,
+     "y": 1325.58,
+     "w": 12.85,
+     "h": 16.08,
+     "score": 0.3773,
+     "landmarks": {
+      "right_eye": [
+       1377.38,
+       1332.16
+      ],
+      "left_eye": [
+       1382.81,
+       1332.16
+      ],
+      "nose": [
+       1380.43,
+       1335.45
+      ],
+      "right_mouth": [
+       1378.41,
+       1338.59
+      ],
+      "left_mouth": [
+       1382.14,
+       1338.58
+      ]
+     },
+     "mouth": [
+      [
+       1378.41,
+       1338.59
+      ],
+      [
+       1382.14,
+       1338.58
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_038",
+    "kind": "review_band",
+    "face": {
+     "x": 539.34,
+     "y": 350.42,
+     "w": 8.29,
+     "h": 10.32,
+     "score": 0.3481,
+     "landmarks": {
+      "right_eye": [
+       540.6,
+       355.12
+      ],
+      "left_eye": [
+       544.12,
+       355.36
+      ],
+      "nose": [
+       541.13,
+       356.36
+      ],
+      "right_mouth": [
+       540.64,
+       359.64
+      ],
+      "left_mouth": [
+       543.47,
+       358.45
+      ]
+     },
+     "mouth": [
+      [
+       540.64,
+       359.64
+      ],
+      [
+       543.47,
+       358.45
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_038",
+    "kind": "review_band",
+    "face": {
+     "x": 1019.89,
+     "y": 283.69,
+     "w": 9.12,
+     "h": 11.84,
+     "score": 0.3414,
+     "landmarks": {
+      "right_eye": [
+       1021.97,
+       288.75
+      ],
+      "left_eye": [
+       1025.76,
+       288.67
+      ],
+      "nose": [
+       1023.3,
+       290.98
+      ],
+      "right_mouth": [
+       1022.45,
+       291.84
+      ],
+      "left_mouth": [
+       1025.69,
+       293.26
+      ]
+     },
+     "mouth": [
+      [
+       1022.45,
+       291.84
+      ],
+      [
+       1025.69,
+       293.26
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_044",
+    "kind": "review_band",
+    "face": {
+     "x": 651.25,
+     "y": 521.78,
+     "w": 17.11,
+     "h": 24.61,
+     "score": 0.3172,
+     "landmarks": {
+      "right_eye": [
+       655.72,
+       530.07
+      ],
+      "left_eye": [
+       664.07,
+       532.33
+      ],
+      "nose": [
+       659.67,
+       535.1
+      ],
+      "right_mouth": [
+       655.09,
+       539.66
+      ],
+      "left_mouth": [
+       660.86,
+       539.55
+      ]
+     },
+     "mouth": [
+      [
+       655.09,
+       539.66
+      ],
+      [
+       660.86,
+       539.55
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E09_046",
+    "kind": "review_band",
+    "face": {
+     "x": 1051.92,
+     "y": 702.58,
+     "w": 14.12,
+     "h": 26.05,
+     "score": 0.3115,
+     "landmarks": {
+      "right_eye": [
+       1056.54,
+       710.27
+      ],
+      "left_eye": [
+       1064.18,
+       710.65
+      ],
+      "nose": [
+       1063.65,
+       716.06
+      ],
+      "right_mouth": [
+       1056.69,
+       723.63
+      ],
+      "left_mouth": [
+       1061.88,
+       721.54
+      ]
+     },
+     "mouth": [
+      [
+       1056.69,
+       723.63
+      ],
+      [
+       1061.88,
+       721.54
+      ]
+     ]
+    }
+   }
+  ],
+  "glance_faces": [],
+  "cross_check_review": [],
+  "status": "PASS",
+  "finding_count": 0
+ },
+ "face_adjudications_sha256": "edf368d6c4ccdef13f0d92d99d726784306903bf95c3e9f2656dc2eefd7a3c52",
+ "window_gates": {
+  "plate_lead": {
+   "status": "pass",
+   "limit_s": 0.3,
+   "checked_pairs": 62,
+   "worst": {
+    "shot_id": "E09_011",
+    "plate": "E09_011:caption-plate",
+    "backed": "E09_011:caption",
+    "lead_s": 0.0,
+    "raw_lead_s": 0.167,
+    "limit_s": 0.3
+   },
+   "violations": []
+  },
+  "text_hold": {
+   "status": "pass",
+   "checked": 150,
+   "min_margin_s": 0.01,
+   "skipped": [],
+   "violations": []
+  },
+  "band_draw": {
+   "status": "pass",
+   "checked": 2,
+   "min_draw_s": 2.5,
+   "violations": []
+  },
+  "count_window": {
+   "status": "not_applicable",
+   "checked": 0,
+   "skipped": [
+    {
+     "shot_id": "E09_006",
+     "element": "E09_006:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E09_008",
+     "element": "E09_008:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E09_024",
+     "element": "E09_024:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E09_034",
+     "element": "E09_034:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E09_044",
+     "element": "E09_044:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    }
+   ],
+   "violations": []
+  },
+  "first_reveal": {
+   "status": "pass",
+   "limit_s": 0.5,
+   "checked_shots": 8,
+   "worst_offset_s": 0.367,
+   "violations": []
+  }
+ },
+ "asset_mix": {
+  "TEXT_PAGES_SUBJECT": {
+   "shots": 2,
+   "seconds": 25.09,
+   "pct": 4.434
+  },
+  "TEXT_PAGES_FLAT": {
+   "shots": 5,
+   "seconds": 102.82,
+   "pct": 18.169
+  },
+  "PEOPLE": {
+   "shots": 0,
+   "seconds": 0.0,
+   "pct": 0.0
+  },
+  "MAPS": {
+   "shots": 1,
+   "seconds": 3.54,
+   "pct": 0.626
+  },
+  "OBJECTS_PLACES": {
+   "shots": 22,
+   "seconds": 237.677,
+   "pct": 42.0
+  },
+  "GRAPHICS_ONLY": {
+   "shots": 18,
+   "seconds": 196.776,
+   "pct": 34.772
+  },
+  "text_flat_pct": 18.169,
+  "text_subject_pct": 4.434,
+  "total_seconds": 565.903,
+  "template_motion": {
+   "shots": 47,
+   "templates": {
+    "AreaCompare": 3,
+    "DocPage": 7,
+    "KineticStatement": 3,
+    "NumberCard2": 5,
+    "PhotoCard": 20,
+    "PhotoFull": 5,
+    "QuoteCard": 2,
+    "ShareDonut2": 2
+   },
+   "slideshow_shots": 2,
+   "slideshow_pct": 4.255,
+   "slideshow_seconds_pct": 4.915,
+   "event_qualified_shots": 10,
+   "diagram_qualified_shots": 7,
+   "diagram_fake_shots": 0,
+   "near_duplicate_diagram_pairs": [],
+   "text_on_matte_shots": 2,
+   "text_on_matte_pct": 4.255
+  }
+ },
+ "asr_words_sha256": "5aa3c39f0c7ad9d133acc68388c552810c67b9215d5bafd796f45e0c0423340f",
+ "asr_master_sha256": "5aa3c39f0c7ad9d133acc68388c552810c67b9215d5bafd796f45e0c0423340f",
+ "asr_binding": "master",
+ "asr_correction_log_sha256": null,
+ "narration_sha256": "565b8c97b350708f532b176b602784d2f0a33924f5b581eeadfdecc1cbab206f",
+ "adjudications_sha256": null,
+ "stills": {
+  "dir": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stills",
+  "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
+  "count": 144,
+  "fingerprint": "8e9d83821168ff4e1f6c9477ada6964e9558db04652bbd80143533b894c88532",
+  "files": [
+   {
+    "name": "E09_001-final.png",
+    "sha256": "96123b4b85cacaaf9098a5a5bdd341e2682ddda6161ebf6f8f3873538c8610b6"
+   },
+   {
+    "name": "E09_001-mid.png",
+    "sha256": "938e276af6abcc0c2ebfe8f7381166d3b8a3238af396c805546c01f03b9656e8"
+   },
+   {
+    "name": "E09_001-start.png",
+    "sha256": "8344c7581ccb95faa5eb569e45adc1d1949a2b7c46f7b55643e0642c08c04c07"
+   },
+   {
+    "name": "E09_002-final.png",
+    "sha256": "7140133030db6e7b4668ad1948a85490f59b9cb1ea272a30e99563e0ab6d2590"
+   },
+   {
+    "name": "E09_002-mid.png",
+    "sha256": "203775b34e61fe2907b359fc910110a875d05615f136b50512a1cfde8214e5bb"
+   },
+   {
+    "name": "E09_002-start.png",
+    "sha256": "4bfe04c2933770318cb6c6b2372e3283787c89b4f00f1a486c66cc12a7866d3d"
+   },
+   {
+    "name": "E09_003-final.png",
+    "sha256": "0961282129b0be79bd4f787f866f5990b98e27f8588d47bf08cdbb67f8c4846f"
+   },
+   {
+    "name": "E09_003-mid.png",
+    "sha256": "240902533a46d8eb17c10ddfa8a6d727d005b4d00431edab287ee1cbc992c480"
+   },
+   {
+    "name": "E09_003-start.png",
+    "sha256": "f78c868a7bf120bcfe4078b45cb41ba8fa6dec3e5115884de295e8720c5c8bb2"
+   },
+   {
+    "name": "E09_004-final.png",
+    "sha256": "3779c0c064e7b683e4fdc40be304e2d43d41889ee6201e640850f715b1843205"
+   },
+   {
+    "name": "E09_004-mid.png",
+    "sha256": "d27e3571e78412a3dc70715a463a2e6c7c8c8cbd10365a1c647eeea6c8305674"
+   },
+   {
+    "name": "E09_004-start.png",
+    "sha256": "23b200f132191a0ca1e97ce80c22bd993517cccd0f41a3f7ee089f2b38d7c0cc"
+   },
+   {
+    "name": "E09_005-final.png",
+    "sha256": "f64a046ccb9fb3baee145bb2a042bbcc1ec10f2bc54c8ca30ee0f313e4c03e2a"
+   },
+   {
+    "name": "E09_005-mid.png",
+    "sha256": "2bc5653983d4b88d1fd7a4e8895c9834288e5d5e5ab6073b1ea618fc4720fed4"
+   },
+   {
+    "name": "E09_005-start.png",
+    "sha256": "481efd59cbfbf8fe73534d5af304bdbe985a304aa7ca1339dd689add33f30e6b"
+   },
+   {
+    "name": "E09_006-final.png",
+    "sha256": "fafd5a92386461245268ff1d1e0baa676381fd02a1dcf278244594eacaecc6de"
+   },
+   {
+    "name": "E09_006-mid.png",
+    "sha256": "0b4e7d005cd29efe7a052baaf637bc72e52621f22b87103ef303a71cac15cdee"
+   },
+   {
+    "name": "E09_006-start.png",
+    "sha256": "9378a3c78c1855eef432218e670f48c9eb7382af1888931ee9d331149568693f"
+   },
+   {
+    "name": "E09_007-final.png",
+    "sha256": "405c3ac2d5325181b7aa95d24eeb99a02ec3d7d2c4ffe6d0acf0bcf8b5e0dd54"
+   },
+   {
+    "name": "E09_007-mid.png",
+    "sha256": "3c6c7ea8b07cd929d51fe369dbaec9364e3c7f66886dac06fcac184274893ed6"
+   },
+   {
+    "name": "E09_007-start.png",
+    "sha256": "101817eb56304f1a394dd8b786df0d1972f0134902c5a3a698e8c8034a6962bc"
+   },
+   {
+    "name": "E09_008-final.png",
+    "sha256": "17bc80ed734cb3267bc495c30a44e10ab71821f50a728d3c7ed30ea2c959e546"
+   },
+   {
+    "name": "E09_008-mid.png",
+    "sha256": "12ab5d62be895627c55326c60e247086f16ddf6e7cb2bb5fac9e1ff330b10250"
+   },
+   {
+    "name": "E09_008-start.png",
+    "sha256": "f8cdf1480e8fc737d0c7f1f483e9e0ef381ada71c6dae1b4c76a7637c130726f"
+   },
+   {
+    "name": "E09_009-final.png",
+    "sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b"
+   },
+   {
+    "name": "E09_009-mid.png",
+    "sha256": "93b6c9b7e279437a313728fc10873c84a403315ab032ea34dd86aaf5fa5368c5"
+   },
+   {
+    "name": "E09_009-start.png",
+    "sha256": "77d9c2feb8b3410123872606373eaab022c133a638ada9ca9af63512c7c1b115"
+   },
+   {
+    "name": "E09_010-final.png",
+    "sha256": "b7cc66bb025079715765d560169494c63e201362a5d9084ec84cd87e64f9d1ed"
+   },
+   {
+    "name": "E09_010-mid.png",
+    "sha256": "6321fecbb8bbad2e078957ebaadcf4cfa05cf0a04a125552a2c65aeb5656863e"
+   },
+   {
+    "name": "E09_010-start.png",
+    "sha256": "442cbd2a7045a3f02b6fcc45812714105eea5f703970b68d95396d23da79c743"
+   },
+   {
+    "name": "E09_011-final.png",
+    "sha256": "c5166c1aa2afe10a06ee88708da062b81feb91fb0065525d689be6778e27c40a"
+   },
+   {
+    "name": "E09_011-mid.png",
+    "sha256": "f7743503b4207270273e9771c5b93e34e2ee1c20743be5612ae1ec925afb4449"
+   },
+   {
+    "name": "E09_011-start.png",
+    "sha256": "e35c919ac835b5edde8889224b31e4b9c987348d44debc5dd7578213e72251d2"
+   },
+   {
+    "name": "E09_012-final.png",
+    "sha256": "a43573c9cd3ba15a719620c32fa41ef0aa4e7a249a834f53f7f642b315abebb3"
+   },
+   {
+    "name": "E09_012-mid.png",
+    "sha256": "db3c8b9fe0dcfe85ef814ac1abba4406519fb3d6b8dae693b03975e70bb4cb82"
+   },
+   {
+    "name": "E09_012-start.png",
+    "sha256": "d8301761e7d81771d6b70cf7bf72cefa937583f936a772c8bf99c1441671dedf"
+   },
+   {
+    "name": "E09_013-final.png",
+    "sha256": "f6c4c1e8f5bdb379dfda3a7f4046fd57e312e8100b012f31ede3109c1d67b727"
+   },
+   {
+    "name": "E09_013-mid.png",
+    "sha256": "632d26a8e7cae93dec2c78f72f408a348cef46573200951834e1f3a30f4b830c"
+   },
+   {
+    "name": "E09_013-start.png",
+    "sha256": "6bae058e850b67ecf99c45e4721e4dc68ec91111424d2ea2c8934e114ea95b09"
+   },
+   {
+    "name": "E09_014-final.png",
+    "sha256": "2cb2800662f0cb678b26c6aefe6311ce3c8d341d44f6790c46967ba12cd8a768"
+   },
+   {
+    "name": "E09_014-mid.png",
+    "sha256": "5861377751a91d5050dfb742d564c87f9825c6004672599d5bf8f1029dfb28eb"
+   },
+   {
+    "name": "E09_014-start.png",
+    "sha256": "483240c92536f92e5dfe5465cacea263a7d2eacb0593066a224697c693384506"
+   },
+   {
+    "name": "E09_015-final.png",
+    "sha256": "0fcb62f449dc5d3aab0497306b013aef5fbc12dba5ff9cbb0ba0554439a249f0"
+   },
+   {
+    "name": "E09_015-mid.png",
+    "sha256": "89415d27d6586c73bf8da67b19dd4f384b2a5dea1c84df1b7b0b08e483b29093"
+   },
+   {
+    "name": "E09_015-start.png",
+    "sha256": "f0f5ebc9668e7169addda6579e4682aede213108164b86eb6c72c4f325dcfcbd"
+   },
+   {
+    "name": "E09_016-final.png",
+    "sha256": "26dce5503d0acccfe2efeb32caa05c14bfb55de5dc969b8a9003047125496920"
+   },
+   {
+    "name": "E09_016-mid.png",
+    "sha256": "f985949433b27afb71f7f4bc0264a28c428fafdd932a304c215a1d06404d4307"
+   },
+   {
+    "name": "E09_016-start.png",
+    "sha256": "c7669f6b4a100cd698a47958bd16f7615244d75aee0ffdfa41fa613d67b45f1c"
+   },
+   {
+    "name": "E09_017-final.png",
+    "sha256": "bee5c02048034a0b348e83291e936dce7dfdb1b42d59559c62eb8c3ecabf3d8a"
+   },
+   {
+    "name": "E09_017-mid.png",
+    "sha256": "59db51f2b3ed045d4d8cbf797ae87ad49eca9aef097885d9dcc4724cea6a2651"
+   },
+   {
+    "name": "E09_017-start.png",
+    "sha256": "042df512d23e0d8393d71552a5bb2c6324d1c84d1adc4621f1b2fc4e7d295b18"
+   },
+   {
+    "name": "E09_018-final.png",
+    "sha256": "ab4f8bac253f870cbb818d2159183cb6b0870406bfe3e8fc5302479270412b0b"
+   },
+   {
+    "name": "E09_018-mid.png",
+    "sha256": "9660a61111f096c68ff6d65f2cfb0a26a4a5bc36c4b7d93d944c530f1a1511b9"
+   },
+   {
+    "name": "E09_018-start.png",
+    "sha256": "8be343c578d47d1a909927e7468a932b59d34bba1ea4eaacc497c73206955832"
+   },
+   {
+    "name": "E09_019-final.png",
+    "sha256": "34d36d50b0eb75fe256ef7de47931aee26a51d0b10e4ced3b3426f52288e10c5"
+   },
+   {
+    "name": "E09_019-mid.png",
+    "sha256": "406d6db8379b7427b6bc863c43157d61ae702de2cb1ab34fb53e0393b80bd930"
+   },
+   {
+    "name": "E09_019-start.png",
+    "sha256": "83721235935b4a5a110b8506eaaeb9af557e0ebc47df8e67a3154916e6f047e1"
+   },
+   {
+    "name": "E09_020-final.png",
+    "sha256": "254b086061b5b3c7ddcb6ed1d3fd4c6954c229b6ecdec6f1d62727ff7336b55f"
+   },
+   {
+    "name": "E09_020-mid.png",
+    "sha256": "e471d9aa9a1aaebdb6c4ca8373f44414b9046861c9ef6045a90719fd685f8edd"
+   },
+   {
+    "name": "E09_020-start.png",
+    "sha256": "ee327160dffe4d42680ea916803d6e6e605698c7edbb1e4676f20ca052344cb8"
+   },
+   {
+    "name": "E09_021-final.png",
+    "sha256": "4700c88e7791562c8f3c13c6f82d30fffdc273a8914481e31c4f7cb387d5bc9d"
+   },
+   {
+    "name": "E09_021-mid.png",
+    "sha256": "ddffa6be1919558b90fd0b8748641fc0e0bb41869917b51acbcf18c3e1a8c800"
+   },
+   {
+    "name": "E09_021-start.png",
+    "sha256": "d328c260026f4ed97d1d1d871fef6a2517bfdc50d926f16e412c6904f34926ce"
+   },
+   {
+    "name": "E09_022-final.png",
+    "sha256": "6437f8238974feb4e5272e3434957a0e90fdd29ff07ba8b0deea6d496bb7845e"
+   },
+   {
+    "name": "E09_022-mid.png",
+    "sha256": "73c25c8793a1ca70f48f1fa1cf4365dd3d8268abe0a5a14dfdff9728f6c1b898"
+   },
+   {
+    "name": "E09_022-start.png",
+    "sha256": "9cfdb0173a7475f2c27f11abd7415534298193e6ccb7520a391444464c2aae32"
+   },
+   {
+    "name": "E09_023-final.png",
+    "sha256": "418d369232fcb4c036326cad8948b37de476c5421a50352636d6ae3be50772b9"
+   },
+   {
+    "name": "E09_023-mid.png",
+    "sha256": "60c71e76d2905ed9d3bd2c2d12a9f66e068cd3d7d6a04491ded2b40041951814"
+   },
+   {
+    "name": "E09_023-start.png",
+    "sha256": "8225616a439e12c13675b8ba832328ace9b5b6dc6bdd1fc52a043291508cdce3"
+   },
+   {
+    "name": "E09_024-final.png",
+    "sha256": "8c2c27da611567ae1f0ec864b1752fe253f5a7d931508082936cdac8079ac62b"
+   },
+   {
+    "name": "E09_024-mid.png",
+    "sha256": "34397de57b32afaf3e0c024f91fc03c554a8744acf17e613d0a8af385df04c72"
+   },
+   {
+    "name": "E09_024-start.png",
+    "sha256": "6cae7c661d04e9bca110f11857cadef704c406ee0496237bb2c79cbf3115e47d"
+   },
+   {
+    "name": "E09_025-final.png",
+    "sha256": "a4d2cabb3e5b4b3eae4bbf8ff47d0b834e4e307137625a6a95543bd0ef97961b"
+   },
+   {
+    "name": "E09_025-mid.png",
+    "sha256": "4c68e2b1ace7c17b11687c8f5c9e6472d31f7a17df15a6335d571f2fe71babcd"
+   },
+   {
+    "name": "E09_025-start.png",
+    "sha256": "73a123b955906ce7e8d0b5421e91c64e7e139045fc050db2a3f771903b05d4b7"
+   },
+   {
+    "name": "E09_026-final.png",
+    "sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b"
+   },
+   {
+    "name": "E09_026-mid.png",
+    "sha256": "487f2dee6f89c350b8bc6bb576c009581b20d9af3a3c8a3dc5872c0ea614eb04"
+   },
+   {
+    "name": "E09_026-start.png",
+    "sha256": "a4449983de45debef4c8a35b3b636c8a1f113594acd7d31f6b3db94708d5f38f"
+   },
+   {
+    "name": "E09_027-final.png",
+    "sha256": "f9605c48d087fc2a26ebc7eb60956b70d66a122dfeb1dae6c0171d55d0b59aa4"
+   },
+   {
+    "name": "E09_027-mid.png",
+    "sha256": "b2f45e2573d13aa5ed5f29062b17b4f2f0c21a38c620669ef5d09a3a60743f94"
+   },
+   {
+    "name": "E09_027-start.png",
+    "sha256": "c6eef881175b174ab68d834408057135d81291eec426c16252ef907430c409e0"
+   },
+   {
+    "name": "E09_028-final.png",
+    "sha256": "9e4ddd69387659f7dec8ca35c59ddeb87f5671d0f2887d7c827d4b5c24b92a17"
+   },
+   {
+    "name": "E09_028-mid.png",
+    "sha256": "3bcf26e26c39ac474600e9206a583a477ba1c2d0fdfcf107488ec237eec4dace"
+   },
+   {
+    "name": "E09_028-start.png",
+    "sha256": "588eb1837057797d80eb70904ca199e436ffbf310859a78d3e3267000fd949cc"
+   },
+   {
+    "name": "E09_029-final.png",
+    "sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b"
+   },
+   {
+    "name": "E09_029-mid.png",
+    "sha256": "786937276336f6deb3d0bbcb88ec09f3b51b6dd4cb7100442e015f0179098306"
+   },
+   {
+    "name": "E09_029-start.png",
+    "sha256": "d4d17d3c089cd9be0cc14795d6eece4cf1387bd611de33e1d558f209154c309c"
+   },
+   {
+    "name": "E09_030-final.png",
+    "sha256": "c8071ce0f211f5e4055efae1972f0397f41a8a496262959da78f4d3e804688ac"
+   },
+   {
+    "name": "E09_030-mid.png",
+    "sha256": "329bb6bbbb641f973eb1836f99b473c0af4b8110d3433e511623054ebbfc6858"
+   },
+   {
+    "name": "E09_030-start.png",
+    "sha256": "5b80e19b35bc4c924f01f715794a7ff3cfddfeeab2a8fcd9890e34c1c383f024"
+   },
+   {
+    "name": "E09_031-final.png",
+    "sha256": "ca118660ca603e73f92e966a08a33d2d4f3f6725d68eadbfe3d0303700ec7bec"
+   },
+   {
+    "name": "E09_031-mid.png",
+    "sha256": "3f33ebfe2bcdee795dba8d13785440d00e5ab2b8468b5e876eac074730aa4826"
+   },
+   {
+    "name": "E09_031-start.png",
+    "sha256": "73dca7d092fecc76ce9c762511ee34e1ba1ed9ab569a16b7680e065e28e1f530"
+   },
+   {
+    "name": "E09_032-final.png",
+    "sha256": "8be112d2a76ba4476d8314ef9fc7c71cf77f101bfe94e5d493dafcecf67c017d"
+   },
+   {
+    "name": "E09_032-mid.png",
+    "sha256": "6046a6f6415ae1a718b141c646e113ab93c3c25944238dcf9d95deb89effeec1"
+   },
+   {
+    "name": "E09_032-start.png",
+    "sha256": "fe8c652983db6f34346adb79b601fa55e0b27af4da1ea89d15e0a56eeab10620"
+   },
+   {
+    "name": "E09_033-final.png",
+    "sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb"
+   },
+   {
+    "name": "E09_033-mid.png",
+    "sha256": "2fff2b04fcbdbf6ab1192dceca827399cd1d62ba6303712a4fb49856e684d7e6"
+   },
+   {
+    "name": "E09_033-start.png",
+    "sha256": "f2b10074ffcfc2d328c5a8d43f84e2b7ab5bf426445710b6f5403476c955b546"
+   },
+   {
+    "name": "E09_034-final.png",
+    "sha256": "1883a3bec05f0a3b9c2732fbab7d1e4b24c66d35bd7b449f9aea5dd8e94ed8c8"
+   },
+   {
+    "name": "E09_034-mid.png",
+    "sha256": "7c6edd0d1674d68cc1a3aa96d267353c45983178b007dc635dd25ac8f45987f2"
+   },
+   {
+    "name": "E09_034-start.png",
+    "sha256": "8f95e0d4fabf52cc15dc0df78ea0d2905289f28481a8a759d77e7b83ce3fd38e"
+   },
+   {
+    "name": "E09_035-final.png",
+    "sha256": "08a60f20f5872ddf0468d491a438a5225040beaae4251c324d59719d16ed6e65"
+   },
+   {
+    "name": "E09_035-mid.png",
+    "sha256": "f24cbbcf5fee22eab1358216549487c9ba2e62251ba2ae640f01cf51fe997222"
+   },
+   {
+    "name": "E09_035-start.png",
+    "sha256": "83f82055697b53a13b165f41de18bb09c3b0699b90642bec64511120e44e9ad5"
+   },
+   {
+    "name": "E09_036-final.png",
+    "sha256": "8760040f1215e021012e00eccdb11b8786a83ca37caf4518aed92f5916816aad"
+   },
+   {
+    "name": "E09_036-mid.png",
+    "sha256": "2f9de91af1ce9c85d5838f2841ceed5eed2cf48bf2e75caa281ac12766e714f2"
+   },
+   {
+    "name": "E09_036-start.png",
+    "sha256": "8e459da05ec469f030d843328cb4e4eb88a5f2e2ed82033720362aa76a17a3ba"
+   },
+   {
+    "name": "E09_037-final.png",
+    "sha256": "d3c7b271acc7a5abd0ab681e16516114ac2bc0aba867f36454e8e9014dce6819"
+   },
+   {
+    "name": "E09_037-mid.png",
+    "sha256": "cf9fc67d2f34889c8905db7cc7f53f927301dfaa47650cec0e921a9a68424b8d"
+   },
+   {
+    "name": "E09_037-start.png",
+    "sha256": "eb5beb28e9717f72b81780e82ba799abb59168247036a18ccb6f3282584d7597"
+   },
+   {
+    "name": "E09_038-final.png",
+    "sha256": "dc417aeb7e06139895482ca324d31ab09fddd4741c1925de7385d6c96d2999fa"
+   },
+   {
+    "name": "E09_038-mid.png",
+    "sha256": "a3b34a592c35e345dce7f415a19860d5e387d3428ef39da3f75905ba8e3fdd71"
+   },
+   {
+    "name": "E09_038-start.png",
+    "sha256": "d14fbe51dd4b064a1b1b290abd3026909087b1cbda6fb54a754115d6aa489d82"
+   },
+   {
+    "name": "E09_039-final.png",
+    "sha256": "c897a63312177ac66db105d4968ce3f5dbd36bd3876f214c98c786da613de37b"
+   },
+   {
+    "name": "E09_039-mid.png",
+    "sha256": "a4b13311b781d360511f1558512c9358d470e22a2560d6ae3d688e17b5775436"
+   },
+   {
+    "name": "E09_039-start.png",
+    "sha256": "5583ef81d88191665c67fa92f8a987d86cc98c1880a3e683da4afe9e19e87c6d"
+   },
+   {
+    "name": "E09_040-final.png",
+    "sha256": "b33f7b0afc1a7aac5b27ec5fe6ca69a83cf1e7d9383e536533debeea7798826e"
+   },
+   {
+    "name": "E09_040-mid.png",
+    "sha256": "c5d6703c685b4d9abe0a346045f9b12fb5377b4c1d84ecfb4cd312c09004a151"
+   },
+   {
+    "name": "E09_040-start.png",
+    "sha256": "199dc967477db7dfd3f74e7b8da7f7cda9d207ce2b7e120a17232237f7dae175"
+   },
+   {
+    "name": "E09_041-final.png",
+    "sha256": "e5620e77773c8f68ee9b6a3936d105b53e524ecef71e077ecdbc0e63e435f63f"
+   },
+   {
+    "name": "E09_041-mid.png",
+    "sha256": "76161f6803167a5e0b02071bf8265669e63e6a85a04bf99117ef63a6ea98ba48"
+   },
+   {
+    "name": "E09_041-start.png",
+    "sha256": "98d8e1e3ad718515eb464db5c9a719ba34889da01b45fd536f3a699879d9d88e"
+   },
+   {
+    "name": "E09_042-final.png",
+    "sha256": "1dc6f17db70023894dcf5f84942c3812f321bf8d8613caeff6e80c4e5b9cf241"
+   },
+   {
+    "name": "E09_042-mid.png",
+    "sha256": "bbd7ed00da5e328ea669fda5983c0591638a838ca720ea3252ad4ab4c0d04cae"
+   },
+   {
+    "name": "E09_042-start.png",
+    "sha256": "78dc7d26d53043589faee8f7e725deb7e421e81fdd5b012e3c4243aab914abe2"
+   },
+   {
+    "name": "E09_043-final.png",
+    "sha256": "c49df141294ecd465b00d15c3d4383686badff5c0ec979d684309a9ae142bf9e"
+   },
+   {
+    "name": "E09_043-mid.png",
+    "sha256": "53c412c95afe31efc33179963f58b958b682b6658ba028031a51fa841f9216ad"
+   },
+   {
+    "name": "E09_043-start.png",
+    "sha256": "4768458b557163757a082ae16658815432a14e1c133eafa217edf3ae49f986e2"
+   },
+   {
+    "name": "E09_044-final.png",
+    "sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb"
+   },
+   {
+    "name": "E09_044-mid.png",
+    "sha256": "d580b3dbc5cb09a7c329911e5c19944f54a44c4261cd7b249c54e8f98f4d4e6f"
+   },
+   {
+    "name": "E09_044-start.png",
+    "sha256": "de4a98c13a8d3d1bc34c129fbd0387bd67dcb1a20b291805818d7e76b58862b7"
+   },
+   {
+    "name": "E09_045-final.png",
+    "sha256": "d3715b4414988fdf09bae2aa88e4eaa730f61892f86749734a440d97a5335feb"
+   },
+   {
+    "name": "E09_045-mid.png",
+    "sha256": "aad699a99710f5cff308ec0c5c3523b47a1185635139f63d64e028ddf39a1c5e"
+   },
+   {
+    "name": "E09_045-start.png",
+    "sha256": "307579eb9661fea4dee530ca3794f2099c4acf5b37943e8f8f5fbf91a993b187"
+   },
+   {
+    "name": "E09_046-final.png",
+    "sha256": "5e1b9d16c6d57601b8a3aefbdab6d462a33ab43f0480f6330296ebffa01fca21"
+   },
+   {
+    "name": "E09_046-mid.png",
+    "sha256": "37377b3d35ba21e26b86f43c8e603758be5cb4a96261efd7a5268818db26268e"
+   },
+   {
+    "name": "E09_046-start.png",
+    "sha256": "30e4f09030a7ec1238de1715b7d5e82bed088a332151c3cdc97c495115cdb2db"
+   },
+   {
+    "name": "E09_END-final.png",
+    "sha256": "72509163ba28e674e384b5a260c7183bff926003929822ceb26e58dd5b01df29"
+   },
+   {
+    "name": "E09_END-mid.png",
+    "sha256": "28c94466fb0749230983f90404a5baaf2185f32ccc23bd9b7cff64b843736e2e"
+   },
+   {
+    "name": "E09_END-start.png",
+    "sha256": "3e026d4417e2e773a2089dd2ebd7ae5b04fc81a10ec62db4d57b45d418460165"
+   },
+   {
+    "name": "E09_SEAM-final.png",
+    "sha256": "0343e801a38d3958bac7593eb4951e1f1f0230421c17039401f27d19a919983d"
+   },
+   {
+    "name": "E09_SEAM-mid.png",
+    "sha256": "219a04819162c37b7301a632eedfb622f951552b664aa76d0619488950cf70c4"
+   },
+   {
+    "name": "E09_SEAM-start.png",
+    "sha256": "e80a214d532cdd6cf9d32dfa04ea433bbbbfb457a02da1cb03cf9611f40935a5"
+   }
+  ]
+ },
+ "receipt": {
+  "run_id": "83f237df2c832721",
+  "tools": {
+   "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
+   "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
+   "validate_shotlist.py": "3673bdd6e15770500533b8ceecb7e143b1e35c8bd6394cd62e2132c1820873e2",
+   "word_sync_audit.py": "c02676358327a891cc5074915ca9b6a9c0df4e0b9bca533ececb1383d924bade",
+   "build_stills_pack.py": "f78d9ba3522e2bbc4777ca77e3d081e5ab30fe866eb288b91f3d2381760605af",
+   "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
+   "asset_mix.py": "9a7872a8e65ac99f54ed30fdfd244c2b9f955d829a951402a83c2268fb06e317",
+   "narration_assembly.py": "577f956f1481687f04647ed288a2fd4c88f0f0824afd3587c5dd86ec86385ac9",
+   "face_overlap.py": "f607b17c1f2a10f41e5eb97b5ab7d885ac2dba520f58b544b52003f581e66ee1",
+   "deliverable_spec.py": "a25e441ddd85cfe12aa3997fefbd8c07c4818079ce442920a2f9c33a2de05e82",
+   "zoom_framing_check.py": "610d0b260bed93267af2f25b9c2a0d4f70851aee4fbeb502bdd70398efa21560",
+   "endcard_check.py": "cb45e9132dd38d97ac53bbd4a6ab1ef091424a0dff6a5433cf04363a0122e308",
+   "audio_denylist.py": "42167ce2378881fe9f8480ad363289cb1e8bf12318bf0979ea409819c2feee2d",
+   "acoustic_onsets.py": "77d0cd4d8303357e0db8a635438540929e073a46789a58b0dc891512bd4d57a7",
+   "spec_parity_check.py": "c9366a5172a49407db56a04df44a992f8c79e7a16e780284821802ebf8e5f918",
+   "chart_plate_margin.py": "c4c66dce705461f8cde67307df04ded6dcb5603337e6593eb66ef13e677bbcad",
+   "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
+   "layout.mjs": "ce7538526607e1267fe5fab54cd1754dd960a7fb17d043ad130babea2f77118b"
+  },
+  "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
+  "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
+  "git": {
+   "commit": "1aea11bf48182ac8468b83559abfd7da6c6f2d95",
+   "dirty": false
+  },
+  "exit_status": "complete"
+ },
+ "claims_sha256": "49c13b5fd690e54cf17232b2853766c3624dba39332dc55013d222d8bbe486af",
+ "banned_sha256": "bc4d9452faba3567028a11223f7a355c66297365bf224a99194c1ad8d6292208",
+ "claim_designations_sha256": null,
+ "record_shape": "ws3-structured/1",
+ "inputs_sha256": "c077a01f7ea758686239e811cf262ba8170e65f6a67911e94b1d180221d0d2a4",
+ "tool_commit": "1aea11bf48182ac8468b83559abfd7da6c6f2d95",
+ "check_verdicts": {
+  "preflight.input_type": "PASS",
+  "preflight.asr_binding": "PASS",
+  "preflight.face_stage": "PASS",
+  "preflight.validator": "PASS",
+  "preflight.layout": "PASS",
+  "preflight.geometry": "PASS",
+  "preflight.word_sync": "PASS",
+  "preflight.assembly": "PASS",
+  "preflight.window_gates": "PASS",
+  "preflight.chart_plate_margin": "PASS",
+  "preflight.spec_parity": "PASS",
+  "preflight.stills_pack": "PASS",
+  "preflight.band_fit": "PASS",
+  "layer.face_overlap": "PASS",
+  "layer.zoom_framing": "PASS",
+  "preflight.endcard": "INCOMPLETE",
+  "preflight.audio_denylist": "PASS",
+  "preflight.missing_narration": "PASS",
+  "preflight.missing_alignment": "PASS",
+  "preflight.empty_shotlist": "PASS",
+  "focal_face.contract_focal_required": "PASS",
+  "focal_face.eye_top_containment": "PASS",
+  "focal_face.face_box_shape": "PASS",
+  "focal_face.face_box_shape_mandate": "PASS",
+  "focal_face.face_in_frame": "PASS",
+  "focal_face.focal_face_proximity": "PASS",
+  "focal_face.focal_range_shape": "PASS",
+  "focal_face.mapshot_dead_focal": "PASS",
+  "focal_face.scoped_face_box_mandate": "PASS",
+  "validator.asset_binding_audit": "PASS",
+  "validator.asset_existence": "PASS",
+  "validator.banned_claims_scan": "PASS",
+  "validator.barchart_ban_superseded": "PASS",
+  "validator.camera_limits": "PASS",
+  "validator.claim_coverage": "PASS",
+  "validator.claim_value_binding": "PASS",
+  "validator.complexity_budgets": "PASS",
+  "validator.contract_aspect_envelope": "PASS",
+  "validator.credit_checks": "PASS",
+  "validator.display_precision": "PASS",
+  "validator.docpage_band_derivation": "PASS",
+  "validator.document_content_policy": "PASS",
+  "validator.dual_resolution": "PASS",
+  "validator.duplicate_claim_ids": "PASS",
+  "validator.duplicate_unknown_references": "PASS",
+  "validator.endcard_position": "PASS",
+  "validator.episode_identity": "PASS",
+  "validator.first_reveal_offset": "PASS",
+  "validator.input_load": "PASS",
+  "validator.licence_allowlist": "PASS",
+  "validator.mandatory_by_condition": "PASS",
+  "validator.mapshot_path_points": "NOT_APPLICABLE",
+  "validator.mechanism_bindings": "PASS",
+  "validator.motion_checklist": "PASS",
+  "validator.narration_binding": "PASS",
+  "validator.narration_coverage_tiling": "PASS",
+  "validator.real_backing_rule": "PASS",
+  "validator.rendered_string_audit": "PASS",
+  "validator.s6_plate_over_numeric": "PASS",
+  "validator.template_caps_totals": "PASS",
+  "validator.template_contracts": "PASS",
+  "validator.text_fidelity": "PASS",
+  "validator.value_valuetext_binding": "PASS"
+ },
+ "check_not_run": [],
+ "record_sha256": "5916df370e696e9bb0e13536ccb4ed5fd6cee0deab1dabf143572ca0a33dfa88"
+}

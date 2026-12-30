@@ -1,0 +1,592 @@
+1
+00:00:00,000 --> 00:00:03,300
+To make two halves of a bridge meet, they piled eighty tons
+
+2
+00:00:03,300 --> 00:00:06,480
+of concrete on steel that was already buckling.
+
+3
+00:00:06,880 --> 00:00:08,100
+Then they took the bolts out.
+
+4
+00:00:09,160 --> 00:00:12,940
+At eleven fifty in the morning on October fifteenth, nineteen seventy, span
+
+5
+00:00:12,940 --> 00:00:16,960
+ten-eleven of the West Gate Bridge in Melbourne, Australia, fell.
+
+6
+00:00:17,640 --> 00:00:21,260
+It was three hundred sixty-seven feet of steel box girder, still under
+
+7
+00:00:21,260 --> 00:00:25,080
+construction over the Yarra River, and about two thousand tons of steel
+
+8
+00:00:25,080 --> 00:00:28,740
+and concrete dropped some fifty meters onto the mudflats and the site
+
+9
+00:00:28,740 --> 00:00:31,880
+huts below. Thirty-five men were killed.
+
+10
+00:00:31,880 --> 00:00:36,440
+Eighteen others were injured. It remains Australia's worst industrial accident.
+
+11
+00:00:36,960 --> 00:00:39,820
+But there was no storm and no bad steel.
+
+12
+00:00:40,380 --> 00:00:43,680
+The span fell at the end of a chain: too little design
+
+13
+00:00:43,680 --> 00:00:48,500
+margin, an untried erection method, two halves that would not meet, concrete
+
+14
+00:00:48,500 --> 00:00:52,280
+blocks as a shortcut, a buckle treated as a nuisance, and bolts
+
+15
+00:00:52,280 --> 00:00:54,720
+removed from a joint holding damaged steel together.
+
+16
+00:00:55,760 --> 00:00:58,480
+The bridge was to carry a highway across the lower Yarra toward
+
+17
+00:00:58,480 --> 00:01:03,320
+Melbourne's western suburbs: a cable-stayed steel box girder, a wide hollow box
+
+18
+00:01:03,320 --> 00:01:05,620
+stiffened inside by plates and ribs.
+
+19
+00:01:06,120 --> 00:01:08,336
+The Lower Yarra Crossing Authority owned it.
+
+20
+00:01:08,616 --> 00:01:12,576
+Freeman Fox and Partners, celebrated London designers, worked with Maunsell and Partners
+
+21
+00:01:12,576 --> 00:01:14,216
+of Melbourne as joint consultants.
+
+22
+00:01:15,156 --> 00:01:18,956
+Steelwork went to World Services and Construction, Australian subsidiary of the Dutch
+
+23
+00:01:18,956 --> 00:01:23,176
+firm Werkspoor. On paper, the best team money could buy.
+
+24
+00:01:23,796 --> 00:01:27,676
+The Royal Commission, chaired by Justice Edward Barber, later concluded the designers
+
+25
+00:01:27,676 --> 00:01:31,176
+had failed to give proper and careful regard to structural design itself,
+
+26
+00:01:32,036 --> 00:01:35,276
+leaving margins inadequate in erection and in service alike.
+
+27
+00:01:35,276 --> 00:01:38,176
+The trouble began with how the end spans were built.
+
+28
+00:01:38,276 --> 00:01:42,116
+World Services proposed building each span in two longitudinal halves on the
+
+29
+00:01:42,116 --> 00:01:45,956
+ground, full length and half width, jacking each half to the pier
+
+30
+00:01:45,956 --> 00:01:49,616
+tops, rolling it into place, and only then, high in the air,
+
+31
+00:01:49,656 --> 00:01:52,696
+pulling the halves together and bolting the center line.
+
+32
+00:01:52,916 --> 00:01:57,316
+Each half was asymmetric, bowing outward about fourteen inches at midspan.
+
+33
+00:01:57,316 --> 00:02:01,196
+Its top flange, in compression, projected toward its partner with little support.
+
+34
+00:02:01,816 --> 00:02:05,456
+And each half's upward curve, its camber, had to match the other
+
+35
+00:02:05,456 --> 00:02:08,176
+within about an inch, preferably half an inch.
+
+36
+00:02:08,236 --> 00:02:11,636
+The Commission found no evidence this had ever been attempted before, anywhere,
+
+37
+00:02:11,636 --> 00:02:15,492
+under similar conditions. It needed very careful forethought.
+
+38
+00:02:15,492 --> 00:02:19,592
+That care never arrived. The warning came on the east side, span
+
+39
+00:02:19,592 --> 00:02:24,512
+fourteen-fifteen. Lifted off temporary staging, its north half buckled severely at the
+
+40
+00:02:24,512 --> 00:02:28,092
+inner upper flange edge, as much as fifteen inches deep.
+
+41
+00:02:28,092 --> 00:02:31,612
+The proper course was to lower it, repair it, and fit adequate
+
+42
+00:02:31,612 --> 00:02:36,412
+bracing. Instead World Services lifted the damaged half into place, Freeman Fox
+
+43
+00:02:36,412 --> 00:02:40,192
+not opposing, on a calculation built on a false premise, with an
+
+44
+00:02:40,192 --> 00:02:44,692
+arithmetic error besides. Then the east halves differed in camber by about
+
+45
+00:02:44,692 --> 00:02:47,832
+three and a half inches, forced into line by jacking one end
+
+46
+00:02:47,832 --> 00:02:51,832
+up about seven inches. It worked, after a fashion, and damaged the
+
+47
+00:02:51,832 --> 00:02:55,632
+plate edges. Everyone now knew what could go wrong on the west.
+
+48
+00:02:55,952 --> 00:02:59,232
+The lesson was recorded, then repeated, larger.
+
+49
+00:02:59,552 --> 00:03:04,422
+Meanwhile, World Services fell behind amid strikes, and in March nineteen seventy
+
+50
+00:03:04,372 --> 00:03:09,972
+erection passed to John Holland Constructions, experienced in concrete, not this steelwork.
+
+51
+00:03:09,972 --> 00:03:14,432
+Holland inherited the method and a job badly behind schedule; Freeman Fox
+
+52
+00:03:14,432 --> 00:03:19,072
+accepted greater responsibility, with nobody clearly defining who owned what.
+
+53
+00:03:19,072 --> 00:03:23,288
+Then, on June second, nineteen seventy, the Milford Haven Bridge in Wales,
+
+54
+00:03:23,368 --> 00:03:26,548
+another Freeman Fox box girder, collapsed during construction.
+
+55
+00:03:27,508 --> 00:03:31,628
+West Gate checks found high stresses; strengthening added about one hundred sixty
+
+56
+00:03:31,578 --> 00:03:34,868
+tons of steel and stopped erection for a month, much of it
+
+57
+00:03:34,868 --> 00:03:38,828
+called belt and braces. Most of that steel, the Commission found, was
+
+58
+00:03:38,828 --> 00:03:41,548
+essential. Trust was wearing thin.
+
+59
+00:03:41,648 --> 00:03:43,868
+Pressure to speed up was constant.
+
+60
+00:03:44,388 --> 00:03:47,548
+On the west side, the north half of span ten-eleven went up
+
+61
+00:03:47,548 --> 00:03:50,608
+in May and June; the south half was rolled into place by
+
+62
+00:03:50,608 --> 00:03:54,968
+September first. Brought close together in the air, their camber difference was
+
+63
+00:03:54,968 --> 00:03:58,858
+established beyond doubt: about four and a half inches, eleven point four
+
+64
+00:03:58,808 --> 00:04:00,988
+centimeters, north sitting higher than south.
+
+65
+00:04:01,868 --> 00:04:05,968
+An approved method existed: ten-ton jacks at the diaphragms, pushing down on
+
+66
+00:04:05,968 --> 00:04:09,128
+the north half and up on the south, sharing the correction.
+
+67
+00:04:09,708 --> 00:04:11,928
+The jacks were supposed to carry load gauges.
+
+68
+00:04:11,928 --> 00:04:15,708
+None were ever fitted. Moving the derrick crane from box seven to
+
+69
+00:04:15,708 --> 00:04:18,748
+box eight would alone have removed about one and a half inches,
+
+70
+00:04:18,748 --> 00:04:21,248
+as most parties knew. It was not done.
+
+71
+00:04:21,248 --> 00:04:26,008
+Instead Holland proposed saving time with weight: pile concrete on the higher
+
+72
+00:04:26,008 --> 00:04:27,448
+half and push it down.
+
+73
+00:04:29,242 --> 00:04:33,362
+Ten concrete blocks, each about eight tons, happened to be on site.
+
+74
+00:04:33,542 --> 00:04:37,522
+That is the eighty tons: ten blocks hoisted onto the span.
+
+75
+00:04:37,802 --> 00:04:42,902
+Freeman Fox's resident engineer, John Hindshaw, unenthusiastic but unable to raise rational
+
+76
+00:04:42,902 --> 00:04:45,562
+objections, gave his reluctant approval.
+
+77
+00:04:45,762 --> 00:04:47,702
+Holland made no supporting calculation.
+
+78
+00:04:47,782 --> 00:04:51,542
+Hindshaw had none for how these asymmetric halves actually bent.
+
+79
+00:04:51,742 --> 00:04:55,602
+Nobody told London kentledge, engineers' dead weight, was being used at all.
+
+80
+00:04:56,242 --> 00:05:00,362
+Seven blocks were finally positioned near midspan, on boxes four and five;
+
+81
+00:05:00,362 --> 00:05:02,222
+three stayed parked around box eight.
+
+82
+00:05:02,482 --> 00:05:04,762
+Loading finished Saturday morning, September fifth.
+
+83
+00:05:05,022 --> 00:05:07,882
+Sunday night, the night shift found a major buckle in the north
+
+84
+00:05:07,882 --> 00:05:11,282
+half's inner upper panel, at the splice between boxes four and five.
+
+85
+00:05:12,042 --> 00:05:16,622
+Hindshaw wrote in his diary: "Obvious overstress due to concrete kentledge." The
+
+86
+00:05:16,622 --> 00:05:20,302
+spare blocks came down, jacks closed the last inch, the halves were
+
+87
+00:05:20,302 --> 00:05:23,122
+connected. But the steel had yielded.
+
+88
+00:05:22,242 --> 00:05:26,462
+The buckle meant partial failure had occurred, and the margin against complete
+
+89
+00:05:26,462 --> 00:05:28,582
+collapse must then have been small.
+
+90
+00:05:29,042 --> 00:05:31,882
+A concentrated load on one girder caused about two and a half
+
+91
+00:05:31,882 --> 00:05:35,462
+times the bending stress of the approved jacking, which shared force between
+
+92
+00:05:35,462 --> 00:05:39,762
+both halves. That top-flange panel was already near its limit: low safety
+
+93
+00:05:39,762 --> 00:05:43,593
+factors, poor detail in the small K-plates splicing its stiffeners.
+
+94
+00:05:43,593 --> 00:05:47,073
+Tests later put its failure stress little above what the kentledge created.
+
+95
+00:05:48,093 --> 00:05:50,793
+The buckle, three and a half inches out of plane, displaced the
+
+96
+00:05:50,793 --> 00:05:53,993
+beam so the box four diaphragm could not be bolted up.
+
+97
+00:05:53,993 --> 00:05:58,073
+That blocked everything: no lowering onto permanent bearings, no cantilevering the next
+
+98
+00:05:58,073 --> 00:06:00,633
+boxes, until the buckle was straightened.
+
+99
+00:06:00,633 --> 00:06:05,633
+For weeks Hindshaw, David Ward, Peter Crossley, and Holland's William Tracy agreed
+
+100
+00:06:05,633 --> 00:06:09,253
+to wait until box nine was cantilevered out, relieving compression at the
+
+101
+00:06:09,253 --> 00:06:13,833
+joint. Hindshaw also did not want the Authority's Charles Wilson, already angry
+
+102
+00:06:13,833 --> 00:06:15,733
+over strengthening, to see it.
+
+103
+00:06:15,733 --> 00:06:19,033
+Around October thirteenth, something changed.
+
+104
+00:06:19,033 --> 00:06:22,073
+Ward later testified Hindshaw told him to remove the buckle as soon
+
+105
+00:06:22,073 --> 00:06:26,133
+as possible, undoing bolts in groups of six or eight, inspecting after
+
+106
+00:06:26,133 --> 00:06:30,553
+each group. Hindshaw and Crossley died in the collapse; Ward survived with
+
+107
+00:06:30,553 --> 00:06:35,613
+severe head injuries. The Commission could not positively find Hindshaw authorized the
+
+108
+00:06:35,613 --> 00:06:39,633
+October fifteenth action, but rejected any idea Ward and Tracy acted on
+
+109
+00:06:39,633 --> 00:06:41,333
+a frolic of their own.
+
+110
+00:06:41,333 --> 00:06:46,193
+On October fourteenth, Tracy, surprised and concerned, asked Ward for formal written
+
+111
+00:06:46,193 --> 00:06:49,233
+instructions, which he did not customarily do.
+
+112
+00:06:49,233 --> 00:06:52,273
+Ward gave them, promising to supervise.
+
+113
+00:06:52,273 --> 00:06:56,444
+Work began about eight thirty next morning: unbolt the transverse splice near
+
+114
+00:06:56,444 --> 00:07:00,104
+midspan, let the plate flatten, bolt it back.
+
+115
+00:07:00,104 --> 00:07:04,524
+After about sixteen bolts loosened, the plates slipped and jammed them; on
+
+116
+00:07:04,524 --> 00:07:08,364
+inspector Ernest Enness's suggestion, bolts were tightened with an air gun until
+
+117
+00:07:08,364 --> 00:07:11,964
+they broke. About thirty came out on the box five side, about
+
+118
+00:07:11,964 --> 00:07:15,154
+seven on box four. The bulge flattened to about one and a
+
+119
+00:07:15,124 --> 00:07:19,204
+half inches. Then distress arrived at once.
+
+120
+00:07:19,204 --> 00:07:22,864
+The buckle spread into the adjacent outer panels, the inner web buckled,
+
+121
+00:07:22,864 --> 00:07:25,164
+and the north half settled gently.
+
+122
+00:07:25,164 --> 00:07:28,384
+It could no longer carry its own weight; it survived roughly fifty
+
+123
+00:07:28,384 --> 00:07:31,804
+minutes only by bearing on the south half, while yielding crept across
+
+124
+00:07:31,804 --> 00:07:34,204
+the structure. More men were fetched.
+
+125
+00:07:34,204 --> 00:07:36,544
+The race was to get bolts back in.
+
+126
+00:07:36,544 --> 00:07:39,844
+About eleven thirty Hindshaw arrived with Crossley, saw a scene that looked
+
+127
+00:07:39,624 --> 00:07:43,904
+stable, and phoned Gerrit Hardenberg for advice, wondering aloud whether to get
+
+128
+00:07:43,904 --> 00:07:49,144
+the men off. Almost immediately after, at eleven fifty, the span collapsed
+
+129
+00:07:49,144 --> 00:07:52,424
+onto men working on it and into the huts beneath, where others
+
+130
+00:07:52,424 --> 00:07:56,744
+were on break. Hindshaw, Crossley, and Tracy were among the dead.
+
+131
+00:07:57,484 --> 00:08:02,444
+The Commission sat eighty days, heard fifty-two witnesses, and reported in July
+
+132
+00:08:02,444 --> 00:08:08,524
+nineteen seventy-one. Unbolting was the immediate cause; behind it stood the kentledge,
+
+133
+00:08:08,614 --> 00:08:12,274
+behind that camber errors that should never have been allowed, on a
+
+134
+00:08:12,274 --> 00:08:16,334
+span built by a method demanding exceptional care.
+
+135
+00:08:16,334 --> 00:08:20,414
+Primarily Freeman Fox failed in design and in checking erection, leaving margins
+
+136
+00:08:20,414 --> 00:08:26,014
+too low. Secondarily, World Services' method set the trap; neither they nor
+
+137
+00:08:26,014 --> 00:08:31,334
+Holland appreciated its demands, and consultants failed to stop dangerous procedures.
+
+138
+00:08:31,334 --> 00:08:34,574
+The Authority, which never defined the new responsibilities and never learned of
+
+139
+00:08:34,574 --> 00:08:39,254
+the kentledge or buckle from consultants' reports, shared blame, as did strife
+
+140
+00:08:39,254 --> 00:08:43,254
+leaving the longitudinal splice less than a third complete.
+
+141
+00:08:43,254 --> 00:08:47,294
+Before work resumed, an independent authority should check the whole design.
+
+142
+00:08:47,294 --> 00:08:53,154
+The deaths were utterly unnecessary, and allowing them inexcusable: "There was no
+
+143
+00:08:53,154 --> 00:08:57,634
+sudden onslaught of natural forces, no unexpected failure of new or untested
+
+144
+00:08:57,634 --> 00:09:03,274
+material." The ledger: four and a half inches of mismatch.
+
+145
+00:09:03,274 --> 00:09:07,194
+Ten blocks hoisted, seven placed, no calculation.
+
+146
+00:09:08,154 --> 00:09:10,814
+One buckle announcing partial failure, five weeks early.
+
+147
+00:09:10,814 --> 00:09:15,654
+About thirty-seven bolts out. Thirty-five dead, eighteen injured.
+
+148
+00:09:16,574 --> 00:09:19,734
+No storm was needed. Someone needed to stop.
+

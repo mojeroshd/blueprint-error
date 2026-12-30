@@ -1,0 +1,17 @@
+{
+ "film_seconds": 565.903,
+ "narration_words": 1528,
+ "voice": "Charon",
+ "model": "gemini-3.8-flash-tts",
+ "seam": [
+  267.642,
+  269.242
+ ],
+ "music_track": "LITE-BRITE-Density-and-Time",
+ "music_rel_db": -21.0,
+ "master_lufs": -14.5,
+ "true_peak_db": -1.5,
+ "shots": 48,
+ "cues": 60,
+ "assets": 40
+}
