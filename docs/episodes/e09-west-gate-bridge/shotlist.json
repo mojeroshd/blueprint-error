@@ -1959,12 +1959,12 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "Box girder underside of a viaduct (generic type example, not West Gate)",
+   "notes": "Report p.21: crane caused about 1.2 inches of camber difference, logical step move derrick from box 7 to box 8, this was not done; jacks fitted with no gauges",
    "asset": {
-    "file": "e09-040-box-girder-underside-type.jpg"
+    "file": "e09-048-derrick-box7-8-page.jpg"
    },
-   "asset_id": "e09-040-box-girder-underside-type.jpg",
-   "credit": "Rectilinium / Wikimedia Commons",
+   "asset_id": "e09-048-derrick-box7-8-page.jpg",
+   "credit": "Royal Commission, 1971",
    "props": {
     "camera": {
      "name": "slow-push-in",

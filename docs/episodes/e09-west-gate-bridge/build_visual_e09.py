@@ -97,7 +97,7 @@ G(24,25,number("160","TONS","C12","sixty","ABOUT 160 TONS OF STEEL ADDED","steel
 G(26,26,card(10,"NORTH HALF UP","SOUTH ROLLED IN BY SEPTEMBER 1",camera=GENTLE))
 G(27,27,chart("AreaCompare","CAMBER MISMATCH, INCHES",{"before":{"label":"MISMATCH, IN","value":4.5,"valueText":"4.5","claim":"C14"},"after":{"label":"TOLERANCE, IN","value":1,"valueText":"1","claim":"C08"}}))
 G(28,28,doc(18,"BOX SECTION AND DIAPHRAGM — FIG. 15","push-in"))
-G(29,30,card(40,"PUSH IT DOWN WITH WEIGHT","NO GAUGES — CRANE NOT MOVED",camera=GENTLE))
+G(29,30,card(48,"PUSH IT DOWN WITH WEIGHT","NO GAUGES — CRANE NOT MOVED",camera=GENTLE))
 G(31,31,chart("ShareDonut2","TEN HOISTED",{"segments":[{"label":"PLACED MIDSPAN","value":7,"valueText":"7","claim":"C18"},{"label":"PARKED AT BOX 8","value":3,"valueText":"3","claim":"C18"}],"highlight":"PLACED MIDSPAN","total":{"label":"BLOCKS HOISTED","value":10,"valueText":"10","claim":"C18"}}))
 G(32,33,card(44,"RELUCTANT APPROVAL","KENTLEDGE — REPORT P. 22",camera=GENTLE))
 G(34,34,doc(3,"THE KENTLEDGE — REPORT P. 22","push-in",passage=[14,14]))
