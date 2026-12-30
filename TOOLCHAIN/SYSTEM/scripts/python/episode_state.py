@@ -422,7 +422,7 @@ MOTION_TEMPLATES = frozenset({
     'MoneyFlow2', 'AnimatedLineChart', 'MapShot',
     'UnitGrid2', 'ShareDonut2', 'TimelineChart2',
     'WaterfallChart2', 'SlopeChart2', 'DualLineChart2',
-    'TimeBreakdown2', 'AreaCompare', 'LineChart'})
+    'TimeBreakdown2', 'AreaCompare', 'LineChart', 'HeroObject'})
 
 
 def line_items_for(stage, ep_num):

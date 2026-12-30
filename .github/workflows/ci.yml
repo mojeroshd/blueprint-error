@@ -191,6 +191,7 @@ jobs:
             asr_binding_negative_tests \
             acoustic_onset_negative_tests \
             chart_admission_negative_tests \
+            hero_object_tests \
             chart_plate_margin_negative_tests \
             check_render_outcome_negative_tests \
             contracts_negative_tests \

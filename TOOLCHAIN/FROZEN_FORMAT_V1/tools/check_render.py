@@ -238,7 +238,9 @@ CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "Water
                    # pre-reveal state (E21 round 3).
                    "MoneyFlow2", "DualLineChart2", "TimelineChart2",
                    "ShareDonut2", "UnitGrid2", "SlopeChart2",
-                   "TimeBreakdown2", "WaterfallChart2"}
+                   "TimeBreakdown2", "WaterfallChart2",
+                   # HeroObject (2026-12-30): chart scaffold family.
+                   "HeroObject"}
 
 # Plates fade in over this many frames (the renderer's only plate
 # animation): templates.tsx elOpacity interpolates over

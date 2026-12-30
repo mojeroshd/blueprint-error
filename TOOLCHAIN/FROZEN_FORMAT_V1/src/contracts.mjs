@@ -375,6 +375,21 @@ export const CONTRACTS = {
     "source",
     "chart"
    ]
+  },
+  "HeroObject": {
+   "asset": {
+    "aspect_max": 3.4,
+    "aspect_min": 0.35,
+    "focal_required": false,
+    "required": false,
+    "focal_note": "the asset is a dimmed backdrop under the hero-object panel, not the photo subject"
+   },
+   "band_none_declaration": "declaration, not a visual prop (as AnimatedLineChart): a document-class backing declares props.band_none; the strict grammar admits the key and the layout ignores it.",
+   "kinds": "props.chart.kind: cross_section (2.5D member: profile i_beam|box|slab|eyebar; 2..4 stages in canonical order load -> stress -> crack -> failure; crack_at in [0.2, 0.8]) | ledger (Living Ledger: 2..4 accounts, 1..5 entries {at, from, to, label, value, valueText, claim}). Beats are shot-local seconds inside props.chart.reveal; every on-screen figure carries value + valueText + claim.",
+   "required_props": [
+    "source",
+    "chart"
+   ]
   }
  },
  "version": "2.4"

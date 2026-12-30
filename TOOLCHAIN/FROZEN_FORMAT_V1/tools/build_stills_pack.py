@@ -62,6 +62,7 @@ CHART_TEMPLATES = {
     "MoneyFlow", "WaterfallChart", "SlopeChart", "AreaCompare",
     "ShareDonut", "TimeBreakdown", "UnitGrid", "BarChart",
     "LineChart", "DualLineChart", "TimelineChart", "AnimatedLineChart",
+    "HeroObject",
 }
 # The NumberCard family (round-3 P11): the stills-pack
 # probe dispatches on the family, as the validator does
