@@ -40,8 +40,10 @@ sealed narration alignment.
 Pacing gate (owner 2026-12-30, hard from Episode 10;
 `validate_shotlist.check_visual_pacing`): a **visual event** is a shot
 start or a meaningful in-shot beat — a qualified diagram's `at`,
-`steps[]` and `edges[].at`, and a real compare's `items[].at` and
-`delta.at` (`in_shot_event_beats`). No gap between consecutive visual
+`steps[]` and `edges[].at`, a real compare's `items[].at` and
+`delta.at`, and a HeroObject's `chart.stages[].at` (cross_section
+load/stress/crack/failure) or `chart.entries[].at` (ledger)
+(`in_shot_event_beats`). No gap between consecutive visual
 events may exceed 6.0 s from 0:00 to the end of the last non-EndCard
 shot (the silent EndCard is exempt). Camera moves (`props.camera`,
 `camera_path` keys, `parallax`) and text reveals are motion, not

@@ -24,6 +24,10 @@ fixed twins must pass:
   * hero photo quality — a binarized photocopy blob fails, a
     1000 px wide gradient fails, a continuous 1600 px gradient
     passes;
+  * HeroObject (#27) — its cross_section stages and ledger entries
+    are pacing events, it opens a film, and it is typed non-photo /
+    animated in every list; a QuoteCard scan bound only as its
+    source chip is not judged by the #25 photo-clarity check;
   * packaging (K24) — a 56-char title fails the proof, 55 passes;
     a title without its anchor or without a number/contrast
     fails; a focal box under 40% of the frame fails.
@@ -387,6 +391,67 @@ check("packaging: no number or contrast fails",
 check("packaging: focal subject under 40% fails, 40% passes",
       tc.focal_bbox_problems("0.3,0.3,0.6,0.6")
       and tc.focal_bbox_problems("0,0,0.5,0.8") == [])
+
+# ------------------------------------- HeroObject (#27) integration
+_HCS = {"chart": {"kind": "cross_section", "reveal": [0.5, 9.0],
+                  "out": 10.0, "member": {"label": "BOX GIRDER",
+                                          "profile": "box"},
+                  "stages": [{"phase": "load", "at": 1.0},
+                             {"phase": "stress", "at": 4.0},
+                             {"phase": "crack", "at": 6.5},
+                             {"phase": "failure", "at": 8.0}]}}
+hero = seq([OPEN, ("HeroObject", 10.0, _HCS), ("EndCard", 5.0)])
+check("hero: cross_section stage beats are visual events (10 s passes)",
+      not pacing(hero).findings, str(texts(pacing(hero))))
+_hl = copy.deepcopy(_HCS)
+_hl["chart"]["stages"] = [{"phase": "load", "at": 1.0},
+                          {"phase": "failure", "at": 8.5}]
+hero_gap = seq([OPEN, ("HeroObject", 10.0, _hl), ("EndCard", 5.0)])
+check("hero: stage beats 7.5 s apart still fail the 6.0 s cap",
+      any("7.50 s with no new visual event" in x
+          for x in texts(pacing(hero_gap))), str(texts(pacing(hero_gap))))
+_HLD = {"chart": {"kind": "ledger", "reveal": [0.5, 9.0], "out": 10.0,
+                  "accounts": [{"label": "A"}, {"label": "B"}],
+                  "entries": [{"at": 1.0, "from": 0, "to": 1},
+                              {"at": 5.0, "from": 1, "to": 0},
+                              {"at": 8.0, "from": 0, "to": 1}]}}
+ledger = seq([OPEN, ("HeroObject", 10.0, _HLD), ("EndCard", 5.0)])
+check("hero: ledger entries are visual events (10 s passes)",
+      not pacing(ledger).findings, str(texts(pacing(ledger))))
+hero_open = seq([("HeroObject", 6.0, _HCS), ("NumberCard2", 5.0),
+                 ("EndCard", 5.0)])
+check("hero: a HeroObject opens a film (animated, not refused)",
+      not pacing(hero_open).findings, str(texts(pacing(hero_open))))
+sys.path.insert(0, str(REPO / "TOOLCHAIN/SYSTEM/scripts/python"))
+import episode_state as _es  # noqa: E402
+check("hero: HeroObject is typed non-photo / animated in every list",
+      "HeroObject" in vs.ANIMATED_TEMPLATES
+      and "HeroObject" in vs.OPENING_ANIMATED_TEMPLATES
+      and "HeroObject" in vs.VISUAL_NONPHOTO_TEMPLATES
+      and "HeroObject" not in vs.VISUAL_PHOTO_TEMPLATES
+      and "HeroObject" not in vs.PHOTO_CONTENT_TEMPLATES
+      and "HeroObject" in vs.MOTION_TEMPLATES
+      and "HeroObject" in _es.MOTION_TEMPLATES)
+_va = vs.Violations()
+vs.check_visual_allowlist(_va, hero, N)
+check("hero: the visual allowlist admits HeroObject from E10",
+      not any("HeroObject" in x for x in texts(_va)), str(texts(_va)))
+
+# ------------------------- source chip vs #25 photo clarity (overlap)
+_chip = copy.deepcopy(good_q)
+_chip[0]["asset_id"] = "rc-p21.jpg"
+check("chip: a QuoteCard scan bound only as its source chip is not "
+      "judged as a photo",
+      vs.visual_photo_role(_chip[0], POOL) is None)
+_full = copy.deepcopy(_chip)
+_full[0]["asset"] = {"file": "rc-p21.jpg"}
+check("chip: the same scan as the QuoteCard's full-frame asset is "
+      "still judged",
+      vs.visual_photo_role(_full[0], POOL) == "photo")
+_nochip = copy.deepcopy(_chip)
+_nochip[0]["props"].pop("source_chip")
+check("chip: a QuoteCard raster with no chip is still judged",
+      vs.visual_photo_role(_nochip[0], POOL) == "photo")
 
 # ------------------------------------------------------------- wiring
 _src = inspect.getsource(vs._main_inner)

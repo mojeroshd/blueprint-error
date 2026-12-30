@@ -238,8 +238,8 @@ the music balance (REL −21.0 dB ±1.0).
   events from 0:00 to the end of the last non-EndCard shot (the
   silent EndCard is exempt), where a visual event is a shot start or
   an in-shot SCENE-AS-EVENT beat: a qualified diagram's `at`/`steps`/
-  edge `at` and a real compare's item/delta `at` (seconds or
-  `{word: i}`); camera moves (`camera`, `camera_path`, `parallax`)
+  edge `at`, a real compare's item/delta `at` (seconds or
+  `{word: i}`) and a HeroObject stage/ledger-entry `at`; camera moves (`camera`, `camera_path`, `parallax`)
   and text reveals do not reset the gap;
   (3) opening — the first shot starts at 0:00 and carries a diagram/
   compare beat before 5.0 s or is an animated data template (charts,

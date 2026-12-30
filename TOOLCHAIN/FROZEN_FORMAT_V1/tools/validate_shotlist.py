@@ -2274,6 +2274,17 @@ def visual_photo_role(shot, pool_assets=None):
         return None
     if Path(name).suffix.lower() == ".svg":
         return None
+    # A QuoteCard's source-scan chip (RULES S23 amendment) shows
+    # its document scan small, as provenance, never as a photo:
+    # a raster bound only as that chip is not judged here.
+    props = shot.get("props") if isinstance(shot.get("props"), dict) \
+        else {}
+    chip = props.get("source_chip")
+    asset = shot.get("asset")
+    if tpl == "QuoteCard" and isinstance(chip, dict) \
+            and chip.get("file") == name \
+            and not (isinstance(asset, dict) and asset.get("file")):
+        return None
     if tpl not in VISUAL_PHOTO_TEMPLATES and str(
             entry.get("visual_type") or "").strip().lower() \
             in VISUAL_NONPHOTO_TYPES:
@@ -2337,7 +2348,7 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
             v.add(f"{sid}: {era}: {tpl} photo {name}: {why} — "
                   f"re-source a high-resolution continuous-tone "
                   f"photograph, or use an explicit non-photo "
-                  f"component (DocPage / chart / diagram)",
+                  f"component (QuoteCard source chip / chart / diagram)",
                   check_id=cid_photo)
 
     # 3. opening 90 s pacing
@@ -2388,8 +2399,8 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
 #      the last non-EndCard shot (the silent EndCard is exempt). A
 #      visual event is a shot start or a meaningful in-shot
 #      SCENE-AS-EVENT beat: a qualified diagram's at/steps/edge
-#      beats and a real compare's item/delta beats
-#      (in_shot_event_beats). Camera moves (props.camera,
+#      beats, a real compare's item/delta beats and a HeroObject's
+#      stage / ledger-entry beats (in_shot_event_beats). Camera moves (props.camera,
 #      camera_path keys, parallax) and text reveals are motion,
 #      not new events, and do not reset the gap;
 #   3. OPENING — the first shot starts at 0:00 and is an animated
@@ -2506,6 +2517,16 @@ def in_shot_event_beats(shot):
             raw.extend(i.get("at") for i in items)
             if isinstance(cp.get("delta"), dict):
                 raw.append(cp["delta"].get("at"))
+    # HeroObject (PR #27): every cross_section stage (load ->
+    # stress -> crack -> failure) and every ledger entry animates
+    # in at its own shot-local beat — each one is a visual event.
+    ch = props.get("chart")
+    if shot.get("template") == "HeroObject" and isinstance(ch, dict):
+        key = {"cross_section": "stages",
+               "ledger": "entries"}.get(ch.get("kind"))
+        if key and isinstance(ch.get(key), list):
+            raw.extend(x.get("at") for x in ch[key]
+                       if isinstance(x, dict))
     out = {_beat_seconds(shot, at, dur) for at in raw if at is not None}
     out.discard(None)
     return sorted(out)
