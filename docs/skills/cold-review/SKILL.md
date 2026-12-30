@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (the four-account review: Gemini web / AI Studio on the Google accounts, Qwen web; ChatGPT web as an optional visual opinion) is invoked, fails, or returns findings.
+description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
@@ -35,7 +35,7 @@ was made. The reviewer gets the sample and the cold prompt below — and nothing
   will find it, and the review's value is that it is cold.
 - **No production context.** No stage records, no design notes, no reasoning, no
   claim about what the sample is supposed to prove.
-- Only **ARTIFACT + CONTRACT** leave the house (see The reviewer routes). No keys,
+- Only **ARTIFACT + CONTRACT** leave the house (see The one reviewer). No keys,
   accounts, or internal data in any prompt.
 
 The review happens **before** delivery to the owner. The owner must never be the
@@ -84,12 +84,11 @@ The questions are the muted-viewer probe: one per NumberCard (its
 held final frame), MapShot (its completed route) and chart (its
 completed frame). The coordinator compares each answer with the
 expected reading recorded in questions.json; every mismatch is a
-triage item in the stills_review record, with a note. The reviewer
-set is the four-account review (docs/RULES.md A15), every route
-actually run recorded by name. For the final film the agent makes
-ONE low-size review copy (480p small, about 17 MB for a
-ten-minute film), uploads that same copy to every reviewer
-itself, and brings back the results — never handing the owner a
+triage item in the stills_review record, with a note. The reviewer is
+Gemini web (`Neon`, `Thinking level: High`), recorded by name in
+`routes` (owner ruling 2026-12-29). For the final film the agent
+makes ONE low-size review copy (480p small, about 17 MB for a
+ten-minute film), uploads it to the reviewer itself, and brings back the results — never handing the owner a
 link or a prompt to run himself (owner order 2026-12-08). The
 stills review never replaces
 the video cold review — it runs BEFORE the render so the defects
@@ -101,63 +100,44 @@ it catches cost stills, not a render.
 > the video cold prompt above; do not merge them, and do not
 > paraphrase either per run.
 
-## The reviewer routes
+## The one reviewer (owner ruling 2026-12-29)
 
-The reviewer set is the four-account review (owner rule, permanent; one
-home: docs/RULES.md A15): all four accounts — three Google (Gemini web, or
-Google AI Studio as its fallback) and one Qwen — run in parallel, every
-route actually run recorded by name in `routes` (STAGE_RULES F7/F8).
-Each route is a different viewer with different limits; none substitutes
-for another.
+The cold review has ONE reviewer: **Gemini web, model `Neon`, with
+`Thinking level: High`**, pre-render (the stills pack, F8) and
+post-render (the exact delivered film, F7); pre-render it also
+reads the script (storytelling/retention) and the narration audio
+(docs/RULES.md A15, its one home). The former 4-account
+panel (extra Google accounts, ChatGPT web, Qwen web) is retired; do
+not run or require it. Record the route by name in `routes`
+(`gemini-web-neon`).
 
-### 1. Gemini web — sound + vision
-
-- Route: gemini.google.com, via the saved Secure Vault login.
-- This is the only web route that judges **sound + vision** together: the mix,
-  the music audibility, the pacing, and the picture.
-- Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
-  within ~a day; an expired session is a route failure to report (see Triage
-  rules), not a reason to skip silently.
-- **Fallback — Google AI Studio** (aistudio.google.com, same Google account):
-  attach the file, pick the strongest Gemini model that accepts video, use the
-  same cold prompt verbatim, and record the route as `gemini-aistudio`.
-  AI Studio can inspect a time slice of a file (start/end offsets) — use it to
-  re-review only the changed windows of a fixed film.
-
-### 2. ChatGPT web — optional visual second opinion only
-
-- Route: chatgpt.com, via the saved Secure Vault login.
-- **Visual second opinion only. It cannot judge sound subjectively** — never treat
-  its audio comments as a mix verdict.
-- Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
-  within ~a day.
-
-### 3. Qwen web — sound + vision, short clips only
-
-- Route: chat.qwen.ai (sign in using the owner's private credentials store; never store account emails or logins in this repo). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
-  the fallback).
-- Verified 2026-11-25 on a 90-second clip of E9: it genuinely processes BOTH
-  the picture and the soundtrack — it read on-screen texts exactly and
-  paraphrased the narration's actual topics. Its specific sound complaints
-  that day (a constant hiss, music swelling over the voice) did NOT match the
-  measured mix or the Gemini web hearing — triage its findings like any
-  other route's, frame-verify before accepting.
-- **Upload limit in practice:** the full review encode (~31 MB) failed five
-  times with Qwen's own "Upload failed" error; a 90-second 1.8 MB clip
-  uploaded at once. Use Qwen for short windows (of the finished film —
-  samples are no longer web-reviewed; see the scope note at the top),
-  not whole episodes. An age-confirmation dialog (birth year) gates
-  the first send.
+- Route: gemini.google.com, via the saved Secure Vault login; pick
+  the `Neon` model and set `Thinking level: High` before sending.
+- It judges **sound + vision** together: the mix, the music
+  audibility, the pacing, and the picture.
+- Sign-in goes through the Secure Vault, never chat or files. Web
+  sessions expire within ~a day; an expired session is a route
+  failure to report (see Triage rules), not a reason to skip silently.
+- **Fallback only when Gemini web is down (owner ruling,
+  2026-11-25):** run the same review through **Google AI Studio**
+  (aistudio.google.com, same Google account): attach the file, pick
+  the strongest Gemini model that accepts video at its highest
+  thinking level, and use the same cold prompt verbatim. Record the
+  route as `gemini-aistudio`. AI Studio can also inspect only a time
+  slice (`start_offset`/`end_offset`) — use it for focused re-reviews
+  of the changed windows of a fixed film.
+- **Verify every finding** on the actual file before accepting it:
+  frame-check the picture at its timestamp and listen to / measure
+  the audio (see Triage rules). The reviewer's word is never a
+  verdict on its own.
 
 ### The one review copy (owner order 2026-12-08)
 
 For cold review of a finished film, make **ONE low-size copy — 480p
-small, about 17 MB for a ten-minute film — and use that same copy for
-every AI reviewer** (Gemini, ChatGPT, Qwen). The agent itself makes
-the copy, uploads it to the reviewers, and brings back their results;
-never hand the owner a link or a prompt to run himself. Basis: E15's
-47 MB copy worked for Gemini and ChatGPT but Qwen refused it
-repeatedly; the 17 MB copy worked for all three.
+small, about 17 MB for a ten-minute film** — and upload it to the
+reviewer. The agent itself makes the copy, uploads it, and brings
+back the results; never hand the owner a link or a prompt to run
+himself.
 
 ### What leaves the house
 

@@ -319,8 +319,9 @@ voice stage seals.
       its `gate_outcomes` carry exactly one
       `final_gates:final` PASS naming the exact film hash).
 - [ ] `cold_review` — independent cold pass over the exact
-      film, run by the agent itself (one 480p ~17 MB copy
-      for all reviewers; the owner is never handed a link or
+      film by the single reviewer, Gemini web (`Neon`,
+      `Thinking level: High`), run by the agent itself (one
+      480p ~17 MB copy; findings frame/audio-verified; the owner is never handed a link or
       prompt to run), every finding triaged (F7; evidence:
       the cold-review triage whose hash the entry's review
       record binds).

@@ -223,20 +223,19 @@ docs/PRODUCTION-LINE.md (station 1).
 
 - **Capability:** cold first-viewer review of the finished film
   (factual, visual and audio defects) before the owner watches.
-- **Route:** no named route is mandatory (docs/RULES.md A15;
-  STAGE_RULES F7) — any independent reviewer route actually run
-  counts, recorded by name. Known routes as actually used:
-  Gemini web / AI Studio and Qwen (audio+video), on one
-  compressed review copy (480p, ~17 MB for a ten-minute film)
-  shared by all reviewers. Gemini Neon is reserved for
-  consultations and bottlenecks, not routine QC.
+- **Route:** the single reviewer is Gemini web (`Neon`, `Thinking level: High`)
+  (owner ruling 2026-12-29; docs/RULES.md A15; STAGE_RULES
+  F7/F8), pre-render and post-render, on one compressed review
+  copy (480p, ~17 MB for a ten-minute film); Google AI Studio on
+  the same account only when Gemini web is down. The 4-account /
+  Qwen / ChatGPT panel is retired.
 - **Proven:** in continuous use through E15–E17 final reviews
   (2026-12-07 → 2026-12-10); E17 cold review found no factual error
   in the narration.
 - **Limits:** web routes can
   fail provider-side — a failed review is recorded as incomplete, never
   reported as a pass, and the same compressed copy is reused for
-  every reviewer so verdicts stay comparable.
+  any re-review so verdicts stay comparable.
 
 ## Publication
 
