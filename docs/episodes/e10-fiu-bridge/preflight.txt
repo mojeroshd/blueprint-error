@@ -1,0 +1,55 @@
+[ WARN:0@1.926] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@60.476] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 8caef666f57f…)
+preflight: face stage enumerated 110 backing asset(s) before layout (49 face(s) recorded)
+preflight: validator PASS
+preflight: layout PASS
+preflight: layout PASS at 960x540 (v2.10, D3)
+preflight: photo motion gate: E10_004 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_010 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_011 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_013 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_025 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_029 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_037 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_SEAM path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_060 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_061 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_066 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_069 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_078 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_079 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_083 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_091 path=0.220 scale_travel=0.120 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_093 path=0.240 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_095 path=0.210 scale_travel=0.140 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_097 path=0.230 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_104 path=0.210 scale_travel=0.130 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_112 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: photo motion gate: E10_114 path=0.160 scale_travel=0.160 (needs path >= 0.14, travel >= 0.1)
+preflight: geometry PASS (photo motion floor: 22 photo shot(s) clear)
+preflight: face adjudications bound (115 row(s), sha256 e054dfce2a9a…)
+preflight: acoustic onsets bound (master narration-stem.wav, 234 measured silence(s))
+preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
+preflight: assembly PASS (0 statement(s))
+preflight: window-gates advisory FAIL (plate_lead) — recorded, not blocking (six-gate rule)
+preflight: window-gates PASS (plate_lead=fail, text_hold=pass, band_draw=not_applicable, count_window=pass, first_reveal=pass)
+preflight: chart-plate-margin PASS (16 enforced label(s) measured, margin 40px at 1080)
+preflight: spec-parity ADVISORY FAIL: 3 divergence(s) (episode 10 >= 2):
+  - E10_011 (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E10_SEAM (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E10_066 (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+preflight: continuing — the spec-parity findings are recorded in the preflight record as advisory, not blocking
+preflight: spec-parity FINDINGS (3 divergence(s) on a pre-2 packet — recorded, not a refusal):
+  - E10_011 (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E10_SEAM (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E10_066 (PhotoFull): carried field props.fit is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 0.0%)
+preflight: stills pack PASS
+preflight: face-overlap PASS (110 backed shot(s), 14 protected face(s), 0 adjudicated, 58 review record(s), 4 glance record(s))
+preflight: zoom-framing PASS (2 engaged shot(s), 110 photo carrier(s) recorded)
+preflight: endcard ADVISORY INCOMPLETE: None
+preflight: endcard INCOMPLETE (state INCOMPLETE, 20 titled card(s))
+preflight: audio-denylist PASS (9 audio file(s) hashed, 0 banned)
+preflight record -> stage2/preflight-record.json (117 probes bound; shotlist f2b91010c5a3…)
+preflight: ADVISORY layers recorded: spec_parity=FAIL (3 finding(s)), window_gates_advisory=FAIL (6 finding(s)) — reported, not blocking

@@ -1,0 +1,614 @@
+{
+ "spans": [
+  {
+   "id": "E10_S001",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "For nineteen days, the cracks were photographed, measured, and discussed in meetings. The road underneath stayed open.",
+   "span_start": 0.0,
+   "span_end": 8.54,
+   "cue_start": 0.0,
+   "cue_end": 8.54
+  },
+  {
+   "id": "E10_S002",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "At about one forty-six in the afternoon on March fifteenth, two thousand eighteen, the main span of a pedestrian bridge under construction in Miami fell onto Southwest Eighth Street.",
+   "span_start": 8.54,
+   "span_end": 19.06,
+   "cue_start": 8.54,
+   "cue_end": 19.06
+  },
+  {
+   "id": "E10_S003",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "It was one hundred seventy-four feet long, weighed nine hundred fifty tons, and dropped about eighteen and a half feet.",
+   "span_start": 19.06,
+   "span_end": 26.16,
+   "cue_start": 19.06,
+   "cue_end": 26.16
+  },
+  {
+   "id": "E10_S004",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "Traffic had stopped for a red light. Eight vehicles were fully or partly crushed. Six people were killed: one bridge worker and five people in vehicles.",
+   "span_start": 26.16,
+   "span_end": 36.7,
+   "cue_start": 26.16,
+   "cue_end": 36.7
+  },
+  {
+   "id": "E10_S005",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "Ten others were injured, five bridge workers and five other people. Two westbound lanes under the north end were closed, but one westbound lane and all five eastbound lanes were open.",
+   "span_start": 36.7,
+   "span_end": 48.96,
+   "cue_start": 36.7,
+   "cue_end": 48.96
+  },
+  {
+   "id": "E10_S006",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "Above them, a crew was re-tensioning steel rods inside a cracked member. Failure began where diagonal member eleven and vertical member twelve met the deck: the eleven-twelve node.",
+   "span_start": 48.96,
+   "span_end": 61.24,
+   "cue_start": 48.96,
+   "cue_end": 61.24
+  },
+  {
+   "id": "E10_S007",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "The bridge was meant to carry students and cyclists between Florida International University and Sweetwater, across an eight-lane highway and a canal.",
+   "span_start": 61.24,
+   "span_end": 69.666,
+   "cue_start": 61.24,
+   "cue_end": 69.666
+  },
+  {
+   "id": "E10_S008",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "Its full design was two hundred seventy-three feet: the main span over the road, plus a ninety-nine-foot back span not yet built.",
+   "span_start": 69.666,
+   "span_end": 77.546,
+   "cue_start": 69.666,
+   "cue_end": 77.546
+  },
+  {
+   "id": "E10_S009",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "It looked cable-stayed, with a tall pylon and ten steel pipes overhead. But those pipes were not the main load-carrying system.",
+   "span_start": 77.546,
+   "span_end": 85.646,
+   "cue_start": 77.546,
+   "cue_end": 85.646
+  },
+  {
+   "id": "E10_S010",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "The real structure was a single row of twelve concrete truss members down the center, joining deck below to canopy above.",
+   "span_start": 85.646,
+   "span_end": 93.226,
+   "cue_start": 85.646,
+   "cue_end": 93.226
+  },
+  {
+   "id": "E10_S011",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "Investigators found no other design like it. A conventional truss usually has two sides. Here there was essentially one load path.",
+   "span_start": 93.226,
+   "span_end": 101.626,
+   "cue_start": 93.226,
+   "cue_end": 101.626
+  },
+  {
+   "id": "E10_S012",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "FIGG nevertheless treated it as redundant and used a redundancy factor of one point zero, rather than at least one point zero five for a nonredundant member.",
+   "span_start": 101.626,
+   "span_end": 110.086,
+   "cue_start": 101.626,
+   "cue_end": 110.086
+  },
+  {
+   "id": "E10_S013",
+   "para": "3",
+   "beat": "1-one-load-path",
+   "text": "If a critical node failed, the span had nowhere else to send its weight.",
+   "span_start": 110.086,
+   "span_end": 114.706,
+   "cue_start": 110.086,
+   "cue_end": 114.706
+  },
+  {
+   "id": "E10_S014",
+   "para": "4",
+   "beat": "1-one-load-path",
+   "text": "Responsibility was divided. The university owned and administered the project under a local agency agreement with the Florida Department of Transportation, which oversaw it and controlled the state road.",
+   "span_start": 114.706,
+   "span_end": 127.412,
+   "cue_start": 114.706,
+   "cue_end": 127.412
+  },
+  {
+   "id": "E10_S015",
+   "para": "4",
+   "beat": "1-one-load-path",
+   "text": "M C M was the design-build contractor. FIGG Bridge Engineers designed the bridge; its engineer of record judged the cracking.",
+   "span_start": 127.412,
+   "span_end": 135.232,
+   "cue_start": 127.412,
+   "cue_end": 135.232
+  },
+  {
+   "id": "E10_S016",
+   "para": "4",
+   "beat": "1-one-load-path",
+   "text": "Bolton-Perez and Associates inspected construction for the university. Louis Berger independently peer-reviewed the design. That looked like a safety system: designer, builder, inspector, owner, state overseer, and reviewer.",
+   "span_start": 135.232,
+   "span_end": 149.692,
+   "cue_start": 135.232,
+   "cue_end": 149.692
+  },
+  {
+   "id": "E10_S017",
+   "para": "4",
+   "beat": "1-one-load-path",
+   "text": "Investigators found failure at every layer, beginning in the calculations for the node that broke apart.",
+   "span_start": 149.692,
+   "span_end": 157.032,
+   "cue_start": 149.692,
+   "cue_end": 157.032
+  },
+  {
+   "id": "E10_S018",
+   "para": "5",
+   "beat": "2-the-design-errors",
+   "text": "FIGG first underestimated demand: the force trying to shear member eleven horizontally across its deck connection. It had several models for construction stages and the completed bridge.",
+   "span_start": 157.032,
+   "span_end": 168.612,
+   "cue_start": 157.032,
+   "cue_end": 168.612
+  },
+  {
+   "id": "E10_S019",
+   "para": "5",
+   "beat": "2-the-design-errors",
+   "text": "The models used for design produced less than one thousand kips of interface shear demand at node eleven-twelve.",
+   "span_start": 168.612,
+   "span_end": 175.072,
+   "cue_start": 168.612,
+   "cue_end": 175.072
+  },
+  {
+   "id": "E10_S020",
+   "para": "5",
+   "beat": "2-the-design-errors",
+   "text": "Another FIGG model, for the completed bridge, produced about two thousand kips there. FIGG did not use that higher result and left no rationale.",
+   "span_start": 175.072,
+   "span_end": 184.218,
+   "cue_start": 175.072,
+   "cue_end": 184.218
+  },
+  {
+   "id": "E10_S021",
+   "para": "5",
+   "beat": "2-the-design-errors",
+   "text": "After the collapse, federal engineers found demand of roughly one thousand eight hundred thirty-five kips. FIGG had underestimated it by about eight hundred fifty kips, or forty-six percent.",
+   "span_start": 184.218,
+   "span_end": 194.398,
+   "cue_start": 184.218,
+   "cue_end": 194.398
+  },
+  {
+   "id": "E10_S022",
+   "para": "5",
+   "beat": "2-the-design-errors",
+   "text": "The real load was nearly twice the load used to design the connection.",
+   "span_start": 194.398,
+   "span_end": 199.098,
+   "cue_start": 194.398,
+   "cue_end": 199.098
+  },
+  {
+   "id": "E10_S023",
+   "para": "6",
+   "beat": "2-the-design-errors",
+   "text": "Then FIGG overestimated capacity. Resistance depended partly on clamping: vertical compression pressing member against deck, creating friction. FIGG used an upper-bound load factor of one point two five where a lower bound should have been investigated, and counted temporary pedestrian loading as permanent compression.",
+   "span_start": 199.098,
+   "span_end": 217.678,
+   "cue_start": 199.098,
+   "cue_end": 217.678
+  },
+  {
+   "id": "E10_S024",
+   "para": "6",
+   "beat": "2-the-design-errors",
+   "text": "That inflated apparent clamping and overestimated capacity by about twenty-five percent. The design put only eight size-seven reinforcing bars, about four point eight square inches of steel, across the interface.",
+   "span_start": 217.678,
+   "span_end": 230.518,
+   "cue_start": 217.678,
+   "cue_end": 230.518
+  },
+  {
+   "id": "E10_S025",
+   "para": "6",
+   "beat": "2-the-design-errors",
+   "text": "A corrected example indicated roughly thirteen additional square inches were needed. The node also contained four hollow pipe sleeves and a drain pipe, voids in load-carrying concrete.",
+   "span_start": 230.518,
+   "span_end": 241.338,
+   "cue_start": 230.518,
+   "cue_end": 241.338
+  },
+  {
+   "id": "E10_S026",
+   "para": "6",
+   "beat": "2-the-design-errors",
+   "text": "Even with the cold joint roughened exactly as assumed, the node still lacked enough capacity.",
+   "span_start": 241.338,
+   "span_end": 245.905,
+   "cue_start": 241.338,
+   "cue_end": 245.905
+  },
+  {
+   "id": "E10_S027",
+   "para": "7",
+   "beat": "2-the-design-errors",
+   "text": "Peer review was supposed to catch this. Florida classified the bridge as complex category-two, requiring comprehensive independent verification.",
+   "span_start": 245.905,
+   "span_end": 257.045,
+   "cue_start": 245.905,
+   "cue_end": 257.045
+  },
+  {
+   "id": "E10_S028",
+   "para": "7",
+   "beat": "2-the-design-errors",
+   "text": "Louis Berger proposed a thorough scope for one hundred ten thousand dollars over ten weeks. FIGG revised the fee to sixty-one thousand dollars; Louis Berger cut its schedule to seven weeks.",
+   "span_start": 257.045,
+   "span_end": 268.285,
+   "cue_start": 257.045,
+   "cue_end": 268.285
+  },
+  {
+   "id": "E10_S029",
+   "para": "7",
+   "beat": "2-the-design-errors",
+   "text": "Its engineer later said he had suggested analyzing the nodes, but budget and time were not agreed. The review modeled the completed bridge as one structure, not the nodal regions or construction stages.",
+   "span_start": 268.285,
+   "span_end": 280.225,
+   "cue_start": 268.285,
+   "cue_end": 280.225
+  },
+  {
+   "id": "E10_S030",
+   "para": "7",
+   "beat": "2-the-design-errors",
+   "text": "Louis Berger also was not state-qualified for complex concrete bridge design, despite a website listing later shown to be a technical error.",
+   "span_start": 280.225,
+   "span_end": 288.085,
+   "cue_start": 280.225,
+   "cue_end": 288.085
+  },
+  {
+   "id": "E10_S031",
+   "para": "7",
+   "beat": "2-the-design-errors",
+   "text": "It still signed and sealed compliance certifications. The connection needing the closest look was never independently checked, and no ninety-percent peer-review certification letter was provided before the final certifications.",
+   "span_start": 288.085,
+   "span_end": 300.845,
+   "cue_start": 288.085,
+   "cue_end": 300.845
+  },
+  {
+   "id": "E10_S032",
+   "para": "8",
+   "beat": "3-the-cracks",
+   "text": "The bridge announced the problem as soon as it carried itself. Cast beside the highway on temporary falsework, it was being freed from that support on February twenty-fourth when workers heard a loud, distinct cracking sound.",
+   "span_start": 300.845,
+   "span_end": 313.505,
+   "cue_start": 300.845,
+   "cue_end": 313.505
+  },
+  {
+   "id": "E10_S033",
+   "para": "8",
+   "beat": "3-the-cracks",
+   "text": "Inspection found a crack at node eleven-twelve and a similar crack at the opposite end, nineteen days before the collapse.",
+   "span_start": 313.505,
+   "span_end": 320.705,
+   "cue_start": 313.505,
+   "cue_end": 320.705
+  },
+  {
+   "id": "E10_S034",
+   "para": "8",
+   "beat": "3-the-cracks",
+   "text": "Bolton-Perez had sent a crack report on February thirteenth and sent another on February twenty-eighth. The cracks were not hidden in an unopened file.",
+   "span_start": 320.705,
+   "span_end": 328.705,
+   "cue_start": 320.705,
+   "cue_end": 328.705
+  },
+  {
+   "id": "E10_S035",
+   "para": "8",
+   "beat": "3-the-cracks",
+   "text": "They were seen in the casting yard, before the span went over traffic. Yet work continued toward moving it onto its piers, damaged node and all.",
+   "span_start": 328.705,
+   "span_end": 337.081,
+   "cue_start": 328.705,
+   "cue_end": 337.081
+  },
+  {
+   "id": "E10_S036",
+   "para": "8",
+   "beat": "3-the-cracks",
+   "text": "Later testing showed the concrete and steel materials themselves were not a factor; the structure was failing because the connection had been under-designed, not because a bad batch had slipped through.",
+   "span_start": 337.081,
+   "span_end": 347.541,
+   "cue_start": 337.081,
+   "cue_end": 347.541
+  },
+  {
+   "id": "E10_S037",
+   "para": "9",
+   "beat": "3-the-cracks",
+   "text": "On March tenth, two self-propelled modular transporters carried the span into place, finishing about twelve thirty. The road was fully closed for the move.",
+   "span_start": 347.541,
+   "span_end": 355.821,
+   "cue_start": 347.541,
+   "cue_end": 355.821
+  },
+  {
+   "id": "E10_S038",
+   "para": "9",
+   "beat": "3-the-cracks",
+   "text": "Once the span sat on permanent supports, workers de-tensioned temporary rods in members two and eleven. North-end cracking then grew significantly.",
+   "span_start": 355.821,
+   "span_end": 364.421,
+   "cue_start": 355.821,
+   "cue_end": 364.421
+  },
+  {
+   "id": "E10_S039",
+   "para": "9",
+   "beat": "3-the-cracks",
+   "text": "On March twelfth, M C M emailed FIGG sixteen photographs, including two of node eleven-twelve, writing that some cracks were rather large and of concern and asking for a course of action.",
+   "span_start": 364.421,
+   "span_end": 374.701,
+   "cue_start": 364.421,
+   "cue_end": 374.701
+  },
+  {
+   "id": "E10_S040",
+   "para": "9",
+   "beat": "3-the-cracks",
+   "text": "The question had changed. It was no longer only whether the design was wrong, but whether anyone would treat a visibly failing, nonredundant structure as an emergency.",
+   "span_start": 374.701,
+   "span_end": 383.341,
+   "cue_start": 374.701,
+   "cue_end": 383.341
+  },
+  {
+   "id": "E10_S041",
+   "para": "10",
+   "beat": "4-not-a-safety-issue",
+   "text": "The engineer of record answered with reassurance. On March thirteenth, FIGG told M C M, quote, we do not see this as a safety issue.",
+   "span_start": 383.341,
+   "span_end": 390.781,
+   "cue_start": 383.341,
+   "cue_end": 390.781
+  },
+  {
+   "id": "E10_S042",
+   "para": "10",
+   "beat": "4-not-a-safety-issue",
+   "text": "That afternoon he left the state a voicemail saying there was no issue and they were not concerned.",
+   "span_start": 390.781,
+   "span_end": 395.661,
+   "cue_start": 390.781,
+   "cue_end": 395.661
+  },
+  {
+   "id": "E10_S043",
+   "para": "10",
+   "beat": "4-not-a-safety-issue",
+   "text": "That evening FIGG confirmed again: not a safety issue. Bolton-Perez sent a third crack report, recommending monitoring to see whether cracks were active or dormant.",
+   "span_start": 395.661,
+   "span_end": 404.541,
+   "cue_start": 395.661,
+   "cue_end": 404.541
+  },
+  {
+   "id": "E10_S044",
+   "para": "10",
+   "beat": "4-not-a-safety-issue",
+   "text": "They were active: more than forty times wider than the roughly sixteen-thousandths of an inch generally acceptable in reinforced concrete, indicating severe yielding and possibly fractured steel.",
+   "span_start": 404.541,
+   "span_end": 414.817,
+   "cue_start": 404.541,
+   "cue_end": 414.817
+  },
+  {
+   "id": "E10_S045",
+   "para": "10",
+   "beat": "4-not-a-safety-issue",
+   "text": "On March fifteenth, the engineer said cracks looked more significant in person than in photographs. At the nine o'clock meeting with university, state, contractor, and inspector, he still found no safety concern.",
+   "span_start": 414.817,
+   "span_end": 425.697,
+   "cue_start": 414.817,
+   "cue_end": 425.697
+  },
+  {
+   "id": "E10_S046",
+   "para": "11",
+   "beat": "5-retensioning",
+   "text": "The remedy was to re-tension member eleven: two rods, in fifty-kip increments, to two hundred eighty kips each, five hundred sixty thousand pounds in total.",
+   "span_start": 425.697,
+   "span_end": 436.677,
+   "cue_start": 425.697,
+   "cue_end": 436.677
+  },
+  {
+   "id": "E10_S047",
+   "para": "11",
+   "beat": "5-retensioning",
+   "text": "FIGG said this would restore its pre-existing condition in the casting yard, where cracks were smaller. Treated as restoration, not a design change, the plan got no independent peer review and was not signed and sealed as one.",
+   "span_start": 436.677,
+   "span_end": 451.157,
+   "cue_start": 436.677,
+   "cue_end": 451.157
+  },
+  {
+   "id": "E10_S048",
+   "para": "11",
+   "beat": "5-retensioning",
+   "text": "But the bridge was not in its earlier condition. Supports differed, cracks had grown, the node's upper part had dislocated northward, and internal steel may have yielded or fractured.",
+   "span_start": 451.157,
+   "span_end": 462.937,
+   "cue_start": 451.157,
+   "cue_end": 462.937
+  },
+  {
+   "id": "E10_S049",
+   "para": "11",
+   "beat": "5-retensioning",
+   "text": "The inspector learned of the operation only at nine o'clock, too late to have its post-tensioning inspector on site.",
+   "span_start": 462.937,
+   "span_end": 469.557,
+   "cue_start": 462.937,
+   "cue_end": 469.557
+  },
+  {
+   "id": "E10_S050",
+   "para": "11",
+   "beat": "5-retensioning",
+   "text": "This rushed work proceeded over an open road.",
+   "span_start": 469.557,
+   "span_end": 473.357,
+   "cue_start": 469.557,
+   "cue_end": 473.357
+  },
+  {
+   "id": "E10_S051",
+   "para": "12",
+   "beat": "5-retensioning",
+   "text": "Nobody closed Southwest Eighth Street. Nobody stopped work, ordered shoring, or cleared people from beneath the span. Bolton-Perez could direct closures acting with the university and state.",
+   "span_start": 473.357,
+   "span_end": 486.177,
+   "cue_start": 473.357,
+   "cue_end": 486.177
+  },
+  {
+   "id": "E10_S052",
+   "para": "12",
+   "beat": "5-retensioning",
+   "text": "The state had plenary authority over its right-of-way. The university could suspend work. M C M and FIGG knew how to request closures and had before.",
+   "span_start": 486.177,
+   "span_end": 497.113,
+   "cue_start": 486.177,
+   "cue_end": 497.113
+  },
+  {
+   "id": "E10_S053",
+   "para": "12",
+   "beat": "5-retensioning",
+   "text": "Instead, six of eight lanes stayed open while workers applied final stress to a failing node. At about one forty-six, concrete blew out north of member twelve.",
+   "span_start": 497.113,
+   "span_end": 507.473,
+   "cue_start": 497.113,
+   "cue_end": 507.473
+  },
+  {
+   "id": "E10_S054",
+   "para": "12",
+   "beat": "5-retensioning",
+   "text": "The truss lost stability, canopy and deck fractured, and the span fell in less than two seconds onto stopped vehicles.",
+   "span_start": 507.473,
+   "span_end": 515.533,
+   "cue_start": 507.473,
+   "cue_end": 515.533
+  },
+  {
+   "id": "E10_S055",
+   "para": "12",
+   "beat": "5-retensioning",
+   "text": "Re-tensioning delivered the final force that completed the failure.",
+   "span_start": 515.533,
+   "span_end": 518.873,
+   "cue_start": 515.533,
+   "cue_end": 518.873
+  },
+  {
+   "id": "E10_S056",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "The ledger has five names on the severity of the outcome, and a sixth on the missed check.",
+   "span_start": 518.873,
+   "span_end": 524.993,
+   "cue_start": 518.873,
+   "cue_end": 524.993
+  },
+  {
+   "id": "E10_S057",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "FIGG designed a node for nearly half the real demand and credited it with capacity it did not have.",
+   "span_start": 524.993,
+   "span_end": 531.173,
+   "cue_start": 524.993,
+   "cue_end": 531.173
+  },
+  {
+   "id": "E10_S058",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Louis Berger certified a peer review that never examined the nodes or construction stages. FIGG's engineer of record repeatedly dismissed structural cracking that was more than forty times accepted width.",
+   "span_start": 531.173,
+   "span_end": 542.893,
+   "cue_start": 531.173,
+   "cue_end": 542.893
+  },
+  {
+   "id": "E10_S059",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Then M C M, FIGG, Bolton-Perez, the university, and the Florida Department of Transportation all failed to stop the work and close the road when the cracking became unacceptable.",
+   "span_start": 542.893,
+   "span_end": 554.873,
+   "cue_start": 542.893,
+   "cue_end": 554.873
+  },
+  {
+   "id": "E10_S060",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Six people died under a bridge that had been warning its builders for nineteen days. The cracks were photographed.",
+   "span_start": 554.873,
+   "span_end": 561.693,
+   "cue_start": 554.873,
+   "cue_end": 561.693
+  },
+  {
+   "id": "E10_S061",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "The meeting was held. The road stayed open. Investigators afterward urged rules requiring exactly what had not happened: close the bridge and the road beneath it, shore the full weight, and keep traffic away until independent engineers understood the cracks.",
+   "span_start": 561.693,
+   "span_end": 578.193,
+   "cue_start": 561.693,
+   "cue_end": 578.193
+  }
+ ]
+}

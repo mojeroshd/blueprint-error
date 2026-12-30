@@ -1,0 +1,36 @@
+claim_id,claim,status,source,claim_value
+C01,Collapse about 1:46 p.m. Thu Mar 15 2018; failure at member 11/12 nodal connection to deck,confirmed,NTSB HAR-19/02 Abstract; Exec Summary p.xiv; s1.1.2 p.3,15;2018;11;12
+C02,"Main span 174 ft fell about 18.5 ft onto SW 8th Street, eight-lane roadway (4 through +1 left-turn eastbound, 3 westbound); 2 westbound lanes closed, 1 westbound + all 5 eastbound open",confirmed,Abstract; Exec Summary p.xiv; s1.1.1 pp.1-2,174;18.5;8;2;1;5
+C03,8 vehicles fully/partly crushed; 1 bridge worker + 5 vehicle occupants died (6 killed); 5 bridge workers + 5 others injured (10 injured),confirmed,Abstract; s1.2 Table 1 p.5,8;1;5;6;10
+C04,Main span weighed 950 tons when moved Mar 10 by two SPMTs,confirmed,s1.6.4 p.28,950;10;2
+C05,"Total design 273 ft = 174 ft main + 99 ft back span over Tamiami Canal, back span/pylon/pipes not yet built",confirmed,s1.3.2 pp.7-8,273;174;99
+C06,"Single-plane concrete truss, 12 members centerline, deck=bottom chord canopy=top chord; 10 steel pipes dampen vibration, not load-carrying; no similar design found",confirmed,s1.3.2-1.3.3 pp.7-10,12;10
+C07,"Nonredundant single load path; FIGG used redundancy factor 1.00, AASHTO recommends at least 1.05 for nonredundant members",confirmed,Findings 4 p.100; s1.3.3 p.10; s2.7 pp.98-99,1.00;1.05
+C08,"Parties: FIU owner/LAP local agency, FDOT oversight, MCM design-build, FIGG designer/EOR, Bolton Perez CEI, Louis Berger peer reviewer",confirmed,s1.3.1 pp.6-7; s1.5,
+C09,"FIGG design models used <1000 kips interface shear demand at 11/12; its longitudinal completed-bridge model about 2000 kips, not used, no rationale",confirmed,"s2.3.3.1 pp.76-78, Fig.27",1000;2000;11;12
+C10,FHWA postcollapse demand at 11/12 about 1806-1846 kips across 4 models (narration approx 1835); FIGG underestimated by about 850 kips / 46 percent; demand nearly twice design,confirmed,Table 6 p.77; s2.3.3.2 p.78; Exec Summary p.xv,1835;850;46
+C11,"Capacity overestimate: Pc used 1.25 upper-bound factor instead of lower-bound investigation (0.90 recommended, FHWA check 1.0) and counted transient pedestrian load as permanent; capacity overestimated about 25 percent",confirmed,s1.8.1.2 pp.45-46; s2.3.2.2 pp.73-74; Finding 7 p.100,1.25;0.90;25
+C12,Only 8 size-7 rebars / 4.8 sq in across 11/12 interface; corrected example needed about 13 additional sq in,confirmed,s2.3.3.2 pp.79-80,8;7;4.8;13
+C13,Node contained 4 hollow vertical pipe sleeves + horizontal drain pipe voids weakening it,confirmed,s1.6.3 p.23; Finding 14 p.101,4
+C14,"Even roughened to 0.25 in amplitude cold joint, node 11/12 lacked sufficient capacity; plans inconsistently specified roughening",confirmed,Findings 5-6 p.100; s1.6.2.2 p.22,0.25
+C15,Category 2 complex structure required comprehensive independent peer review by prequalified firm,confirmed,s1.9.1 pp.47-48,2
+C16,Louis Berger bid 110000 dollars thorough scope; fee revised to 61000; schedule 10 weeks cut to 7 weeks,confirmed,s1.9.2.1 pp.49-50,110000;61000;10;7
+C17,Louis Berger did not analyze nodal areas or construction stages; engineer said nodes suggested but budget/time not agreed; modeled completed structure only,confirmed,s1.9.2.2 p.50; Exec Summary p.xv,
+C18,Louis Berger not FDOT-qualified for work type 4.3.1 complex bridge design-concrete; website listing was FDOT technical error; signed/sealed 100 percent certifications; no 90 percent certification letters,confirmed,s1.9.2.2-1.9.3 pp.50-52; Finding 16 p.101,90;100
+C19,"Feb 24 2018 falsework removal: loud distinct cracking sound, crack at 11/12 node and similar at 1/2; 19 days before Mar 15 collapse (Exec Summary: cracks grew over next 19 days)",confirmed,s1.7.1 p.34; s2.4.1 p.81; Exec Summary p.xv,24;19;11;12
+C20,"Bolton Perez crack reports Feb 13, Feb 28, Mar 13",confirmed,s1.7.1 p.34,13;28;13
+C21,Concrete and steel materials not a factor; jack operating as expected,confirmed,Findings 2-3 p.100; s1.10 pp.53-54,
+C22,"Mar 10 SPMT move finished 12:30 p.m., road fully closed for move; members 2 and 11 detensioned after placement, cracking grew significantly",confirmed,s1.6.4-1.6.5 pp.28-32; s1.7.2 pp.34-35; s2.6.1 p.92,10;2;11
+C23,"Mar 12 4:51 p.m. MCM emailed FIGG 16 photos incl 2 of node 11/12, some cracks rather large and of concern, asked advice",confirmed,s1.7.2 p.35,12;16;2
+C24,Mar 13 9:45 a.m. FIGG: We do not see this as a safety issue; 4:13 p.m. EOR voicemail to FDOT no issue/not concerned; 5:18 p.m. confirmed not a safety issue,confirmed,Table 2 p.36; s1.7.2 p.35,13
+C25,"Acceptable crack width about 0.016 in; FIU structural cracks more than 40 times larger, indicating severe yielding / possible fracture",confirmed,s1.7 p.33; s2.6.1 pp.92-93; s2.6.3 p.97,0.016;40
+C26,"Mar 15 about 8 a.m. EOR viewed cracks, said more significant in person than photographs (Bolton Perez minutes); 9 a.m. meeting FIGG: no safety concern re cracks/minor spalls",confirmed,s1.7.3 pp.36-37; Table 2 p.36,15;8;9
+C27,"Retensioning member 11: two PT rods to 280 kips each in 50-kip increments, 560000 lb total",confirmed,s1.7.4 pp.38-39,11;280;50;560000
+C28,"EOR said retensioning returns to pre-existing condition, not design change, so no independent peer review; NTSB: it was design change requiring peer review + sign/seal",confirmed,s1.7.4 p.39; s2.6.2.1 pp.94-95; Finding 21 p.101,
+C29,"Supports differed, cracks grown, node dislocated northward, steel yielded/fractured: retensioning could not restore precracking condition; final stressing force caused failure",confirmed,s2.6.2.1 pp.94-95,
+C30,"Bolton Perez learned of retensioning only Mar 15 9 a.m., PT inspector (Corradino) not onsite; rushed change order Mar 14",confirmed,s1.7.4-1.7.5 pp.39-40,15;9;14
+C31,"Authority: Bolton Perez could direct/authorize closures in concert with FDOT/FIU; FDOT plenary authority state ROW; FIU could suspend work; FIGG/MCM had requested closures before (full closure for move, 2-lane blanket)",confirmed,s1.11.1 pp.55-58; s2.6.2.2 pp.95-96; Findings 25-26 p.102,2
+C32,"Collapse sequence under 2 seconds: blowout north of member 12, truss lost geometric stability, canopy/deck fractured, traffic stopped at red light",confirmed,s1.4 pp.11-13; s1.1.2 p.3,2;12
+C33,"Probable cause FIGG load/capacity errors 11/12; contributing Louis Berger inadequate review + EOR crack dismissal/no peer review of remedial plan; severity failure of MCM, FIGG, Bolton Perez, FIU, FDOT to cease work/close road",confirmed,Probable Cause p.103; Exec Summary p.xiv,11;12
+C34,"Recommendations incl close bridge+road, shore full weight, restrict traffic when structural cracks detected (FDOT LAP revision H-19-27 etc)",confirmed,Recommendations pp.104-105; s2.6.3 p.97,
+C35,"EndCard NEXT Grenfell Tower unproduced vs series-catalogue E1-E9 list, queue empty",confirmed,repo docs/series-catalogue.json updated 2026-12-30,1;9
