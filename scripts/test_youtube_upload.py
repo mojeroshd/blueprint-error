@@ -222,7 +222,72 @@ class OAuthHelperTests(unittest.TestCase):
         self.assertIn("youtube.force-ssl", url)
 
 
+class DraftRefusalTests(unittest.TestCase):
+    """540p draft mode (2026-12-29): only a 1080p final may
+    upload; every draft shape refuses, fail closed."""
+
+    def _video(self, tmp, name="final.mp4"):
+        v = Path(tmp) / name
+        v.write_bytes(b"x" * 10)
+        return v
+
+    def test_1080p_final_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(1080, up.refuse_draft_video(
+                self._video(tmp), probe=lambda _p: 1080))
+
+    def test_540p_height_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(up.UploadError, "540p"):
+                up.refuse_draft_video(self._video(tmp),
+                                      probe=lambda _p: 540)
+
+    def test_unprobeable_height_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(up.UploadError,
+                                        "cannot be probed"):
+                up.refuse_draft_video(self._video(tmp),
+                                      probe=lambda _p: None)
+
+    def test_draft_name_refuses_even_at_1080(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("e07-540p-draft.mp4", "final-DRAFT.mp4"):
+                with self.assertRaises(up.UploadError):
+                    up.refuse_draft_video(
+                        self._video(tmp, name),
+                        probe=lambda _p: 1080)
+
+    def test_draft_sidecar_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._video(tmp)
+            (Path(tmp) / "final.mp4.draft.json").write_text("{}")
+            with self.assertRaisesRegex(up.UploadError, "draft"):
+                up.refuse_draft_video(v, probe=lambda _p: 1080)
+
+    def test_upload_stream_refuses_draft_before_any_request(self):
+        def forbidden(*a, **k):
+            raise AssertionError("http called for a draft")
+        body = up.build_video_body(
+            up.parse_publication_package(PACKAGE))
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(up, "_probe_video_height",
+                                  return_value=540):
+            with self.assertRaisesRegex(up.UploadError, "540p"):
+                up._resumable_upload_stream(
+                    "token", body, self._video(tmp),
+                    http=forbidden)
+
+
 class ResumableTests(unittest.TestCase):
+    def setUp(self):
+        # The dummy byte files below are not probeable
+        # videos; the 1080p-final proof is stubbed here and
+        # exercised for real in DraftRefusalTests.
+        _p = mock.patch.object(up, "_probe_video_height",
+                               return_value=1080)
+        _p.start()
+        self.addCleanup(_p.stop)
+
     def test_range_offset(self):
         self.assertEqual(up.parse_range_offset("bytes=0-99"), 100)
         self.assertEqual(up.parse_range_offset(None), 0)

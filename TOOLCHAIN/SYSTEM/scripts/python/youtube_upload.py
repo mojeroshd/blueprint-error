@@ -1028,9 +1028,69 @@ def resumable_upload(token, video_body, video_path,
         token, video_body, video_path, http=http)
 
 
+# 540p draft refusal (owner-approved toolchain exception,
+# 2026-12-29): Render #1 may be a 540p draft for review;
+# only a 1080p final may ever reach YouTube. Every upload
+# goes through _resumable_upload_stream, which refuses —
+# fail closed — a file named as a draft, a file with a
+# draft sidecar beside it, a file whose video height is
+# under FINAL_MIN_HEIGHT, and a file whose height cannot
+# be probed at all.
+FINAL_MIN_HEIGHT = 1080
+DRAFT_NAME_MARKERS = ("540p", "draft")
+
+
+def _probe_video_height(video_path):
+    """The first video stream's height (ffprobe), or None
+    when it cannot be probed."""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams",
+             "v:0", "-show_entries", "stream=height",
+             "-of", "json", str(video_path)],
+            capture_output=True, text=True, timeout=120)
+        return int(json.loads(r.stdout)["streams"][0]["height"])
+    except (OSError, subprocess.SubprocessError, ValueError,
+            KeyError, IndexError, TypeError):
+        return None
+
+
+def refuse_draft_video(video_path, probe=None):
+    """Raise UploadError unless video_path is provably a
+    1080p final (see the block comment above)."""
+    video_path = Path(video_path)
+    name = video_path.name.lower()
+    for marker in DRAFT_NAME_MARKERS:
+        if marker in name:
+            raise UploadError(
+                f"refusing: {video_path.name} is named as a "
+                f"'{marker}' render — 540p drafts never "
+                f"upload; only the 1080p final may")
+    for side in (video_path.with_name(video_path.name + ".draft.json"),
+                 video_path.with_suffix(".draft.json")):
+        if side.exists():
+            raise UploadError(
+                f"refusing: draft metadata {side.name} sits "
+                f"beside {video_path.name} — 540p drafts never "
+                f"upload; only the 1080p final may")
+    height = (probe or _probe_video_height)(video_path)
+    if height is None:
+        raise UploadError(
+            f"refusing: the video height of {video_path.name} "
+            f"cannot be probed, so it is not proven a 1080p "
+            f"final (fail closed)")
+    if height < FINAL_MIN_HEIGHT:
+        raise UploadError(
+            f"refusing: {video_path.name} is {height}p — only "
+            f"{FINAL_MIN_HEIGHT}p finals upload (540p drafts "
+            f"never do)")
+    return height
+
+
 def _resumable_upload_stream(token, video_body, video_path, http=http_request):
     assert_private(video_body)
     video_path = Path(video_path)
+    refuse_draft_video(video_path)
     size = video_path.stat().st_size
     metadata = json.dumps(video_body).encode()
     status, headers, _ = http("POST", UPLOAD_BASE + "/videos?uploadType=resumable&part=snippet,status", {

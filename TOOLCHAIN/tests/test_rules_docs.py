@@ -895,6 +895,25 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('select(.prerelease)', cleanup)
         self.assertIn('startswith("render-inputs")', cleanup)
         self.assertIn('[ "$tag" = "$INPUTS_TAG" ] && continue', cleanup)
+        # 540p draft mode (owner-approved exception 2026-12-29):
+        # the resolution input (1080p default) reaches every
+        # render_chunks run, the draft film is named and
+        # sidecar-tagged, and the docs carry the max-r2 fast path.
+        self.assertIn('      resolution:\n', render)
+        self.assertIn('default: "1080p"', render)
+        self.assertIn("RENDER_RESOLUTION: ${{ inputs.resolution || '1080p' }}",
+                      render)
+        self.assertIn('out/final-540p-draft.mp4.draft.json', render)
+        upload = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
+                  'youtube_upload.py').read_text(encoding='utf-8')
+        self.assertIn('refuse_draft_video(video_path)', upload)
+        stage_doc = (ROOT / 'docs/STAGE_RULES.md').read_text(
+            encoding='utf-8')
+        line_doc = (ROOT / 'docs/PRODUCTION-LINE.md').read_text(
+            encoding='utf-8')
+        for doc in (stage_doc, line_doc):
+            self.assertIn('Render #1 at `540p`', doc)
+            self.assertIn('Render #2 at `1080p`', doc)
         personal = re.compile(
             r'[A-Za-z0-9._%+-]+@(gmail|atomicmail)\.[A-Za-z]{2,}')
         for name in ('docs/DECISIONS.md', 'docs/RUNBOOK.md',

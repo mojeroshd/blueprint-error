@@ -910,6 +910,74 @@ class CodeRabbitRound3Tests(unittest.TestCase):
             for f in fab), fab)
 
 
+class DraftResolutionTests(unittest.TestCase):
+    """540p draft mode (owner-approved exception,
+    2026-12-29): pixel-sharpness/OCR legs advisory on a
+    draft; audio/duration/integrity legs still block;
+    1080p unchanged."""
+
+    def setUp(self):
+        self._saved = (fg.ADVISORY_CHECKS, dict(fg._DRAFT))
+
+        def _restore():
+            fg.ADVISORY_CHECKS = self._saved[0]
+            fg._DRAFT.clear()
+            fg._DRAFT.update(self._saved[1])
+        self.addCleanup(_restore)
+
+    def _checks(self):
+        ids = list(fg.CHECK_IDS) + ["sync_offset", "eye_framing",
+                                    "counter_film"]
+        return ids, {cid: [] for cid in ids}
+
+    def test_1080p_keeps_every_leg_blocking(self):
+        self.assertEqual(1.0, fg.enable_draft_mode("1080p"))
+        self.assertEqual(fg.ADVISORY_CHECKS, frozenset({"loudness"}))
+        ids, checks = self._checks()
+        checks["counter_film"].append("value not on film")
+        checks["eye_framing"].append("eyes cropped")
+        self.assertEqual(2, len(fg.blocking_fails(checks, ids)))
+        adv = [{"id": "unexpected_text_scan", "verdict": "FAIL",
+                "blocking": True, "detail": "x"}]
+        self.assertEqual(1, len(fg.advisory_blocking_fails(adv)))
+
+    def test_540p_demotes_pixel_and_ocr_legs_only(self):
+        self.assertEqual(0.5, fg.enable_draft_mode("540p"))
+        ids, checks = self._checks()
+        checks["counter_film"].append("value not on film")
+        checks["eye_framing"].append("eyes cropped")
+        self.assertEqual([], fg.blocking_fails(checks, ids))
+        self.assertIn("counter_film=ADVISORY-FAIL",
+                      fg.checks_line(checks, ids))
+        adv = [{"id": "unexpected_text_scan", "verdict": "FAIL",
+                "blocking": True, "detail": "x"}]
+        self.assertEqual([], fg.advisory_blocking_fails(adv))
+        # audio, duration and film-integrity legs still block
+        for cid in ("frame_count", "av_parity", "silence",
+                    "black", "media", "sync_offset"):
+            _, checks = self._checks()
+            checks[cid].append("broken")
+            self.assertEqual(1, len(fg.blocking_fails(checks, ids)),
+                             cid)
+
+    def test_draft_media_spec_scales_geometry_only(self):
+        spec = fg.load_spec(fg.DEFAULT_SPEC)["media"] \
+            if hasattr(fg, "load_spec") else None
+        spec = spec or {"width": 1920, "height": 1080,
+                        "codec": "h264"}
+        d = fg.draft_media_spec(spec, 0.5)
+        self.assertEqual((960, 540), (d["width"], d["height"]))
+        self.assertEqual({k: v for k, v in spec.items()
+                          if k not in ("width", "height")},
+                         {k: v for k, v in d.items()
+                          if k not in ("width", "height")})
+        self.assertIs(fg.draft_media_spec(spec, 1.0), spec)
+
+    def test_unknown_resolution_fails_closed(self):
+        with self.assertRaises(ValueError):
+            fg.enable_draft_mode("720p")
+
+
 class NumberCardS6Tests(unittest.TestCase):
     def test_plain_numbercard_plate_over_numeric_fails(self):
         import validate_shotlist as vs

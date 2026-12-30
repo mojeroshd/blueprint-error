@@ -109,9 +109,25 @@ on:
         required: false
         default: ""
         type: string
+      resolution:
+        description: "1080p = final (default); 540p = fast Render #1 draft (Remotion --scale=0.5, 960x540, same layout and audio; pixel/OCR gates advisory; never uploadable)"
+        required: false
+        default: "1080p"
+        type: choice
+        options:
+          - "1080p"
+          - "540p"
 
 permissions:
   contents: read
+
+# 540p draft mode (owner-approved toolchain exception,
+# 2026-12-29): every render_chunks.py invocation of the run
+# (plan, chunk batches, probes, join) reads the resolution
+# from here, so the whole run shares one geometry. 1080p
+# renders exactly as before.
+env:
+  RENDER_RESOLUTION: ${{ inputs.resolution || '1080p' }}
 
 jobs:
   plan:
@@ -877,9 +893,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: out/check_render-outcomes-cache.json
-          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: check-render-outcomes-${{ inputs.resolution || '1080p' }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            check-render-outcomes-${{ github.ref_name }}-
+            check-render-outcomes-${{ inputs.resolution || '1080p' }}-${{ github.ref_name }}-
       - name: Join, verify and gate
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
@@ -932,7 +948,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: out/check_render-outcomes-cache.json
-          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: check-render-outcomes-${{ inputs.resolution || '1080p' }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify the join rendered nothing
         # v2.12 item 3: the run record is the proof — every
         # render phase must be a carry (carried, 0 seconds).
@@ -1072,6 +1088,30 @@ jobs:
               sys.exit(1)
           print(f"final_gates:final PASS bound to {sha}")
           EOF
+      - name: Name the 540p draft film
+        # 540p draft mode (2026-12-29): the draft film is
+        # renamed *-540p-draft.mp4 with a .draft.json sidecar
+        # (resolution, scale, film sha256, run id), AFTER the
+        # verdict step above judged out/final.mp4.
+        # youtube_upload.py refuses any draft (name, sidecar,
+        # or height under 1080) — only a 1080p final uploads.
+        if: always() && inputs.resolution == '540p'
+        run: |
+          if [ -f out/final.mp4 ]; then
+            mv out/final.mp4 out/final-540p-draft.mp4
+            python3 - <<'EOF'
+          import hashlib, json, os
+          film = "out/final-540p-draft.mp4"
+          sha = hashlib.sha256(open(film, "rb").read()).hexdigest()
+          json.dump({"draft": True, "resolution": "540p",
+                     "scale": 0.5, "width": 960, "height": 540,
+                     "film_sha256": sha,
+                     "run_id": os.environ.get("GITHUB_RUN_ID"),
+                     "uploadable": False},
+                    open(film + ".draft.json", "w"), indent=1)
+          print(f"540p DRAFT film {film} ({sha}) — review only, never uploadable")
+          EOF
+          fi
       - name: Upload finished segments
         # Decoupled from the gate verdict (shora synthesis
         # decision 2): the segments were produced and are
@@ -1091,6 +1131,7 @@ jobs:
           path: |
             out/*.mp4
             !out/final.mp4
+            !out/final-540p-draft.mp4
             out/band-off/*.mp4
             out/band-off-segments.json
             out/check_render-outcomes.json
@@ -1119,8 +1160,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: final-film
-          path: out/final.mp4
+          name: ${{ inputs.resolution == '540p' && 'final-film-540p-draft' || 'final-film' }}
+          path: |
+            out/final.mp4
+            out/final-540p-draft.mp4
+            out/final-540p-draft.mp4.draft.json
           retention-days: 1
           if-no-files-found: ignore
 
