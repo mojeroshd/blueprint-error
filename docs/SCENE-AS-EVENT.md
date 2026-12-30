@@ -224,3 +224,20 @@ Beats (`stage.at` / `entry.at`) are shot-local seconds inside
 reveal end; the completed object holds >= 1.5 s. A figure carries
 value + valueText + claim together. This channel's primary kind:
 `cross_section`.
+
+**One hero member across the episode (owner 2026-12-30, Hero Object
+PR #2).** The cross-section recurs: each appearance declares
+`chart.section_id` (the member's identity) + `chart.stage` (1, 2,
+3 ... in shot order). Stages reached in earlier appearances are
+listed first with `carried: true` and no `at` — they stand complete
+from the first frame (load arrows pressing, stress field hot, crack
+at full length) — and each appearance adds at least one new stage
+on its own beat, later in load -> stress -> crack -> failure than
+anything carried. `validate_shotlist.check_hero_section_stages`
+refuses a skipped stage number, a dropped or changed carried stage,
+a carried stage no earlier appearance reached, a replayed earlier
+phase (load/stress never step back, the crack never shortens), any
+appearance after failure (terminal), and a changed member or
+`crack_at`. #27's grammar has no unload phase, so there is no
+documented unload to exempt. Carried stages are not pacing events;
+each new stage is. Tests: `tools/hero_section_stages_tests.py`.

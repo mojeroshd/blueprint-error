@@ -2519,14 +2519,16 @@ def in_shot_event_beats(shot):
                 raw.append(cp["delta"].get("at"))
     # HeroObject (PR #27): every cross_section stage (load ->
     # stress -> crack -> failure) and every ledger entry animates
-    # in at its own shot-local beat — each one is a visual event.
+    # in at its own shot-local beat — each one is a visual event
+    # (a stage carried from an earlier appearance stands, no beat).
     ch = props.get("chart")
     if shot.get("template") == "HeroObject" and isinstance(ch, dict):
         key = {"cross_section": "stages",
                "ledger": "entries"}.get(ch.get("kind"))
         if key and isinstance(ch.get(key), list):
             raw.extend(x.get("at") for x in ch[key]
-                       if isinstance(x, dict))
+                       if isinstance(x, dict)
+                       and x.get("carried") is not True)
     out = {_beat_seconds(shot, at, dur) for at in raw if at is not None}
     out.discard(None)
     return sorted(out)
@@ -2689,6 +2691,100 @@ def check_document_format(v, shots, ep_num, pool_assets=None):
         if not isinstance(q, dict) or not str(q.get("text") or "").strip():
             v.add(f"{sid}: {era}: a source-chip QuoteCard needs the "
                   f"verbatim line in props.quote.text", check_id=cid)
+
+
+# HERO SECTION STAGES (owner order 2026-12-30, Hero Object PR #2):
+# a HeroObject cross_section that declares chart.section_id +
+# chart.stage is one appearance of the episode's recurring hero
+# member. Over the shotlist (shot order) the appearances of one
+# section_id carry stages 1, 2, 3 ..., keep the same member and
+# crack position, and are CUMULATIVE: every stage of the previous
+# appearance is carried unchanged (same phase/label/figure, marked
+# carried: true, no beat, standing complete from the first frame)
+# and the appearance adds >= 1 new stage on its own beat, later in
+# the canonical load -> stress -> crack -> failure order than
+# anything carried. So load and stress never step back, the crack
+# never shortens, and failure is terminal: nothing follows a failed
+# member. (#27's grammar has no unload phase, so no documented
+# unload exists to exempt.) check_id validator.template_caps_totals.
+def _hero_stage_key(st):
+    return (st.get("phase"), st.get("label"), st.get("value"),
+            st.get("valueText"), st.get("claim"))
+
+
+def check_hero_section_stages(v, shots):
+    cid = 'validator.template_caps_totals'
+    order = ("load", "stress", "crack", "failure")
+    seen = {}
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") != "HeroObject":
+            continue
+        chart = (s.get("props") or {}).get("chart")
+        if not isinstance(chart, dict) \
+                or chart.get("kind") != "cross_section":
+            continue
+        xid, stage = chart.get("section_id"), chart.get("stage")
+        if xid is None and stage is None:
+            continue
+        sid = s.get("shot_id")
+        if not (isinstance(xid, str) and xid.strip()) or not (
+                isinstance(stage, int) and not isinstance(stage, bool)
+                and stage >= 1):
+            v.add(f"{sid}: HeroObject section_id (non-empty string) "
+                  f"and stage (integer >= 1) are declared together",
+                  check_id=cid)
+            continue
+        stages = [x for x in chart.get("stages") or []
+                  if isinstance(x, dict)]
+        member = chart.get("member") or {}
+        member = (member.get("label"), member.get("profile"),
+                  chart.get("crack_at", 0.62))
+        prev = seen.get(xid)
+        want = prev["stage"] + 1 if prev else 1
+        if stage != want:
+            v.add(f"{sid}: section {xid!r} appears at stage {stage}; "
+                  f"its appearances run 1, 2, 3 ... in shot order, so "
+                  f"this one is stage {want}", check_id=cid)
+        if prev and prev["failed"]:
+            v.add(f"{sid}: section {xid!r} failed in {prev['shot']} — "
+                  f"failure is terminal: nothing follows a failed "
+                  f"member", check_id=cid)
+        if prev and member != prev["member"]:
+            v.add(f"{sid}: section {xid!r} stage {stage} changes the "
+                  f"member / crack position {prev['member']} -> "
+                  f"{member} — one hero object keeps its section",
+                  check_id=cid)
+        carried = [_hero_stage_key(x) for x in stages
+                   if x.get("carried") is True]
+        old = prev["stages"] if prev else []
+        for k in old:
+            if k not in carried:
+                v.add(f"{sid}: section {xid!r} stage {stage} drops or "
+                      f"changes the {k[0]} stage {k[1]!r} from "
+                      f"{prev['shot']} — every earlier stage is carried "
+                      f"unchanged (carried: true)", check_id=cid)
+        for k in carried:
+            if k not in old:
+                v.add(f"{sid}: section {xid!r} stage {stage} marks the "
+                      f"{k[0]} stage {k[1]!r} carried, but no earlier "
+                      f"appearance reached it — a new stage plays on "
+                      f"its own beat", check_id=cid)
+        reached = max((order.index(k[0]) for k in old if k[0] in order),
+                      default=-1)
+        for x in stages:
+            if x.get("carried") is True or x.get("phase") not in order:
+                continue
+            if order.index(x["phase"]) <= reached:
+                v.add(f"{sid}: section {xid!r} stage {stage} plays "
+                      f"{x['phase']} again after {prev['shot']} reached "
+                      f"{order[reached]} — the progression never "
+                      f"regresses (load/stress never step back, the "
+                      f"crack never shortens)", check_id=cid)
+        seen[xid] = {"stage": stage, "member": member, "shot": sid,
+                     "stages": [_hero_stage_key(x) for x in stages],
+                     "failed": prev is not None and prev["failed"]
+                     or any(x.get("phase") == "failure"
+                            for x in stages)}
 
 
 def hero_photo_problems(path):
@@ -8646,6 +8742,10 @@ def _main_inner(v: Violations) -> int:
     check_hero_photo_quality(v, shots, _ep_num,
                              pool_assets=pool.get("assets", {}),
                              assets_dir=args.assets_dir)
+    # Hero Object PR #2 (owner 2026-12-30): a staged HeroObject
+    # cross_section accumulates across its appearances.
+    with v.check('validator.template_caps_totals'):
+        check_hero_section_stages(v, shots)
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----
@@ -9165,7 +9265,7 @@ def _main_inner(v: Violations) -> int:
 
                     if kind == "cross_section":
                         for k in chart:
-                            if k not in ("kind", "reveal", "out", "member", "stages", "crack_at"):
+                            if k not in ("kind", "reveal", "out", "member", "stages", "crack_at", "section_id", "stage"):
                                 v.add(f"{sid}: {_ho} cross_section undeclared chart key {k!r}", check_id='validator.template_caps_totals')
                         member = chart.get("member") or {}
                         _str_check(v, sid, member.get("label"), L["label_max_chars"], f"{_ho} member label")
@@ -9192,7 +9292,19 @@ def _main_inner(v: Violations) -> int:
                                 prev_pi = pi
                             _str_check(v, sid, st.get("label"), L["label_max_chars"], f"{_ho} stage {i} label")
                             _ho_value(st, f"stage {i}", False)
-                        _ho_beats(stages, "stage")
+                            if st.get("carried") is not None:
+                                if st.get("carried") is not True:
+                                    v.add(f"{sid}: {_ho} stage {i} carried must be true when present", check_id='validator.template_caps_totals')
+                                if "section_id" not in chart:
+                                    v.add(f"{sid}: {_ho} stage {i} is carried but the cross_section declares no section_id/stage", check_id='validator.template_caps_totals')
+                                if st.get("at") is not None:
+                                    v.add(f"{sid}: {_ho} stage {i} is carried — it stands from the first frame and carries no at", check_id='validator.template_caps_totals')
+                                if any(isinstance(x, dict) and x.get("carried") is not True for x in stages[:i]):
+                                    v.add(f"{sid}: {_ho} stage {i} is carried but follows a new stage — carried stages come first", check_id='validator.template_caps_totals')
+                        _fresh = [st for st in stages if isinstance(st, dict) and st.get("carried") is not True]
+                        if stages and not _fresh:
+                            v.add(f"{sid}: {_ho} every cross_section stage is carried — each appearance adds at least one new stage on its beat", check_id='validator.template_caps_totals')
+                        _ho_beats(_fresh, "stage")
                     elif kind == "ledger":
                         for k in chart:
                             if k not in ("kind", "reveal", "out", "accounts", "entries"):
