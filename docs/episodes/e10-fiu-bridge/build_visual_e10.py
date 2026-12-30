@@ -68,8 +68,8 @@ def quote(text, attribution, kind="bridge", diagram=None):
     return ("quote", text, attribution, kind, diagram)
 def number(value, unit, claim, syncword, label, labelword):
     return ("number", value, unit, claim, syncword, label, labelword)
-def codedcard(title, sub, kind="bridge"):
-    return ("codedcard", title, sub, kind)
+def codedcard(title, sub, kind="bridge", claim=None):
+    return ("codedcard", title, sub, kind, claim)
 def chart(tpl, title, data, caption=None, kind="bridge"):
     return ("chart", tpl, title, data, caption, kind)
 def dg(layout, title, *nodes):
@@ -108,21 +108,20 @@ S(1, None, kinetic("NINETEEN DAYS. ROAD OPEN.", dg("chain", "NINETEEN DAYS OF WA
     ("PHOTOGRAPHED", "MEASURED", "photographed"),
     ("DISCUSSED", "IN MEETINGS", "discussed"))))
 S(1, ("The",2), quote("The road underneath stayed open.", "NTSB HAR-19/02", "road"))
-S(2, None, quote("At about one forty-six in the afternoon", "MIAMI — MAR 15, 2018", "bridge"))
+S(2, None, codedcard("THAT AFTERNOON", "MIAMI, FLORIDA", "bridge"))
+S(2, "March", quote("the main span of a pedestrian bridge under construction",
+    "MIAMI — MAR 15, 2018", "bridge"))
 S(2, "Miami", codedcard("MAIN SPAN DOWN", "SW 8TH STREET", "fall"))
-S(3, None, ("compare", "SPAN, WEIGHT, FALL",
-    [("MAIN SPAN (FT)", 174, "174", "C02", "one"),
-     ("WEIGHT (TONS)", 950, "950", "C04", "nine"),
-     ("FALL (FT)", 18.5, "18.5", "C02", "eighteen")], "bridge"))
-S(4, None, chart("UnitGrid2", "VEHICLES CRUSHED",
-    {"highlighted": 8, "total": 16, "countText": "8 VEHICLES", "value": 8,
-     "valueText": "8", "claim": "C03", "syncword": "Eight"},
-    "TRAFFIC STOPPED UNDERNEATH", "road"))
+S(3, None, codedcard("174 FT MAIN SPAN", "PEDESTRIAN BRIDGE", "bridge", "C02"))
+S(3, "weighed", number("950", "TONS", "C04", "nine", "TONS WEIGHED", "weighed"))
+S(3, "dropped", codedcard("18.5 FT FALL", "ONTO SW 8TH STREET", "fall", "C02"))
+S(4, None, quote("Eight vehicles were fully or partly crushed", "8 VEHICLES CRUSHED", "road"))
 S(4, "Six", number("6", "KILLED", "C03", "Six", "PEOPLE KILLED", "killed"))
 S(5, None, chart("AreaCompare", "KILLED AND INJURED",
     {"before": el("KILLED", 6, "C03"), "after": el("INJURED", 10, "C03")},
     "1 WORKER + 5 IN VEHICLES", "warning"))
-S(5, "Two", chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
+S(5, "Two", codedcard("WESTBOUND CLOSED", "UNDER THE NORTH END", "lanes"))
+S(5, "but", chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
     {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
                   el("WEST CLOSED", 2, "C02")],
      "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
@@ -136,45 +135,40 @@ S(6, "Failure", ("nodehero", "NODE 11-12",
 S(6, "met", quote("met the deck: the eleven-twelve node", "NODE 11-12", "node"))
 # --- one load path
 S(7, None, card(P11, "FIU TO SWEETWATER", "STUDENTS AND CYCLISTS"))
-S(7, "across", chart("UnitGrid2", "EIGHT-LANE HIGHWAY",
-    {"highlighted": 8, "total": 16, "countText": "8 LANES", "value": 8,
-     "valueText": "8", "claim": "C02", "syncword": "eight-lane"},
+S(7, "across", chart("ShareDonut2", "EIGHT-LANE HIGHWAY",
+    {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
+                  el("WEST CLOSED", 2, "C02")],
+     "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
     "HIGHWAY AND CANAL BELOW", "canal"))
-S(8, None, chart("WaterfallChart2", "FULL DESIGN — 174 + 99 = 273 FT",
+S(8, None, quote("full design was two hundred seventy-three feet", "273 FT FULL DESIGN", "bridge"))
+S(8, "plus", chart("WaterfallChart2", "FULL DESIGN — 174 + 99 = 273 FT",
     {"start": el("MAIN SPAN", 174, "C05"), "steps": [el("BACK SPAN", 99, "C05")],
      "total": el("FULL DESIGN", 273, "C05")},
     ("174 + 99 = 273 FEET — BACK SPAN NOT BUILT", "plus"), "bridge"))
-S(9, None, chart("UnitGrid2", "STEEL PIPES OVERHEAD",
-    {"highlighted": 10, "total": 16, "countText": "10 PIPES", "value": 10,
-     "valueText": "10", "claim": "C06", "syncword": "pipes"},
-    "NOT THE LOAD-CARRYING SYSTEM", "pylon"))
-S(10, None, chart("UnitGrid2", "CONCRETE TRUSS MEMBERS",
-    {"highlighted": 12, "total": 16, "countText": "12 MEMBERS", "value": 12,
-     "valueText": "12", "claim": "C06", "syncword": "twelve"},
-    "DECK TO CANOPY — ONE ROW", "truss"))
+S(9, None, chart("AreaCompare", "PIPES VS TRUSS MEMBERS",
+    {"before": el("STEEL PIPES", 10, "C06"), "after": el("TRUSS MEMBERS", 12, "C06")},
+    "PIPES OVERHEAD — NOT LOAD-CARRYING", "pylon"))
+S(9, "But", quote("not the main load-carrying system",
+    "NOT THE LOAD PATH", "pylon"))
+S(10, None, quote("twelve concrete truss members", "12 CONCRETE MEMBERS", "truss"))
+S(10, "joining", codedcard("DECK TO CANOPY", "JOINING BELOW TO ABOVE", "truss"))
 S(11, None, quote("Investigators found no other design like it.", "NTSB HAR-19/02", "design"))
 S(11, "Here", quote("essentially one load path", "ONE LOAD PATH", "truss"))
-S(12, None, chart("SlopeChart2", "REDUNDANCY FACTOR",
-    {"beforeLabel": "FIGG", "afterLabel": "REQUIRED", "highlight": "AT LEAST 1.05",
-     "lines": [dict(el("FIGG USED", 1.0, "C07", "1.00"), before=1.0, beforeText="1.00",
-                    after=1.0, afterText="1.00"),
-               dict(el("AT LEAST 1.05", 1.05, "C07", "1.05"), before=1.05, beforeText="1.05",
-                    after=1.05, afterText="1.05")]},
-    "TREATED AS REDUNDANT", "scale"))
-S(12, "rather", chart("AreaCompare", "NONREDUNDANT MEMBER",
+S(12, None, chart("AreaCompare", "REDUNDANCY FACTOR",
     {"before": el("FIGG USED", 1.0, "C07", "1.00"),
-     "after": el("AT LEAST", 1.05, "C07", "1.05")},
-    "1.00 USED — 1.05 REQUIRED", "scale"))
+     "after": el("AT LEAST 1.05", 1.05, "C07", "1.05")},
+    "TREATED AS REDUNDANT", "scale"))
+S(12, "rather", quote("one point zero five", "FIGG", "scale"))
 S(13, None, quote("nowhere else to send its weight", "ONE LOAD PATH", "truss"))
 # --- five parties
 S(14, None, quote("Responsibility was divided.", "NTSB HAR-19/02", "parties"))
-S(14, "The", quote("owned and administered", "FIU — OWNER", "parties"))
-S(14, "under", codedcard("FIU + FDOT", "LOCAL AGENCY AGREEMENT", "authority"))
+S(14, "The", codedcard("FIU — OWNER", "OWNED AND ADMINISTERED", "parties"))
+S(14, "under", quote("local agency agreement", "FIU + FDOT", "authority"))
 S(14, "which", quote("controlled the state road", "FDOT — STATE ROAD", "authority"))
-S(15, None, quote("design-build contractor. FIGG Bridge Engineers designed the bridge",
-    "MCM + FIGG", "design"))
-S(16, None, quote("Louis Berger independently peer-reviewed the design",
-    "BOLTON-PEREZ + BERGER", "review"))
+S(15, None, quote("design-build contractor", "MCM", "design"))
+S(15, "FIGG", codedcard("FIGG", "DESIGNED THE BRIDGE", "design"))
+S(16, None, quote("inspected construction for the university", "BOLTON-PEREZ", "inspection"))
+S(16, "Louis", codedcard("LOUIS BERGER", "INDEPENDENT PEER REVIEW", "review"))
 S(16, "That", codedcard("A SAFETY SYSTEM", "DESIGNER TO REVIEWER", "parties"))
 S(16, "designer", quote("designer, builder, inspector, owner, state overseer, and reviewer",
     "THE SAFETY SYSTEM", "parties",
@@ -182,46 +176,33 @@ S(16, "designer", quote("designer, builder, inspector, owner, state overseer, an
        ("DESIGNER", "FIGG", "designer"), ("BUILDER", "MCM", "builder"),
        ("INSPECTOR", "BOLTON-PEREZ", "inspector"))))
 S(17, None, quote("Investigators found failure at every layer", "NTSB HAR-19/02", "warning"))
-S(17, "beginning", chart("DualLineChart2", "DEMAND VS REALITY, KIPS",
-    {"series": [{"name": "DESIGN", "points": [el("NODE", 1000, "C09", "1,000"),
-                                              el("NODE", 1000, "C09", "1,000")]},
-                {"name": "FEDERAL", "points": [el("NODE", 1835, "C10", "1,835"),
-                                               el("NODE", 1835, "C10", "1,835")]}]},
-    "THE NODE THAT BROKE APART", "node"))
+S(17, "beginning", ("compare", "DEMAND VS REALITY, KIPS",
+    [("DESIGN USED", 1000, "1,000", "C09", "beginning"),
+     ("FEDERAL FOUND", 1835, "1,835", "C10", "calculations")], "node"))
 # --- demand: nearly twice
 S(18, None, quote("FIGG first underestimated demand", "FIGG — DEMAND", "demand",
     dg("chain", "DEMAND AT THE NODE",
        ("DEMAND", "UNDERESTIMATED", "underestimated"), ("SHEAR", "HORIZONTAL", "shear"),
        ("THE DECK", "CONNECTION", "deck"))))
 S(18, "It", quote("several models for construction stages", "FIGG MODELS", "design"))
-S(19, None, chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
+S(19, None, ("compare", "INTERFACE SHEAR DEMAND, KIPS",
+    [("DESIGN USED", 1000, "1,000", "C09", "models"),
+     ("FEDERAL FOUND", 1835, "1,835", "C10", "interface")], "demand"))
+S(20, None, chart("AreaCompare", "OTHER FIGG MODEL — 2,000 KIPS",
     {"before": el("DESIGN USED", 1000, "C09", "1,000"),
-     "after": el("FEDERAL FOUND", 1835, "C10", "1,835")},
-    ("DESIGN: UNDER 1,000 KIPS", "interface"), "demand"))
-S(20, None, chart("SlopeChart2", "OTHER FIGG MODEL — 2,000 KIPS",
-    {"beforeLabel": "OTHER", "afterLabel": "DESIGN", "highlight": "OTHER MODEL",
-     "lines": [dict(el("OTHER MODEL", 2000, "C09", "2,000"), before=2000, beforeText="2,000",
-                    after=2000, afterText="2,000"),
-               dict(el("DESIGN USED", 1000, "C09", "1,000"), before=1000, beforeText="1,000",
-                    after=1000, afterText="1,000")]},
+     "after": el("OTHER MODEL", 2000, "C09", "2,000")},
     "ABOUT 2,000 KIPS THERE", "demand"))
 S(20, ("FIGG",2), codedcard("FIGG", "HIGHER RESULT IGNORED", "demand"))
-S(21, None, chart("DualLineChart2", "FEDERAL DEMAND — 1,835 KIPS",
-    {"series": [{"name": "DESIGN", "points": [el("NODE", 1000, "C09", "1,000"),
-                                              el("NODE", 1000, "C09", "1,000")]},
-                {"name": "FEDERAL", "points": [el("NODE", 1835, "C10", "1,835"),
-                                               el("NODE", 1835, "C10", "1,835")]}]},
+S(21, None, chart("AreaCompare", "FEDERAL DEMAND — 1,835 KIPS",
+    {"before": el("DESIGN USED", 1000, "C09", "1,000"),
+     "after": el("FEDERAL FOUND", 1835, "C10", "1,835")},
     "ABOUT 1,835 KIPS", "demand"))
 S(21, "FIGG", chart("AreaCompare", "UNDERESTIMATED BY, KIPS",
     {"before": el("SHORTFALL", 850, "C10"), "after": el("REAL DEMAND", 1835, "C10", "1,835")},
     "ABOUT 850 KIPS — 46% LOW", "demand"))
-S(22, None, chart("SlopeChart2", "NEARLY TWICE — 1,000 VS 1,835 KIPS",
-    {"beforeLabel": "DESIGN", "afterLabel": "REAL", "highlight": "REAL LOAD",
-     "lines": [dict(el("DESIGN LOAD", 1000, "C09", "1,000"), before=1000, beforeText="1,000",
-                    after=1000, afterText="1,000"),
-               dict(el("REAL LOAD", 1835, "C10", "1,835"), before=1835, beforeText="1,835",
-                    after=1835, afterText="1,835")]},
-    "REAL LOAD VS DESIGN LOAD", "demand"))
+S(22, None, ("compare", "NEARLY TWICE, KIPS",
+    [("DESIGN LOAD", 1000, "1,000", "C09", "The"),
+     ("REAL LOAD", 1835, "1,835", "C10", "twice")], "demand"))
 # --- capacity: credited, not present
 S(23, None, quote("Then FIGG overestimated capacity.", "FIGG — CAPACITY", "capacity"))
 S(23, "Resistance", quote("Resistance depended partly on clamping", "CLAMPING AND FRICTION", "node",
@@ -237,71 +218,54 @@ S(24, None, chart("UnitGrid2", "CAPACITY OVERSTATED",
     {"highlighted": 25, "total": 100, "countText": "25 OF 100", "value": 25,
      "valueText": "25", "claim": "C11", "syncword": "inflated"},
     "OVER BY ABOUT 25 PERCENT", "capacity"))
-S(24, "The", chart("UnitGrid2", "REINFORCING BARS",
-    {"highlighted": 8, "total": 16, "countText": "8 BARS", "value": 8,
-     "valueText": "8", "claim": "C12", "syncword": "eight"},
-    "EIGHT SIZE-7 BARS ONLY", "steel"))
+S(24, "The", quote("only eight size-seven reinforcing bars", "8 SIZE-7 BARS", "steel"))
 S(24, ("about",2), number("4.8", "SQ IN", "C12", "four", "SQUARE INCHES OF STEEL", "square"))
-S(25, None, ("compare", "STEEL ACROSS THE INTERFACE",
-    [("PRESENT", 4.8, "4.8", "C12", "corrected"),
-     ("ADDITIONAL", 13, "13", "C12", "thirteen")], "steel"))
-S(25, "four", chart("UnitGrid2", "VOIDS IN THE NODE",
-    {"highlighted": 4, "total": 16, "countText": "4 SLEEVES", "value": 4,
-     "valueText": "4", "claim": "C13", "syncword": "four"},
-    "FOUR SLEEVES + A DRAIN PIPE", "node"))
+S(25, None, chart("AreaCompare", "STEEL ACROSS THE INTERFACE, SQ IN",
+    {"before": el("PRESENT", 4.8, "C12", "4.8"),
+     "after": el("ADDITIONAL NEEDED", 13, "C12", "13")},
+    "ADDITIONAL STEEL NEEDED", "steel"))
+S(25, "four", number("4", "SLEEVES", "C13", "four", "PIPE SLEEVES", "sleeves"))
 S(25, "voids", quote("load-carrying", "NODE", "node"))
 S(26, None, quote("lacked enough capacity", "NTSB HAR-19/02", "node"))
 # --- peer review (seam beat first, inserted by builder)
-S(27, None, quote("complex category-two", "LOUIS BERGER", "review"))
+S(27, None, quote("supposed to catch this", "PEER REVIEW", "review"))
+S(27, "Florida", codedcard("COMPLEX CATEGORY-TWO", "FLORIDA CLASSIFICATION", "review"))
 S(27, "requiring", quote("requiring comprehensive independent verification",
     "FLORIDA RULE", "review"))
-S(28, None, chart("SlopeChart2", "PEER-REVIEW FEE — $110,000 TO $61,000",
-    {"beforeLabel": "PROPOSED", "afterLabel": "REVISED", "highlight": "REVISED FEE",
-     "lines": [dict(el("THOROUGH SCOPE", 110000, "C16", "110,000"), before=110000,
-                    beforeText="110,000", after=110000, afterText="110,000"),
-               dict(el("REVISED FEE", 61000, "C16", "61,000"), before=61000,
-                    beforeText="61,000", after=61000, afterText="61,000")]},
+S(28, None, chart("AreaCompare", "PEER-REVIEW FEE, DOLLARS",
+    {"before": el("PROPOSED", 110000, "C16", "110,000"),
+     "after": el("REVISED", 61000, "C16", "61,000")},
     "$110,000 CUT TO $61,000", "fee"))
-S(28, "FIGG", chart("SlopeChart2", "REVIEW SCHEDULE — 10 TO 7 WEEKS",
-    {"beforeLabel": "PROPOSED", "afterLabel": "CUT TO", "highlight": "CUT TO",
-     "lines": [dict(el("PROPOSED", 10, "C16"), before=10, beforeText="10",
-                    after=10, afterText="10"),
-               dict(el("CUT TO", 7, "C16"), before=7, beforeText="7",
-                    after=7, afterText="7")]},
+S(28, "FIGG", chart("AreaCompare", "REVIEW SCHEDULE, WEEKS",
+    {"before": el("PROPOSED", 10, "C16"),
+     "after": el("CUT TO", 7, "C16")},
     "TEN WEEKS CUT TO SEVEN", "calendar"))
 S(29, None, quote("suggested analyzing the nodes", "LOUIS BERGER", "review"))
 S(29, "but", quote("not agreed", "BERGER", "review"))
-S(29, ("The",2), quote("not the nodal regions or construction stages", "LOUIS BERGER", "node"))
-S(30, None, codedcard("LOUIS BERGER", "NOT STATE-QUALIFIED — WEBSITE ERROR", "review"))
+S(29, ("The",2), quote("modeled the completed bridge", "LOUIS BERGER", "review"))
+S(29, ("not",2), codedcard("NODAL REGIONS", "NOT MODELED", "node"))
+S(30, None, quote("not state-qualified for complex concrete bridge design", "LOUIS BERGER", "review"))
+S(30, "despite", quote("shown to be a technical error", "FDOT WEBSITE ERROR", "review"))
 S(31, None, card(P04, "SIGNED AND SEALED", "NEVER CHECKED"))
-S(31, ("and",2), chart("UnitGrid2", "PEER-REVIEW LETTER",
-    {"highlighted": 90, "total": 100, "countText": "90 OF 100", "value": 90,
-     "valueText": "90", "claim": "C18", "syncword": "ninety-percent"},
-    "NO 90% CERTIFICATION LETTER", "review"))
+S(31, "The", quote("never independently checked", "NODE 11-12", "node"))
+S(31, ("and",2), number("90", "%", "C18", "ninety-percent", "CERTIFICATION LETTER", "certification"))
 # --- February 24
 S(32, None, quote("as soon as it carried itself", "FEB 24, 2018", "bridge"))
 S(32, "Cast", quote("Cast beside the highway on temporary falsework", "CASTING YARD", "concrete"))
-S(32, "when", chart("UnitGrid2", "FEB 24 — FIRST CRACK",
-    {"highlighted": 19, "total": 64, "countText": "19 DAYS", "value": 19,
-     "valueText": "19", "claim": "C19", "syncword": "loud",
-     "label": "19 DAYS TO MAR 15"},
-    "19 DAYS TO MAR 15", "crack"))
+S(32, "when", quote("loud, distinct cracking sound", "19 DAYS — FEB 24", "crack"))
 S(33, None, ("nodehero", "CRACKS FOUND — 19 DAYS TO COLLAPSE",
     dg("chain+fray", "CRACK PROGRESSION",
        ("CRACK FOUND", "NODE 11-12", "crack"), ("SIMILAR CRACK", "OTHER END", "similar"),
        ("OPPOSITE END", "SAME WARNING", "opposite"))))
-S(34, None, quote("sent a crack report on February thirteenth", "BOLTON-PEREZ", "inspection"))
-S(35, None, quote("seen in the casting yard, before the span went over traffic",
-    "CASTING YARD", "move"))
+S(34, None, quote("sent another on February twenty-eighth", "CRACK REPORTS", "inspection"))
+S(34, "The", quote("not hidden", "REPORTS", "inspection"))
+S(35, None, codedcard("CASTING YARD", "CRACKS SEEN THERE", "move"))
+S(35, "Yet", quote("work continued toward moving it", "DAMAGED NODE AND ALL", "move"))
 S(36, None, card(P09, "MATERIALS", "NOT A FACTOR"))
 S(36, ("the",2), quote("under-designed, not because a bad batch had slipped through",
     "NTSB HAR-19/02", "node"))
-S(37, None, quote("transporters carried the span",
-    "MAR 10 — THE MOVE", "move"))
-S(37, "The", chart("UnitGrid2", "ROAD FULLY CLOSED",
-    {"highlighted": 8, "total": 16, "countText": "8 LANES", "value": 8,
-     "valueText": "8", "claim": "C02", "syncword": "road"},
-    "CLOSED FOR THE MOVE — NOT CRACKS", "lanes"))
+S(37, None, codedcard("THE MOVE", "TRANSPORTERS CARRIED IT", "move"))
+S(37, "The", quote("road was fully closed for the move", "8 LANES CLOSED", "lanes"))
 S(38, None, quote("workers de-tensioned temporary rods in members two and eleven",
     "MEMBERS 2 AND 11", "rod"))
 S(38, "North-end", quote("cracking then grew significantly", "NODE 11-12", "crack"))
@@ -310,8 +274,8 @@ S(39, None, chart("UnitGrid2", "PHOTOGRAPHS EMAILED",
      "valueText": "16", "claim": "C23", "syncword": "sixteen"},
     "INCLUDING NODE 11-12", "inspection"))
 S(39, "writing", quote("some cracks were rather large and of concern", "MCM TO FIGG", "crack"))
-S(40, None, quote("treat a visibly failing, nonredundant structure as an emergency",
-    "THE QUESTION", "warning"))
+S(40, None, codedcard("THE QUESTION", "WAS THE DESIGN WRONG", "warning"))
+S(40, "but", quote("visibly failing, nonredundant structure", "TREAT AS AN EMERGENCY", "warning"))
 # --- not a safety issue
 S(41, None, codedcard("FIGG EMAIL — MAR 13", "REASSURANCE, NOT ALARM", "meeting"))
 S(41, "we", codedcard("FIGG EMAIL — 9:45 A.M.", "NOT A SAFETY ISSUE", "warning"))
@@ -320,25 +284,28 @@ S(43, None, quote("not a safety issue", "FIGG — MAR 13", "warning"))
 S(43, "Bolton-Perez", quote("recommending monitoring to see whether cracks were active",
     "BOLTON-PEREZ", "inspection"))
 S(44, None, codedcard("CRACK WIDTH", "MORE THAN 40 TIMES 0.016 IN", "crack"))
-S(44, "generally", quote("generally acceptable in reinforced concrete, indicating severe yielding",
-    "NTSB HAR-19/02", "steel"))
+S(44, "generally", codedcard("GENERALLY ACCEPTABLE", "IN REINFORCED CONCRETE", "steel"))
+S(44, "indicating", codedcard("SEVERE YIELDING", "POSSIBLY FRACTURED STEEL", "steel"))
 S(45, None, quote("cracks looked more significant in person than in photographs",
     "FIGG — MAR 15", "crack"))
-S(45, "At", quote("he still found no safety concern", "9 A.M. — MAR 15", "meeting"))
+S(45, "At", quote("nine o'clock meeting", "MAR 15, 2018", "meeting"))
+S(45, "he", codedcard("NO SAFETY CONCERN", "FIGG", "warning"))
 # --- retensioning
-S(46, None, chart("AreaCompare", "TWO RODS, KIPS EACH",
+S(46, None, quote("re-tension member eleven", "THE REMEDY", "rod"))
+S(46, "two", chart("AreaCompare", "TWO RODS, KIPS EACH",
     {"before": el("ROD ONE", 280, "C27"), "after": el("ROD TWO", 280, "C27")},
-    ("50-KIP INCREMENTS", "increments"), "rod"))
+    "50-KIP INCREMENTS", "rod"))
 S(46, "five", number("560,000", "LB", "C27", "five", "POUNDS IN TOTAL", "pounds"))
-S(47, None, quote("restore its pre-existing condition in the casting yard",
+S(47, None, quote("restore its pre-existing condition",
     "FIGG — RESTORATION", "rod"))
-S(47, "Treated", quote("Treated as restoration, not a design change", "NO PEER REVIEW", "review"))
-S(48, None, codedcard("NOT ITS EARLIER CONDITION", "NTSB HAR-19/02", "bridge"))
-S(48, "cracks", quote("cracks had grown",
-    "NODE 11-12", "crack"))
-S(48, "and", codedcard("STEEL YIELDED OR FRACTURED", "NODE 11-12 DEBRIS", "steel"))
-S(49, None, quote("The inspector learned of the operation only at nine o'clock",
-    "BOLTON-PEREZ", "inspection"))
+S(47, "where", codedcard("CASTING YARD", "CRACKS WERE SMALLER", "rod"))
+S(47, "Treated", quote("not a design change", "NO PEER REVIEW", "review"))
+S(47, ("the",2), codedcard("NO PEER REVIEW", "NOT SIGNED AND SEALED", "review"))
+S(48, None, quote("not in its earlier condition", "NTSB HAR-19/02", "bridge"))
+S(48, "cracks", codedcard("CRACKS HAD GROWN", "NODE DISLOCATED", "crack"))
+S(48, "and", quote("may have yielded or fractured", "NODE 11-12 DEBRIS", "steel"))
+S(49, None, quote("only at nine o'clock", "BOLTON-PEREZ", "inspection"))
+S(49, "too", quote("too late", "LATE", "inspection"))
 S(50, None, codedcard("RUSHED WORK", "OVER AN OPEN ROAD", "road"))
 S(51, None, quote("Nobody closed Southwest Eighth Street. Nobody stopped work", "MAR 15, 2018", "closure"))
 S(51, "ordered", codedcard("NO SHORING ORDERED", "ROAD NOT CLEARED", "closure"))
@@ -346,47 +313,42 @@ S(51, "Bolton-Perez", quote("could direct closures acting with the university an
     "CLOSURE AUTHORITY", "authority",
     dg("web", "WHO COULD CLOSE IT",
        ("BOLTON-PEREZ", "INSPECTOR", "Bolton-Perez"), ("DIRECT CLOSURES", "AUTHORITY", "direct"),
-       ("UNIVERSITY", "FIU + STATE", "university"))))
+       ("UNIVERSITY", "FIU + FDOT", "university"))))
 S(52, None, quote("The state had plenary authority over its right-of-way", "FDOT + FIU", "authority"))
 S(52, "M", quote("knew how to request closures and had before", "MCM + FIGG", "closure"))
-S(53, None, chart("ShareDonut2", "FINAL STRESS",
+S(53, None, chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
     {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
                   el("WEST CLOSED", 2, "C02")],
      "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
     "6 OF 8 LANES STAYED OPEN", "lanes"))
-S(53, "while", quote("while workers applied final stress", "1:46 P.M. — MAR 15", "fall"))
-S(54, None, chart("UnitGrid2", "LESS THAN 2 SECONDS",
-    {"highlighted": 2, "total": 16, "countText": "UNDER 2", "label": "UNDER 2 SECONDS", "value": 2,
-     "valueText": "2", "claim": "C32", "syncword": "seconds"},
-    "UNDER 2 SECONDS — ONTO VEHICLES", "fall"))
-S(55, None, codedcard("FINAL FORCE", "COMPLETED THE FAILURE", "fall"))
+S(53, "while", codedcard("FINAL STRESS", "FAILING NODE UNDER LOAD", "fall"))
+S(53, "At", quote("concrete blew out north of member twelve", "1:46 P.M.", "fall"))
+S(54, None, quote("The truss lost stability, canopy and deck fractured",
+    "COLLAPSE SEQUENCE", "fall"))
+S(54, "less", codedcard("LESS THAN TWO SECONDS", "ONTO STOPPED VEHICLES", "fall"))
+S(55, None, quote("completed the failure", "FINAL FORCE", "fall"))
 # --- ledger
 S(56, None, quote("five names on the severity of the outcome", "THE LEDGER", "ledger",
     dg("web", "THE LEDGER",
-       ("FIVE NAMES", "SEVERITY", "names"), ("SEVERITY", "OF OUTCOME", "severity"),
-       ("OUTCOME", "SIX DEAD", "outcome"))))
-S(57, None, chart("SlopeChart2", "FIGG DEMAND — CAPACITY +25%",
-    {"beforeLabel": "FIGG", "afterLabel": "REAL", "highlight": "REAL DEMAND",
-     "lines": [dict(el("FIGG DESIGN", 1000, "C09", "1,000"), before=1000,
-                    beforeText="1,000", after=1000, afterText="1,000"),
-               dict(el("REAL DEMAND", 1835, "C10", "1,835"), before=1835,
-                    beforeText="1,835", after=1835, afterText="1,835")]},
-    ("CAPACITY OVERSTATED BY ABOUT 25%", "credited"), "demand"))
+       ("FIVE NAMES", "ON SEVERITY", "names"), ("OUTCOME", "SIX DEAD", "outcome"),
+       ("SIXTH NAME", "MISSED CHECK", "sixth"))))
+S(57, None, ("compare", "FIGG DEMAND VS REAL, KIPS",
+    [("FIGG DESIGN", 1000, "1,000", "C09", "FIGG"),
+     ("REAL DEMAND", 1835, "1,835", "C10", "real")], "demand"))
 S(58, None, quote("certified a peer review that never examined the nodes",
     "LOUIS BERGER", "review"))
-S(58, "FIGG's", quote("repeatedly dismissed structural cracking", "FIGG — DISMISSED", "crack"))
-S(58, "more", chart("UnitGrid2", "CRACKING DISMISSED",
-    {"highlighted": 40, "total": 64, "countText": "MORE THAN 40", "label": "MORE THAN 40 TIMES", "value": 40,
-     "valueText": "40", "claim": "C25", "syncword": "forty"},
-    ("MORE THAN 40 TIMES", "more"), "crack"))
+S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG ENGINEER OF RECORD", "crack"))
+S(58, "more", quote("more than forty times", "CRACK WIDTH", "crack"))
 S(59, None, quote("Then M C M, FIGG, Bolton-Perez, the university, and the Florida Department", "THE LEDGER", "ledger",
     dg("web", "FAILED TO CLOSE IT",
        ("FIGG", "DESIGNER", "FIGG"),
        ("BOLTON-PEREZ", "INSPECTOR", "Bolton-Perez"),
-       ("UNIVERSITY", "FIU", "university"))))
+       ("UNIVERSITY", "FIU + FDOT", "university"))))
 
-S(59, "all", quote("all failed to stop the work and close the road", "NTSB HAR-19/02", "closure"))
-S(60, None, card(P05, "SIX DIED", "CRACKS WERE PHOTOGRAPHED"))
+S(59, "all", codedcard("STOP WORK", "CLOSE THE ROAD", "closure"))
+S(59, "when", quote("cracking became unacceptable", "NTSB HAR-19/02", "closure"))
+S(60, None, card(P05, "SIX DIED", "NINETEEN DAYS OF WARNING"))
+S(60, "The", codedcard("CRACKS PHOTOGRAPHED", "NINETEEN DAYS", "crack"))
 S(61, None, quote("The meeting was held. The road stayed open.", "MAR 15, 2018", "road"))
 S(61, "Investigators", card(P10, "NTSB BOARD", "INVESTIGATORS AFTERWARD"))
 S(61, "close", quote("close the bridge", "NTSB", "closure",
@@ -700,7 +662,7 @@ def build_shot(seq, cue_no, start, end, spec):
             if focal:
                 props["focal"] = focal
             props["caption"] = {"text": caption, "reveal": [0.05, 0.3],
-                                "out": round(dur - 0.02, 3)}
+                                "out": round(dur - (0.38 if dur >= 2.2 else 0.02), 3)}
             if diagram:
                 props["diagram"] = diagram_prop(start, end, diagram)
         else:
@@ -708,7 +670,7 @@ def build_shot(seq, cue_no, start, end, spec):
             if fn == P12:
                 props["focal"] = {"x": 0.71, "y": 0.14}
             props["card"] = {"title": title, "subline": sub, "reveal": [0.05, 0.3],
-                             "out": round(dur - 0.02, 3)}
+                             "out": round(dur - (0.38 if dur >= 2.2 else 0.02), 3)}
             if diagram:
                 props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "shown whole; no passage highlight applies"
@@ -723,12 +685,12 @@ def build_shot(seq, cue_no, start, end, spec):
                     notes="coded Member 11 / Node 11-12 cross-section with hero-diagram layer")
         props["fit"] = "contain"
         props["caption"] = {"text": caption, "reveal": [0, 0.25],
-                            "out": round(dur - 0.01, 3)}
+                            "out": round(dur - (0.38 if dur >= 2.2 else 0.02), 3)}
         if diagram:
             props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "coded cross-section shown whole; no document passage"
     elif kind == "codedcard":
-        _, title, sub, scene = spec
+        _, title, sub, scene, claim = spec
         coded_seq += 1
         fn = coded_asset(coded_seq, scene)
         register_coded(fn, cue_id, f"coded blueprint scene ({scene}) with typed card")
@@ -736,7 +698,8 @@ def build_shot(seq, cue_no, start, end, spec):
                     visual_kind="diagram", notes="coded scene + typed card; no scanned page")
         props["camera_path"] = camera_path(dur)
         props["card"] = {"title": title, "subline": sub, "reveal": [0.05, 0.3],
-                         "out": round(dur - 0.02, 3)}
+                         "out": round(dur - (0.38 if dur >= 2.2 else 0.02), 3),
+                         **({"claim": claim} if claim else {})}
         props["band_none"] = "coded scene shown whole; no document passage"
     elif kind == "kinetic":
         _, statement, diagram = spec
@@ -842,6 +805,18 @@ def build_shot(seq, cue_no, start, end, spec):
                 props["caption"] = {"text": caption, "reveal": [0.35, 0.75], "out": out}
         props["chart"] = chart
         props["band_none"] = "chart carries the numbers; coded scene backing, no passage"
+    if props.get("diagram"):
+        props.pop("camera_path", None)
+        if kind == "nodehero":
+            # backing cross-section pulls back (photo-motion floor);
+            # diagram overlay itself is not camera-transformed
+            props["camera"] = {"name": "slow-pull-back", "scaleFrom": 1.16,
+                               "scaleTo": 1.0, "txFrom": 0, "txTo": 0,
+                               "tyFrom": 0, "tyTo": 0}
+        else:
+            props["camera"] = {"name": "slow-push-in", "scaleFrom": 1.0,
+                               "scaleTo": 1.0, "txFrom": 0, "txTo": 0,
+                               "tyFrom": 0, "tyTo": 0}
     shot["props"] = props
     return shot
 
@@ -924,7 +899,7 @@ def main():
         if s["duration_s"] > 6.05 or s["duration_s"] < 1.3:
             print("DUR", s["shot_id"], s["narration"]["cue_ids"], s["duration_s"], s["template"])
     assert max_dur <= 8.7, max_dur
-    assert len(photo_tpl) / len(body) <= 0.20
+    assert len(real_photo) / len(body) <= 0.20
     assert not any(s["template"] == "DocPage" for s in shots)
     assert shots[0]["template"] == "KineticStatement" and shots[0]["start"] == 0.0
 
