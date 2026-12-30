@@ -1,7 +1,7 @@
 {
  "stage2/script-locked.md": "0e09b81c5e873063748548a9a2fb13a9b082929a961eb68abe15ce0612c3bae9",
  "stage2/narration-locked.txt": "565b8c97b350708f532b176b602784d2f0a33924f5b581eeadfdecc1cbab206f",
- "stage2/review-audio.mp3": "5fed265a5cb21b1087724f66eb3b9e46be1dfff5fa1c23e6fe15875222d079cf",
+ "stage2/review-audio.mp3": "3286a423c0d44d3449b0ad26d429ad5407813ce969670446ee3be0f612bdaca8",
  "stage2/contact-sheet-1.jpg": "313eb23c38df6e4e54814e502cbdb2b36e131b644a31759bde972f5ee86f9181",
  "stage2/contact-sheet-2.jpg": "d522dc354aacc1329259201375ccf8ea04ea0b4cd27268de979573fa2f6ba6bd",
  "stage2/contact-sheet-3.jpg": "69ebabcdce3f003c2734e079aeedc33a96e81b2cc3f2b9020d83caca17221242",
@@ -10,8 +10,9 @@
  "stage2/cues.json": "927f1244cf6238f46dcd86806c116bbf8a1a2603ccef1a872da150156acecdb0",
  "stage2/pool.json": "4c4153d8e7677dba49e0ee142c0562ae5f67d316009af25a163e915740501d63",
  "stage2/validator.txt": "0b80ea0e97fed6e8f7d42ba131e3fab816cabe2286f3acd8d714f905d7e4fa24",
- "stage2/preflight.txt": "6ef5627c712fe52865637dde2533c81588ea8b2c80e7d4611a90d628203f14a5",
+ "stage2/preflight.txt": "50686215e74b821d4e286f24a8947aacc8638466684546038fa8f53d782aa0f9",
  "description.txt": "b9d6f68d33d7ba93845457531d81f00158ea4c6fd0fbd694c3bef1bcaf220e29",
  "metadata.json": "592d527cd98ddbb7a5444c3fabd849bb2a6297550f205a7b2bb73eccb2c5d1f7",
- "package/thumbnail-proof.jpg": "576ada89f7d309e4e50be8d51030e747baf53fddb340aa027d74d34d2f4c83d5"
+ "package/thumbnail-proof.jpg": "576ada89f7d309e4e50be8d51030e747baf53fddb340aa027d74d34d2f4c83d5",
+ "package/thumbnail.jpg": "07b7cd61bff15b776348946507331f4f5f31420574c3b5db6fdff069705ab1cb"
 }

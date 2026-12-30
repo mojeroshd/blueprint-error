@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-30T09:07:14.899662+00:00",
+ "created": "2026-12-30T09:27:55.673574+00:00",
  "episode": 9,
  "shotlist_sha256": "36eaf3082cb508c278bb03f77dea428106034857a5f8fd0624fac57faa996742",
  "data_sha256": "ebbd0a21d8f0aec8e769481482d7ccaf7f6a34b09617ed2aaa5ba64904f0f557",
@@ -884,8 +884,8 @@
  },
  "acoustic_onsets": {
   "master_file": "narration-stem.wav",
-  "master_sha256": "48cdd17d5b9909b7cfa0c05bd94065e233956282734ffd3442b0bd61d3e6f0a3",
-  "silences_measured": 266,
+  "master_sha256": "bd38ad24cdee3ff39afd63b951e034e245354980edc2c651308e7277b85d842f",
+  "silences_measured": 265,
   "reveals_checked": 0
  },
  "audio_denylist": {
@@ -901,31 +901,31 @@
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/audio-master.wav",
-    "sha256": "6cf4292f05b72b5ff829bff7b0b0354db56a51b3fba472bdee13e3e5a65d54e3"
+    "sha256": "db96840041885d29f61279ee18f97627b441612ffc0d85f5ef0d80642d92dcd6"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/mix-premaster.wav",
-    "sha256": "46ce267703b05fef372b473750b0ced252ed2ee7a3cbc3ff3b265d814ec85a25"
+    "sha256": "dc1bd81bb39a252efa13ea0113b1d77d7d56f760e7da67e1981d751d06535ac7"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-part1-clean.wav",
-    "sha256": "f4a09fe70175a91894a873e8b69e77610e02bd8dadf910815c0e99cf6cc959a9"
+    "sha256": "04a31fd3ca4f2b621ebfe8808d811592e598b02a38f20e1e1ee384e203a9ee89"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-part2-clean.wav",
-    "sha256": "a01972db896610d4cd8e9150c3322c9ad1ed89a72daec8358695dfe814eb9634"
+    "sha256": "2ddd4ce5aa26a021e62753c91dabf7173d065770dd0d47ed71f3991eb3653049"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/narration-stem.wav",
-    "sha256": "48cdd17d5b9909b7cfa0c05bd94065e233956282734ffd3442b0bd61d3e6f0a3"
+    "sha256": "bd38ad24cdee3ff39afd63b951e034e245354980edc2c651308e7277b85d842f"
    },
    {
     "file": "/home/hatch/workspace/blueprint-error-work/e09-west-gate-bridge/stage2/review-audio.mp3",
-    "sha256": "5fed265a5cb21b1087724f66eb3b9e46be1dfff5fa1c23e6fe15875222d079cf"
+    "sha256": "3286a423c0d44d3449b0ad26d429ad5407813ce969670446ee3be0f612bdaca8"
    },
    {
     "file": "stage2/audio-master.wav",
-    "sha256": "6cf4292f05b72b5ff829bff7b0b0354db56a51b3fba472bdee13e3e5a65d54e3"
+    "sha256": "db96840041885d29f61279ee18f97627b441612ffc0d85f5ef0d80642d92dcd6"
    }
   ],
   "hits": [],
@@ -4829,7 +4829,7 @@
   ]
  },
  "receipt": {
-  "run_id": "83f237df2c832721",
+  "run_id": "859bd02499aa7f0a",
   "tools": {
    "still_preflight.py": "708542d84a23bc6f5e7bfa3d970239c17d88f2049dbe466e37b35958bd700e26",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -4853,7 +4853,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "1aea11bf48182ac8468b83559abfd7da6c6f2d95",
+   "commit": "9b8195d6785905338b2649e086c780163e836fcb",
    "dirty": false
   },
   "exit_status": "complete"
@@ -4863,7 +4863,7 @@
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "c077a01f7ea758686239e811cf262ba8170e65f6a67911e94b1d180221d0d2a4",
- "tool_commit": "1aea11bf48182ac8468b83559abfd7da6c6f2d95",
+ "tool_commit": "9b8195d6785905338b2649e086c780163e836fcb",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -4930,5 +4930,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "5916df370e696e9bb0e13536ccb4ed5fd6cee0deab1dabf143572ca0a33dfa88"
+ "record_sha256": "79ee330fe1b528386d784025c1221b9670c1fd8dec0cae030e3b7dc362e49402"
 }
