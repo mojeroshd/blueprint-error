@@ -1,5 +1,5 @@
 {
- "maintenance": "E6 closed 2026-12-29; E7 proof card pending owner approval.",
+ "maintenance": "E8 closed 2026-12-30; E9 West Gate Bridge proof card pending owner approval.",
  "published": [
   {
    "card_title": "DEEPWATER HORIZON",
@@ -25,7 +25,7 @@
    "card_title": "SILVER BRIDGE",
    "n": 3,
    "scheduled_for": "2026-12-28T19:00:00-05:00",
-   "title": "Silver Bridge Fell at 41% Load — One Hidden Crack",
+   "title": "Silver Bridge Fell at 41% Load \u2014 One Hidden Crack",
    "topic": "Silver Bridge (1967)",
    "video_id": "3UxuZDCPdp0"
   },
@@ -60,8 +60,16 @@
    "title": "The Stamp Said Checked. Nobody Did the Math",
    "topic": "Hyatt Regency walkway collapse (1981)",
    "video_id": "C8H59E4bNLI"
+  },
+  {
+   "card_title": "OCEAN RANGER",
+   "n": 8,
+   "scheduled_for": "2027-01-07T19:00:00-05:00",
+   "title": "The Storm Didn't Sink It. The Control Panel Did",
+   "topic": "Ocean Ranger (1982)",
+   "video_id": "IMsPFWKo41E"
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "version": 1
 }
