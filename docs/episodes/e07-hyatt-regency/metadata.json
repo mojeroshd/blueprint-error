@@ -1,0 +1,23 @@
+{
+ "title": "The Stamp Said Checked. Nobody Did the Math",
+ "thumbnail_text": "DOUBLE LOAD",
+ "category": "Science & Technology",
+ "audience": "not made for kids",
+ "language": "en-US",
+ "duration_seconds": 570.513,
+ "tags": ["Hyatt Regency","Kansas City","walkway collapse","NBSIR 82-2465","structural failure","hanger rod","shop drawings","engineering failure","documentary","Blueprint Error"],
+ "chapters": [
+  {"start":"00:00","title":"Double Load"},
+  {"start":"00:38","title":"The Tea Dance"},
+  {"start":"01:30","title":"One Continuous Rod"},
+  {"start":"02:19","title":"Two Shorter Rods"},
+  {"start":"02:53","title":"The Load Doubled"},
+  {"start":"03:47","title":"Already Short of Code"},
+  {"start":"04:41","title":"Who Checked It?"},
+  {"start":"05:32","title":"The Stamp Chain"},
+  {"start":"06:09","title":"The 1979 Warning"},
+  {"start":"07:02","title":"The Quiet Year"},
+  {"start":"07:42","title":"The Record"},
+  {"start":"08:42","title":"Nobody Did the Math"}
+ ]
+}

@@ -1,0 +1,8674 @@
+{
+ "assets": {
+  "e07-006-report-introduction.jpg": {
+   "file": "e07-006-report-introduction.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S001 \u2014 Report introduction: July 17 1981 approximately 7:05 p.m.",
+   "subject": "Report introduction: July 17 1981 approximately 7:05 p.m.",
+   "identity_as_read": "Report introduction: July 17 1981 approximately 7:05 p.m.",
+   "identity": "Report introduction: July 17 1981 approximately 7:05 p.m.",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1392,
+   "sha256": "5510614a705924df940be458c5a131466305d3c446f76e4538acb104d61a5df9",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-011-fig34-walkways-schematic.jpg": {
+   "file": "e07-011-fig34-walkways-schematic.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S002 \u2014 Figure 3.4 schematic of walkways from north wall, upright",
+   "subject": "Figure 3.4 schematic of walkways from north wall, upright",
+   "identity_as_read": "Figure 3.4 schematic of walkways from north wall, upright",
+   "identity": "Figure 3.4 schematic of walkways from north wall, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1927,
+   "sha256": "98982d0dc619dd8b0efa509b3adb900746de80e173dfa4c53c73ed4a76a0156d",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0698,
+    "y0": 0.8874,
+    "x1": 0.945,
+    "y1": 0.987,
+    "lines": 3,
+    "line_pitch": 0.04048,
+    "line_pitch_x": 0.05795,
+    "line_boxes": [
+     [
+      0.1538,
+      0.0073,
+      0.8566,
+      0.8978
+     ],
+     [
+      0.2801,
+      0.055,
+      0.2831,
+      0.056
+     ],
+     [
+      0.1337,
+      0.6492,
+      0.4695,
+      0.6637
+     ],
+     [
+      0.6122,
+      0.6715,
+      0.6189,
+      0.6777
+     ],
+     [
+      0.1516,
+      0.8874,
+      0.8269,
+      0.9004
+     ],
+     [
+      0.2229,
+      0.959,
+      0.3254,
+      0.9637
+     ],
+     [
+      0.0698,
+      0.9683,
+      0.945,
+      0.987
+     ]
+    ],
+    "source_sha256": "98982d0dc619dd8b0efa509b3adb900746de80e173dfa4c53c73ed4a76a0156d",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.0698,
+      0.8105
+     ],
+     "to": [
+      0.0698,
+      0.945
+     ]
+    },
+    "furniture_px": 358,
+    "region_edge_ink": [
+     "top"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-003-exec-summary-collapse.jpg": {
+   "file": "e07-003-exec-summary-collapse.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S003 \u2014 Executive summary: July 17 1981 collapse account",
+   "subject": "Executive summary: July 17 1981 collapse account",
+   "identity_as_read": "Executive summary: July 17 1981 collapse account",
+   "identity": "Executive summary: July 17 1981 collapse account",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1499,
+   "sha256": "b4694d60c74a1a528a57e3381798f7da08cd217d55eb3817cb325dd4ebdda000",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0277,
+    "y0": 0.3736,
+    "x1": 0.957,
+    "y1": 0.9927,
+    "lines": 22,
+    "line_pitch": 0.02268,
+    "line_pitch_x": 0.02358,
+    "line_boxes": [
+     [
+      0.0069,
+      0.0073,
+      0.0132,
+      0.0267
+     ],
+     [
+      0.0069,
+      0.032,
+      0.0534,
+      0.1588
+     ],
+     [
+      0.0388,
+      0.0574,
+      0.5867,
+      0.0727
+     ],
+     [
+      0.0472,
+      0.1014,
+      0.9119,
+      0.1227
+     ],
+     [
+      0.0277,
+      0.1261,
+      0.9112,
+      0.1454
+     ],
+     [
+      0.0277,
+      0.1488,
+      0.9348,
+      0.1895
+     ],
+     [
+      0.0513,
+      0.1915,
+      0.0943,
+      0.1955
+     ],
+     [
+      0.0693,
+      0.2021,
+      0.0832,
+      0.2068
+     ],
+     [
+      0.0277,
+      0.2141,
+      0.9126,
+      0.2348
+     ],
+     [
+      0.0277,
+      0.2388,
+      0.8883,
+      0.2562
+     ],
+     [
+      0.0659,
+      0.2602,
+      0.104,
+      0.2989
+     ],
+     [
+      0.0277,
+      0.2615,
+      0.9001,
+      0.2802
+     ],
+     [
+      0.0277,
+      0.2829,
+      0.9223,
+      0.3015
+     ],
+     [
+      0.0277,
+      0.3042,
+      0.9591,
+      0.3689
+     ],
+     [
+      0.0277,
+      0.3736,
+      0.9112,
+      0.3916
+     ],
+     [
+      0.0742,
+      0.3742,
+      0.1026,
+      0.4009
+     ],
+     [
+      0.0277,
+      0.3943,
+      0.957,
+      0.4163
+     ],
+     [
+      0.0277,
+      0.4243,
+      0.9348,
+      0.4603
+     ],
+     [
+      0.0277,
+      0.4643,
+      0.9355,
+      0.4817
+     ],
+     [
+      0.0277,
+      0.4863,
+      0.9237,
+      0.527
+     ],
+     [
+      0.0277,
+      0.5297,
+      0.9466,
+      0.5724
+     ],
+     [
+      0.0555,
+      0.5497,
+      0.0777,
+      0.5737
+     ],
+     [
+      0.0284,
+      0.5764,
+      0.9216,
+      0.5944
+     ],
+     [
+      0.0638,
+      0.6011,
+      0.086,
+      0.6117
+     ],
+     [
+      0.0277,
+      0.6024,
+      0.0652,
+      0.6404
+     ],
+     [
+      0.0312,
+      0.6211,
+      0.9237,
+      0.6618
+     ],
+     [
+      0.0319,
+      0.6658,
+      0.889,
+      0.6838
+     ],
+     [
+      0.0319,
+      0.6885,
+      0.889,
+      0.7065
+     ],
+     [
+      0.0312,
+      0.7098,
+      0.3988,
+      0.7292
+     ],
+     [
+      0.0319,
+      0.7545,
+      0.9348,
+      0.7738
+     ],
+     [
+      0.0326,
+      0.7779,
+      0.9216,
+      0.7959
+     ],
+     [
+      0.0319,
+      0.8005,
+      0.9001,
+      0.8185
+     ],
+     [
+      0.0333,
+      0.8232,
+      0.923,
+      0.8406
+     ],
+     [
+      0.034,
+      0.8459,
+      0.5971,
+      0.8619
+     ],
+     [
+      0.034,
+      0.8886,
+      0.8897,
+      0.9073
+     ],
+     [
+      0.0354,
+      0.9113,
+      0.889,
+      0.9306
+     ],
+     [
+      0.0333,
+      0.934,
+      0.9244,
+      0.952
+     ],
+     [
+      0.0333,
+      0.9566,
+      0.9112,
+      0.9746
+     ],
+     [
+      0.034,
+      0.9787,
+      0.9327,
+      0.9927
+     ]
+    ],
+    "source_sha256": "b4694d60c74a1a528a57e3381798f7da08cd217d55eb3817cb325dd4ebdda000",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "bottom"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-002-report-abstract.jpg": {
+   "file": "e07-002-report-abstract.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S004 \u2014 NBSIR abstract: most probable cause and doubled load, upright",
+   "subject": "NBSIR abstract: most probable cause and doubled load, upright",
+   "identity_as_read": "NBSIR abstract: most probable cause and doubled load, upright",
+   "identity": "NBSIR abstract: most probable cause and doubled load, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "e994dc92f272af28f168377b720b1799cba2e1c32e1c4d951d6753c6d6e3351c",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-010-fig33-atrium-elevation.jpg": {
+   "file": "e07-010-fig33-atrium-elevation.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S005 \u2014 Figure 3.3 elevation of atrium looking north, upright",
+   "subject": "Figure 3.3 elevation of atrium looking north, upright",
+   "identity_as_read": "Figure 3.3 elevation of atrium looking north, upright",
+   "identity": "Figure 3.3 elevation of atrium looking north, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1927,
+   "sha256": "989d9d268b5e5114f75643cd0806d0fac6e1d2638febcac367696029cf5e8042",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-022-collapse-chronology.jpg": {
+   "file": "e07-022-collapse-chronology.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S007 \u2014 Collapse chronology July 17 evening timeline",
+   "subject": "Collapse chronology July 17 evening timeline",
+   "identity_as_read": "Collapse chronology July 17 evening timeline",
+   "identity": "Collapse chronology July 17 evening timeline",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1285,
+   "sha256": "c3bf80b97610b91712a7b991e1e97ffa99e55755c7501e05af7f44fae4f55143",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0354,
+    "y0": 0.0132,
+    "x1": 0.9632,
+    "y1": 0.9377,
+    "lines": 20,
+    "line_pitch": 0.05214,
+    "line_pitch_x": 0.04646,
+    "line_boxes": [
+     [
+      0.0354,
+      0.0132,
+      0.9521,
+      0.0623
+     ],
+     [
+      0.0354,
+      0.0669,
+      0.7746,
+      0.0895
+     ],
+     [
+      0.0354,
+      0.1191,
+      0.7184,
+      0.1377
+     ],
+     [
+      0.0922,
+      0.1409,
+      0.7212,
+      0.1463
+     ],
+     [
+      0.0354,
+      0.1728,
+      0.9043,
+      0.1946
+     ],
+     [
+      0.0361,
+      0.1992,
+      0.9598,
+      0.2677
+     ],
+     [
+      0.0915,
+      0.3035,
+      0.2642,
+      0.3276
+     ],
+     [
+      0.1047,
+      0.3549,
+      0.6692,
+      0.3767
+     ],
+     [
+      0.1061,
+      0.407,
+      0.9632,
+      0.4288
+     ],
+     [
+      0.2219,
+      0.4335,
+      0.9598,
+      0.4545
+     ],
+     [
+      0.1061,
+      0.4856,
+      0.7961,
+      0.5035
+     ],
+     [
+      0.1061,
+      0.5377,
+      0.9251,
+      0.5595
+     ],
+     [
+      0.1061,
+      0.5891,
+      0.7032,
+      0.6109
+     ],
+     [
+      0.1068,
+      0.642,
+      0.9147,
+      0.663
+     ],
+     [
+      0.2226,
+      0.6685,
+      0.3793,
+      0.6887
+     ],
+     [
+      0.1068,
+      0.7198,
+      0.8551,
+      0.7409
+     ],
+     [
+      0.1075,
+      0.772,
+      0.8315,
+      0.793
+     ],
+     [
+      0.1075,
+      0.8241,
+      0.5777,
+      0.8451
+     ],
+     [
+      0.1082,
+      0.8755,
+      0.5888,
+      0.8957
+     ],
+     [
+      0.7982,
+      0.9354,
+      0.801,
+      0.9377
+     ]
+    ],
+    "source_sha256": "c3bf80b97610b91712a7b991e1e97ffa99e55755c7501e05af7f44fae4f55143",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 2332,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-027-fig57-pull-through.jpg": {
+   "file": "e07-027-fig57-pull-through.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S008 \u2014 Figure 5.7 hanger rod pull-through at location 9UE, NBS photo",
+   "subject": "Figure 5.7 hanger rod pull-through at location 9UE, NBS photo",
+   "identity_as_read": "Figure 5.7 hanger rod pull-through at location 9UE, NBS photo",
+   "identity": "Figure 5.7 hanger rod pull-through at location 9UE, NBS photo",
+   "content_class": "photograph",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1282,
+   "height": 900,
+   "sha256": "9459bb50f1f1ee2a8755ed1daf5b167081d59afcac009e502ba17cdd84ef616f",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-013-fig36-third-framing.jpg": {
+   "file": "e07-013-fig36-third-framing.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S009 \u2014 Figure 3.6 third floor walkway framing plan, upright",
+   "subject": "Figure 3.6 third floor walkway framing plan, upright",
+   "identity_as_read": "Figure 3.6 third floor walkway framing plan, upright",
+   "identity": "Figure 3.6 third floor walkway framing plan, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1927,
+   "sha256": "73c8fdf01aa1ce07e01724789fe8f79cd11d8f87ae8c404578173d4cf9ef0043",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-018-fig311-hanger-assembly.jpg": {
+   "file": "e07-018-fig311-hanger-assembly.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S010 \u2014 Figure 3.11 elevation of typical box beam-hanger rod assembly, upright",
+   "subject": "Figure 3.11 elevation of typical box beam-hanger rod assembly, upright",
+   "identity_as_read": "Figure 3.11 elevation of typical box beam-hanger rod assembly, upright",
+   "identity": "Figure 3.11 elevation of typical box beam-hanger rod assembly, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1927,
+   "sha256": "fa646d6f4806b3a9c8206dc14c5ab4fa1c287981624c3594a76a0f627e3cb169",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.1796,
+    "y0": 0.5267,
+    "x1": 0.984,
+    "y1": 0.8936,
+    "lines": 16,
+    "line_pitch": 0.02387,
+    "line_pitch_x": 0.0319,
+    "line_boxes": [
+     [
+      0.2892,
+      0.0073,
+      0.3634,
+      0.0747
+     ],
+     [
+      0.4397,
+      0.0073,
+      0.5069,
+      0.0737
+     ],
+     [
+      0.973,
+      0.0073,
+      0.9931,
+      0.0301
+     ],
+     [
+      0.3689,
+      0.0322,
+      0.4348,
+      0.0436
+     ],
+     [
+      0.2282,
+      0.0566,
+      0.4105,
+      0.0752
+     ],
+     [
+      0.4813,
+      0.0612,
+      0.6907,
+      0.3581
+     ],
+     [
+      0.1831,
+      0.0618,
+      0.3141,
+      0.0778
+     ],
+     [
+      0.3107,
+      0.0701,
+      0.4598,
+      0.2574
+     ],
+     [
+      0.4445,
+      0.0882,
+      0.4466,
+      0.0893
+     ],
+     [
+      0.3544,
+      0.1142,
+      0.5922,
+      0.1245
+     ],
+     [
+      0.2226,
+      0.1469,
+      0.3072,
+      0.1583
+     ],
+     [
+      0.1956,
+      0.1956,
+      0.6512,
+      0.2216
+     ],
+     [
+      0.1879,
+      0.2008,
+      0.3329,
+      0.2211
+     ],
+     [
+      0.3474,
+      0.2169,
+      0.3481,
+      0.288
+     ],
+     [
+      0.3488,
+      0.2252,
+      0.3495,
+      0.2263
+     ],
+     [
+      0.3488,
+      0.2278,
+      0.4286,
+      0.2299
+     ],
+     [
+      0.346,
+      0.2584,
+      0.3467,
+      0.2683
+     ],
+     [
+      0.346,
+      0.2698,
+      0.3467,
+      0.2865
+     ],
+     [
+      0.346,
+      0.2885,
+      0.3467,
+      0.2901
+     ],
+     [
+      0.3474,
+      0.2885,
+      0.3481,
+      0.4686
+     ],
+     [
+      0.2205,
+      0.2916,
+      0.4286,
+      0.3093
+     ],
+     [
+      0.3114,
+      0.2989,
+      0.3467,
+      0.3207
+     ],
+     [
+      0.346,
+      0.3207,
+      0.8849,
+      0.3487
+     ],
+     [
+      0.6755,
+      0.3249,
+      0.7829,
+      0.3456
+     ],
+     [
+      0.346,
+      0.3503,
+      0.3467,
+      0.3544
+     ],
+     [
+      0.346,
+      0.383,
+      0.3467,
+      0.384
+     ],
+     [
+      0.346,
+      0.3871,
+      0.4313,
+      0.3913
+     ],
+     [
+      0.346,
+      0.3934,
+      0.3467,
+      0.3939
+     ],
+     [
+      0.1976,
+      0.4188,
+      0.3467,
+      0.4395
+     ],
+     [
+      0.1879,
+      0.4292,
+      0.3301,
+      0.4556
+     ],
+     [
+      0.346,
+      0.4421,
+      0.423,
+      0.4515
+     ],
+     [
+      0.3356,
+      0.4473,
+      0.3467,
+      0.4686
+     ],
+     [
+      0.346,
+      0.4536,
+      0.4404,
+      0.4665
+     ],
+     [
+      0.2136,
+      0.5267,
+      0.2836,
+      0.5361
+     ],
+     [
+      0.2843,
+      0.533,
+      0.3239,
+      0.5511
+     ],
+     [
+      0.1872,
+      0.5506,
+      0.7913,
+      0.5532
+     ],
+     [
+      0.4071,
+      0.5994,
+      0.4085,
+      0.6015
+     ],
+     [
+      0.6338,
+      0.6186,
+      0.6359,
+      0.6746
+     ],
+     [
+      0.1325,
+      0.6191,
+      0.3384,
+      0.6658
+     ],
+     [
+      0.3412,
+      0.6232,
+      0.6331,
+      0.6347
+     ],
+     [
+      0.1893,
+      0.6393,
+      0.2538,
+      0.6482
+     ],
+     [
+      0.1796,
+      0.6642,
+      0.5902,
+      0.6705
+     ],
+     [
+      0.1796,
+      0.67,
+      0.1831,
+      0.7468
+     ],
+     [
+      0.5777,
+      0.6705,
+      0.6436,
+      0.7468
+     ],
+     [
+      0.1872,
+      0.6767,
+      0.2129,
+      0.6824
+     ],
+     [
+      0.1872,
+      0.685,
+      0.6352,
+      0.6985
+     ],
+     [
+      0.8266,
+      0.699,
+      0.9931,
+      0.8293
+     ],
+     [
+      0.1879,
+      0.7001,
+      0.6359,
+      0.713
+     ],
+     [
+      0.5444,
+      0.7058,
+      0.5728,
+      0.7327
+     ],
+     [
+      0.1872,
+      0.7146,
+      0.6352,
+      0.727
+     ],
+     [
+      0.1803,
+      0.7312,
+      0.8766,
+      0.7519
+     ],
+     [
+      0.6318,
+      0.7348,
+      0.6498,
+      0.7961
+     ],
+     [
+      0.2725,
+      0.7509,
+      0.5825,
+      0.8661
+     ],
+     [
+      0.1796,
+      0.754,
+      0.8821,
+      0.7789
+     ],
+     [
+      0.1803,
+      0.768,
+      0.2074,
+      0.8651
+     ],
+     [
+      0.2947,
+      0.7826,
+      0.984,
+      0.8127
+     ],
+     [
+      0.6221,
+      0.7976,
+      0.6429,
+      0.8661
+     ],
+     [
+      0.5485,
+      0.8059,
+      0.5728,
+      0.8282
+     ],
+     [
+      0.4535,
+      0.808,
+      0.5485,
+      0.8656
+     ],
+     [
+      0.3162,
+      0.8163,
+      0.9161,
+      0.8365
+     ],
+     [
+      0.2108,
+      0.848,
+      0.9189,
+      0.8651
+     ],
+     [
+      0.3994,
+      0.8817,
+      0.4598,
+      0.8936
+     ],
+     [
+      0.1976,
+      0.9606,
+      0.9223,
+      0.9746
+     ]
+    ],
+    "source_sha256": "fa646d6f4806b3a9c8206dc14c5ab4fa1c287981624c3594a76a0f627e3cb169",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.1796,
+      0.9189
+     ],
+     "to": [
+      0.1796,
+      0.984
+     ]
+    },
+    "furniture_px": 10053,
+    "region_edge_ink": [
+     "top",
+     "right"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-017-fig310-box-beam-details.jpg": {
+   "file": "e07-017-fig310-box-beam-details.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S011 \u2014 Figure 3.10 details of walkway box beams and cross beams, upright",
+   "subject": "Figure 3.10 details of walkway box beams and cross beams, upright",
+   "identity_as_read": "Figure 3.10 details of walkway box beams and cross beams, upright",
+   "identity": "Figure 3.10 details of walkway box beams and cross beams, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1863,
+   "sha256": "7e63b8ff7f907d77a53d03d7c94ec38bf5b7f156afd34a79b7f7ec9c944ebfd1",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-039-table95-span-loadings.jpg": {
+   "file": "e07-039-table95-span-loadings.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S012 \u2014 Table 9.5 span loadings nominal dead and design live load, upright",
+   "subject": "Table 9.5 span loadings nominal dead and design live load, upright",
+   "identity_as_read": "Table 9.5 span loadings nominal dead and design live load, upright",
+   "identity": "Table 9.5 span loadings nominal dead and design live load, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1499,
+   "sha256": "7bdbcec1d69be02dd90993a2584398a8eba04e08fb2d00f41b161cac8f423e1d",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.2541,
+    "y0": 0.072,
+    "x1": 0.9257,
+    "y1": 0.1628,
+    "lines": 4,
+    "line_pitch": 0.00934,
+    "line_pitch_x": 0.0104,
+    "line_boxes": [
+     [
+      0.0609,
+      0.0087,
+      0.9562,
+      0.0274
+     ],
+     [
+      0.0847,
+      0.072,
+      0.9101,
+      0.0754
+     ],
+     [
+      0.0773,
+      0.0727,
+      0.0788,
+      0.3109
+     ],
+     [
+      0.0795,
+      0.0727,
+      0.0802,
+      0.0954
+     ],
+     [
+      0.9212,
+      0.0734,
+      0.9227,
+      0.1401
+     ],
+     [
+      0.0847,
+      0.0747,
+      0.2155,
+      0.1628
+     ],
+     [
+      0.4004,
+      0.0747,
+      0.4138,
+      0.1628
+     ],
+     [
+      0.6486,
+      0.0747,
+      0.6501,
+      0.1441
+     ],
+     [
+      0.2162,
+      0.0787,
+      0.2169,
+      0.0801
+     ],
+     [
+      0.2162,
+      0.0821,
+      0.9257,
+      0.0854
+     ],
+     [
+      0.2162,
+      0.0901,
+      0.416,
+      0.0981
+     ],
+     [
+      0.0795,
+      0.0994,
+      0.9257,
+      0.1628
+     ],
+     [
+      0.2162,
+      0.1394,
+      0.2533,
+      0.1628
+     ],
+     [
+      0.2868,
+      0.1434,
+      0.2935,
+      0.1608
+     ],
+     [
+      0.3358,
+      0.1434,
+      0.3432,
+      0.1608
+     ],
+     [
+      0.5602,
+      0.1434,
+      0.5676,
+      0.1614
+     ],
+     [
+      0.7585,
+      0.1434,
+      0.7652,
+      0.1608
+     ],
+     [
+      0.8083,
+      0.1434,
+      0.815,
+      0.1608
+     ],
+     [
+      0.5104,
+      0.1441,
+      0.5171,
+      0.1614
+     ],
+     [
+      0.9212,
+      0.1608,
+      0.9227,
+      0.2822
+     ],
+     [
+      0.0795,
+      0.1641,
+      0.9257,
+      0.2068
+     ],
+     [
+      0.214,
+      0.1641,
+      0.2155,
+      0.2802
+     ],
+     [
+      0.4123,
+      0.1648,
+      0.4138,
+      0.2728
+     ],
+     [
+      0.4153,
+      0.1648,
+      0.416,
+      0.1821
+     ],
+     [
+      0.6493,
+      0.1848,
+      0.6501,
+      0.2108
+     ],
+     [
+      0.4153,
+      0.2055,
+      0.416,
+      0.2308
+     ],
+     [
+      0.6493,
+      0.2101,
+      0.653,
+      0.2235
+     ],
+     [
+      0.6516,
+      0.2248,
+      0.9257,
+      0.2268
+     ],
+     [
+      0.6516,
+      0.2282,
+      0.6523,
+      0.2288
+     ],
+     [
+      0.6493,
+      0.2295,
+      0.6501,
+      0.2568
+     ],
+     [
+      0.1107,
+      0.2322,
+      0.9257,
+      0.2568
+     ],
+     [
+      0.4153,
+      0.2515,
+      0.416,
+      0.3382
+     ],
+     [
+      0.6493,
+      0.2582,
+      0.6501,
+      0.2595
+     ],
+     [
+      0.6516,
+      0.2582,
+      0.6523,
+      0.2842
+     ],
+     [
+      0.0802,
+      0.2648,
+      0.081,
+      0.2655
+     ],
+     [
+      0.6493,
+      0.2675,
+      0.9257,
+      0.2682
+     ],
+     [
+      0.925,
+      0.2695,
+      0.9257,
+      0.2702
+     ],
+     [
+      0.4131,
+      0.2742,
+      0.4138,
+      0.3035
+     ],
+     [
+      0.078,
+      0.2755,
+      0.9257,
+      0.3169
+     ],
+     [
+      0.6516,
+      0.2915,
+      0.653,
+      0.3215
+     ],
+     [
+      0.078,
+      0.3189,
+      0.0788,
+      0.3702
+     ],
+     [
+      0.1114,
+      0.3195,
+      0.9257,
+      0.3469
+     ],
+     [
+      0.922,
+      0.3195,
+      0.9227,
+      0.3396
+     ],
+     [
+      0.2147,
+      0.3316,
+      0.2155,
+      0.3616
+     ],
+     [
+      0.4153,
+      0.3396,
+      0.4175,
+      0.565
+     ],
+     [
+      0.6516,
+      0.3396,
+      0.653,
+      0.3963
+     ],
+     [
+      0.9212,
+      0.3402,
+      0.9227,
+      0.3836
+     ],
+     [
+      0.925,
+      0.3529,
+      0.9257,
+      0.3536
+     ],
+     [
+      0.2147,
+      0.3636,
+      0.6501,
+      0.3689
+     ],
+     [
+      0.078,
+      0.3722,
+      0.0788,
+      0.3729
+     ],
+     [
+      0.4131,
+      0.3742,
+      0.4138,
+      0.3749
+     ],
+     [
+      0.078,
+      0.3796,
+      0.0788,
+      0.3829
+     ],
+     [
+      0.078,
+      0.3843,
+      0.9264,
+      0.4123
+     ],
+     [
+      0.2169,
+      0.4003,
+      0.2192,
+      0.565
+     ],
+     [
+      0.0802,
+      0.4069,
+      0.0817,
+      0.5657
+     ],
+     [
+      0.6516,
+      0.4076,
+      0.653,
+      0.433
+     ],
+     [
+      0.4138,
+      0.4136,
+      0.9257,
+      0.4149
+     ],
+     [
+      0.922,
+      0.4169,
+      0.9227,
+      0.4176
+     ],
+     [
+      0.922,
+      0.4189,
+      0.9227,
+      0.4223
+     ],
+     [
+      0.922,
+      0.4243,
+      0.9227,
+      0.4263
+     ],
+     [
+      0.4138,
+      0.4276,
+      0.9227,
+      0.4303
+     ],
+     [
+      0.1114,
+      0.4316,
+      0.9257,
+      0.4623
+     ],
+     [
+      0.4131,
+      0.4323,
+      0.4146,
+      0.453
+     ],
+     [
+      0.6516,
+      0.4416,
+      0.653,
+      0.565
+     ],
+     [
+      0.922,
+      0.465,
+      0.9227,
+      0.4656
+     ],
+     [
+      0.9212,
+      0.4676,
+      0.9227,
+      0.4736
+     ],
+     [
+      0.1122,
+      0.4757,
+      0.9257,
+      0.4977
+     ],
+     [
+      0.4131,
+      0.4763,
+      0.4146,
+      0.4977
+     ],
+     [
+      0.922,
+      0.4977,
+      0.9227,
+      0.5257
+     ],
+     [
+      0.0788,
+      0.521,
+      0.9257,
+      0.5457
+     ],
+     [
+      0.0788,
+      0.5477,
+      0.9257,
+      0.5617
+     ],
+     [
+      0.1114,
+      0.5637,
+      0.9257,
+      0.565
+     ],
+     [
+      0.0996,
+      0.567,
+      0.8588,
+      0.5684
+     ],
+     [
+      0.1129,
+      0.6124,
+      0.3477,
+      0.6278
+     ]
+    ],
+    "source_sha256": "7bdbcec1d69be02dd90993a2584398a8eba04e08fb2d00f41b161cac8f423e1d",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.4153,
+      0.6218
+     ],
+     "to": [
+      0.2541,
+      0.9257
+     ]
+    },
+    "furniture_px": 17503,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-020-fig314-simplified-detail.jpg": {
+   "file": "e07-020-fig314-simplified-detail.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S013 \u2014 Figure 3.14 simplified detail of walkway structural system, upright",
+   "subject": "Figure 3.14 simplified detail of walkway structural system, upright",
+   "identity_as_read": "Figure 3.14 simplified detail of walkway structural system, upright",
+   "identity": "Figure 3.14 simplified detail of walkway structural system, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1071,
+   "sha256": "b87d28f4306f62271e9e4d663241617800a58de40799faddfc0b5050421eb94c",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-042-fig102-rod-details.jpg": {
+   "file": "e07-042-fig102-rod-details.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S014 \u2014 Figure 10.2 as-built interrupted versus original continuous rod details, upright",
+   "subject": "Figure 10.2 as-built interrupted versus original continuous rod details, upright",
+   "identity_as_read": "Figure 10.2 as-built interrupted versus original continuous rod details, upright",
+   "identity": "Figure 10.2 as-built interrupted versus original continuous rod details, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "904fab9497fb07c9db1a29693f4c6a5b05e804462e6e5a5ba6233c7912c869a2",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-015-fig38-stringer-details.jpg": {
+   "file": "e07-015-fig38-stringer-details.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S016 \u2014 Figure 3.8 details of walkway stringers, upright",
+   "subject": "Figure 3.8 details of walkway stringers, upright",
+   "identity_as_read": "Figure 3.8 details of walkway stringers, upright",
+   "identity": "Figure 3.8 details of walkway stringers, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "7d2c491484e7e21d699b0511e36a48e4eaaf8d0243020e4a56f625bbf6667fab",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.1519,
+    "y0": 0.7316,
+    "x1": 0.4272,
+    "y1": 0.792,
+    "lines": 11,
+    "line_pitch": 0.00405,
+    "line_pitch_x": 0.00451,
+    "line_boxes": [
+     [
+      0.1061,
+      0.0075,
+      0.156,
+      0.0392
+     ],
+     [
+      0.7344,
+      0.0075,
+      0.7594,
+      0.0816
+     ],
+     [
+      0.7427,
+      0.0081,
+      0.7476,
+      0.0174
+     ],
+     [
+      0.1144,
+      0.0087,
+      0.1193,
+      0.0181
+     ],
+     [
+      0.1262,
+      0.023,
+      0.1311,
+      0.0305
+     ],
+     [
+      0.1318,
+      0.023,
+      0.1373,
+      0.0262
+     ],
+     [
+      0.6255,
+      0.0274,
+      0.7365,
+      0.0816
+     ],
+     [
+      0.1581,
+      0.028,
+      0.7933,
+      0.0342
+     ],
+     [
+      0.7614,
+      0.028,
+      0.7663,
+      0.0355
+     ],
+     [
+      0.7712,
+      0.028,
+      0.7753,
+      0.0355
+     ],
+     [
+      0.7822,
+      0.028,
+      0.7864,
+      0.0355
+     ],
+     [
+      0.7767,
+      0.0286,
+      0.7809,
+      0.0367
+     ],
+     [
+      0.3883,
+      0.0293,
+      0.3932,
+      0.0361
+     ],
+     [
+      0.3939,
+      0.0293,
+      0.3988,
+      0.0361
+     ],
+     [
+      0.4071,
+      0.0293,
+      0.4112,
+      0.0361
+     ],
+     [
+      0.4272,
+      0.0293,
+      0.4313,
+      0.0361
+     ],
+     [
+      0.4404,
+      0.0293,
+      0.4431,
+      0.0386
+     ],
+     [
+      0.4438,
+      0.0293,
+      0.4535,
+      0.0361
+     ],
+     [
+      0.4646,
+      0.0293,
+      0.4736,
+      0.0367
+     ],
+     [
+      0.4743,
+      0.0293,
+      0.4764,
+      0.038
+     ],
+     [
+      0.4161,
+      0.0299,
+      0.4209,
+      0.0367
+     ],
+     [
+      0.4216,
+      0.0299,
+      0.4258,
+      0.0374
+     ],
+     [
+      0.4549,
+      0.0299,
+      0.4639,
+      0.0367
+     ],
+     [
+      0.1151,
+      0.0361,
+      0.1172,
+      0.0411
+     ],
+     [
+      0.0069,
+      0.0392,
+      0.0097,
+      0.0399
+     ],
+     [
+      0.1151,
+      0.0417,
+      0.1179,
+      0.0635
+     ],
+     [
+      0.1436,
+      0.0436,
+      0.1449,
+      0.0473
+     ],
+     [
+      0.301,
+      0.0448,
+      0.3419,
+      0.0772
+     ],
+     [
+      0.4001,
+      0.0448,
+      0.4494,
+      0.0685
+     ],
+     [
+      0.1706,
+      0.0467,
+      0.2295,
+      0.0567
+     ],
+     [
+      0.484,
+      0.0473,
+      0.4882,
+      0.0548
+     ],
+     [
+      0.5187,
+      0.0473,
+      0.5208,
+      0.056
+     ],
+     [
+      0.5721,
+      0.0473,
+      0.6234,
+      0.1582
+     ],
+     [
+      0.1318,
+      0.0479,
+      0.1567,
+      0.0928
+     ],
+     [
+      0.163,
+      0.0479,
+      0.7171,
+      0.0535
+     ],
+     [
+      0.2379,
+      0.0479,
+      0.2406,
+      0.0548
+     ],
+     [
+      0.2427,
+      0.0479,
+      0.2455,
+      0.0548
+     ],
+     [
+      0.2476,
+      0.0479,
+      0.2538,
+      0.0567
+     ],
+     [
+      0.3786,
+      0.0479,
+      0.38,
+      0.0567
+     ],
+     [
+      0.4965,
+      0.0479,
+      0.5007,
+      0.0548
+     ],
+     [
+      0.5021,
+      0.0479,
+      0.5083,
+      0.056
+     ],
+     [
+      0.5229,
+      0.0479,
+      0.5264,
+      0.0542
+     ],
+     [
+      0.5381,
+      0.0479,
+      0.5402,
+      0.056
+     ],
+     [
+      0.6255,
+      0.0479,
+      0.6297,
+      0.0548
+     ],
+     [
+      0.638,
+      0.0479,
+      0.6401,
+      0.0554
+     ],
+     [
+      0.6456,
+      0.0479,
+      0.6498,
+      0.0554
+     ],
+     [
+      0.6574,
+      0.0479,
+      0.6616,
+      0.056
+     ],
+     [
+      0.6727,
+      0.0479,
+      0.6748,
+      0.0567
+     ],
+     [
+      0.6928,
+      0.0479,
+      0.6949,
+      0.0567
+     ],
+     [
+      0.1574,
+      0.0486,
+      0.1623,
+      0.056
+     ],
+     [
+      0.3419,
+      0.0486,
+      0.3467,
+      0.0554
+     ],
+     [
+      0.3551,
+      0.0486,
+      0.3599,
+      0.0554
+     ],
+     [
+      0.3606,
+      0.0486,
+      0.3669,
+      0.0567
+     ],
+     [
+      0.3821,
+      0.0486,
+      0.3856,
+      0.0554
+     ],
+     [
+      0.3974,
+      0.0486,
+      0.3994,
+      0.0567
+     ],
+     [
+      0.6768,
+      0.0486,
+      0.6803,
+      0.0554
+     ],
+     [
+      0.5326,
+      0.0492,
+      0.5374,
+      0.056
+     ],
+     [
+      0.6519,
+      0.0492,
+      0.6553,
+      0.056
+     ],
+     [
+      0.3925,
+      0.0498,
+      0.396,
+      0.0567
+     ],
+     [
+      0.527,
+      0.0498,
+      0.5312,
+      0.056
+     ],
+     [
+      0.6817,
+      0.0498,
+      0.6859,
+      0.0567
+     ],
+     [
+      0.6865,
+      0.0498,
+      0.6914,
+      0.0567
+     ],
+     [
+      0.387,
+      0.0504,
+      0.3904,
+      0.0567
+     ],
+     [
+      0.1775,
+      0.0598,
+      0.1782,
+      0.0623
+     ],
+     [
+      0.1768,
+      0.0648,
+      0.1782,
+      0.0753
+     ],
+     [
+      0.1151,
+      0.0654,
+      0.1637,
+      0.0704
+     ],
+     [
+      0.1512,
+      0.0654,
+      0.1574,
+      0.0741
+     ],
+     [
+      0.4355,
+      0.0691,
+      0.4369,
+      0.0903
+     ],
+     [
+      0.1359,
+      0.0704,
+      0.1609,
+      0.1557
+     ],
+     [
+      0.1158,
+      0.0735,
+      0.1172,
+      0.1027
+     ],
+     [
+      0.1526,
+      0.0772,
+      0.1845,
+      0.1501
+     ],
+     [
+      0.7191,
+      0.0822,
+      0.7614,
+      0.1563
+     ],
+     [
+      0.7441,
+      0.0841,
+      0.7455,
+      0.0853
+     ],
+     [
+      0.7441,
+      0.0884,
+      0.7455,
+      0.1059
+     ],
+     [
+      0.2933,
+      0.0897,
+      0.31,
+      0.1582
+     ],
+     [
+      0.4279,
+      0.0909,
+      0.4438,
+      0.1582
+     ],
+     [
+      0.1817,
+      0.0928,
+      0.1859,
+      0.0996
+     ],
+     [
+      0.1907,
+      0.0928,
+      0.1956,
+      0.0996
+     ],
+     [
+      0.1969,
+      0.0928,
+      0.2011,
+      0.1009
+     ],
+     [
+      0.2018,
+      0.0928,
+      0.2067,
+      0.0996
+     ],
+     [
+      0.2074,
+      0.0928,
+      0.2129,
+      0.0953
+     ],
+     [
+      0.1436,
+      0.1009,
+      0.1449,
+      0.104
+     ],
+     [
+      0.1151,
+      0.1059,
+      0.794,
+      0.1127
+     ],
+     [
+      0.1436,
+      0.1077,
+      0.1449,
+      0.1158
+     ],
+     [
+      0.7642,
+      0.1077,
+      0.7691,
+      0.1146
+     ],
+     [
+      0.7718,
+      0.1077,
+      0.7767,
+      0.1146
+     ],
+     [
+      0.7774,
+      0.1077,
+      0.7906,
+      0.1164
+     ],
+     [
+      0.7982,
+      0.1077,
+      0.8051,
+      0.1164
+     ],
+     [
+      0.8155,
+      0.1077,
+      0.8169,
+      0.1164
+     ],
+     [
+      0.8107,
+      0.109,
+      0.8141,
+      0.1164
+     ],
+     [
+      0.8058,
+      0.1096,
+      0.81,
+      0.1164
+     ],
+     [
+      0.1082,
+      0.1152,
+      0.111,
+      0.1227
+     ],
+     [
+      0.1151,
+      0.1152,
+      0.1207,
+      0.1227
+     ],
+     [
+      0.1276,
+      0.1152,
+      0.1325,
+      0.122
+     ],
+     [
+      0.1331,
+      0.1152,
+      0.138,
+      0.1183
+     ],
+     [
+      0.1221,
+      0.1158,
+      0.1262,
+      0.1233
+     ],
+     [
+      0.1928,
+      0.122,
+      0.9646,
+      0.1295
+     ],
+     [
+      0.4924,
+      0.122,
+      0.4986,
+      0.1308
+     ],
+     [
+      0.758,
+      0.122,
+      0.7635,
+      0.1314
+     ],
+     [
+      0.7746,
+      0.122,
+      0.7767,
+      0.1308
+     ],
+     [
+      0.7947,
+      0.122,
+      0.7968,
+      0.1308
+     ],
+     [
+      0.7517,
+      0.1227,
+      0.7545,
+      0.1295
+     ],
+     [
+      0.7788,
+      0.1227,
+      0.7816,
+      0.1295
+     ],
+     [
+      0.1865,
+      0.1233,
+      0.1907,
+      0.1301
+     ],
+     [
+      0.1935,
+      0.1233,
+      0.199,
+      0.1326
+     ],
+     [
+      0.3128,
+      0.1233,
+      0.3176,
+      0.1301
+     ],
+     [
+      0.319,
+      0.1233,
+      0.3252,
+      0.132
+     ],
+     [
+      0.3356,
+      0.1233,
+      0.3377,
+      0.132
+     ],
+     [
+      0.3398,
+      0.1233,
+      0.3433,
+      0.1301
+     ],
+     [
+      0.3551,
+      0.1233,
+      0.3571,
+      0.132
+     ],
+     [
+      0.7184,
+      0.1233,
+      0.7309,
+      0.1582
+     ],
+     [
+      0.7829,
+      0.1233,
+      0.7878,
+      0.1308
+     ],
+     [
+      0.7892,
+      0.1239,
+      0.7933,
+      0.1308
+     ],
+     [
+      0.1151,
+      0.1245,
+      0.1179,
+      0.1482
+     ],
+     [
+      0.344,
+      0.1252,
+      0.3488,
+      0.1314
+     ],
+     [
+      0.3488,
+      0.1252,
+      0.3544,
+      0.1314
+     ],
+     [
+      0.5007,
+      0.1252,
+      0.5173,
+      0.1382
+     ],
+     [
+      0.9452,
+      0.1264,
+      0.9494,
+      0.1339
+     ],
+     [
+      0.9508,
+      0.1264,
+      0.9577,
+      0.1351
+     ],
+     [
+      0.9029,
+      0.1276,
+      0.9175,
+      0.1575
+     ],
+     [
+      0.0631,
+      0.1295,
+      0.0777,
+      0.1426
+     ],
+     [
+      0.9223,
+      0.1295,
+      0.9431,
+      0.1712
+     ],
+     [
+      0.0395,
+      0.1314,
+      0.0527,
+      0.1395
+     ],
+     [
+      0.0784,
+      0.1314,
+      0.0943,
+      0.1407
+     ],
+     [
+      0.0957,
+      0.132,
+      0.1012,
+      0.1351
+     ],
+     [
+      0.0589,
+      0.1326,
+      0.0631,
+      0.1395
+     ],
+     [
+      0.0534,
+      0.1382,
+      0.9612,
+      0.1494
+     ],
+     [
+      0.9438,
+      0.1389,
+      0.9459,
+      0.1463
+     ],
+     [
+      0.9487,
+      0.1389,
+      0.9549,
+      0.1476
+     ],
+     [
+      0.3516,
+      0.1407,
+      0.3613,
+      0.1488
+     ],
+     [
+      0.3745,
+      0.1407,
+      0.3863,
+      0.1488
+     ],
+     [
+      0.3925,
+      0.1407,
+      0.3994,
+      0.1494
+     ],
+     [
+      0.4147,
+      0.1407,
+      0.4168,
+      0.1501
+     ],
+     [
+      0.1436,
+      0.1413,
+      0.1456,
+      0.1463
+     ],
+     [
+      0.3675,
+      0.1413,
+      0.3738,
+      0.1494
+     ],
+     [
+      0.4105,
+      0.1413,
+      0.414,
+      0.1482
+     ],
+     [
+      0.0825,
+      0.1426,
+      0.0978,
+      0.1526
+     ],
+     [
+      0.4008,
+      0.1432,
+      0.405,
+      0.1488
+     ],
+     [
+      0.4064,
+      0.1432,
+      0.4105,
+      0.1482
+     ],
+     [
+      0.5735,
+      0.1432,
+      0.5756,
+      0.1582
+     ],
+     [
+      0.0589,
+      0.1445,
+      0.0687,
+      0.1519
+     ],
+     [
+      0.0693,
+      0.1445,
+      0.0749,
+      0.1519
+     ],
+     [
+      0.3329,
+      0.1445,
+      0.3502,
+      0.1582
+     ],
+     [
+      0.7351,
+      0.1463,
+      0.7365,
+      0.1582
+     ],
+     [
+      0.0707,
+      0.1476,
+      0.1831,
+      0.231
+     ],
+     [
+      0.2892,
+      0.1507,
+      0.2947,
+      0.1588
+     ],
+     [
+      0.9265,
+      0.1513,
+      0.9279,
+      0.1538
+     ],
+     [
+      0.0576,
+      0.1526,
+      0.0742,
+      0.1631
+     ],
+     [
+      0.9778,
+      0.1544,
+      0.9827,
+      0.1619
+     ],
+     [
+      0.0749,
+      0.155,
+      0.9771,
+      0.16
+     ],
+     [
+      0.0874,
+      0.155,
+      0.0943,
+      0.1644
+     ],
+     [
+      0.9646,
+      0.155,
+      0.9667,
+      0.1619
+     ],
+     [
+      0.9674,
+      0.155,
+      0.9736,
+      0.1638
+     ],
+     [
+      0.0777,
+      0.1557,
+      0.086,
+      0.1625
+     ],
+     [
+      0.9258,
+      0.1557,
+      0.9286,
+      0.1712
+     ],
+     [
+      0.9043,
+      0.1582,
+      0.991,
+      0.2341
+     ],
+     [
+      0.147,
+      0.1594,
+      0.2822,
+      0.1756
+     ],
+     [
+      0.2864,
+      0.1594,
+      0.4813,
+      0.1756
+     ],
+     [
+      0.5735,
+      0.1594,
+      0.5749,
+      0.175
+     ],
+     [
+      0.5881,
+      0.1594,
+      0.5902,
+      0.175
+     ],
+     [
+      0.7288,
+      0.1594,
+      0.7309,
+      0.175
+     ],
+     [
+      0.7351,
+      0.1594,
+      0.7365,
+      0.1743
+     ],
+     [
+      0.7434,
+      0.1594,
+      0.7462,
+      0.175
+     ],
+     [
+      0.8856,
+      0.1631,
+      0.9022,
+      0.1725
+     ],
+     [
+      0.9424,
+      0.1675,
+      0.9501,
+      0.1762
+     ],
+     [
+      0.9653,
+      0.1675,
+      0.9723,
+      0.1768
+     ],
+     [
+      0.9126,
+      0.1681,
+      0.914,
+      0.17
+     ],
+     [
+      0.9619,
+      0.1681,
+      0.9646,
+      0.175
+     ],
+     [
+      0.973,
+      0.1681,
+      0.9806,
+      0.1756
+     ],
+     [
+      0.154,
+      0.1706,
+      0.1546,
+      0.1712
+     ],
+     [
+      0.1533,
+      0.1731,
+      0.2857,
+      0.1756
+     ],
+     [
+      0.7074,
+      0.175,
+      0.8141,
+      0.2304
+     ],
+     [
+      0.0617,
+      0.1762,
+      0.8197,
+      0.1824
+     ],
+     [
+      0.0631,
+      0.1768,
+      0.0825,
+      0.1949
+     ],
+     [
+      0.8072,
+      0.1775,
+      0.8135,
+      0.1862
+     ],
+     [
+      0.8239,
+      0.1775,
+      0.8266,
+      0.1868
+     ],
+     [
+      0.8287,
+      0.1781,
+      0.8322,
+      0.1849
+     ],
+     [
+      0.844,
+      0.1781,
+      0.846,
+      0.1862
+     ],
+     [
+      0.8329,
+      0.1793,
+      0.837,
+      0.1868
+     ],
+     [
+      0.8384,
+      0.1793,
+      0.8433,
+      0.1862
+     ],
+     [
+      0.4251,
+      0.1806,
+      0.4334,
+      0.1893
+     ],
+     [
+      0.5492,
+      0.1818,
+      0.5804,
+      0.1905
+     ],
+     [
+      0.3037,
+      0.1824,
+      0.3176,
+      0.1893
+     ],
+     [
+      0.4376,
+      0.1824,
+      0.4473,
+      0.1899
+     ],
+     [
+      0.1671,
+      0.1831,
+      0.1734,
+      0.1893
+     ],
+     [
+      0.1761,
+      0.1831,
+      0.1893,
+      0.1887
+     ],
+     [
+      0.2809,
+      0.1831,
+      0.2996,
+      0.1893
+     ],
+     [
+      0.5853,
+      0.1831,
+      0.5943,
+      0.1924
+     ],
+     [
+      0.1935,
+      0.1856,
+      0.7046,
+      0.1868
+     ],
+     [
+      0.7288,
+      0.1899,
+      0.7302,
+      0.1968
+     ],
+     [
+      0.1692,
+      0.1905,
+      0.8114,
+      0.1943
+     ],
+     [
+      0.801,
+      0.1912,
+      0.8051,
+      0.1986
+     ],
+     [
+      0.8155,
+      0.1912,
+      0.8183,
+      0.2005
+     ],
+     [
+      0.8343,
+      0.1912,
+      0.8363,
+      0.1999
+     ],
+     [
+      0.819,
+      0.1918,
+      0.8225,
+      0.1986
+     ],
+     [
+      0.8239,
+      0.1924,
+      0.828,
+      0.1999
+     ],
+     [
+      0.2899,
+      0.193,
+      0.3037,
+      0.2055
+     ],
+     [
+      0.5846,
+      0.193,
+      0.5929,
+      0.1993
+     ],
+     [
+      0.8294,
+      0.193,
+      0.8343,
+      0.1999
+     ],
+     [
+      0.1519,
+      0.1936,
+      0.1588,
+      0.2011
+     ],
+     [
+      0.3058,
+      0.1936,
+      0.3148,
+      0.2055
+     ],
+     [
+      0.4196,
+      0.1936,
+      0.4327,
+      0.1993
+     ],
+     [
+      0.439,
+      0.1936,
+      0.4494,
+      0.1993
+     ],
+     [
+      0.5534,
+      0.1936,
+      0.5784,
+      0.1993
+     ],
+     [
+      0.1789,
+      0.1943,
+      0.1907,
+      0.1999
+     ],
+     [
+      0.1241,
+      0.1955,
+      0.6123,
+      0.1974
+     ],
+     [
+      0.0707,
+      0.1986,
+      0.0763,
+      0.2073
+     ],
+     [
+      0.077,
+      0.1993,
+      0.7684,
+      0.2049
+     ],
+     [
+      0.4279,
+      0.2005,
+      0.4293,
+      0.2073
+     ],
+     [
+      0.4424,
+      0.2011,
+      0.4438,
+      0.2086
+     ],
+     [
+      0.1519,
+      0.2042,
+      0.1574,
+      0.2092
+     ],
+     [
+      0.7288,
+      0.208,
+      0.7302,
+      0.2173
+     ],
+     [
+      0.8155,
+      0.2086,
+      0.8176,
+      0.2173
+     ],
+     [
+      0.206,
+      0.2092,
+      0.208,
+      0.2186
+     ],
+     [
+      0.801,
+      0.2092,
+      0.8058,
+      0.2167
+     ],
+     [
+      0.8058,
+      0.2092,
+      0.8107,
+      0.2117
+     ],
+     [
+      0.819,
+      0.2092,
+      0.8225,
+      0.2161
+     ],
+     [
+      0.835,
+      0.2092,
+      0.837,
+      0.2173
+     ],
+     [
+      0.2101,
+      0.2098,
+      0.215,
+      0.2173
+     ],
+     [
+      0.2157,
+      0.2098,
+      0.2205,
+      0.2167
+     ],
+     [
+      0.2226,
+      0.2098,
+      0.2268,
+      0.2173
+     ],
+     [
+      0.2282,
+      0.2098,
+      0.2323,
+      0.2167
+     ],
+     [
+      0.8239,
+      0.2098,
+      0.828,
+      0.2173
+     ],
+     [
+      0.2337,
+      0.2105,
+      0.2386,
+      0.2173
+     ],
+     [
+      0.2406,
+      0.2105,
+      0.2427,
+      0.2186
+     ],
+     [
+      0.8294,
+      0.2105,
+      0.8336,
+      0.2173
+     ],
+     [
+      0.7268,
+      0.2192,
+      0.7337,
+      0.2242
+     ],
+     [
+      0.1879,
+      0.2298,
+      0.708,
+      0.231
+     ],
+     [
+      0.1477,
+      0.2316,
+      0.7365,
+      0.2323
+     ],
+     [
+      0.1845,
+      0.2335,
+      0.1963,
+      0.2435
+     ],
+     [
+      0.3606,
+      0.2335,
+      0.5964,
+      0.2341
+     ],
+     [
+      0.2261,
+      0.2385,
+      0.9196,
+      0.2447
+     ],
+     [
+      0.1976,
+      0.2391,
+      0.2018,
+      0.246
+     ],
+     [
+      0.2046,
+      0.2391,
+      0.2129,
+      0.2466
+     ],
+     [
+      0.2205,
+      0.2391,
+      0.2247,
+      0.246
+     ],
+     [
+      0.2302,
+      0.2391,
+      0.2344,
+      0.246
+     ],
+     [
+      0.2351,
+      0.2391,
+      0.2441,
+      0.246
+     ],
+     [
+      0.2455,
+      0.2391,
+      0.2497,
+      0.2472
+     ],
+     [
+      0.2503,
+      0.2391,
+      0.2524,
+      0.246
+     ],
+     [
+      0.2538,
+      0.2391,
+      0.2587,
+      0.246
+     ],
+     [
+      0.2635,
+      0.2391,
+      0.2705,
+      0.246
+     ],
+     [
+      0.2712,
+      0.2391,
+      0.2788,
+      0.246
+     ],
+     [
+      0.2795,
+      0.2391,
+      0.2857,
+      0.2472
+     ],
+     [
+      0.2143,
+      0.2403,
+      0.2178,
+      0.246
+     ],
+     [
+      0.8911,
+      0.2403,
+      0.8981,
+      0.2497
+     ],
+     [
+      0.939,
+      0.241,
+      0.9452,
+      0.2503
+     ],
+     [
+      0.9119,
+      0.2416,
+      0.9161,
+      0.2497
+     ],
+     [
+      0.9515,
+      0.2416,
+      0.9577,
+      0.2503
+     ],
+     [
+      0.8988,
+      0.2428,
+      0.9043,
+      0.2497
+     ],
+     [
+      0.9057,
+      0.2428,
+      0.9105,
+      0.2497
+     ],
+     [
+      0.9175,
+      0.2435,
+      0.9202,
+      0.2497
+     ],
+     [
+      0.9209,
+      0.2435,
+      0.9272,
+      0.2503
+     ],
+     [
+      0.9279,
+      0.2435,
+      0.9341,
+      0.2497
+     ],
+     [
+      0.9459,
+      0.246,
+      0.9501,
+      0.2478
+     ],
+     [
+      0.5014,
+      0.2466,
+      0.5173,
+      0.2603
+     ],
+     [
+      0.4938,
+      0.2547,
+      0.5,
+      0.2634
+     ],
+     [
+      0.1373,
+      0.3188,
+      0.1609,
+      0.3973
+     ],
+     [
+      0.7261,
+      0.3188,
+      0.7524,
+      0.3948
+     ],
+     [
+      0.2379,
+      0.3232,
+      0.2399,
+      0.3238
+     ],
+     [
+      0.7344,
+      0.3238,
+      0.7399,
+      0.3325
+     ],
+     [
+      0.147,
+      0.3244,
+      0.1526,
+      0.3337
+     ],
+     [
+      0.0693,
+      0.3288,
+      0.0811,
+      0.3605
+     ],
+     [
+      0.1477,
+      0.3425,
+      0.1533,
+      0.3518
+     ],
+     [
+      0.7323,
+      0.3425,
+      0.7358,
+      0.3518
+     ],
+     [
+      0.7372,
+      0.3425,
+      0.7427,
+      0.3518
+     ],
+     [
+      0.7212,
+      0.3761,
+      0.7275,
+      0.3854
+     ],
+     [
+      0.1588,
+      0.3786,
+      0.3925,
+      0.4365
+     ],
+     [
+      0.1352,
+      0.3811,
+      0.7857,
+      0.3873
+     ],
+     [
+      0.3932,
+      0.3811,
+      0.4029,
+      0.3892
+     ],
+     [
+      0.7531,
+      0.3811,
+      0.7594,
+      0.3885
+     ],
+     [
+      0.7635,
+      0.3811,
+      0.7677,
+      0.3885
+     ],
+     [
+      0.1103,
+      0.3817,
+      0.1151,
+      0.3898
+     ],
+     [
+      0.1186,
+      0.3817,
+      0.1227,
+      0.3892
+     ],
+     [
+      0.1283,
+      0.3817,
+      0.1345,
+      0.3892
+     ],
+     [
+      0.4078,
+      0.3817,
+      0.4112,
+      0.3892
+     ],
+     [
+      0.4119,
+      0.3817,
+      0.4161,
+      0.3892
+     ],
+     [
+      0.4168,
+      0.3817,
+      0.4237,
+      0.3904
+     ],
+     [
+      0.432,
+      0.3817,
+      0.4341,
+      0.3904
+     ],
+     [
+      0.4348,
+      0.3817,
+      0.4445,
+      0.3892
+     ],
+     [
+      0.4556,
+      0.3817,
+      0.4653,
+      0.3892
+     ],
+     [
+      0.466,
+      0.3817,
+      0.4681,
+      0.3904
+     ],
+     [
+      0.7691,
+      0.3817,
+      0.7739,
+      0.3904
+     ],
+     [
+      0.7746,
+      0.3817,
+      0.7795,
+      0.3892
+     ],
+     [
+      0.1234,
+      0.3823,
+      0.1276,
+      0.3898
+     ],
+     [
+      0.4452,
+      0.3823,
+      0.4501,
+      0.3892
+     ],
+     [
+      0.7261,
+      0.3867,
+      0.7275,
+      0.4365
+     ],
+     [
+      0.7358,
+      0.3973,
+      0.7379,
+      0.3991
+     ],
+     [
+      0.7358,
+      0.4004,
+      0.7379,
+      0.4072
+     ],
+     [
+      0.1491,
+      0.401,
+      0.1505,
+      0.4029
+     ],
+     [
+      0.6325,
+      0.4122,
+      0.638,
+      0.4191
+     ],
+     [
+      0.6394,
+      0.4141,
+      0.6567,
+      0.4284
+     ],
+     [
+      0.5042,
+      0.4396,
+      0.7337,
+      0.4402
+     ],
+     [
+      0.1491,
+      0.4415,
+      0.1519,
+      0.457
+     ],
+     [
+      0.1664,
+      0.4415,
+      0.3516,
+      0.4421
+     ],
+     [
+      0.7351,
+      0.4421,
+      0.7379,
+      0.457
+     ],
+     [
+      0.2406,
+      0.4564,
+      0.2413,
+      0.457
+     ],
+     [
+      0.1491,
+      0.4583,
+      0.7379,
+      0.4595
+     ],
+     [
+      0.1498,
+      0.4601,
+      0.5818,
+      0.4614
+     ],
+     [
+      0.1595,
+      0.4601,
+      0.1886,
+      0.5131
+     ],
+     [
+      0.6637,
+      0.4608,
+      0.7282,
+      0.5137
+     ],
+     [
+      0.1616,
+      0.4645,
+      0.1796,
+      0.4695
+     ],
+     [
+      0.4251,
+      0.4645,
+      0.4639,
+      0.4695
+     ],
+     [
+      0.1831,
+      0.4651,
+      0.6692,
+      0.4695
+     ],
+     [
+      0.1872,
+      0.4664,
+      0.2434,
+      0.4801
+     ],
+     [
+      0.199,
+      0.4707,
+      0.2039,
+      0.4776
+     ],
+     [
+      0.2046,
+      0.4707,
+      0.2087,
+      0.4732
+     ],
+     [
+      0.396,
+      0.477,
+      0.475,
+      0.4819
+     ],
+     [
+      0.5562,
+      0.477,
+      0.6241,
+      0.4826
+     ],
+     [
+      0.2448,
+      0.4776,
+      0.7122,
+      0.4819
+     ],
+     [
+      0.165,
+      0.4838,
+      0.1706,
+      0.4882
+     ],
+     [
+      0.7178,
+      0.4844,
+      0.7226,
+      0.4894
+     ],
+     [
+      0.1657,
+      0.5012,
+      0.1706,
+      0.5062
+     ],
+     [
+      0.7178,
+      0.5019,
+      0.7226,
+      0.5068
+     ],
+     [
+      0.1893,
+      0.5125,
+      0.6623,
+      0.5137
+     ],
+     [
+      0.1595,
+      0.5143,
+      0.7282,
+      0.5156
+     ],
+     [
+      0.5687,
+      0.5168,
+      0.5693,
+      0.5174
+     ],
+     [
+      0.6394,
+      0.5243,
+      0.656,
+      0.543
+     ],
+     [
+      0.6325,
+      0.538,
+      0.638,
+      0.5455
+     ],
+     [
+      0.0673,
+      0.5679,
+      0.0693,
+      0.5729
+     ],
+     [
+      0.1297,
+      0.6021,
+      0.154,
+      0.6401
+     ],
+     [
+      0.7601,
+      0.6034,
+      0.7822,
+      0.6357
+     ],
+     [
+      0.138,
+      0.6071,
+      0.1408,
+      0.6158
+     ],
+     [
+      0.1422,
+      0.6071,
+      0.1477,
+      0.6164
+     ],
+     [
+      0.7712,
+      0.6083,
+      0.7746,
+      0.6177
+     ],
+     [
+      0.767,
+      0.609,
+      0.7705,
+      0.6177
+     ],
+     [
+      0.7462,
+      0.6264,
+      0.749,
+      0.6339
+     ],
+     [
+      0.7497,
+      0.627,
+      0.7649,
+      0.6295
+     ],
+     [
+      0.7524,
+      0.627,
+      0.7601,
+      0.6339
+     ],
+     [
+      0.1512,
+      0.6301,
+      0.3752,
+      0.6687
+     ],
+     [
+      0.7358,
+      0.6301,
+      0.7372,
+      0.6357
+     ],
+     [
+      0.1006,
+      0.6308,
+      0.1054,
+      0.6376
+     ],
+     [
+      0.1089,
+      0.6308,
+      0.113,
+      0.6376
+     ],
+     [
+      0.1137,
+      0.6308,
+      0.1221,
+      0.6382
+     ],
+     [
+      0.1234,
+      0.6308,
+      0.4209,
+      0.6339
+     ],
+     [
+      0.38,
+      0.6308,
+      0.389,
+      0.6382
+     ],
+     [
+      0.4244,
+      0.6308,
+      0.4334,
+      0.6401
+     ],
+     [
+      0.3918,
+      0.6314,
+      0.3994,
+      0.6382
+     ],
+     [
+      0.4022,
+      0.6314,
+      0.4071,
+      0.6382
+     ],
+     [
+      0.4071,
+      0.6314,
+      0.4161,
+      0.6395
+     ],
+     [
+      0.4341,
+      0.6314,
+      0.4362,
+      0.6382
+     ],
+     [
+      0.4376,
+      0.6314,
+      0.4466,
+      0.6382
+     ],
+     [
+      0.4466,
+      0.6314,
+      0.457,
+      0.6382
+     ],
+     [
+      0.457,
+      0.6314,
+      0.4591,
+      0.6401
+     ],
+     [
+      0.4632,
+      0.6345,
+      0.7691,
+      0.6357
+     ],
+     [
+      0.5818,
+      0.6364,
+      0.7718,
+      0.6382
+     ],
+     [
+      0.7358,
+      0.6364,
+      0.742,
+      0.7123
+     ],
+     [
+      0.7698,
+      0.6401,
+      0.7718,
+      0.6426
+     ],
+     [
+      0.1422,
+      0.6432,
+      0.1436,
+      0.6451
+     ],
+     [
+      0.7705,
+      0.6451,
+      0.7725,
+      0.6787
+     ],
+     [
+      0.5603,
+      0.6469,
+      0.6193,
+      0.7142
+     ],
+     [
+      0.629,
+      0.6469,
+      0.7372,
+      0.7142
+     ],
+     [
+      0.1422,
+      0.6476,
+      0.1436,
+      0.6663
+     ],
+     [
+      0.6214,
+      0.6532,
+      0.6262,
+      0.6606
+     ],
+     [
+      0.6269,
+      0.6532,
+      0.6519,
+      0.6563
+     ],
+     [
+      0.6325,
+      0.6532,
+      0.6352,
+      0.6613
+     ],
+     [
+      0.6359,
+      0.6532,
+      0.6463,
+      0.6619
+     ],
+     [
+      0.629,
+      0.6569,
+      0.6318,
+      0.6582
+     ],
+     [
+      0.1415,
+      0.6675,
+      0.1429,
+      0.6743
+     ],
+     [
+      0.1429,
+      0.6712,
+      0.3079,
+      0.7136
+     ],
+     [
+      0.5777,
+      0.6806,
+      0.5818,
+      0.6874
+     ],
+     [
+      0.5839,
+      0.6806,
+      0.5902,
+      0.6893
+     ],
+     [
+      0.5908,
+      0.6806,
+      0.7718,
+      0.6837
+     ],
+     [
+      0.7143,
+      0.6812,
+      0.7184,
+      0.688
+     ],
+     [
+      0.7198,
+      0.6812,
+      0.7268,
+      0.6905
+     ],
+     [
+      0.4709,
+      0.6856,
+      0.4771,
+      0.6943
+     ],
+     [
+      0.4792,
+      0.688,
+      0.4931,
+      0.703
+     ],
+     [
+      0.7705,
+      0.688,
+      0.7718,
+      0.7123
+     ],
+     [
+      0.1775,
+      0.713,
+      0.7718,
+      0.7161
+     ],
+     [
+      0.1429,
+      0.7142,
+      0.3786,
+      0.7323
+     ],
+     [
+      0.1512,
+      0.7142,
+      0.1533,
+      0.7285
+     ],
+     [
+      0.518,
+      0.7148,
+      0.5687,
+      0.7323
+     ],
+     [
+      0.5707,
+      0.7148,
+      0.5756,
+      0.7323
+     ],
+     [
+      0.6963,
+      0.7148,
+      0.6997,
+      0.7323
+     ],
+     [
+      0.7108,
+      0.7148,
+      0.7164,
+      0.7323
+     ],
+     [
+      0.7309,
+      0.7148,
+      0.7379,
+      0.7323
+     ],
+     [
+      0.7705,
+      0.7192,
+      0.7718,
+      0.7267
+     ],
+     [
+      0.38,
+      0.7316,
+      0.4147,
+      0.7323
+     ],
+     [
+      0.7386,
+      0.7323,
+      0.835,
+      0.7509
+     ],
+     [
+      0.1519,
+      0.7329,
+      0.7372,
+      0.7341
+     ],
+     [
+      0.1422,
+      0.7347,
+      0.3128,
+      0.7877
+     ],
+     [
+      0.2039,
+      0.7347,
+      0.7233,
+      0.7372
+     ],
+     [
+      0.6928,
+      0.7354,
+      0.8294,
+      0.8456
+     ],
+     [
+      0.7074,
+      0.7372,
+      0.7164,
+      0.746
+     ],
+     [
+      0.156,
+      0.7379,
+      0.8107,
+      0.7441
+     ],
+     [
+      0.7413,
+      0.7379,
+      0.7469,
+      0.7447
+     ],
+     [
+      0.7476,
+      0.7379,
+      0.7517,
+      0.7447
+     ],
+     [
+      0.7573,
+      0.7379,
+      0.7614,
+      0.7453
+     ],
+     [
+      0.7628,
+      0.7379,
+      0.767,
+      0.746
+     ],
+     [
+      0.7684,
+      0.7379,
+      0.7725,
+      0.7453
+     ],
+     [
+      0.7795,
+      0.7379,
+      0.785,
+      0.7453
+     ],
+     [
+      0.7913,
+      0.7379,
+      0.7961,
+      0.7453
+     ],
+     [
+      0.7989,
+      0.7379,
+      0.8058,
+      0.7453
+     ],
+     [
+      0.5707,
+      0.7385,
+      0.5791,
+      0.7453
+     ],
+     [
+      0.6664,
+      0.7385,
+      0.7018,
+      0.7466
+     ],
+     [
+      0.5589,
+      0.7391,
+      0.5659,
+      0.7466
+     ],
+     [
+      0.2316,
+      0.7397,
+      0.2795,
+      0.7534
+     ],
+     [
+      0.3044,
+      0.7397,
+      0.3141,
+      0.7447
+     ],
+     [
+      0.4168,
+      0.7397,
+      0.4383,
+      0.7447
+     ],
+     [
+      0.2212,
+      0.7447,
+      0.2254,
+      0.7516
+     ],
+     [
+      0.2261,
+      0.7447,
+      0.2316,
+      0.7478
+     ],
+     [
+      0.5714,
+      0.7491,
+      0.5784,
+      0.7615
+     ],
+     [
+      0.5589,
+      0.7497,
+      0.5645,
+      0.7603
+     ],
+     [
+      0.6803,
+      0.7497,
+      0.7011,
+      0.7559
+     ],
+     [
+      0.2899,
+      0.7503,
+      0.301,
+      0.7553
+     ],
+     [
+      0.3044,
+      0.7503,
+      0.3155,
+      0.7553
+     ],
+     [
+      0.4313,
+      0.7503,
+      0.4376,
+      0.7553
+     ],
+     [
+      0.4438,
+      0.7503,
+      0.4535,
+      0.7553
+     ],
+     [
+      0.7087,
+      0.7503,
+      0.7164,
+      0.7578
+     ],
+     [
+      0.2816,
+      0.7522,
+      0.8523,
+      0.7559
+     ],
+     [
+      0.8065,
+      0.7534,
+      0.8086,
+      0.7603
+     ],
+     [
+      0.8162,
+      0.7534,
+      0.8211,
+      0.7609
+     ],
+     [
+      0.8239,
+      0.7534,
+      0.8266,
+      0.7603
+     ],
+     [
+      0.828,
+      0.7534,
+      0.8322,
+      0.7603
+     ],
+     [
+      0.8384,
+      0.7534,
+      0.8412,
+      0.7603
+     ],
+     [
+      0.8426,
+      0.7534,
+      0.8474,
+      0.7609
+     ],
+     [
+      0.8343,
+      0.7547,
+      0.8377,
+      0.7615
+     ],
+     [
+      0.156,
+      0.7572,
+      0.8155,
+      0.7615
+     ],
+     [
+      0.6969,
+      0.7578,
+      0.699,
+      0.7628
+     ],
+     [
+      0.7718,
+      0.7677,
+      0.7767,
+      0.7752
+     ],
+     [
+      0.7774,
+      0.7677,
+      0.7822,
+      0.7709
+     ],
+     [
+      0.7607,
+      0.7684,
+      0.7649,
+      0.7752
+     ],
+     [
+      0.7663,
+      0.7684,
+      0.7712,
+      0.7765
+     ],
+     [
+      0.1824,
+      0.7696,
+      0.1845,
+      0.7783
+     ],
+     [
+      0.1859,
+      0.7696,
+      0.1907,
+      0.7765
+     ],
+     [
+      0.1914,
+      0.7696,
+      0.1963,
+      0.7765
+     ],
+     [
+      0.1976,
+      0.7696,
+      0.2018,
+      0.7765
+     ],
+     [
+      0.2032,
+      0.7696,
+      0.208,
+      0.7765
+     ],
+     [
+      0.2087,
+      0.7696,
+      0.2136,
+      0.7765
+     ],
+     [
+      0.215,
+      0.7696,
+      0.2171,
+      0.7783
+     ],
+     [
+      0.1567,
+      0.7752,
+      0.1609,
+      0.7796
+     ],
+     [
+      0.8322,
+      0.7808,
+      0.837,
+      0.7883
+     ],
+     [
+      0.8405,
+      0.7808,
+      0.8433,
+      0.7883
+     ],
+     [
+      0.8564,
+      0.7808,
+      0.8592,
+      0.7883
+     ],
+     [
+      0.8662,
+      0.7808,
+      0.871,
+      0.7839
+     ],
+     [
+      0.8454,
+      0.7814,
+      0.8495,
+      0.7883
+     ],
+     [
+      0.8606,
+      0.7814,
+      0.8655,
+      0.7883
+     ],
+     [
+      0.8516,
+      0.7821,
+      0.8551,
+      0.7889
+     ],
+     [
+      0.3141,
+      0.787,
+      0.7122,
+      0.7877
+     ],
+     [
+      0.1519,
+      0.7883,
+      0.7157,
+      0.7895
+     ],
+     [
+      0.1976,
+      0.7902,
+      0.6893,
+      0.792
+     ],
+     [
+      0.8128,
+      0.7995,
+      0.8183,
+      0.807
+     ],
+     [
+      0.8259,
+      0.7995,
+      0.8301,
+      0.807
+     ],
+     [
+      0.8398,
+      0.7995,
+      0.8696,
+      0.8051
+     ],
+     [
+      0.8516,
+      0.7995,
+      0.8564,
+      0.8064
+     ],
+     [
+      0.871,
+      0.7995,
+      0.8731,
+      0.8082
+     ],
+     [
+      0.7497,
+      0.8001,
+      0.7545,
+      0.807
+     ],
+     [
+      0.7559,
+      0.8001,
+      0.7601,
+      0.807
+     ],
+     [
+      0.7607,
+      0.8001,
+      0.7628,
+      0.8064
+     ],
+     [
+      0.7649,
+      0.8001,
+      0.7691,
+      0.807
+     ],
+     [
+      0.7705,
+      0.8001,
+      0.7746,
+      0.807
+     ],
+     [
+      0.7795,
+      0.8001,
+      0.7836,
+      0.807
+     ],
+     [
+      0.7857,
+      0.8001,
+      0.7899,
+      0.807
+     ],
+     [
+      0.7913,
+      0.8001,
+      0.7961,
+      0.807
+     ],
+     [
+      0.7975,
+      0.8001,
+      0.8024,
+      0.807
+     ],
+     [
+      0.8037,
+      0.8001,
+      0.8051,
+      0.8064
+     ],
+     [
+      0.8065,
+      0.8001,
+      0.8114,
+      0.8064
+     ],
+     [
+      0.8225,
+      0.8001,
+      0.8245,
+      0.8082
+     ],
+     [
+      0.8322,
+      0.8001,
+      0.8384,
+      0.8082
+     ],
+     [
+      0.8578,
+      0.8001,
+      0.8634,
+      0.8082
+     ],
+     [
+      0.4785,
+      0.8007,
+      0.4931,
+      0.8176
+     ],
+     [
+      0.0638,
+      0.8076,
+      0.0728,
+      0.8113
+     ],
+     [
+      0.4702,
+      0.812,
+      0.4764,
+      0.82
+     ],
+     [
+      0.699,
+      0.8126,
+      0.7004,
+      0.8176
+     ],
+     [
+      0.7427,
+      0.8126,
+      0.7469,
+      0.8194
+     ],
+     [
+      0.699,
+      0.8132,
+      0.7053,
+      0.8213
+     ],
+     [
+      0.7067,
+      0.8132,
+      0.7531,
+      0.8157
+     ],
+     [
+      0.7164,
+      0.8481,
+      0.7212,
+      0.8549
+     ],
+     [
+      0.7226,
+      0.8481,
+      0.7288,
+      0.8562
+     ],
+     [
+      0.7302,
+      0.8481,
+      0.7351,
+      0.8506
+     ],
+     [
+      0.3322,
+      0.9321,
+      0.3419,
+      0.9452
+     ],
+     [
+      0.4015,
+      0.9321,
+      0.4119,
+      0.9458
+     ],
+     [
+      0.251,
+      0.9328,
+      0.2614,
+      0.9446
+     ],
+     [
+      0.2635,
+      0.9328,
+      0.2725,
+      0.9446
+     ],
+     [
+      0.3551,
+      0.9328,
+      0.3648,
+      0.9458
+     ],
+     [
+      0.4487,
+      0.9334,
+      0.4577,
+      0.9458
+     ],
+     [
+      0.4598,
+      0.9334,
+      0.4688,
+      0.9458
+     ],
+     [
+      0.5069,
+      0.9334,
+      0.5153,
+      0.9458
+     ],
+     [
+      0.5527,
+      0.9334,
+      0.5617,
+      0.9458
+     ],
+     [
+      0.5631,
+      0.9334,
+      0.5742,
+      0.9465
+     ],
+     [
+      0.6595,
+      0.934,
+      0.6637,
+      0.9371
+     ],
+     [
+      0.4258,
+      0.9346,
+      0.4466,
+      0.9458
+     ],
+     [
+      0.2746,
+      0.9359,
+      0.285,
+      0.9483
+     ],
+     [
+      0.2982,
+      0.9359,
+      0.3079,
+      0.9446
+     ],
+     [
+      0.3093,
+      0.9359,
+      0.319,
+      0.9446
+     ],
+     [
+      0.6338,
+      0.9359,
+      0.6429,
+      0.9465
+     ],
+     [
+      0.2864,
+      0.9365,
+      0.2961,
+      0.9452
+     ],
+     [
+      0.414,
+      0.9365,
+      0.4237,
+      0.9458
+     ],
+     [
+      0.4945,
+      0.9365,
+      0.5042,
+      0.9458
+     ],
+     [
+      0.4716,
+      0.9371,
+      0.4806,
+      0.9458
+     ],
+     [
+      0.5284,
+      0.9371,
+      0.5402,
+      0.9458
+     ],
+     [
+      0.5402,
+      0.9371,
+      0.5506,
+      0.9465
+     ],
+     [
+      0.5867,
+      0.9371,
+      0.5971,
+      0.9465
+     ],
+     [
+      0.6456,
+      0.9371,
+      0.6546,
+      0.9465
+     ],
+     [
+      0.6796,
+      0.9371,
+      0.6893,
+      0.9496
+     ],
+     [
+      0.7025,
+      0.9371,
+      0.7122,
+      0.9465
+     ],
+     [
+      0.5742,
+      0.9377,
+      0.586,
+      0.9465
+     ],
+     [
+      0.5985,
+      0.9377,
+      0.6089,
+      0.9502
+     ],
+     [
+      0.6227,
+      0.9377,
+      0.6311,
+      0.9465
+     ],
+     [
+      0.6567,
+      0.9377,
+      0.6664,
+      0.9465
+     ],
+     [
+      0.6678,
+      0.9377,
+      0.6789,
+      0.9465
+     ],
+     [
+      0.6914,
+      0.9377,
+      0.7011,
+      0.9465
+     ],
+     [
+      0.715,
+      0.9377,
+      0.724,
+      0.9465
+     ],
+     [
+      0.3467,
+      0.9408,
+      0.733,
+      0.9465
+     ]
+    ],
+    "source_sha256": "7d2c491484e7e21d699b0511e36a48e4eaaf8d0243020e4a56f625bbf6667fab",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 25378,
+    "region_edge_ink": [
+     "top",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-014-fig37-fourth-framing.jpg": {
+   "file": "e07-014-fig37-fourth-framing.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S017 \u2014 Figure 3.7 fourth floor walkway framing plan, upright",
+   "subject": "Figure 3.7 fourth floor walkway framing plan, upright",
+   "identity_as_read": "Figure 3.7 fourth floor walkway framing plan, upright",
+   "identity": "Figure 3.7 fourth floor walkway framing plan, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1927,
+   "sha256": "ae34bc916b3d59fcc1788064c3d5884d83d149196f39931a8e72e6ebdbc81867",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-016-fig39-transverse-section.jpg": {
+   "file": "e07-016-fig39-transverse-section.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S018 \u2014 Figure 3.9 typical transverse section of walkway deck, upright",
+   "subject": "Figure 3.9 typical transverse section of walkway deck, upright",
+   "identity_as_read": "Figure 3.9 typical transverse section of walkway deck, upright",
+   "identity": "Figure 3.9 typical transverse section of walkway deck, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1927,
+   "height": 1282,
+   "sha256": "7939d5116f43caefb99f9620bdd237a738ec832c69af59b9fd6a0a1b89f14c8c",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-040-table96-hanger-forces.jpg": {
+   "file": "e07-040-table96-hanger-forces.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S019 \u2014 Table 9.6 forces acting on walkway hanger rods, upright",
+   "subject": "Table 9.6 forces acting on walkway hanger rods, upright",
+   "identity_as_read": "Table 9.6 forces acting on walkway hanger rods, upright",
+   "identity": "Table 9.6 forces acting on walkway hanger rods, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1756,
+   "sha256": "36b571f8642966fb9f5879658e20a01f6868a2fb6828d0cb53a4ac5870cb0fb3",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0535,
+    "y0": 0.4562,
+    "x1": 0.8499,
+    "y1": 0.7859,
+    "lines": 14,
+    "line_pitch": 0.01822,
+    "line_pitch_x": 0.02377,
+    "line_boxes": [
+     [
+      0.0609,
+      0.0085,
+      0.8544,
+      0.0233
+     ],
+     [
+      0.1961,
+      0.0279,
+      0.8299,
+      0.0427
+     ],
+     [
+      0.055,
+      0.082,
+      0.8514,
+      0.1669
+     ],
+     [
+      0.0423,
+      0.0826,
+      0.0542,
+      0.303
+     ],
+     [
+      0.1887,
+      0.0837,
+      0.1902,
+      0.1595
+     ],
+     [
+      0.39,
+      0.0837,
+      0.3908,
+      0.1088
+     ],
+     [
+      0.6241,
+      0.0837,
+      0.6256,
+      0.1498
+     ],
+     [
+      0.39,
+      0.1378,
+      0.5379,
+      0.1595
+     ],
+     [
+      0.8507,
+      0.1384,
+      0.8514,
+      0.1822
+     ],
+     [
+      0.1895,
+      0.1606,
+      0.1902,
+      0.2153
+     ],
+     [
+      0.39,
+      0.1606,
+      0.3908,
+      0.2044
+     ],
+     [
+      0.6241,
+      0.1606,
+      0.6256,
+      0.1959
+     ],
+     [
+      0.0535,
+      0.172,
+      0.8514,
+      0.4544
+     ],
+     [
+      0.6248,
+      0.1965,
+      0.6256,
+      0.221
+     ],
+     [
+      0.39,
+      0.2101,
+      0.3915,
+      0.2426
+     ],
+     [
+      0.1895,
+      0.2158,
+      0.1902,
+      0.2739
+     ],
+     [
+      0.6241,
+      0.2352,
+      0.6256,
+      0.279
+     ],
+     [
+      0.8507,
+      0.2733,
+      0.8522,
+      0.2995
+     ],
+     [
+      0.1917,
+      0.2745,
+      0.1924,
+      0.2984
+     ],
+     [
+      0.8507,
+      0.3109,
+      0.8514,
+      0.3582
+     ],
+     [
+      0.627,
+      0.3303,
+      0.6278,
+      0.3588
+     ],
+     [
+      0.1895,
+      0.3702,
+      0.1909,
+      0.3924
+     ],
+     [
+      0.3908,
+      0.385,
+      0.3915,
+      0.4721
+     ],
+     [
+      0.8507,
+      0.3878,
+      0.8522,
+      0.4186
+     ],
+     [
+      0.627,
+      0.3884,
+      0.6278,
+      0.4408
+     ],
+     [
+      0.0557,
+      0.3952,
+      0.0565,
+      0.418
+     ],
+     [
+      0.8507,
+      0.4191,
+      0.8522,
+      0.4744
+     ],
+     [
+      0.1924,
+      0.4448,
+      0.1932,
+      0.471
+     ],
+     [
+      0.627,
+      0.4453,
+      0.6278,
+      0.471
+     ],
+     [
+      0.3886,
+      0.4562,
+      0.3893,
+      0.4567
+     ],
+     [
+      0.3886,
+      0.4618,
+      0.3893,
+      0.463
+     ],
+     [
+      0.0535,
+      0.4653,
+      0.8492,
+      0.5034
+     ],
+     [
+      0.627,
+      0.4715,
+      0.6278,
+      0.5325
+     ],
+     [
+      0.8507,
+      0.4749,
+      0.8514,
+      0.5336
+     ],
+     [
+      0.1902,
+      0.5051,
+      0.1909,
+      0.5063
+     ],
+     [
+      0.0565,
+      0.5131,
+      0.0572,
+      0.5137
+     ],
+     [
+      0.0542,
+      0.5228,
+      0.8492,
+      0.5644
+     ],
+     [
+      0.627,
+      0.5342,
+      0.786,
+      0.7523
+     ],
+     [
+      0.8507,
+      0.5342,
+      0.8514,
+      0.5581
+     ],
+     [
+      0.8507,
+      0.5592,
+      0.8514,
+      0.6224
+     ],
+     [
+      0.0542,
+      0.5661,
+      0.7682,
+      0.5991
+     ],
+     [
+      0.1909,
+      0.5797,
+      0.1917,
+      0.635
+     ],
+     [
+      0.0565,
+      0.5979,
+      0.0587,
+      0.7523
+     ],
+     [
+      0.1137,
+      0.6025,
+      0.7682,
+      0.6179
+     ],
+     [
+      0.3915,
+      0.6207,
+      0.3923,
+      0.6224
+     ],
+     [
+      0.8507,
+      0.623,
+      0.8514,
+      0.7528
+     ],
+     [
+      0.055,
+      0.6247,
+      0.8492,
+      0.6782
+     ],
+     [
+      0.3915,
+      0.664,
+      0.3923,
+      0.7517
+     ],
+     [
+      0.1932,
+      0.6697,
+      0.1947,
+      0.7517
+     ],
+     [
+      0.6256,
+      0.6834,
+      0.8499,
+      0.6851
+     ],
+     [
+      0.055,
+      0.6874,
+      0.8499,
+      0.7494
+     ],
+     [
+      0.1917,
+      0.6942,
+      0.1924,
+      0.7249
+     ],
+     [
+      0.6256,
+      0.6942,
+      0.6263,
+      0.7363
+     ],
+     [
+      0.8492,
+      0.6942,
+      0.8499,
+      0.7494
+     ],
+     [
+      0.0632,
+      0.7511,
+      0.8455,
+      0.7546
+     ],
+     [
+      0.0646,
+      0.7733,
+      0.2987,
+      0.7859
+     ],
+     [
+      0.0074,
+      0.9658,
+      0.0119,
+      0.9926
+     ],
+     [
+      0.685,
+      0.9658,
+      0.6865,
+      0.9681
+     ]
+    ],
+    "source_sha256": "36b571f8642966fb9f5879658e20a01f6868a2fb6828d0cb53a4ac5870cb0fb3",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.0535,
+      0.5327
+     ],
+     "to": [
+      0.0535,
+      0.8499
+     ]
+    },
+    "furniture_px": 19870,
+    "region_edge_ink": [
+     "bottom",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-028-fig58-end-view.jpg": {
+   "file": "e07-028-fig58-end-view.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S021 \u2014 Figure 5.8 end view of box beam at location 9UE, NBS photo",
+   "subject": "Figure 5.8 end view of box beam at location 9UE, NBS photo",
+   "identity_as_read": "Figure 5.8 end view of box beam at location 9UE, NBS photo",
+   "identity": "Figure 5.8 end view of box beam at location 9UE, NBS photo",
+   "content_class": "photograph",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1282,
+   "height": 921,
+   "sha256": "a9028a1486779ae25b920878f7ecbf9ec3b946cf3d530ec0f5353b07ff7ea463",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-029-fig510-washer-imprint.jpg": {
+   "file": "e07-029-fig510-washer-imprint.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S022 \u2014 Figure 5.10 deformation and washer imprint at 9UE, NBS photo",
+   "subject": "Figure 5.10 deformation and washer imprint at 9UE, NBS photo",
+   "identity_as_read": "Figure 5.10 deformation and washer imprint at 9UE, NBS photo",
+   "identity": "Figure 5.10 deformation and washer imprint at 9UE, NBS photo",
+   "content_class": "photograph",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1392,
+   "sha256": "7707dce10d897d47edb3b78fce0a4565798fd85c79b576c01d33953abaae672d",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-033-fig632-load-deflection.jpg": {
+   "file": "e07-033-fig632-load-deflection.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S023 \u2014 Figure 6.32 in-plane load deflection curve, upright",
+   "subject": "Figure 6.32 in-plane load deflection curve, upright",
+   "identity_as_read": "Figure 6.32 in-plane load deflection curve, upright",
+   "identity": "Figure 6.32 in-plane load deflection curve, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1756,
+   "sha256": "adf85a940ed0e3830c5497c924756171a938404693d5b984ba3d01c228f3c0f7",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-044-conclusions-251.jpg": {
+   "file": "e07-044-conclusions-251.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S024 \u2014 Conclusions page 251 design loads 20.3 and 40.7 kips",
+   "subject": "Conclusions page 251 design loads 20.3 and 40.7 kips",
+   "identity_as_read": "Conclusions page 251 design loads 20.3 and 40.7 kips",
+   "identity": "Conclusions page 251 design loads 20.3 and 40.7 kips",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1820,
+   "sha256": "7f925a3d36c50469a87573a6ec1bb02c5ae298a2e7a96e598e42f3398bf07332",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.016,
+    "y0": 0.1885,
+    "x1": 0.9237,
+    "y1": 0.8319,
+    "lines": 27,
+    "line_pitch": 0.01896,
+    "line_pitch_x": 0.02393,
+    "line_boxes": [
+     [
+      0.0125,
+      0.0071,
+      0.1241,
+      0.4791
+     ],
+     [
+      0.0153,
+      0.0071,
+      0.0166,
+      0.2687
+     ],
+     [
+      0.0201,
+      0.0071,
+      0.0208,
+      0.0489
+     ],
+     [
+      0.0215,
+      0.0071,
+      0.0222,
+      0.0495
+     ],
+     [
+      0.0888,
+      0.0352,
+      0.1248,
+      0.056
+     ],
+     [
+      0.0201,
+      0.0396,
+      0.889,
+      0.056
+     ],
+     [
+      0.0215,
+      0.0516,
+      0.0222,
+      0.2687
+     ],
+     [
+      0.0853,
+      0.0599,
+      0.8662,
+      0.0929
+     ],
+     [
+      0.0915,
+      0.1143,
+      0.8412,
+      0.1286
+     ],
+     [
+      0.0915,
+      0.1319,
+      0.889,
+      0.1665
+     ],
+     [
+      0.0763,
+      0.1885,
+      0.8537,
+      0.2033
+     ],
+     [
+      0.1012,
+      0.2071,
+      0.8641,
+      0.222
+     ],
+     [
+      0.0999,
+      0.2247,
+      0.6186,
+      0.2401
+     ],
+     [
+      0.0763,
+      0.2632,
+      0.8544,
+      0.2769
+     ],
+     [
+      0.0444,
+      0.2819,
+      0.8863,
+      0.2984
+     ],
+     [
+      0.0437,
+      0.3,
+      0.0444,
+      0.3022
+     ],
+     [
+      0.0527,
+      0.3165,
+      0.3759,
+      0.3335
+     ],
+     [
+      0.0444,
+      0.3516,
+      0.8544,
+      0.3692
+     ],
+     [
+      0.1026,
+      0.3742,
+      0.8301,
+      0.3879
+     ],
+     [
+      0.0499,
+      0.3918,
+      0.8648,
+      0.4077
+     ],
+     [
+      0.0222,
+      0.4104,
+      0.4216,
+      0.4247
+     ],
+     [
+      0.0444,
+      0.444,
+      0.819,
+      0.4632
+     ],
+     [
+      0.104,
+      0.4654,
+      0.9237,
+      0.4797
+     ],
+     [
+      0.104,
+      0.4841,
+      0.3766,
+      0.4989
+     ],
+     [
+      0.0125,
+      0.4967,
+      0.0146,
+      0.5231
+     ],
+     [
+      0.0444,
+      0.5192,
+      0.8537,
+      0.5363
+     ],
+     [
+      0.104,
+      0.539,
+      0.853,
+      0.5538
+     ],
+     [
+      0.0125,
+      0.5538,
+      0.0243,
+      0.6593
+     ],
+     [
+      0.1033,
+      0.5571,
+      0.9112,
+      0.5725
+     ],
+     [
+      0.1047,
+      0.5764,
+      0.8766,
+      0.5907
+     ],
+     [
+      0.1033,
+      0.5945,
+      0.423,
+      0.6093
+     ],
+     [
+      0.0798,
+      0.6286,
+      0.0818,
+      0.6297
+     ],
+     [
+      0.0451,
+      0.6313,
+      0.8773,
+      0.6462
+     ],
+     [
+      0.016,
+      0.6505,
+      0.8662,
+      0.6643
+     ],
+     [
+      0.0458,
+      0.6681,
+      0.9008,
+      0.683
+     ],
+     [
+      0.0444,
+      0.6863,
+      0.181,
+      0.7
+     ],
+     [
+      0.0499,
+      0.7209,
+      0.8655,
+      0.756
+     ],
+     [
+      0.1061,
+      0.7593,
+      0.7476,
+      0.7742
+     ],
+     [
+      0.0499,
+      0.7912,
+      0.8773,
+      0.8319
+     ],
+     [
+      0.0125,
+      0.822,
+      0.2164,
+      0.9929
+     ],
+     [
+      0.0291,
+      0.8478,
+      0.8779,
+      0.8846
+     ],
+     [
+      0.1276,
+      0.8516,
+      0.1637,
+      0.8835
+     ],
+     [
+      0.0444,
+      0.8533,
+      0.1283,
+      0.8835
+     ],
+     [
+      0.0777,
+      0.8934,
+      0.0804,
+      0.8967
+     ],
+     [
+      0.0943,
+      0.9027,
+      0.8904,
+      0.9203
+     ],
+     [
+      0.2074,
+      0.9088,
+      0.2441,
+      0.9357
+     ],
+     [
+      0.1061,
+      0.9231,
+      0.8669,
+      0.9588
+     ],
+     [
+      0.233,
+      0.9846,
+      0.2344,
+      0.9857
+     ],
+     [
+      0.2372,
+      0.9879,
+      0.2386,
+      0.989
+     ]
+    ],
+    "source_sha256": "7f925a3d36c50469a87573a6ec1bb02c5ae298a2e7a96e598e42f3398bf07332",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.0437,
+      0.9237
+     ],
+     "to": [
+      0.016,
+      0.9237
+     ]
+    },
+    "furniture_px": 23042,
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-041-fig101-capacity-bars.jpg": {
+   "file": "e07-041-fig101-capacity-bars.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S026 \u2014 Figure 10.1 comparison of connection capacities and loads, upright",
+   "subject": "Figure 10.1 comparison of connection capacities and loads, upright",
+   "identity_as_read": "Figure 10.1 comparison of connection capacities and loads, upright",
+   "identity": "Figure 10.1 comparison of connection capacities and loads, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1863,
+   "sha256": "90312100a90476e3f808180d05e44b0fffbefe07ea07d56c8ac302fb8998c614",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-037-capacity-comparison-text.jpg": {
+   "file": "e07-037-capacity-comparison-text.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S027 \u2014 Comparison of loads and connection capacities text page 239",
+   "subject": "Comparison of loads and connection capacities text page 239",
+   "identity_as_read": "Comparison of loads and connection capacities text page 239",
+   "identity": "Comparison of loads and connection capacities text page 239",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1713,
+   "sha256": "71c8077bdf76ee371f0f243d95de5ccbbc1c65c4bf68d238385c215d62285de2",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0069,
+    "y0": 0.0438,
+    "x1": 0.9535,
+    "y1": 0.8838,
+    "lines": 34,
+    "line_pitch": 0.01985,
+    "line_pitch_x": 0.02358,
+    "line_boxes": [
+     [
+      0.0069,
+      0.007,
+      0.0576,
+      0.1868
+     ],
+     [
+      0.0839,
+      0.0438,
+      0.6616,
+      0.059
+     ],
+     [
+      0.0485,
+      0.0841,
+      0.2323,
+      0.0963
+     ],
+     [
+      0.0922,
+      0.0992,
+      0.2351,
+      0.1022
+     ],
+     [
+      0.0333,
+      0.1168,
+      0.0347,
+      0.1179
+     ],
+     [
+      0.0374,
+      0.1203,
+      0.93,
+      0.1372
+     ],
+     [
+      0.0354,
+      0.1413,
+      0.9057,
+      0.1582
+     ],
+     [
+      0.0354,
+      0.1617,
+      0.9071,
+      0.1775
+     ],
+     [
+      0.0222,
+      0.1804,
+      0.8689,
+      0.1973
+     ],
+     [
+      0.0069,
+      0.1961,
+      0.0111,
+      0.411
+     ],
+     [
+      0.0125,
+      0.1973,
+      0.0929,
+      0.397
+     ],
+     [
+      0.0631,
+      0.2195,
+      0.9528,
+      0.2358
+     ],
+     [
+      0.0513,
+      0.2388,
+      0.8592,
+      0.2563
+     ],
+     [
+      0.0333,
+      0.2598,
+      0.4397,
+      0.2755
+     ],
+     [
+      0.0499,
+      0.279,
+      0.0513,
+      0.2802
+     ],
+     [
+      0.043,
+      0.2989,
+      0.9182,
+      0.3147
+     ],
+     [
+      0.0603,
+      0.3187,
+      0.9182,
+      0.3339
+     ],
+     [
+      0.0472,
+      0.338,
+      0.6137,
+      0.3538
+     ],
+     [
+      0.0222,
+      0.3777,
+      0.8946,
+      0.3929
+     ],
+     [
+      0.0222,
+      0.397,
+      0.6949,
+      0.4156
+     ],
+     [
+      0.0125,
+      0.4063,
+      0.0187,
+      0.4507
+     ],
+     [
+      0.0069,
+      0.4156,
+      0.0111,
+      0.4577
+     ],
+     [
+      0.0111,
+      0.4343,
+      0.93,
+      0.4717
+     ],
+     [
+      0.0069,
+      0.4752,
+      0.9528,
+      0.5108
+     ],
+     [
+      0.0319,
+      0.5137,
+      0.0333,
+      0.5149
+     ],
+     [
+      0.0277,
+      0.5336,
+      0.8509,
+      0.5534
+     ],
+     [
+      0.0236,
+      0.5733,
+      0.8835,
+      0.589
+     ],
+     [
+      0.0277,
+      0.5931,
+      0.8953,
+      0.6089
+     ],
+     [
+      0.0257,
+      0.6135,
+      0.9196,
+      0.6293
+     ],
+     [
+      0.025,
+      0.6322,
+      0.776,
+      0.648
+     ],
+     [
+      0.0243,
+      0.6725,
+      0.9279,
+      0.6877
+     ],
+     [
+      0.0229,
+      0.6912,
+      0.8835,
+      0.7075
+     ],
+     [
+      0.0284,
+      0.711,
+      0.9182,
+      0.7268
+     ],
+     [
+      0.0277,
+      0.7309,
+      0.9189,
+      0.7461
+     ],
+     [
+      0.0284,
+      0.7496,
+      0.9411,
+      0.7659
+     ],
+     [
+      0.0284,
+      0.7694,
+      0.9404,
+      0.7852
+     ],
+     [
+      0.0298,
+      0.7887,
+      0.9293,
+      0.8056
+     ],
+     [
+      0.0284,
+      0.8079,
+      0.93,
+      0.826
+     ],
+     [
+      0.0277,
+      0.8284,
+      0.9535,
+      0.8838
+     ],
+     [
+      0.0284,
+      0.8856,
+      0.9057,
+      0.9031
+     ],
+     [
+      0.0277,
+      0.906,
+      0.9189,
+      0.9224
+     ],
+     [
+      0.0222,
+      0.9241,
+      0.9071,
+      0.9387
+     ],
+     [
+      0.0069,
+      0.9434,
+      0.9189,
+      0.9807
+     ],
+     [
+      0.0069,
+      0.9621,
+      0.0874,
+      0.993
+     ],
+     [
+      0.086,
+      0.9831,
+      0.8835,
+      0.993
+     ]
+    ],
+    "source_sha256": "71c8077bdf76ee371f0f243d95de5ccbbc1c65c4bf68d238385c215d62285de2",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 4474,
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-035-forces-at-collapse.jpg": {
+   "file": "e07-035-forces-at-collapse.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S028 \u2014 Forces acting on hanger rods at time of collapse text",
+   "subject": "Forces acting on hanger rods at time of collapse text",
+   "identity_as_read": "Forces acting on hanger rods at time of collapse text",
+   "identity": "Forces acting on hanger rods at time of collapse text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "b18cc93e90d8ff39159567fc086e71f2b03cb6a35b101627ba0f04b5d2eabf6b",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0222,
+    "y0": 0.4384,
+    "x1": 0.9556,
+    "y1": 0.9925,
+    "lines": 24,
+    "line_pitch": 0.02117,
+    "line_pitch_x": 0.02358,
+    "line_boxes": [
+     [
+      0.9057,
+      0.0075,
+      0.9931,
+      0.2036
+     ],
+     [
+      0.0236,
+      0.0604,
+      0.6865,
+      0.0816
+     ],
+     [
+      0.914,
+      0.0984,
+      0.9154,
+      0.0996
+     ],
+     [
+      0.0215,
+      0.1027,
+      0.9043,
+      0.1202
+     ],
+     [
+      0.0215,
+      0.1239,
+      0.9348,
+      0.1824
+     ],
+     [
+      0.0229,
+      0.1843,
+      0.9764,
+      0.2042
+     ],
+     [
+      0.0229,
+      0.208,
+      0.973,
+      0.226
+     ],
+     [
+      0.0229,
+      0.2291,
+      0.8689,
+      0.2453
+     ],
+     [
+      0.0229,
+      0.2497,
+      0.9542,
+      0.3294
+     ],
+     [
+      0.0236,
+      0.3337,
+      0.9168,
+      0.3506
+     ],
+     [
+      0.0236,
+      0.3524,
+      0.932,
+      0.3717
+     ],
+     [
+      0.0236,
+      0.3755,
+      0.9487,
+      0.4134
+     ],
+     [
+      0.0222,
+      0.4384,
+      0.9265,
+      0.4552
+     ],
+     [
+      0.0243,
+      0.4595,
+      0.9424,
+      0.4763
+     ],
+     [
+      0.025,
+      0.4807,
+      0.9286,
+      0.4975
+     ],
+     [
+      0.0243,
+      0.5006,
+      0.9417,
+      0.5392
+     ],
+     [
+      0.0243,
+      0.543,
+      0.9445,
+      0.5598
+     ],
+     [
+      0.0236,
+      0.5629,
+      0.9556,
+      0.5803
+     ],
+     [
+      0.0243,
+      0.5853,
+      0.9161,
+      0.6015
+     ],
+     [
+      0.025,
+      0.6065,
+      0.6595,
+      0.6227
+     ],
+     [
+      0.0243,
+      0.6463,
+      0.9424,
+      0.6638
+     ],
+     [
+      0.0243,
+      0.6675,
+      0.9424,
+      0.6856
+     ],
+     [
+      0.0236,
+      0.6893,
+      0.9445,
+      0.7055
+     ],
+     [
+      0.0243,
+      0.7098,
+      0.9196,
+      0.7267
+     ],
+     [
+      0.025,
+      0.7298,
+      0.9279,
+      0.7472
+     ],
+     [
+      0.0257,
+      0.7503,
+      0.9542,
+      0.7677
+     ],
+     [
+      0.0243,
+      0.7727,
+      0.9279,
+      0.7889
+     ],
+     [
+      0.0243,
+      0.7927,
+      0.9279,
+      0.8101
+     ],
+     [
+      0.0257,
+      0.8138,
+      0.9515,
+      0.8269
+     ],
+     [
+      0.0236,
+      0.8344,
+      0.9501,
+      0.8518
+     ],
+     [
+      0.0257,
+      0.8555,
+      0.9397,
+      0.873
+     ],
+     [
+      0.0257,
+      0.8767,
+      0.5791,
+      0.8935
+     ],
+     [
+      0.0257,
+      0.9191,
+      0.3024,
+      0.9315
+     ],
+     [
+      0.0818,
+      0.9346,
+      0.3051,
+      0.9377
+     ],
+     [
+      0.025,
+      0.9589,
+      0.8474,
+      0.9763
+     ],
+     [
+      0.0264,
+      0.9801,
+      0.88,
+      0.9925
+     ]
+    ],
+    "source_sha256": "b18cc93e90d8ff39159567fc086e71f2b03cb6a35b101627ba0f04b5d2eabf6b",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 2190,
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "right"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "bottom"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-043-conclusions-249.jpg": {
+   "file": "e07-043-conclusions-249.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S029 \u2014 Summary and conclusions page 249",
+   "subject": "Summary and conclusions page 249",
+   "identity_as_read": "Summary and conclusions page 249",
+   "identity": "Summary and conclusions page 249",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1713,
+   "sha256": "136ad9226b830c565700b6154094a14fb517bc94b15af2fdba4baf9a5c04e418",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0659,
+    "y0": 0.0549,
+    "x1": 0.9015,
+    "y1": 0.366,
+    "lines": 10,
+    "line_pitch": 0.02043,
+    "line_pitch_x": 0.02427,
+    "line_boxes": [
+     [
+      0.0173,
+      0.007,
+      0.1706,
+      0.5085
+     ],
+     [
+      0.0777,
+      0.007,
+      0.1026,
+      0.0467
+     ],
+     [
+      0.1151,
+      0.0549,
+      0.2968,
+      0.0701
+     ],
+     [
+      0.0999,
+      0.0934,
+      0.8786,
+      0.1109
+     ],
+     [
+      0.1117,
+      0.1133,
+      0.8793,
+      0.1308
+     ],
+     [
+      0.1387,
+      0.1337,
+      0.8315,
+      0.1494
+     ],
+     [
+      0.0804,
+      0.1518,
+      0.8988,
+      0.1699
+     ],
+     [
+      0.1123,
+      0.1734,
+      0.9015,
+      0.1891
+     ],
+     [
+      0.1144,
+      0.1926,
+      0.8308,
+      0.2084
+     ],
+     [
+      0.1103,
+      0.2102,
+      0.9015,
+      0.2288
+     ],
+     [
+      0.1186,
+      0.2312,
+      0.8662,
+      0.2685
+     ],
+     [
+      0.0659,
+      0.2703,
+      0.9008,
+      0.366
+     ],
+     [
+      0.061,
+      0.3724,
+      0.0624,
+      0.3736
+     ],
+     [
+      0.0867,
+      0.3818,
+      0.0888,
+      0.383
+     ],
+     [
+      0.0784,
+      0.3882,
+      0.8211,
+      0.4437
+     ],
+     [
+      0.0541,
+      0.453,
+      0.0555,
+      0.4542
+     ],
+     [
+      0.0555,
+      0.4588,
+      0.0562,
+      0.4612
+     ],
+     [
+      0.0555,
+      0.4629,
+      0.8086,
+      0.4834
+     ],
+     [
+      0.0784,
+      0.4869,
+      0.889,
+      0.5225
+     ],
+     [
+      0.0173,
+      0.5003,
+      0.1054,
+      0.6959
+     ],
+     [
+      0.0811,
+      0.5458,
+      0.8551,
+      0.561
+     ],
+     [
+      0.0784,
+      0.5651,
+      0.8662,
+      0.582
+     ],
+     [
+      0.0784,
+      0.5838,
+      0.8315,
+      0.62
+     ],
+     [
+      0.0458,
+      0.6398,
+      0.8779,
+      0.6597
+     ],
+     [
+      0.0798,
+      0.6614,
+      0.7247,
+      0.6789
+     ],
+     [
+      0.154,
+      0.6807,
+      0.2718,
+      0.6848
+     ],
+     [
+      0.0229,
+      0.7005,
+      0.8669,
+      0.836
+     ],
+     [
+      0.0908,
+      0.7758,
+      0.1741,
+      0.812
+     ],
+     [
+      0.4626,
+      0.7799,
+      0.4736,
+      0.8149
+     ],
+     [
+      0.3974,
+      0.8395,
+      0.4473,
+      0.8435
+     ],
+     [
+      0.0173,
+      0.8535,
+      0.3516,
+      0.9918
+     ],
+     [
+      0.0541,
+      0.8546,
+      0.8675,
+      0.892
+     ],
+     [
+      0.0777,
+      0.8938,
+      0.8911,
+      0.9644
+     ],
+     [
+      0.1061,
+      0.9667,
+      0.7143,
+      0.993
+     ]
+    ],
+    "source_sha256": "136ad9226b830c565700b6154094a14fb517bc94b15af2fdba4baf9a5c04e418",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 12496,
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-008-shop-drawings-list.jpg": {
+   "file": "e07-008-shop-drawings-list.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S031 \u2014 Shop drawings section listing Drawing 30 box beams and hanger rods",
+   "subject": "Shop drawings section listing Drawing 30 box beams and hanger rods",
+   "identity_as_read": "Shop drawings section listing Drawing 30 box beams and hanger rods",
+   "identity": "Shop drawings section listing Drawing 30 box beams and hanger rods",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1713,
+   "sha256": "45cc61a30867c541ae8c78eac2048c4aa1e6215c231582dd417f91fba393c7fa",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-023-occupancy-estimate.jpg": {
+   "file": "e07-023-occupancy-estimate.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S031 \u2014 Estimate of walkway occupancy at time of collapse text",
+   "subject": "Estimate of walkway occupancy at time of collapse text",
+   "identity_as_read": "Estimate of walkway occupancy at time of collapse text",
+   "identity": "Estimate of walkway occupancy at time of collapse text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "c46a2537174759ffa52f02faa0aef2826c11b18fd2a1ffbd030cf5b75fd10e95",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0194,
+    "y0": 0.1295,
+    "x1": 0.9556,
+    "y1": 0.7136,
+    "lines": 24,
+    "line_pitch": 0.02117,
+    "line_pitch_x": 0.02358,
+    "line_boxes": [
+     [
+      0.0333,
+      0.0585,
+      0.0347,
+      0.0598
+     ],
+     [
+      0.0069,
+      0.0616,
+      0.8502,
+      0.1046
+     ],
+     [
+      0.0222,
+      0.0897,
+      0.095,
+      0.1494
+     ],
+     [
+      0.0194,
+      0.1295,
+      0.9327,
+      0.1482
+     ],
+     [
+      0.1089,
+      0.1519,
+      0.8599,
+      0.1687
+     ],
+     [
+      0.1089,
+      0.1725,
+      0.9202,
+      0.1899
+     ],
+     [
+      0.1082,
+      0.1949,
+      0.8731,
+      0.2111
+     ],
+     [
+      0.1075,
+      0.2161,
+      0.2087,
+      0.2323
+     ],
+     [
+      0.0853,
+      0.2572,
+      0.9556,
+      0.2746
+     ],
+     [
+      0.0888,
+      0.2783,
+      0.9313,
+      0.2958
+     ],
+     [
+      0.1089,
+      0.2995,
+      0.9417,
+      0.3157
+     ],
+     [
+      0.1089,
+      0.3188,
+      0.8245,
+      0.3375
+     ],
+     [
+      0.0846,
+      0.3624,
+      0.9085,
+      0.3792
+     ],
+     [
+      0.1096,
+      0.3836,
+      0.3135,
+      0.4004
+     ],
+     [
+      0.0693,
+      0.4047,
+      0.1026,
+      0.4141
+     ],
+     [
+      0.0804,
+      0.4247,
+      0.9556,
+      0.4421
+     ],
+     [
+      0.1096,
+      0.4458,
+      0.9327,
+      0.4633
+     ],
+     [
+      0.1089,
+      0.4676,
+      0.932,
+      0.4838
+     ],
+     [
+      0.1089,
+      0.4882,
+      0.8856,
+      0.505
+     ],
+     [
+      0.1103,
+      0.5093,
+      0.534,
+      0.5262
+     ],
+     [
+      0.0305,
+      0.5511,
+      0.9209,
+      0.5672
+     ],
+     [
+      0.0284,
+      0.5716,
+      0.9182,
+      0.589
+     ],
+     [
+      0.0298,
+      0.5928,
+      0.9556,
+      0.6096
+     ],
+     [
+      0.0284,
+      0.6133,
+      0.9438,
+      0.6301
+     ],
+     [
+      0.0284,
+      0.6333,
+      0.9445,
+      0.6519
+     ],
+     [
+      0.0298,
+      0.655,
+      0.932,
+      0.6725
+     ],
+     [
+      0.0277,
+      0.6762,
+      0.9092,
+      0.7136
+     ],
+     [
+      0.0284,
+      0.7385,
+      0.8391,
+      0.7553
+     ],
+     [
+      0.0298,
+      0.7603,
+      0.9092,
+      0.7765
+     ],
+     [
+      0.0284,
+      0.7802,
+      0.9327,
+      0.8182
+     ],
+     [
+      0.0291,
+      0.8225,
+      0.8974,
+      0.8387
+     ],
+     [
+      0.0312,
+      0.8431,
+      0.2344,
+      0.8593
+     ],
+     [
+      0.0312,
+      0.8842,
+      0.6546,
+      0.8991
+     ],
+     [
+      0.0867,
+      0.9016,
+      0.656,
+      0.9047
+     ],
+     [
+      0.0312,
+      0.9253,
+      0.8967,
+      0.9427
+     ],
+     [
+      0.0319,
+      0.9471,
+      0.8856,
+      0.9633
+     ],
+     [
+      0.0312,
+      0.967,
+      0.9085,
+      0.9838
+     ],
+     [
+      0.0312,
+      0.9875,
+      0.9175,
+      0.9925
+     ]
+    ],
+    "source_sha256": "c46a2537174759ffa52f02faa0aef2826c11b18fd2a1ffbd030cf5b75fd10e95",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 1963,
+    "region_edge_ink": [
+     "bottom",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-007-report-firms-roles.jpg": {
+   "file": "e07-007-report-firms-roles.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S032 \u2014 Documents reviewed: firms and roles list",
+   "subject": "Documents reviewed: firms and roles list",
+   "identity_as_read": "Documents reviewed: firms and roles list",
+   "identity": "Documents reviewed: firms and roles list",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1499,
+   "sha256": "16d305169db29dd29cd802dc6210b6b389df66cdca4ddfaecc2d547e9aff90f5",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-009-atrium-layout-text.jpg": {
+   "file": "e07-009-atrium-layout-text.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S033 \u2014 General layout of the Hyatt Regency atrium text",
+   "subject": "General layout of the Hyatt Regency atrium text",
+   "identity_as_read": "General layout of the Hyatt Regency atrium text",
+   "identity": "General layout of the Hyatt Regency atrium text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1499,
+   "sha256": "ab17504430cb08fb378d6421787a2158e56fab7aef6ea01510b3e1b729643791",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0069,
+    "y0": 0.0747,
+    "x1": 0.9362,
+    "y1": 0.6778,
+    "lines": 25,
+    "line_pitch": 0.02235,
+    "line_pitch_x": 0.02323,
+    "line_boxes": [
+     [
+      0.0069,
+      0.0073,
+      0.2087,
+      0.475
+     ],
+     [
+      0.1158,
+      0.0747,
+      0.647,
+      0.0927
+     ],
+     [
+      0.0888,
+      0.0961,
+      0.0908,
+      0.0974
+     ],
+     [
+      0.0929,
+      0.0994,
+      0.0943,
+      0.1014
+     ],
+     [
+      0.068,
+      0.1181,
+      0.206,
+      0.1334
+     ],
+     [
+      0.0756,
+      0.1428,
+      0.0999,
+      0.1441
+     ],
+     [
+      0.0756,
+      0.1494,
+      0.0777,
+      0.1508
+     ],
+     [
+      0.0721,
+      0.1528,
+      0.0735,
+      0.1548
+     ],
+     [
+      0.0492,
+      0.1601,
+      0.0513,
+      0.1614
+     ],
+     [
+      0.0735,
+      0.1634,
+      0.8911,
+      0.2048
+     ],
+     [
+      0.0839,
+      0.2081,
+      0.9008,
+      0.2488
+     ],
+     [
+      0.1006,
+      0.2435,
+      0.1221,
+      0.2702
+     ],
+     [
+      0.1019,
+      0.2535,
+      0.9147,
+      0.2722
+     ],
+     [
+      0.0687,
+      0.2755,
+      0.8793,
+      0.2942
+     ],
+     [
+      0.0347,
+      0.2962,
+      0.9251,
+      0.3169
+     ],
+     [
+      0.0069,
+      0.3202,
+      0.0624,
+      0.3215
+     ],
+     [
+      0.0943,
+      0.3269,
+      0.0957,
+      0.3289
+     ],
+     [
+      0.0499,
+      0.3469,
+      0.0943,
+      0.3522
+     ],
+     [
+      0.0624,
+      0.3556,
+      0.8883,
+      0.3843
+     ],
+     [
+      0.1012,
+      0.3889,
+      0.8925,
+      0.4063
+     ],
+     [
+      0.0368,
+      0.4116,
+      0.8301,
+      0.4336
+     ],
+     [
+      0.0153,
+      0.4556,
+      0.9362,
+      0.497
+     ],
+     [
+      0.0069,
+      0.4757,
+      0.0707,
+      0.523
+     ],
+     [
+      0.0111,
+      0.501,
+      0.7254,
+      0.5183
+     ],
+     [
+      0.0111,
+      0.5417,
+      0.9008,
+      0.5637
+     ],
+     [
+      0.0111,
+      0.5444,
+      0.0957,
+      0.6171
+     ],
+     [
+      0.0139,
+      0.5657,
+      0.9258,
+      0.5877
+     ],
+     [
+      0.0111,
+      0.5911,
+      0.9154,
+      0.6111
+     ],
+     [
+      0.0111,
+      0.6137,
+      0.9272,
+      0.6778
+     ],
+     [
+      0.0111,
+      0.6137,
+      0.1054,
+      0.6504
+     ],
+     [
+      0.0125,
+      0.6798,
+      0.1477,
+      0.6978
+     ],
+     [
+      0.0111,
+      0.7218,
+      0.5569,
+      0.7472
+     ],
+     [
+      0.0118,
+      0.7692,
+      0.9272,
+      0.7879
+     ],
+     [
+      0.0125,
+      0.7912,
+      0.914,
+      0.8105
+     ],
+     [
+      0.0118,
+      0.8132,
+      0.9036,
+      0.8332
+     ],
+     [
+      0.0118,
+      0.8379,
+      0.8918,
+      0.8559
+     ],
+     [
+      0.0111,
+      0.8599,
+      0.9258,
+      0.8999
+     ],
+     [
+      0.0146,
+      0.9039,
+      0.9154,
+      0.9226
+     ],
+     [
+      0.0139,
+      0.9266,
+      0.8911,
+      0.9446
+     ],
+     [
+      0.0132,
+      0.9493,
+      0.9147,
+      0.9673
+     ],
+     [
+      0.0139,
+      0.972,
+      0.914,
+      0.9927
+     ]
+    ],
+    "source_sha256": "ab17504430cb08fb378d6421787a2158e56fab7aef6ea01510b3e1b729643791",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 1867,
+    "region_edge_ink": [
+     "top",
+     "bottom",
+     "left"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-005-exec-summary-conclusions.jpg": {
+   "file": "e07-005-exec-summary-conclusions.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S035 \u2014 Executive summary conclusions list",
+   "subject": "Executive summary conclusions list",
+   "identity_as_read": "Executive summary conclusions list",
+   "identity": "Executive summary conclusions list",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1392,
+   "sha256": "d34ca4ea0356013a599bb40d5b33bfe0092ab6a643aab9250342814987e8c66c",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-021-fig315-component-designation.jpg": {
+   "file": "e07-021-fig315-component-designation.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S037 \u2014 Figure 3.15 unified designation of walkway components, upright",
+   "subject": "Figure 3.15 unified designation of walkway components, upright",
+   "identity_as_read": "Figure 3.15 unified designation of walkway components, upright",
+   "identity": "Figure 3.15 unified designation of walkway components, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "4b4219c7a2057f389f68ab97028cdd8b5348170e39aaddb31e0ae4286eac642e",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0229,
+    "y0": 0.2721,
+    "x1": 0.9515,
+    "y1": 0.6899,
+    "lines": 14,
+    "line_pitch": 0.02989,
+    "line_pitch_x": 0.03329,
+    "line_boxes": [
+     [
+      0.0319,
+      0.0075,
+      0.0485,
+      0.0274
+     ],
+     [
+      0.0277,
+      0.0349,
+      0.0305,
+      0.0374
+     ],
+     [
+      0.7386,
+      0.0716,
+      0.792,
+      0.1046
+     ],
+     [
+      0.749,
+      0.0797,
+      0.7573,
+      0.0909
+     ],
+     [
+      0.0839,
+      0.0816,
+      0.9293,
+      0.5685
+     ],
+     [
+      0.7961,
+      0.1059,
+      0.7982,
+      0.1077
+     ],
+     [
+      0.0374,
+      0.1096,
+      0.8419,
+      0.1308
+     ],
+     [
+      0.8474,
+      0.1326,
+      0.889,
+      0.1544
+     ],
+     [
+      0.5562,
+      0.1687,
+      0.5888,
+      0.1949
+     ],
+     [
+      0.5645,
+      0.1756,
+      0.577,
+      0.1874
+     ],
+     [
+      0.5929,
+      0.1899,
+      0.932,
+      0.2036
+     ],
+     [
+      0.57,
+      0.2055,
+      0.6234,
+      0.2179
+     ],
+     [
+      0.3752,
+      0.2646,
+      0.4043,
+      0.2914
+     ],
+     [
+      0.3863,
+      0.2721,
+      0.7705,
+      0.2933
+     ],
+     [
+      0.3939,
+      0.3039,
+      0.4209,
+      0.3151
+     ],
+     [
+      0.5465,
+      0.358,
+      0.5492,
+      0.3605
+     ],
+     [
+      0.1942,
+      0.3611,
+      0.2233,
+      0.3873
+     ],
+     [
+      0.2046,
+      0.3686,
+      0.5811,
+      0.3904
+     ],
+     [
+      0.2143,
+      0.3985,
+      0.4757,
+      0.4296
+     ],
+     [
+      0.0229,
+      0.4533,
+      0.6186,
+      0.4751
+     ],
+     [
+      0.0132,
+      0.4552,
+      0.0437,
+      0.4826
+     ],
+     [
+      0.5354,
+      0.4689,
+      0.6033,
+      0.505
+     ],
+     [
+      0.0569,
+      0.4788,
+      0.3974,
+      0.4907
+     ],
+     [
+      0.0513,
+      0.5006,
+      0.1158,
+      0.5162
+     ],
+     [
+      0.1456,
+      0.5293,
+      0.1609,
+      0.5374
+     ],
+     [
+      0.2053,
+      0.5598,
+      0.2122,
+      0.5635
+     ],
+     [
+      0.1879,
+      0.5704,
+      0.2087,
+      0.5822
+     ],
+     [
+      0.3994,
+      0.6077,
+      0.4015,
+      0.6102
+     ],
+     [
+      0.0707,
+      0.6526,
+      0.9515,
+      0.67
+     ],
+     [
+      0.2226,
+      0.6743,
+      0.2989,
+      0.6899
+     ]
+    ],
+    "source_sha256": "4b4219c7a2057f389f68ab97028cdd8b5348170e39aaddb31e0ae4286eac642e",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.0229,
+      0.6949
+     ],
+     "to": [
+      0.0229,
+      0.9515
+     ]
+    },
+    "region_edge_ink": [
+     "top"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-019-fig312-roof-framing.jpg": {
+   "file": "e07-019-fig312-roof-framing.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S038 \u2014 Figure 3.12 framing plan for atrium roof, upright",
+   "subject": "Figure 3.12 framing plan for atrium roof, upright",
+   "identity_as_read": "Figure 3.12 framing plan for atrium roof, upright",
+   "identity": "Figure 3.12 framing plan for atrium roof, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1927,
+   "sha256": "e49d89ff84eec13fb78419d199a812820cb6a65df3982199f765348050868166",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-026-table54-alignment.jpg": {
+   "file": "e07-026-table54-alignment.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S041 \u2014 Table 5.4 alignment of upper hanger rods, upright",
+   "subject": "Table 5.4 alignment of upper hanger rods, upright",
+   "identity_as_read": "Table 5.4 alignment of upper hanger rods, upright",
+   "identity": "Table 5.4 alignment of upper hanger rods, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1499,
+   "sha256": "def36effb0aa6cfb9b79ed9585031fe7eb616d7faa986f8321eb8e5858d8ec31",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.4859,
+    "y0": 0.0854,
+    "x1": 0.948,
+    "y1": 0.4423,
+    "lines": 11,
+    "line_pitch": 0.03402,
+    "line_pitch_x": 0.03789,
+    "line_boxes": [
+     [
+      0.1144,
+      0.0073,
+      0.8321,
+      0.0153
+     ],
+     [
+      0.2481,
+      0.0207,
+      0.7467,
+      0.038
+     ],
+     [
+      0.0074,
+      0.0854,
+      0.8366,
+      0.1094
+     ],
+     [
+      0.0126,
+      0.1127,
+      0.0342,
+      0.1154
+     ],
+     [
+      0.0498,
+      0.1321,
+      0.948,
+      0.1508
+     ],
+     [
+      0.1738,
+      0.1548,
+      0.9465,
+      0.1728
+     ],
+     [
+      0.0505,
+      0.1995,
+      0.948,
+      0.2155
+     ],
+     [
+      0.1738,
+      0.2228,
+      0.9465,
+      0.2382
+     ],
+     [
+      0.0498,
+      0.2675,
+      0.948,
+      0.2829
+     ],
+     [
+      0.1738,
+      0.2895,
+      0.9458,
+      0.3049
+     ],
+     [
+      0.0498,
+      0.3342,
+      0.948,
+      0.3502
+     ],
+     [
+      0.1738,
+      0.3582,
+      0.9458,
+      0.3729
+     ],
+     [
+      0.0394,
+      0.4023,
+      0.9183,
+      0.4203
+     ],
+     [
+      0.1738,
+      0.4249,
+      0.9458,
+      0.4423
+     ],
+     [
+      0.0394,
+      0.4696,
+      0.2608,
+      0.4843
+     ],
+     [
+      0.1746,
+      0.4923,
+      0.2593,
+      0.507
+     ],
+     [
+      0.2452,
+      0.541,
+      0.2474,
+      0.545
+     ],
+     [
+      0.0074,
+      0.5817,
+      0.1501,
+      0.5964
+     ]
+    ],
+    "source_sha256": "def36effb0aa6cfb9b79ed9585031fe7eb616d7faa986f8321eb8e5858d8ec31",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.4859,
+      0.8366
+     ],
+     "to": [
+      0.4859,
+      0.948
+     ]
+    },
+    "furniture_px": 1934,
+    "region_edge_ink": [
+     "top",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-012-fig35-second-framing.jpg": {
+   "file": "e07-012-fig35-second-framing.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S043 \u2014 Figure 3.5 second floor walkway framing plan, upright",
+   "subject": "Figure 3.5 second floor walkway framing plan, upright",
+   "identity_as_read": "Figure 3.5 second floor walkway framing plan, upright",
+   "identity": "Figure 3.5 second floor walkway framing plan, upright",
+   "content_class": "diagram",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1927,
+   "sha256": "91e9bf8350f012aed3fd786f0aa2775a17e17e018f56343c9ca170c4bf130a95",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-001-report-cover.jpg": {
+   "file": "e07-001-report-cover.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S045 \u2014 NBSIR 82-2465 report cover, Investigation of the Kansas City Hyatt Regency Walkways Collapse",
+   "subject": "NBSIR 82-2465 report cover, Investigation of the Kansas City Hyatt Regency Walkways Collapse",
+   "identity_as_read": "NBSIR 82-2465 report cover, Investigation of the Kansas City Hyatt Regency Walkways Collapse",
+   "identity": "NBSIR 82-2465 report cover, Investigation of the Kansas City Hyatt Regency Walkways Collapse",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1436,
+   "height": 1515,
+   "sha256": "e0e71c381d46d72ab4e877fe40cf195f9418e4322a027ebf89fd01fd01e6dbe9",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.039,
+    "y0": 0.0073,
+    "x1": 0.5084,
+    "y1": 0.1465,
+    "lines": 3,
+    "line_pitch": 0.04488,
+    "line_pitch_x": 0.04735,
+    "line_boxes": [
+     [
+      0.007,
+      0.0073,
+      0.5439,
+      0.2429
+     ],
+     [
+      0.039,
+      0.0073,
+      0.9882,
+      0.0205
+     ],
+     [
+      0.9617,
+      0.0257,
+      0.993,
+      0.0521
+     ],
+     [
+      0.9429,
+      0.0271,
+      0.961,
+      0.0541
+     ],
+     [
+      0.9178,
+      0.0277,
+      0.9429,
+      0.0528
+     ],
+     [
+      0.938,
+      0.0601,
+      0.977,
+      0.0904
+     ],
+     [
+      0.046,
+      0.0614,
+      0.993,
+      0.0931
+     ],
+     [
+      0.0501,
+      0.097,
+      0.9882,
+      0.1465
+     ],
+     [
+      0.0627,
+      0.1558,
+      0.5418,
+      0.1789
+     ],
+     [
+      0.0669,
+      0.1828,
+      0.0801,
+      0.1868
+     ],
+     [
+      0.0508,
+      0.1914,
+      0.0585,
+      0.1934
+     ],
+     [
+      0.007,
+      0.2449,
+      0.0501,
+      0.4416
+     ],
+     [
+      0.0432,
+      0.3063,
+      0.0446,
+      0.3076
+     ],
+     [
+      0.0557,
+      0.3109,
+      0.1337,
+      0.3274
+     ],
+     [
+      0.0557,
+      0.3333,
+      0.1657,
+      0.3743
+     ],
+     [
+      0.007,
+      0.3782,
+      0.1518,
+      0.396
+     ],
+     [
+      0.039,
+      0.433,
+      0.0404,
+      0.435
+     ],
+     [
+      0.0425,
+      0.437,
+      0.0446,
+      0.4383
+     ],
+     [
+      0.007,
+      0.4409,
+      0.0682,
+      0.5465
+     ],
+     [
+      0.0655,
+      0.4422,
+      0.2862,
+      0.4594
+     ],
+     [
+      0.0675,
+      0.464,
+      0.2981,
+      0.4825
+     ],
+     [
+      0.0111,
+      0.5281,
+      0.1024,
+      0.5492
+     ],
+     [
+      0.0084,
+      0.5518,
+      0.0501,
+      0.5993
+     ],
+     [
+      0.039,
+      0.5518,
+      0.1191,
+      0.5703
+     ],
+     [
+      0.0467,
+      0.5756,
+      0.117,
+      0.5901
+     ],
+     [
+      0.0571,
+      0.6337,
+      0.0599,
+      0.6343
+     ],
+     [
+      0.0111,
+      0.6389,
+      0.2695,
+      0.6574
+     ],
+     [
+      0.0111,
+      0.6601,
+      0.3189,
+      0.6759
+     ],
+     [
+      0.0334,
+      0.7089,
+      0.039,
+      0.7182
+     ],
+     [
+      0.0167,
+      0.7954,
+      0.3377,
+      0.8132
+     ],
+     [
+      0.0167,
+      0.8178,
+      0.2813,
+      0.8343
+     ],
+     [
+      0.0167,
+      0.8396,
+      0.2333,
+      0.8574
+     ],
+     [
+      0.0209,
+      0.9743,
+      0.1504,
+      0.9908
+     ]
+    ],
+    "source_sha256": "e0e71c381d46d72ab4e877fe40cf195f9418e4322a027ebf89fd01fd01e6dbe9",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.039,
+      0.211
+     ],
+     "to": [
+      0.039,
+      0.5084
+     ]
+    },
+    "region_edge_ink": [
+     "top",
+     "left",
+     "right"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "top"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-036-interpretation-intro.jpg": {
+   "file": "e07-036-interpretation-intro.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S047 \u2014 Interpretation of tests analyses and observations text",
+   "subject": "Interpretation of tests analyses and observations text",
+   "identity_as_read": "Interpretation of tests analyses and observations text",
+   "identity": "Interpretation of tests analyses and observations text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "76ae9196825436c1f43c30a4082f79fee273594eb108b84046b3c0dbcb83cfaa",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-030-fig528-specimen.jpg": {
+   "file": "e07-030-fig528-specimen.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S048 \u2014 Figure 5.28 specimen before and after removal, NBS photo",
+   "subject": "Figure 5.28 specimen before and after removal, NBS photo",
+   "identity_as_read": "Figure 5.28 specimen before and after removal, NBS photo",
+   "identity": "Figure 5.28 specimen before and after removal, NBS photo",
+   "content_class": "photograph",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1713,
+   "sha256": "4f633a67fbc245eb4016a441339c96147a9155ece776459089b370d82c86a37c",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-024-table41-occupancy.jpg": {
+   "file": "e07-024-table41-occupancy.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S049 \u2014 Table 4.1 estimated upper bound walkway occupancy total 63, upright",
+   "subject": "Table 4.1 estimated upper bound walkway occupancy total 63, upright",
+   "identity_as_read": "Table 4.1 estimated upper bound walkway occupancy total 63, upright",
+   "identity": "Table 4.1 estimated upper bound walkway occupancy total 63, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1499,
+   "sha256": "24e95744ae25d5c7695f9ce50ce6ab34a6f25c8e76ba73692373d2f34f653215",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-038-effect-of-change-text.jpg": {
+   "file": "e07-038-effect-of-change-text.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S051 \u2014 Effect of change in hanger rod arrangement text page 241",
+   "subject": "Effect of change in hanger rod arrangement text page 241",
+   "identity_as_read": "Effect of change in hanger rod arrangement text page 241",
+   "identity": "Effect of change in hanger rod arrangement text page 241",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1713,
+   "sha256": "fc33370b69b8c7384047e376351e1d9239f1eb0b40cdbff01a2a100eb65eaa31",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-031-lab-tests-text.jpg": {
+   "file": "e07-031-lab-tests-text.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S052 \u2014 Laboratory connection tests discussion text",
+   "subject": "Laboratory connection tests discussion text",
+   "identity_as_read": "Laboratory connection tests discussion text",
+   "identity": "Laboratory connection tests discussion text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1606,
+   "sha256": "6bb97cf838364999a3dd092e30b9298726ec30696fab7830bc0152893ac451a4",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   },
+   "text_block": {
+    "x0": 0.0076,
+    "y0": 0.104,
+    "x1": 0.9431,
+    "y1": 0.9763,
+    "lines": 31,
+    "line_pitch": 0.02117,
+    "line_pitch_x": 0.02358,
+    "line_boxes": [
+     [
+      0.0111,
+      0.0075,
+      0.1789,
+      0.5623
+     ],
+     [
+      0.0555,
+      0.0199,
+      0.93,
+      0.1002
+     ],
+     [
+      0.0631,
+      0.104,
+      0.9196,
+      0.1202
+     ],
+     [
+      0.068,
+      0.1245,
+      0.9189,
+      0.1413
+     ],
+     [
+      0.0111,
+      0.1451,
+      0.8821,
+      0.1631
+     ],
+     [
+      0.0485,
+      0.165,
+      0.9071,
+      0.1831
+     ],
+     [
+      0.0576,
+      0.188,
+      0.1845,
+      0.2042
+     ],
+     [
+      0.0728,
+      0.2291,
+      0.9293,
+      0.2671
+     ],
+     [
+      0.0742,
+      0.2702,
+      0.8953,
+      0.3101
+     ],
+     [
+      0.0666,
+      0.3138,
+      0.8835,
+      0.33
+     ],
+     [
+      0.0659,
+      0.335,
+      0.4515,
+      0.3524
+     ],
+     [
+      0.0638,
+      0.3761,
+      0.9417,
+      0.4141
+     ],
+     [
+      0.0721,
+      0.4184,
+      0.9078,
+      0.4365
+     ],
+     [
+      0.061,
+      0.439,
+      0.8724,
+      0.4552
+     ],
+     [
+      0.0111,
+      0.4595,
+      0.9404,
+      0.4981
+     ],
+     [
+      0.0728,
+      0.5019,
+      0.8835,
+      0.5187
+     ],
+     [
+      0.0652,
+      0.523,
+      0.8613,
+      0.5374
+     ],
+     [
+      0.0277,
+      0.543,
+      0.1859,
+      0.5623
+     ],
+     [
+      0.0111,
+      0.5828,
+      0.9196,
+      0.6233
+     ],
+     [
+      0.0125,
+      0.627,
+      0.9431,
+      0.6445
+     ],
+     [
+      0.0166,
+      0.6476,
+      0.9307,
+      0.665
+     ],
+     [
+      0.0166,
+      0.6687,
+      0.9313,
+      0.6862
+     ],
+     [
+      0.0166,
+      0.6899,
+      0.6491,
+      0.7067
+     ],
+     [
+      0.0166,
+      0.7316,
+      0.9424,
+      0.769
+     ],
+     [
+      0.0166,
+      0.7727,
+      0.534,
+      0.7895
+     ],
+     [
+      0.0166,
+      0.8126,
+      0.8377,
+      0.8319
+     ],
+     [
+      0.0166,
+      0.8356,
+      0.8967,
+      0.8524
+     ],
+     [
+      0.0173,
+      0.8555,
+      0.896,
+      0.8748
+     ],
+     [
+      0.0166,
+      0.8767,
+      0.8738,
+      0.8935
+     ],
+     [
+      0.0173,
+      0.8973,
+      0.8738,
+      0.9141
+     ],
+     [
+      0.0146,
+      0.9172,
+      0.9424,
+      0.9365
+     ],
+     [
+      0.0187,
+      0.9384,
+      0.9189,
+      0.9552
+     ],
+     [
+      0.0076,
+      0.9589,
+      0.5693,
+      0.9763
+     ]
+    ],
+    "source_sha256": "6bb97cf838364999a3dd092e30b9298726ec30696fab7830bc0152893ac451a4",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 12632,
+    "region_edge_ink": [
+     "top",
+     "left"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
+   }
+  },
+  "e07-004-exec-summary-stamps.jpg": {
+   "file": "e07-004-exec-summary-stamps.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S053 \u2014 Executive summary: shop drawings reviewed as indicated by stamps",
+   "subject": "Executive summary: shop drawings reviewed as indicated by stamps",
+   "identity_as_read": "Executive summary: shop drawings reviewed as indicated by stamps",
+   "identity": "Executive summary: shop drawings reviewed as indicated by stamps",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1499,
+   "sha256": "c7e7998927da1d871aa7e19e39e0ee624ec6af118e27b55c3bb9a94e9356b2e1",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-025-site-investigation.jpg": {
+   "file": "e07-025-site-investigation.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S054 \u2014 Site investigation summary text",
+   "subject": "Site investigation summary text",
+   "identity_as_read": "Site investigation summary text",
+   "identity": "Site investigation summary text",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1499,
+   "sha256": "42e3948db792a02a36502fdd336c10d833af37fef1fa6a2f17084ed03eb663e9",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-032-fig67-box-beam-test.jpg": {
+   "file": "e07-032-fig67-box-beam-test.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S056 \u2014 Figure 6.7 full length box beam test photo, upright",
+   "subject": "Figure 6.7 full length box beam test photo, upright",
+   "identity_as_read": "Figure 6.7 full length box beam test photo, upright",
+   "identity": "Figure 6.7 full length box beam test photo, upright",
+   "content_class": "photograph",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1442,
+   "height": 1820,
+   "sha256": "0c5c153d495cb4ff1c5cb7bfad3df2bc5175184bdaadc720877767e137ce7363",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  },
+  "e07-034-table73-weld-tests.jpg": {
+   "file": "e07-034-table73-weld-tests.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "credit": "NBS",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E07_S059 \u2014 Table 7.3 tensile tests on walkway box beam weldments, upright",
+   "subject": "Table 7.3 tensile tests on walkway box beam weldments, upright",
+   "identity_as_read": "Table 7.3 tensile tests on walkway box beam weldments, upright",
+   "identity": "Table 7.3 tensile tests on walkway box beam weldments, upright",
+   "content_class": "document",
+   "source": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "source_url": "https://doi.org/10.6028/NBS.IR.82-2465",
+   "width": 1346,
+   "height": 1285,
+   "sha256": "cffcfecdb72aaa15672805bbb879e8170194d6ca4e06e3c3e7f2765433f1cb80",
+   "arkivism_searched": "N",
+   "arkivism_reason": "license bound to original source page",
+   "inspected": "contact-sheet 2026-12-29",
+   "notes": "distinct asset, single use; upright, horizontally readable; no clone variants",
+   "depicted_period": "1981",
+   "source_year": 1982,
+   "source_date_text": "NBSIR 82-2465, February 1982",
+   "line_year": 1981,
+   "present_day_line": false,
+   "face_none": {
+    "identity_audit_ref": "stage2/contact-sheet-e07.jpg",
+    "checked_by": "e07-builder",
+    "checked_on": "2026-12-29"
+   }
+  }
+ }
+}

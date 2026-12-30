@@ -1,0 +1,632 @@
+1
+00:00:00,000 --> 00:00:03,440
+Two walkways hung over one thousand six hundred dancers.
+
+2
+00:00:03,960 --> 00:00:05,740
+One nut was carrying both.
+
+3
+00:00:06,060 --> 00:00:08,500
+The drawing had a stamp that said someone checked.
+
+4
+00:00:09,420 --> 00:00:13,760
+On July seventeenth, nineteen eighty-one, at the Hyatt Regency in Kansas City,
+
+5
+00:00:13,960 --> 00:00:17,960
+the fourth-floor walkway fell onto the second-floor walkway, and both fell into
+
+6
+00:00:17,960 --> 00:00:22,340
+the atrium. One hundred fourteen people were killed and two hundred sixteen
+
+7
+00:00:22,290 --> 00:00:25,900
+were injured. This is not only a story about a rod that
+
+8
+00:00:25,900 --> 00:00:28,960
+was changed. It is a story about a load path that changed
+
+9
+00:00:28,960 --> 00:00:33,100
+on paper, a review stamp that replaced a calculation, and a warning
+
+10
+00:00:33,100 --> 00:00:36,600
+in nineteen seventy-nine that should have forced every connection back onto the
+
+11
+00:00:36,600 --> 00:00:40,800
+table. The atrium was the hotel's showpiece.
+
+12
+00:00:41,260 --> 00:00:44,660
+Three suspended walkways crossed it, at the second, third, and fourth floors.
+
+13
+00:00:45,680 --> 00:00:48,140
+The third-floor walkway was offset and hung on its own.
+
+14
+00:00:49,120 --> 00:00:52,400
+The second and fourth were stacked, one above the other, over the
+
+15
+00:00:52,400 --> 00:00:56,380
+lobby floor. That Friday evening, a tea dance filled the atrium.
+
+16
+00:00:56,440 --> 00:01:00,980
+People stood on the walkways to watch the band below.
+
+17
+00:01:00,980 --> 00:01:04,480
+At about seven oh five, the connections holding the fourth-floor walkway began
+
+18
+00:01:04,480 --> 00:01:06,960
+to fail at one end.
+
+19
+00:01:06,960 --> 00:01:10,371
+The upper walkway dropped onto the lower one, the lower connections gave
+
+20
+00:01:10,371 --> 00:01:13,911
+way, and both walkways came down on the crowd.
+
+21
+00:01:13,911 --> 00:01:18,951
+The third-floor walkway, hanging separately, stayed in place.
+
+22
+00:01:18,951 --> 00:01:21,451
+The walkways were not balconies bolted to a wall.
+
+23
+00:01:21,451 --> 00:01:25,071
+They were bridges in the air, and every pound of steel, concrete,
+
+24
+00:01:25,071 --> 00:01:27,991
+and crowd had to travel up through a small number of rods
+
+25
+00:01:27,991 --> 00:01:30,171
+to reach the roof framing above.
+
+26
+00:01:30,171 --> 00:01:33,311
+To see the failure, follow one hanger rod.
+
+27
+00:01:33,311 --> 00:01:36,951
+In the original design, a single continuous rod ran from the roof
+
+28
+00:01:36,951 --> 00:01:40,511
+framing down past the fourth-floor beam to the second-floor beam.
+
+29
+00:01:40,511 --> 00:01:44,151
+A nut under each beam carried that walkway.
+
+30
+00:01:44,151 --> 00:01:47,131
+The fourth-floor nut carried the fourth-floor walkway.
+
+31
+00:01:47,131 --> 00:01:51,071
+The second-floor load passed through the rod, not through the fourth-floor beam.
+
+32
+00:01:52,071 --> 00:01:55,811
+Federal investigators later put the design load at that upper connection at
+
+33
+00:01:55,811 --> 00:02:00,251
+twenty point three kips. A kip is one thousand pounds of force,
+
+34
+00:02:00,251 --> 00:02:04,831
+so picture about twenty thousand pounds arriving at one nut, one washer,
+
+35
+00:02:04,831 --> 00:02:07,191
+and one welded steel box beam.
+
+36
+00:02:07,191 --> 00:02:11,051
+That distinction matters, because a hanger system is only as honest as
+
+37
+00:02:11,051 --> 00:02:14,771
+its load path. Change where a rod ends, and you change which
+
+38
+00:02:14,771 --> 00:02:18,171
+piece of steel has to carry the crowd, whether or not anyone
+
+39
+00:02:18,171 --> 00:02:21,802
+redraws the numbers. Building that detail was awkward.
+
+40
+00:02:21,802 --> 00:02:24,462
+The rod had to be threaded along much of its length so
+
+41
+00:02:24,462 --> 00:02:27,322
+the upper nut could be run into position, and the threads could
+
+42
+00:02:27,322 --> 00:02:32,462
+be damaged during erection. Havens Steel, the fabricator, proposed a simpler detail:
+
+43
+00:02:32,462 --> 00:02:35,182
+two shorter rods instead of one long rod.
+
+44
+00:02:35,182 --> 00:02:38,482
+The upper rod would hang the fourth-floor walkway from the roof.
+
+45
+00:02:38,482 --> 00:02:42,402
+A second rod, offset by four inches, would hang the second-floor walkway
+
+46
+00:02:42,402 --> 00:02:44,742
+from the fourth-floor beam itself.
+
+47
+00:02:44,742 --> 00:02:47,742
+Nothing got heavier. No walkway gained weight.
+
+48
+00:02:47,742 --> 00:02:51,602
+But the path the weight traveled changed completely, and the fourth-floor connection
+
+49
+00:02:51,602 --> 00:02:56,022
+now carried both walkways. That is the whole mechanism, and it fits
+
+50
+00:02:56,022 --> 00:03:01,002
+in one sentence. One rod meant each nut carried one walkway.
+
+51
+00:03:01,002 --> 00:03:04,042
+Two rods meant the upper nut carried two.
+
+52
+00:03:04,042 --> 00:03:07,982
+Investigators calculated that the change doubled the design load on the fourth-floor
+
+53
+00:03:07,982 --> 00:03:12,242
+connection, from twenty point three kips to forty point seven kips.
+
+54
+00:03:12,242 --> 00:03:15,262
+The connection had not been made stronger to match.
+
+55
+00:03:15,262 --> 00:03:17,862
+It was still a nut and washer bearing against the bottom of
+
+56
+00:03:17,862 --> 00:03:21,862
+a box beam made from two steel channels welded toe to toe.
+
+57
+00:03:21,862 --> 00:03:25,662
+When the load rose, the channel flanges bent, the weld split, and
+
+58
+00:03:25,662 --> 00:03:27,402
+the nut and washer pulled through the beam.
+
+59
+00:03:27,402 --> 00:03:29,513
+The rod did not snap.
+
+60
+00:03:29,513 --> 00:03:31,853
+The beam let go around it.
+
+61
+00:03:31,853 --> 00:03:35,713
+Investigators later tested full-size replicas of the connection and watched the same
+
+62
+00:03:35,713 --> 00:03:38,553
+pull-through failure happen in the laboratory.
+
+63
+00:03:38,553 --> 00:03:40,393
+The beam did not need to break in half.
+
+64
+00:03:40,393 --> 00:03:43,493
+It only needed to open enough for the nut to pass through,
+
+65
+00:03:43,493 --> 00:03:46,073
+and then the walkway had nothing left to hang from.
+
+66
+00:03:47,173 --> 00:03:50,073
+Here is the part the simple version leaves out.
+
+67
+00:03:50,073 --> 00:03:53,653
+Even the original one-rod design was not strong enough.
+
+68
+00:03:53,653 --> 00:03:57,093
+Testing and analysis showed the connection reached only about sixty percent of
+
+69
+00:03:57,093 --> 00:04:00,153
+the ultimate capacity the Kansas City building code expected.
+
+70
+00:04:00,153 --> 00:04:03,313
+So the shop change did not turn a safe connection into a
+
+71
+00:04:03,313 --> 00:04:06,653
+dangerous one. It doubled the load on a connection that was already
+
+72
+00:04:06,653 --> 00:04:11,893
+short of the code. As built, the connection's tested strength averaged eighteen
+
+73
+00:04:10,833 --> 00:04:14,903
+point six kips, while the design load demanded forty point seven.
+
+74
+00:04:14,853 --> 00:04:18,133
+On the night of the dance, the most heavily loaded connection was
+
+75
+00:04:18,133 --> 00:04:22,593
+carrying an estimated twenty-one point four kips, already beyond what tests said
+
+76
+00:04:22,593 --> 00:04:25,933
+it could hold. Put those numbers side by side and the dance
+
+77
+00:04:25,933 --> 00:04:30,353
+becomes almost incidental. A connection tested at eighteen point six kips was
+
+78
+00:04:30,353 --> 00:04:32,843
+asked, by design, for forty point seven.
+
+79
+00:04:32,793 --> 00:04:36,813
+The code expected an ultimate capacity near sixty-eight.
+
+80
+00:04:36,813 --> 00:04:39,553
+The as-built detail delivered barely a quarter of that.
+
+81
+00:04:41,302 --> 00:04:43,242
+So who checked the change?
+
+82
+00:04:43,382 --> 00:04:45,782
+That question produced two different stories.
+
+83
+00:04:46,082 --> 00:04:50,102
+Havens said it telephoned the structural engineers and received approval for the
+
+84
+00:04:50,102 --> 00:04:53,762
+two-rod detail. The engineers later denied that the call happened.
+
+85
+00:04:54,642 --> 00:04:56,842
+What is not disputed is the paper.
+
+86
+00:04:57,142 --> 00:05:02,062
+In February nineteen seventy-nine, forty-two shop drawings reached the engineering firm, including
+
+87
+00:05:02,062 --> 00:05:04,282
+the drawing with the changed hanger detail.
+
+88
+00:05:04,562 --> 00:05:08,022
+Ten days later, the set went back stamped as reviewed.
+
+89
+00:05:08,302 --> 00:05:10,542
+The stamp said the drawings had been checked.
+
+90
+00:05:10,782 --> 00:05:14,202
+Nobody has produced a calculation showing that anyone recomputed the load on
+
+91
+00:05:14,202 --> 00:05:16,462
+that fourth-floor connection before it was built.
+
+92
+00:05:16,842 --> 00:05:18,882
+Notice what the stamp could not do.
+
+93
+00:05:19,002 --> 00:05:21,802
+It could not distinguish between a drawing that had been read and
+
+94
+00:05:21,802 --> 00:05:23,762
+a connection that had been calculated.
+
+95
+00:05:24,202 --> 00:05:27,202
+Once the set came back approved, the fabricator could build the detail
+
+96
+00:05:27,202 --> 00:05:31,082
+in good faith, and the building inherited a decision nobody could later
+
+97
+00:05:31,082 --> 00:05:35,502
+reconstruct. The stamp chain is where responsibility dissolved.
+
+98
+00:05:35,702 --> 00:05:39,342
+The project engineer expected the fabricator to design the connections.
+
+99
+00:05:39,622 --> 00:05:43,522
+The drawings he issued, however, showed a connection detail that looked already
+
+100
+00:05:43,522 --> 00:05:48,902
+designed. The fabricator changed that detail for constructability and treated approval as
+
+101
+00:05:48,902 --> 00:05:52,530
+a phone call. The review of forty-two drawings was handed down and
+
+102
+00:05:52,530 --> 00:05:56,710
+spot-checked, and the changed detail passed through with the engineering stamp on
+
+103
+00:05:56,710 --> 00:05:59,910
+it. Each person could point to someone else who was supposed to
+
+104
+00:05:59,910 --> 00:06:03,750
+own the connection. The load path, meanwhile, belonged to no one.
+
+105
+00:06:04,450 --> 00:06:06,690
+A stamp recorded that paper had moved.
+
+106
+00:06:06,670 --> 00:06:08,430
+It did not record that the math had been done.
+
+107
+00:06:09,070 --> 00:06:11,090
+Then the building gave a warning.
+
+108
+00:06:11,330 --> 00:06:15,770
+On October fourteenth, nineteen seventy-nine, while the hotel was still under construction,
+
+109
+00:06:15,810 --> 00:06:18,930
+more than two thousand seven hundred square feet of the atrium roof
+
+110
+00:06:18,930 --> 00:06:23,610
+collapsed. Nobody was killed, but a steel connection failure inside the same
+
+111
+00:06:23,610 --> 00:06:27,450
+atrium should have ended any assumption that the drawings were fine.
+
+112
+00:06:27,690 --> 00:06:30,130
+The engineering firm wrote to the owner that it would check the
+
+113
+00:06:30,130 --> 00:06:34,230
+steel connections. An independent firm was hired to investigate the roof.
+
+114
+00:06:34,670 --> 00:06:37,210
+But the walkway connections were never recalculated.
+
+115
+00:06:37,970 --> 00:06:40,690
+The review that was promised after the roof fell did not reach
+
+116
+00:06:40,690 --> 00:06:45,270
+the detail that would kill one hundred fourteen people twenty-one months later.
+
+117
+00:06:45,290 --> 00:06:49,550
+A roof collapse during construction is the cheapest warning a building can
+
+118
+00:06:49,550 --> 00:06:53,290
+give. It costs steel and schedule, not lives.
+
+119
+00:06:53,290 --> 00:06:56,710
+The question it should have forced was not only why did that
+
+120
+00:06:56,710 --> 00:07:01,370
+connection fail, but which other connections were designed, changed, and stamped the
+
+121
+00:07:01,370 --> 00:07:05,489
+same way. The hotel opened in July nineteen eighty.
+
+122
+00:07:06,159 --> 00:07:09,699
+For a year, the walkways carried guests without visible distress, which is
+
+123
+00:07:09,699 --> 00:07:12,439
+exactly how an under-strength connection hides.
+
+124
+00:07:12,639 --> 00:07:15,079
+It does not announce itself at ordinary loads.
+
+125
+00:07:15,959 --> 00:07:18,999
+It waits for the evening when the walkway is full, the band
+
+126
+00:07:18,999 --> 00:07:21,619
+is playing, and people gather at the rail to watch.
+
+127
+00:07:23,539 --> 00:07:26,239
+Investigators found that dancing itself added little.
+
+128
+00:07:26,519 --> 00:07:28,579
+The crowd's standing weight was enough.
+
+129
+00:07:29,019 --> 00:07:32,519
+The connection was already carrying more than its tested strength before anyone
+
+130
+00:07:32,519 --> 00:07:34,439
+took a step in time to the music.
+
+131
+00:07:35,079 --> 00:07:38,479
+The failure began where the load was highest, and once one connection
+
+132
+00:07:38,479 --> 00:07:42,459
+pulled through, its neighbors inherited a load they could not hold either.
+
+133
+00:07:42,739 --> 00:07:48,959
+The federal investigation, published as NBSIR eighty-two, twenty-four sixty-five, named the most
+
+134
+00:07:48,959 --> 00:07:53,359
+probable cause plainly: the box beam and hanger rod connections did not
+
+135
+00:07:53,359 --> 00:07:58,199
+have enough load capacity. The legal and licensing record went further.
+
+136
+00:07:58,199 --> 00:08:01,479
+The Missouri licensing board later found the engineers and their firm guilty
+
+137
+00:08:01,479 --> 00:08:06,539
+of gross negligence and unprofessional conduct, and their licenses were revoked.
+
+138
+00:08:06,539 --> 00:08:11,239
+The lesson written into engineering practice afterward was not simply draw stronger
+
+139
+00:08:11,239 --> 00:08:15,667
+beams. It was that a fabricator's change is a design change, that
+
+140
+00:08:15,667 --> 00:08:19,267
+shop drawings need a named reviewer who follows the whole load path,
+
+141
+00:08:19,267 --> 00:08:22,827
+and that a stamp is evidence of review only when someone actually
+
+142
+00:08:22,827 --> 00:08:27,447
+did the review. The case also changed how engineers talk about delegated
+
+143
+00:08:27,447 --> 00:08:32,187
+design. When a fabricator details a connection, the engineer of record still
+
+144
+00:08:32,187 --> 00:08:35,387
+has to define the loads, review the result, and be able to
+
+145
+00:08:35,387 --> 00:08:39,967
+show the work. Approval without calculation is not delegation.
+
+146
+00:08:39,967 --> 00:08:42,767
+It is abdication with a stamp on it.
+
+147
+00:08:42,767 --> 00:08:46,707
+Two walkways hung over one thousand six hundred dancers, and one nut
+
+148
+00:08:46,707 --> 00:08:50,607
+was carrying both. The original drawing asked that nut to carry one
+
+149
+00:08:50,447 --> 00:08:53,707
+walkway, and even that was only about sixty percent of what the
+
+150
+00:08:53,707 --> 00:08:57,807
+code required. A practical change doubled the load.
+
+151
+00:08:57,807 --> 00:09:01,267
+A disputed phone call replaced a written calculation.
+
+152
+00:09:01,267 --> 00:09:03,607
+Forty-two drawings came back with a stamp.
+
+153
+00:09:04,187 --> 00:09:08,127
+A roof fell in, a review was promised, and the connection still
+
+154
+00:09:08,127 --> 00:09:11,367
+was never checked. That is the blueprint error.
+
+155
+00:09:11,207 --> 00:09:15,127
+The stamp said checked. Nobody did the math.
+
+156
+00:09:14,907 --> 00:09:18,887
+Every safeguard in that chain was a person assuming the check lived
+
+157
+00:09:18,887 --> 00:09:22,567
+somewhere else. The math was simple enough to do on one page.
+
+158
+00:09:22,227 --> 00:09:24,307
+It just never got done.
+
