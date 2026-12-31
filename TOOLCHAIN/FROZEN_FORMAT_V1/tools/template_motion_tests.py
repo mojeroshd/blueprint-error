@@ -1096,36 +1096,11 @@ check("cinematic floor: wired into the template_contracts core check",
 
 
 # ---- Positive visual allowlist (owner 2026-12-30) ----
-from PIL import Image as _Img  # noqa: E402
+# Typed templates only: photo quality is judged once by
+# check_hero_photo_quality and pacing once by check_visual_pacing
+# (visual_spec_negative_tests carries those proofs and the
+# one-finding-per-defect dedupe cases).
 _VA = vs.VISUAL_ALLOWLIST_FROM_EPISODE
-_va_dir = Path(tempfile.mkdtemp(prefix="visual-allowlist-"))
-
-
-def _grad(name, w=1200, h=675, mode="L"):
-    im = _Img.new("L", (w, h))
-    im.putdata([(x * 255) // (w - 1) for _y in range(h)
-                for x in range(w)])
-    if mode == "RGB":
-        im = _Img.merge("RGB", (im, im.transpose(
-            _Img.FLIP_LEFT_RIGHT), im))
-    im.save(_va_dir / name)
-    return name
-
-
-def _scan(name, w=1200, h=675):
-    im = _Img.new("1", (w, h), 1)
-    im.putdata([0 if ((x // 7) + (y // 5)) % 3 == 0 else 1
-                for y in range(h) for x in range(w)])
-    im.convert("L").save(_va_dir / name)
-    return name
-
-
-_grad("grey.png")
-_grad("color.jpg", mode="RGB")
-_grad("small.png", 800, 450)
-_scan("scan.png")
-(_va_dir / "diagram.svg").write_text(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>')
 
 
 def _vshot(tpl, sid, start, end, asset=None, **kw):
@@ -1138,110 +1113,50 @@ def _vshot(tpl, sid, start, end, asset=None, **kw):
     return s
 
 
-def _va(shots, ep=None, pool=None, assets=_va_dir):
+def _va(shots, ep=None, pool=None):
     v = vs.Violations()
     vs.check_visual_allowlist(v, shots, _VA if ep is None else ep,
-                              pool_assets=pool or {},
-                              assets_dir=assets)
+                              pool_assets=pool or {})
     return v
 
 
-def _paced(first_tpl="PhotoCard", first_asset="grey.png", n=15,
-           dur=6.0, extra=None):
-    out = [_vshot(first_tpl, "A1", 0.0, dur, first_asset)]
-    for i in range(1, n):
-        tpl = "NumberCard2" if i == 3 else "PhotoCard"
-        out.append(_vshot(tpl, f"A{i + 1}", i * dur, (i + 1) * dur,
-                          "grey.png" if tpl == "PhotoCard" else None))
-    return out + (extra or [])
-
-
-check("visual allowlist: constants (1000x540, 32 levels, 15% "
-      "midtones 30-225, 7.0s over 90s)",
-      vs.VISUAL_PHOTO_MIN_W == 1000 and vs.VISUAL_PHOTO_MIN_H == 540
-      and vs.VISUAL_MIN_GREY_LEVELS == 32
-      and vs.VISUAL_MIN_MIDTONE_SHARE == 0.15
-      and (vs.VISUAL_MIDTONE_LO, vs.VISUAL_MIDTONE_HI) == (30, 225)
-      and vs.VISUAL_OPENING_MAX_AVG_S == 7.0
-      and vs.VISUAL_OPENING_WINDOW_S == 90.0)
-check("visual allowlist: continuous-tone grayscale photo >=1000x540 "
-      "passes", vs.photo_clarity_problem(_va_dir / "grey.png") is None)
-check("visual allowlist: continuous-tone color photo passes",
-      vs.photo_clarity_problem(_va_dir / "color.jpg") is None)
-_why = vs.photo_clarity_problem(_va_dir / "scan.png") or ""
-check("visual allowlist: 1-bit binarized scan fails with the "
-      "continuous-tone message",
-      "not continuous-tone" in _why
-      and "continuous-tone requirement" in _why, _why)
-_why = vs.photo_clarity_problem(_va_dir / "small.png") or ""
-check("visual allowlist: 800x450 photo fails on resolution",
-      "below the 1000x540 minimum" in _why, _why)
-check("visual allowlist: compliant paced list passes",
-      not _va(_paced()).findings and not _va(_paced()).incomplete,
-      str(_texts(_va(_paced()))))
-_v = _va(_paced(first_tpl="PhotoFull", first_asset="scan.png"))
-check("visual allowlist: PhotoFull bound to a 1-bit scan blocks",
-      len(_v.findings) == 1 and "A1" in _texts(_v)[0]
-      and "continuous-tone requirement" in _texts(_v)[0],
-      str(_texts(_v)))
-_v = _va(_paced(first_tpl="QuoteCard", first_asset="scan.png"))
-check("visual allowlist: a scan as a QuoteCard photo background "
-      "blocks", len(_v.findings) == 1, str(_texts(_v)))
-for _tpl, _asset in (("DocPage", "scan.png"), ("MapShot", "scan.png"),
-                     ("KineticStatement", "diagram.svg"),
-                     ("TimelineChart2", None), ("QuoteCard", None),
-                     ("NumberCard2", None)):
-    _v = _va(_paced(first_tpl=_tpl, first_asset=_asset))
-    check(f"visual allowlist: explicit non-photo {_tpl}"
-          f"{' + ' + _asset if _asset else ''} passes",
-          not _v.findings and not _v.incomplete, str(_texts(_v)))
-_s = _paced(first_tpl="NumberCard2", first_asset="scan.png")
-_v = _va(_s, pool={"A1": {"file": "scan.png",
-                          "visual_type": "diagram"}})
-check("visual allowlist: pool visual_type diagram exempts a "
-      "non-photo template's raster", not _v.findings, str(_texts(_v)))
-_s = _paced(first_tpl="PhotoCard", first_asset="scan.png")
-_v = _va(_s, pool={"A1": {"file": "scan.png",
-                          "visual_type": "diagram"}})
-check("visual allowlist: visual_type never exempts a PhotoCard",
-      len(_v.findings) == 1, str(_texts(_v)))
-_v = _va(_paced(extra=[_vshot("Mystery", "Z", 200.0, 205.0)]))
+_typed = [_vshot("PhotoCard", "A1", 0.0, 5.0, "grey.png"),
+          _vshot("PhotoSplit", "A2", 5.0, 10.0, "grey.png"),
+          _vshot("NumberCard2", "A3", 10.0, 15.0),
+          _vshot("TimelineChart2", "A4", 15.0, 20.0),
+          _vshot("QuoteCard", "A5", 20.0, 25.0),
+          _vshot("KineticStatement", "A6", 25.0, 30.0),
+          _vshot("MapShot", "A7", 30.0, 35.0, "map.png"),
+          _vshot("HeroObject", "A8", 35.0, 40.0),
+          _vshot("EndCard", "A9", 40.0, 45.0)]
+check("visual allowlist: every typed template passes",
+      not _va(_typed).findings and not _va(_typed).incomplete,
+      str(_texts(_va(_typed))))
+_v = _va(_typed + [_vshot("Mystery", "Z", 45.0, 50.0)])
 check("visual allowlist: an untyped template blocks",
-      any("'Mystery' is not typed" in x for x in _texts(_v)),
+      len(_v.findings) == 1 and "'Mystery' is not typed" in _texts(_v)[0],
       str(_texts(_v)))
-_v = _va(_paced(), assets=None)
-check("visual allowlist: no --assets-dir is INCOMPLETE, never a pass",
-      not _v.findings and len(_v.incomplete) == 14, str(_v.incomplete))
-# Opening 90 s pacing.
-_v = _va(_paced(n=9, dur=10.0))
-check("visual allowlist: opening averaging 10.00s blocks (cap 7.0s)",
-      any("averages 10.00s per shot" in x for x in _texts(_v)),
+_v = _va([_vshot("PhotoFull", "B1", 0.0, 5.0)])
+check("visual allowlist: a photo template binding no raster blocks",
+      len(_v.findings) == 1 and "binds no raster photo" in _texts(_v)[0],
       str(_texts(_v)))
-_s = [_vshot("PhotoCard", f"P{i}", i * 7.5, (i + 1) * 7.5, "grey.png")
-      for i in range(12)]
-_s[2] = _vshot("AreaCompare", "P2", 15.0, 22.5)
-check("visual allowlist: opening averaging exactly 7.0-ish (7.50) "
-      "blocks", any("averages 7.50s" in x for x in _texts(_va(_s))))
-_s = [_vshot("PhotoCard", f"P{i}", i * 6.0, (i + 1) * 6.0, "grey.png")
-      for i in range(16)]
-_v = _va(_s)
-check("visual allowlist: an all-photo opening blocks (needs 1 "
-      "non-photo)", len(_v.findings) == 1
-      and "no non-photo visual" in _texts(_v)[0], str(_texts(_v)))
-_s[10] = _vshot("DocPage", "P10", 60.0, 66.0, "scan.png")
-check("visual allowlist: one DocPage in the opening satisfies it",
-      not _va(_s).findings, str(_texts(_va(_s))))
-_s = _paced() + [_vshot("PhotoCard", "LATE", 95.0, 140.0, "grey.png")]
-check("visual allowlist: a long shot after 1:30 is not in the window",
-      not _va(_s).findings, str(_texts(_va(_s))))
-_s = _paced(n=9, dur=10.0, first_asset="scan.png")
-_v = _va(_s, ep=_VA - 1)
+check("visual allowlist: DocPage is not typed non-photo (refused by "
+      "check_document_format from E10) and is left to that gate",
+      "DocPage" not in vs.VISUAL_NONPHOTO_TEMPLATES
+      and "DocPage" not in vs.VISUAL_PHOTO_TEMPLATES
+      and not _va([_vshot("DocPage", "D1", 0.0, 5.0, "scan.png")])
+      .findings)
+check("visual allowlist: the retired photo floor / 90 s opening "
+      "constants are gone (one rule each)",
+      not any(hasattr(vs, n) for n in (
+          "photo_clarity_problem", "VISUAL_PHOTO_MIN_W",
+          "VISUAL_MIN_GREY_LEVELS", "VISUAL_OPENING_MAX_AVG_S")))
+_v = _va([_vshot("Mystery", "Z", 0.0, 5.0)], ep=_VA - 1)
 check(f"visual allowlist: E{_VA - 1} (closed/in-flight era) is never "
       f"judged", not _v.findings and not _v.incomplete)
 _src_va = (HERE / "validate_shotlist.py").read_text()
 check("visual allowlist: wired into the validator main",
-      "check_visual_allowlist(v, shots, _ep_num," in _src_va
-      and "assets_dir=args.assets_dir)" in _src_va)
+      "check_visual_allowlist(v, shots, _ep_num," in _src_va)
 
 
 print(f"\ntemplate_motion_tests: "

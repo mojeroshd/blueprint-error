@@ -202,24 +202,15 @@ the music balance (REL −21.0 dB ±1.0).
 - Visual allowlist (owner order 2026-12-30, HARD pre-render gate
   from Episode 10; earlier episodes, E09 included, are never
   re-judged) — `validate_shotlist.check_visual_allowlist` blocks the
-  shotlist unless: every shot template is typed, either a photo
-  template (PhotoCard / PhotoFull / PhotoSplit) or an explicit
-  non-photo component (charts, NumberCard, KineticStatement,
-  QuoteCard, DocPage, MapShot, EndCard); every raster photo (a photo
-  template's asset, or a raster bound as a photo background to any
-  other template) is at least 1000x540 px and continuous-tone — at
-  least 32 distinct luminance levels AND at least 15% of pixels with
-  luminance 30–225, which refuses 1-bit / xeroxed PDF photo scans;
-  and the opening 0:00–1:30 averages at most 7.0 s per shot (window
-  seconds / shots overlapping it) with at least one non-photo
-  (diagram / data / quote / document) shot. Only explicit non-photo
-  components are exempt from the continuous-tone check: DocPage,
-  MapShot, EndCard, asset-less structured graphics, an `.svg`
-  vector asset, or on a non-photo template a pool entry with
-  `visual_type` diagram / chart / vector / document / map (never on
-  a photo template). Photos are measured on disk: run the validator
-  with `--assets-dir` (still_preflight does); a missing directory or
-  file is INCOMPLETE, never a pass.
+  shotlist unless every shot template is typed, either a photo
+  template (PhotoCard / PhotoFull / PhotoSplit, each binding a
+  raster) or an explicit non-photo component (charts, HeroObject,
+  NumberCard, KineticStatement, QuoteCard, MapShot, EndCard).
+  DocPage is in neither list: the positive visual spec's document
+  format (1) below refuses it from Episode 10. Photo quality and
+  pacing are NOT judged here (owner dedupe 2026-12-30): the unified
+  hero photo floor (5) and the pacing/opening rules (2)–(3) below
+  are the single source of truth, so each defect fires once.
 - Positive visual spec (owner order 2026-12-30, HARD pre-render gate
   from Episode 10; E09 West Gate is the latest episode, E01–E09 keep
   the rules they were judged under, closed episodes never re-judged) —
@@ -250,13 +241,20 @@ the music balance (REL −21.0 dB ±1.0).
   channel mix is ~80% coded visuals / ~20% hero archival photos;
   55% for E08–E09, 70% before E08); the director pass's asset-backed
   runtime >=55% floor applies only before Episode 10;
-  (5) hero photo quality — each PhotoCard/PhotoFull asset file is at
-  least 1200 px wide, has at least 32 populated grey levels (a level
-  is populated when it holds >= 0.1% of the pixels) and at least 15%
-  of its pixels in the midtones (luminance 64–191) — stricter than,
-  and in addition to, the visual allowlist's photo floor; the
-  allowlist types DocPage as non-photo, but (1) refuses it from
-  Episode 10.
+  (5) hero photo quality — the one photo-quality check: every
+  photo-role raster (a PhotoCard / PhotoFull / PhotoSplit asset, or a
+  raster bound as a photo background to another template; never a
+  QuoteCard `props.source_chip`, an `.svg`, MapShot, EndCard, a pool
+  `visual_type` diagram/chart/vector/document/map on a non-photo
+  template, or a generated in-house card) is at least 1200 px wide
+  and 540 px tall, has at least 32 populated grey levels (a level is
+  populated when it holds >= 0.1% of the pixels) and at least 15% of
+  its pixels in the midtones (luminance 64–191); one finding per bad
+  file. Photos are measured on disk: run the validator with
+  `--assets-dir` (still_preflight does); a missing directory or file
+  is INCOMPLETE, never a pass. From Episode 10 a photo the hero
+  floor refuses is not reported again by the E03 1-bit/xerox scan
+  check.
   Proof suite: `tools/visual_spec_negative_tests.py` (CI).
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
