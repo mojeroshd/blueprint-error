@@ -5,7 +5,7 @@
  "episode": 10,
  "topic": "FIU pedestrian bridge collapse (2018)",
  "primary_source": "NTSB/HAR-19/02",
- "narration_words": 1507,
+ "narration_words": 1514,
  "narration_paragraphs": 13,
  "endcard_next": "GRENFELL TOWER",
  "audience": "not made for kids",
@@ -17,43 +17,43 @@
    "title": "19 Days"
   },
   {
-   "start": "00:55",
+   "start": "01:01",
    "title": "One Load Path"
   },
   {
-   "start": "01:50",
+   "start": "01:55",
    "title": "Five Parties"
   },
   {
-   "start": "02:25",
+   "start": "02:36",
    "title": "The Math Was Wrong"
   },
   {
-   "start": "03:49",
+   "start": "04:05",
    "title": "The Review That Skipped the Nodes"
   },
   {
-   "start": "04:38",
-   "title": "February 24"
+   "start": "04:57",
+   "title": "February 13 and 24"
   },
   {
-   "start": "06:08",
+   "start": "06:22",
    "title": "Not a Safety Issue"
   },
   {
-   "start": "06:55",
+   "start": "07:04",
    "title": "Retensioning Member 11"
   },
   {
-   "start": "07:39",
+   "start": "07:52",
    "title": "Nobody Closed the Road"
   },
   {
-   "start": "08:20",
+   "start": "08:37",
    "title": "The Ledger"
   }
  ],
- "chapter_timestamps": "estimated from narration word position at about 162 wpm; reseal after alignment",
+ "chapter_timestamps": "resealed 2026-12-30 audio fix from cue paragraph starts (S001/S007/S014/S018/S027/S032/S041/S046/S051/S056)",
  "tags": [
   "FIU bridge",
   "Florida International University",

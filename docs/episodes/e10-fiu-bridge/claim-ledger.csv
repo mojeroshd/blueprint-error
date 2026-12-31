@@ -17,8 +17,8 @@ C15,Category 2 complex structure required comprehensive independent peer review 
 C16,Louis Berger bid 110000 dollars thorough scope; fee revised to 61000; schedule 10 weeks cut to 7 weeks,confirmed,s1.9.2.1 pp.49-50,110000;61000;10;7
 C17,Louis Berger did not analyze nodal areas or construction stages; engineer said nodes suggested but budget/time not agreed; modeled completed structure only,confirmed,s1.9.2.2 p.50; Exec Summary p.xv,
 C18,Louis Berger not FDOT-qualified for work type 4.3.1 complex bridge design-concrete; website listing was FDOT technical error; signed/sealed 100 percent certifications; no 90 percent certification letters,confirmed,s1.9.2.2-1.9.3 pp.50-52; Finding 16 p.101,90;100
-C19,"Feb 24 2018 falsework removal: loud distinct cracking sound, crack at 11/12 node and similar at 1/2; 19 days before Mar 15 collapse (Exec Summary: cracks grew over next 19 days)",confirmed,s1.7.1 p.34; s2.4.1 p.81; Exec Summary p.xv,24;19;11;12
-C20,"Bolton Perez crack reports Feb 13, Feb 28, Mar 13",confirmed,s1.7.1 p.34,13;28;13
+C19,"Feb 24 2018 falsework/formwork removal (not de-tensioning; de-tensioning was Mar 10): loud distinct cracking sound as span took its own weight, crack at 11/12 node and similar at 1/2; 19 days before Mar 15 collapse",confirmed,"s1.7.1 p.34; s2.4.1 p.81; Exec Summary p.xv",24;19;11;12
+C20,"Bolton Perez crack report 1 Feb 13 2018: small cracks in members 3 and 10 in casting yard, falsework not yet fully removed (not the 11/12 node crack); report 2 Feb 28 after formwork removal; report 3 Mar 13",confirmed,"s1.7.1 p.34; Appendix E Table E-1 pp.113-114",13;28;13;3;10
 C21,Concrete and steel materials not a factor; jack operating as expected,confirmed,Findings 2-3 p.100; s1.10 pp.53-54,
 C22,"Mar 10 SPMT move finished 12:30 p.m., road fully closed for move; members 2 and 11 detensioned after placement, cracking grew significantly",confirmed,s1.6.4-1.6.5 pp.28-32; s1.7.2 pp.34-35; s2.6.1 p.92,10;2;11
 C23,"Mar 12 4:51 p.m. MCM emailed FIGG 16 photos incl 2 of node 11/12, some cracks rather large and of concern, asked advice",confirmed,s1.7.2 p.35,12;16;2
