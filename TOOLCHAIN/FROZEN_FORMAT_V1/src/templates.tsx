@@ -25,7 +25,7 @@ import { backdropTable, defaultCamera, lerp, springAt, springProgress, springTab
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
 import {
   BP_AMBER, BP_INK, BP_MUTED, BP_NAVY, BP_RAISED, BP_SURFACE,
-  FONT_CSS, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
+  FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
 } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
