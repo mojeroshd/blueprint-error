@@ -337,6 +337,27 @@ jobs:
         # additionally proves generator coverage of every
         # contract template and the focal-removal RED case.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/edge_grid_negative_tests.py
+  # HeroObject render smoke (hotfix 2026-12-30): bundles the
+  # real library with esbuild and renders <HeroObject> for both
+  # kinds (cross_section + ledger golden props) via react-dom/
+  # server. The Python suites never evaluate the React painter,
+  # which is how a missing theme import (GOLD) shipped; any
+  # undefined identifier in the painter now fails here. A test,
+  # not a gate. Exit 3 (no Remotion tree) fails the job.
+  hero-object-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.11.1"
+          cache: npm
+          cache-dependency-path: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package-lock.json
+      - name: Install Remotion tree (bootstrap lockfile)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: npm ci --no-audit --no-fund
+      - name: HeroObject render smoke (both kinds)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/hero_object_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
   # DocPage motion stability (2026-12-14 wiring): the standing
   # proof for the E14/E15 document-shake defect class renders
   # one real 6 s DocPage push-in through Remotion at
