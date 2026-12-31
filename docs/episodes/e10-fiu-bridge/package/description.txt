@@ -1,0 +1,20 @@
+For nineteen days, the cracks were photographed, measured, and discussed in meetings. The road underneath stayed open.
+
+At about 1:46 p.m. on March 15, 2018, the 174-foot main span of the Florida International University pedestrian bridge fell about 18.5 feet onto SW 8th Street in Miami. The 950-ton span crushed eight vehicles, killed six people — one bridge worker and five vehicle occupants — and injured ten others. Six of the eight lanes below were open. The failure began at the node where diagonal member 11 and vertical member 12 met the deck, a connection the designer had loaded with nearly twice the demand used in its calculations while crediting it with capacity it did not have. The independent peer reviewer never checked the nodes. The engineer of record repeatedly called the cracking "not a safety issue." On the day of the collapse, crews retensioned member 11 over live traffic. Nobody closed the road.
+
+Chapters:
+00:00 19 Days
+00:55 One Load Path
+01:50 Five Parties
+02:25 The Math Was Wrong
+03:49 The Review That Skipped the Nodes
+04:38 February 24
+06:08 Not a Safety Issue
+06:55 Retensioning Member 11
+07:39 Nobody Closed the Road
+08:20 The Ledger
+
+Sources:
+- National Transportation Safety Board, Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida, March 15, 2018, Highway Accident Report NTSB/HAR-19/02 (adopted October 22, 2019) — primary source for the collapse sequence, design demand/capacity errors, peer review, crack timeline, retensioning, party responsibilities, findings, and probable cause. Report figures and photographs credited to the NTSB / FHWA / FIU / MCM / FIGG as captioned in the report where used on screen.
+
+Blueprint Error investigates the paperwork, design assumptions, and missing safeguards behind engineering failures.
