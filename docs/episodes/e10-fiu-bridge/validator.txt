@@ -1,2 +1,3 @@
-VALIDATOR ADVISORY FAIL (1 violations):
-  - E10_120: props.focal (0.70, 0.06) lies outside the recorded face box (0.59, 0.14)-(0.75, 0.24) expanded by 0.25 of its size — the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)
+VALIDATOR ADVISORY FAIL (2 violations):
+  - director pass: derived narration seam {'split_s': 246.082, 'shot_id': 'E10_067', 'breath_s': 0.658, 'asset_backed': True} is not a chapter beat (asset-backed seam shot, measured breath 1.4-1.8s; 5s is dead air) — the split must read as a new chapter, never a splice
+  - director pass: same-template run 6 > 3 — no metronome grammar

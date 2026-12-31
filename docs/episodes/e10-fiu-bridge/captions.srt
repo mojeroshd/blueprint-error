@@ -1,600 +1,600 @@
 1
-00:00:00,000 --> 00:00:04,860
+00:00:00,000 --> 00:00:05,120
 For nineteen days, the cracks were photographed, measured, and discussed in meetings.
 
 2
-00:00:05,400 --> 00:00:06,600
+00:00:05,300 --> 00:00:07,260
 The road underneath stayed open.
 
 3
-00:00:08,540 --> 00:00:12,030
+00:00:07,460 --> 00:00:11,330
 At about one forty-six in the afternoon on March fifteenth, two thousand
 
 4
-00:00:12,030 --> 00:00:15,780
+00:00:11,330 --> 00:00:15,380
 eighteen, the main span of a pedestrian bridge under construction in Miami
 
 5
-00:00:15,780 --> 00:00:17,740
+00:00:15,380 --> 00:00:17,900
 fell onto Southwest Eighth Street.
 
 6
-00:00:19,060 --> 00:00:23,420
+00:00:18,220 --> 00:00:22,000
 It was one hundred seventy-four feet long, weighed nine hundred fifty tons,
 
 7
-00:00:23,420 --> 00:00:24,900
+00:00:22,000 --> 00:00:23,840
 and dropped about eighteen and a half feet.
 
 8
-00:00:26,160 --> 00:00:27,880
+00:00:24,660 --> 00:00:26,600
 Traffic had stopped for a red light.
 
 9
-00:00:28,400 --> 00:00:30,920
+00:00:26,920 --> 00:00:29,800
 Eight vehicles were fully or partly crushed.
 
 10
-00:00:31,660 --> 00:00:35,960
+00:00:30,260 --> 00:00:34,340
 Six people were killed: one bridge worker and five people in vehicles.
 
 11
-00:00:36,700 --> 00:00:39,780
+00:00:34,760 --> 00:00:38,260
 Ten others were injured, five bridge workers and five other people.
 
 12
-00:00:41,560 --> 00:00:45,140
+00:00:38,680 --> 00:00:42,100
 Two westbound lanes under the north end were closed, but one westbound
 
 13
-00:00:45,140 --> 00:00:47,360
+00:00:42,100 --> 00:00:44,920
 lane and all five eastbound lanes were open.
 
 14
-00:00:48,960 --> 00:00:52,740
+00:00:45,480 --> 00:00:49,620
 Above them, a crew was re-tensioning steel rods inside a cracked member.
 
 15
-00:00:54,260 --> 00:00:57,880
+00:00:50,220 --> 00:00:53,960
 Failure began where diagonal member eleven and vertical member twelve met the
 
 16
-00:00:57,880 --> 00:01:02,775
+00:00:53,960 --> 00:00:58,320
 deck: the eleven-twelve node. The bridge was meant to carry students and
 
 17
-00:01:02,775 --> 00:01:08,055
+00:00:58,320 --> 00:01:03,960
 cyclists between Florida International University and Sweetwater, across an eight-lane highway and
 
 18
-00:01:08,055 --> 00:01:12,895
+00:01:03,960 --> 00:01:08,320
 a canal. Its full design was two hundred seventy-three feet: the main
 
 19
-00:01:12,895 --> 00:01:16,355
+00:01:08,320 --> 00:01:12,140
 span over the road, plus a ninety-nine-foot back span not yet built.
 
 20
-00:01:17,595 --> 00:01:21,395
+00:01:12,780 --> 00:01:16,540
 It looked cable-stayed, with a tall pylon and ten steel pipes overhead.
 
 21
-00:01:22,355 --> 00:01:25,035
+00:01:17,240 --> 00:01:20,060
 But those pipes were not the main load-carrying system.
 
 22
-00:01:25,615 --> 00:01:28,795
+00:01:20,200 --> 00:01:23,660
 The real structure was a single row of twelve concrete truss members
 
 23
-00:01:28,795 --> 00:01:32,295
+00:01:23,660 --> 00:01:27,100
 down the center, joining deck below to canopy above.
 
 24
-00:01:33,215 --> 00:01:35,055
+00:01:27,580 --> 00:01:30,140
 Investigators found no other design like it.
 
 25
-00:01:36,075 --> 00:01:38,455
+00:01:30,280 --> 00:01:33,000
 A conventional truss usually has two sides.
 
 26
-00:01:38,875 --> 00:01:40,535
+00:01:33,140 --> 00:01:35,480
 Here there was essentially one load path.
 
 27
-00:01:41,595 --> 00:01:45,615
+00:01:35,680 --> 00:01:39,440
 FIGG nevertheless treated it as redundant and used a redundancy factor of
 
 28
-00:01:45,615 --> 00:01:49,835
+00:01:39,440 --> 00:01:43,640
 one point zero, rather than at least one point zero five for
 
 29
-00:01:49,355 --> 00:01:53,915
+00:01:43,020 --> 00:01:47,180
 a nonredundant member. If a critical node failed, the span had nowhere
 
 30
-00:01:53,915 --> 00:01:55,115
+00:01:47,180 --> 00:01:48,580
 else to send its weight.
 
 31
-00:01:55,195 --> 00:02:00,215
+00:01:48,100 --> 00:01:53,840
 Responsibility was divided. The university owned and administered the project under a
 
 32
-00:02:00,215 --> 00:02:04,910
+00:01:53,840 --> 00:01:58,121
 local agency agreement with the Florida Department of Transportation, which oversaw it
 
 33
-00:02:04,910 --> 00:02:06,590
+00:01:58,121 --> 00:01:59,821
 and controlled the state road.
 
 34
-00:02:06,810 --> 00:02:09,410
+00:02:00,621 --> 00:02:03,121
 M C M was the design-build contractor.
 
 35
-00:02:09,790 --> 00:02:14,330
+00:02:03,221 --> 00:02:07,021
 FIGG Bridge Engineers designed the bridge; its engineer of record judged the
 
 36
-00:02:14,330 --> 00:02:18,990
+00:02:07,021 --> 00:02:11,181
 cracking. Bolton-Perez and Associates inspected construction for the university.
 
 37
-00:02:19,910 --> 00:02:22,910
+00:02:12,101 --> 00:02:14,241
 Louis Berger independently peer-reviewed the design.
 
 38
-00:02:23,330 --> 00:02:28,830
+00:02:14,981 --> 00:02:20,561
 That looked like a safety system: designer, builder, inspector, owner, state overseer,
 
 39
-00:02:28,830 --> 00:02:33,830
+00:02:20,561 --> 00:02:25,781
 and reviewer. Investigators found failure at every layer, beginning in the calculations
 
 40
-00:02:33,830 --> 00:02:35,370
+00:02:25,781 --> 00:02:27,881
 for the node that broke apart.
 
 41
-00:02:36,350 --> 00:02:40,790
+00:02:28,261 --> 00:02:32,901
 FIGG first underestimated demand: the force trying to shear member eleven horizontally
 
 42
-00:02:40,790 --> 00:02:46,370
+00:02:32,901 --> 00:02:37,621
 across its deck connection. It had several models for construction stages and
 
 43
-00:02:46,370 --> 00:02:50,950
+00:02:37,621 --> 00:02:41,981
 the completed bridge. The models used for design produced less than one
 
 44
-00:02:50,270 --> 00:02:53,950
+00:02:41,381 --> 00:02:45,021
 thousand kips of interface shear demand at node eleven-twelve.
 
 45
-00:02:54,630 --> 00:02:58,410
+00:02:46,361 --> 00:02:50,141
 Another FIGG model, for the completed bridge, produced about two thousand kips
 
 46
-00:02:58,410 --> 00:03:02,430
+00:02:50,141 --> 00:02:54,381
 there. FIGG did not use that higher result and left no rationale.
 
 47
-00:03:02,666 --> 00:03:07,506
+00:02:55,141 --> 00:02:59,631
 After the collapse, federal engineers found demand of roughly one thousand eight
 
 48
-00:03:07,506 --> 00:03:12,086
+00:02:59,631 --> 00:03:03,521
 hundred thirty-five kips. FIGG had underestimated it by about eight hundred fifty
 
 49
-00:03:12,086 --> 00:03:16,506
+00:03:03,471 --> 00:03:07,721
 kips, or forty-six percent. The real load was nearly twice the load
 
 50
-00:03:16,506 --> 00:03:17,845
+00:03:07,721 --> 00:03:09,361
 used to design the connection.
 
 51
-00:03:18,406 --> 00:03:24,706
+00:03:09,621 --> 00:03:16,181
 Then FIGG overestimated capacity. Resistance depended partly on clamping: vertical compression pressing
 
 52
-00:03:24,706 --> 00:03:26,666
+00:03:16,181 --> 00:03:18,961
 member against deck, creating friction.
 
 53
-00:03:27,686 --> 00:03:30,886
+00:03:19,281 --> 00:03:22,521
 FIGG used an upper-bound load factor of one point two five where
 
 54
-00:03:30,886 --> 00:03:35,086
+00:03:22,521 --> 00:03:27,001
 a lower bound should have been investigated, and counted temporary pedestrian loading
 
 55
-00:03:35,086 --> 00:03:40,446
+00:03:27,001 --> 00:03:32,281
 as permanent compression. That inflated apparent clamping and overestimated capacity by about
 
 56
-00:03:40,446 --> 00:03:47,026
+00:03:32,281 --> 00:03:38,401
 twenty-five percent. The design put only eight size-seven reinforcing bars, about four
 
 57
-00:03:46,006 --> 00:03:49,106
+00:03:37,581 --> 00:03:40,901
 point eight square inches of steel, across the interface.
 
 58
-00:03:49,106 --> 00:03:53,806
+00:03:41,121 --> 00:03:45,201
 A corrected example indicated roughly thirteen additional square inches were needed.
 
 59
-00:03:54,565 --> 00:03:58,706
+00:03:44,781 --> 00:03:49,881
 The node also contained four hollow pipe sleeves and a drain pipe,
 
 60
-00:03:58,706 --> 00:04:02,706
+00:03:49,881 --> 00:03:54,081
 voids in load-carrying concrete. Even with the cold joint roughened exactly as
 
 61
-00:04:02,706 --> 00:04:05,746
+00:03:54,081 --> 00:03:56,701
 assumed, the node still lacked enough capacity.
 
 62
-00:04:06,839 --> 00:04:09,399
+00:03:58,380 --> 00:04:00,840
 Peer review was supposed to catch this.
 
 63
-00:04:09,539 --> 00:04:15,299
+00:04:00,880 --> 00:04:06,740
 Florida classified the bridge as complex category-two, requiring comprehensive independent verification.
 
 64
-00:04:16,419 --> 00:04:19,449
+00:04:06,740 --> 00:04:09,890
 Louis Berger proposed a thorough scope for one hundred ten thousand dollars
 
 65
-00:04:19,399 --> 00:04:24,459
+00:04:09,840 --> 00:04:14,180
 over ten weeks. FIGG revised the fee to sixty-one thousand dollars; Louis
 
 66
-00:04:24,409 --> 00:04:25,979
+00:04:14,130 --> 00:04:16,280
 Berger cut its schedule to seven weeks.
 
 67
-00:04:26,619 --> 00:04:30,299
+00:04:16,440 --> 00:04:19,981
 Its engineer later said he had suggested analyzing the nodes, but budget
 
 68
-00:04:30,299 --> 00:04:31,759
+00:04:19,981 --> 00:04:21,660
 and time were not agreed.
 
 69
-00:04:32,059 --> 00:04:35,459
+00:04:22,000 --> 00:04:25,200
 The review modeled the completed bridge as one structure, not the nodal
 
 70
-00:04:35,459 --> 00:04:40,339
+00:04:25,200 --> 00:04:29,900
 regions or construction stages. Louis Berger also was not state-qualified for complex
 
 71
-00:04:40,339 --> 00:04:44,099
+00:04:29,900 --> 00:04:33,200
 concrete bridge design, despite a website listing later shown to be a
 
 72
-00:04:44,099 --> 00:04:47,719
+00:04:33,200 --> 00:04:36,800
 technical error. It still signed and sealed compliance certifications.
 
 73
-00:04:48,659 --> 00:04:52,679
+00:04:37,580 --> 00:04:41,520
 The connection needing the closest look was never independently checked, and no
 
 74
-00:04:52,679 --> 00:04:56,639
+00:04:41,520 --> 00:04:46,280
 ninety-percent peer-review certification letter was provided before the final certifications.
 
 75
-00:04:57,639 --> 00:05:00,359
+00:04:46,440 --> 00:04:49,240
 The first warning was smaller, and earlier.
 
 76
-00:05:00,399 --> 00:05:04,139
+00:04:49,421 --> 00:04:53,800
 On February thirteenth, in the casting yard, Bolton-Perez reported small cracks in
 
 77
-00:05:04,139 --> 00:05:08,059
+00:04:53,800 --> 00:04:58,240
 members three and ten, while falsework still helped support the span.
 
 78
-00:05:08,339 --> 00:05:12,039
+00:04:58,240 --> 00:05:02,160
 Eleven days later, on February twenty-fourth, as that falsework was removed and
 
 79
-00:05:12,039 --> 00:05:15,579
+00:05:02,160 --> 00:05:05,680
 the span took its own weight, workers heard a loud, distinct cracking
 
 80
-00:05:15,579 --> 00:05:19,699
+00:05:05,680 --> 00:05:10,020
 sound. Inspection found a crack at node eleven-twelve and a similar crack
 
 81
-00:05:19,699 --> 00:05:22,919
+00:05:10,020 --> 00:05:13,820
 at the opposite end, nineteen days before the collapse.
 
 82
-00:05:23,179 --> 00:05:26,319
+00:05:13,820 --> 00:05:16,481
 Bolton-Perez sent a second report on February twenty-eighth.
 
 83
-00:05:26,519 --> 00:05:29,330
+00:05:16,481 --> 00:05:20,249
 The cracks were not hidden in an unopened file; they were seen
 
 84
-00:05:29,030 --> 00:05:32,490
+00:05:20,249 --> 00:05:22,889
 in the casting yard, before the span went over traffic.
 
 85
-00:05:32,490 --> 00:05:36,090
+00:05:22,889 --> 00:05:27,149
 Yet work continued toward moving it onto its piers, damaged node and
 
 86
-00:05:36,090 --> 00:05:40,130
+00:05:27,149 --> 00:05:31,169
 all. Later testing showed the concrete and steel materials themselves were not
 
 87
-00:05:40,130 --> 00:05:44,170
+00:05:30,989 --> 00:05:34,949
 a factor; the structure was failing because the connection had been under-designed,
 
 88
-00:05:44,070 --> 00:05:46,450
+00:05:34,949 --> 00:05:37,969
 not because a bad batch had slipped through.
 
 89
-00:05:46,450 --> 00:05:50,790
+00:05:37,969 --> 00:05:43,289
 On March tenth, two self-propelled modular transporters carried the span into place,
 
 90
-00:05:50,790 --> 00:05:54,770
+00:05:43,289 --> 00:05:47,269
 finishing about twelve thirty. The road was fully closed for the move.
 
 91
-00:05:54,770 --> 00:05:59,010
+00:05:47,269 --> 00:05:51,789
 Once the span sat on permanent supports, workers de-tensioned temporary rods in
 
 92
-00:05:58,890 --> 00:06:03,350
+00:05:51,789 --> 00:05:56,189
 members two and eleven. North-end cracking then grew significantly.
 
 93
-00:06:03,350 --> 00:06:06,850
+00:05:56,189 --> 00:06:00,089
 On March twelfth, M C M emailed FIGG sixteen photographs, including two
 
 94
-00:06:06,850 --> 00:06:10,750
+00:06:00,089 --> 00:06:04,429
 of node eleven-twelve, writing that some cracks were rather large and of
 
 95
-00:06:10,750 --> 00:06:13,610
+00:06:04,429 --> 00:06:07,369
 concern and asking for a course of action.
 
 96
-00:06:13,610 --> 00:06:16,610
+00:06:07,369 --> 00:06:10,929
 The question had changed. It was no longer only whether the design
 
 97
-00:06:16,610 --> 00:06:20,650
+00:06:10,929 --> 00:06:15,529
 was wrong, but whether anyone would treat a visibly failing, nonredundant structure
 
 98
-00:06:20,650 --> 00:06:24,710
+00:06:15,529 --> 00:06:20,409
 as an emergency. The engineer of record answered with reassurance.
 
 99
-00:06:24,710 --> 00:06:27,770
+00:06:20,409 --> 00:06:23,729
 On March thirteenth, FIGG told M C M, quote, we do not
 
 100
-00:06:27,770 --> 00:06:29,790
+00:06:23,729 --> 00:06:25,689
 see this as a safety issue.
 
 101
-00:06:29,790 --> 00:06:32,630
+00:06:25,729 --> 00:06:28,789
 That afternoon he left the state a voicemail saying there was no
 
 102
-00:06:32,630 --> 00:06:34,610
+00:06:28,789 --> 00:06:31,029
 issue and they were not concerned.
 
 103
-00:06:34,610 --> 00:06:38,010
+00:06:31,029 --> 00:06:34,649
 That evening FIGG confirmed again: not a safety issue.
 
 104
-00:06:38,010 --> 00:06:41,690
+00:06:34,649 --> 00:06:39,149
 Bolton-Perez sent a third crack report, recommending monitoring to see whether cracks
 
 105
-00:06:41,690 --> 00:06:45,570
+00:06:39,149 --> 00:06:43,618
 were active or dormant. They were active: more than forty times wider
 
 106
-00:06:45,570 --> 00:06:50,270
+00:06:43,618 --> 00:06:48,958
 than the roughly sixteen-thousandths of an inch generally acceptable in reinforced concrete,
 
 107
-00:06:50,270 --> 00:06:53,741
+00:06:48,958 --> 00:06:52,658
 indicating severe yielding and possibly fractured steel.
 
 108
-00:06:53,741 --> 00:06:57,241
+00:06:52,658 --> 00:06:56,438
 On March fifteenth, the engineer said cracks looked more significant in person
 
 109
-00:06:57,241 --> 00:07:01,281
+00:06:56,438 --> 00:07:01,438
 than in photographs. At the nine o'clock meeting with university, state, contractor,
 
 110
-00:07:01,441 --> 00:07:04,621
+00:07:01,438 --> 00:07:04,578
 and inspector, he still found no safety concern.
 
 111
-00:07:04,621 --> 00:07:09,581
+00:07:05,418 --> 00:07:10,138
 The remedy was to re-tension member eleven: two rods, in fifty-kip increments,
 
 112
-00:07:09,581 --> 00:07:14,301
+00:07:10,138 --> 00:07:15,138
 to two hundred eighty kips each, five hundred sixty thousand pounds in
 
 113
-00:07:14,301 --> 00:07:19,821
+00:07:15,138 --> 00:07:19,258
 total. FIGG said this would restore its pre-existing condition in the casting
 
 114
-00:07:19,821 --> 00:07:22,141
+00:07:19,258 --> 00:07:21,238
 yard, where cracks were smaller.
 
 115
-00:07:22,141 --> 00:07:26,421
+00:07:21,398 --> 00:07:25,378
 Treated as restoration, not a design change, the plan got no independent
 
 116
-00:07:26,421 --> 00:07:29,641
+00:07:25,378 --> 00:07:28,298
 peer review and was not signed and sealed as one.
 
 117
-00:07:30,081 --> 00:07:33,181
+00:07:28,318 --> 00:07:30,638
 But the bridge was not in its earlier condition.
 
 118
-00:07:33,181 --> 00:07:38,561
+00:07:30,698 --> 00:07:35,118
 Supports differed, cracks had grown, the node's upper part had dislocated northward,
 
 119
-00:07:38,561 --> 00:07:41,901
+00:07:35,098 --> 00:07:38,038
 and internal steel may have yielded or fractured.
 
 120
-00:07:41,901 --> 00:07:45,421
+00:07:38,138 --> 00:07:41,578
 The inspector learned of the operation only at nine o'clock, too late
 
 121
-00:07:45,421 --> 00:07:48,441
+00:07:41,578 --> 00:07:44,178
 to have its post-tensioning inspector on site.
 
 122
-00:07:48,441 --> 00:07:52,301
+00:07:44,198 --> 00:07:46,558
 This rushed work proceeded over an open road.
 
 123
-00:07:52,301 --> 00:07:55,101
+00:07:47,398 --> 00:07:49,058
 Nobody closed Southwest Eighth Street.
 
 124
-00:07:55,101 --> 00:08:00,521
+00:07:49,758 --> 00:07:53,958
 Nobody stopped work, ordered shoring, or cleared people from beneath the span.
 
 125
-00:08:00,521 --> 00:08:05,121
+00:07:54,458 --> 00:07:58,118
 Bolton-Perez could direct closures acting with the university and state.
 
 126
-00:08:05,121 --> 00:08:08,141
+00:07:58,278 --> 00:08:01,038
 The state had plenary authority over its right-of-way.
 
 127
-00:08:08,281 --> 00:08:10,961
+00:08:01,038 --> 00:08:02,406
 The university could suspend work.
 
 128
-00:08:10,961 --> 00:08:14,712
+00:08:03,186 --> 00:08:05,706
 M C M and FIGG knew how to request closures and had
 
 129
-00:08:14,712 --> 00:08:20,212
+00:08:05,706 --> 00:08:10,606
 before. Instead, six of eight lanes stayed open while workers applied final
 
 130
-00:08:20,212 --> 00:08:21,952
+00:08:10,606 --> 00:08:12,186
 stress to a failing node.
 
 131
-00:08:22,492 --> 00:08:26,452
+00:08:12,486 --> 00:08:15,706
 At about one forty-six, concrete blew out north of member twelve.
 
 132
-00:08:26,452 --> 00:08:31,112
+00:08:16,446 --> 00:08:20,346
 The truss lost stability, canopy and deck fractured, and the span fell
 
 133
-00:08:31,112 --> 00:08:33,392
+00:08:20,346 --> 00:08:22,486
 in less than two seconds onto stopped vehicles.
 
 134
-00:08:34,472 --> 00:08:37,732
+00:08:23,406 --> 00:08:26,466
 Re-tensioning delivered the final force that completed the failure.
 
 135
-00:08:37,252 --> 00:08:41,292
+00:08:26,766 --> 00:08:30,076
 The ledger has five names on the severity of the outcome, and
 
 136
-00:08:41,292 --> 00:08:43,192
+00:08:30,046 --> 00:08:32,026
 a sixth on the missed check.
 
 137
-00:08:43,912 --> 00:08:47,412
+00:08:32,706 --> 00:08:35,806
 FIGG designed a node for nearly half the real demand and credited
 
 138
-00:08:47,412 --> 00:08:49,832
+00:08:35,806 --> 00:08:38,106
 it with capacity it did not have.
 
 139
-00:08:50,092 --> 00:08:53,672
+00:08:38,386 --> 00:08:42,026
 Louis Berger certified a peer review that never examined the nodes or
 
 140
-00:08:53,672 --> 00:08:59,452
+00:08:42,026 --> 00:08:47,606
 construction stages. FIGG's engineer of record repeatedly dismissed structural cracking that was
 
 141
-00:08:59,452 --> 00:09:01,772
+00:08:47,606 --> 00:08:50,026
 more than forty times accepted width.
 
 142
-00:09:01,832 --> 00:09:07,292
+00:08:50,366 --> 00:08:55,306
 Then M C M, FIGG, Bolton-Perez, the university, and the Florida Department
 
 143
-00:09:07,292 --> 00:09:10,792
+00:08:55,306 --> 00:08:58,726
 of Transportation all failed to stop the work and close the road
 
 144
-00:09:10,792 --> 00:09:13,072
+00:08:58,726 --> 00:09:00,306
 when the cracking became unacceptable.
 
 145
-00:09:13,812 --> 00:09:16,872
+00:09:01,726 --> 00:09:04,666
 Six people died under a bridge that had been warning its builders
 
 146
-00:09:16,872 --> 00:09:20,652
+00:09:04,666 --> 00:09:08,026
 for nineteen days. The cracks were photographed.
 
 147
-00:09:20,652 --> 00:09:23,052
+00:09:08,026 --> 00:09:10,986
 The meeting was held. The road stayed open.
 
 148
-00:09:24,712 --> 00:09:29,392
+00:09:12,026 --> 00:09:16,986
 Investigators afterward urged rules requiring exactly what had not happened: close the
 
 149
-00:09:29,392 --> 00:09:32,732
+00:09:16,986 --> 00:09:20,746
 bridge and the road beneath it, shore the full weight, and keep
 
 150
-00:09:32,732 --> 00:09:35,692
+00:09:20,746 --> 00:09:23,866
 traffic away until independent engineers understood the cracks.
 
