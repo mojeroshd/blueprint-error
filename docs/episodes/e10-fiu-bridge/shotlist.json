@@ -266,7 +266,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-001-road-v0.jpg",
     "backing_dimmed": true
@@ -358,36 +358,36 @@
    "props": {
     "camera": {
      "name": "slow-pull-back",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.32,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 6
     },
     "focal": {
      "x": 0.585,
-     "y": 0.38
+     "y": 0.4
     },
     "camera_path": {
      "keys": [
       {
        "at": 0,
-       "scale": 1.16,
+       "scale": 1.32,
        "x": 0,
        "y": 0
       },
       {
        "at": 1.05,
-       "scale": 1.08,
+       "scale": 1.24,
        "x": 0,
-       "y": 0
+       "y": 3.0
       },
       {
        "at": 2.0,
-       "scale": 1.0,
+       "scale": 1.16,
        "x": 0,
-       "y": 0
+       "y": 6
       }
      ]
     },
@@ -423,7 +423,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-002-bridge-v0.jpg",
     "backing_dimmed": true
@@ -519,12 +519,12 @@
      "scaleTo": 1.4,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": -6,
+     "tyTo": 6
     },
     "focal": {
      "x": 0.64,
-     "y": 0.35
+     "y": 0.18
     },
     "camera_path": {
      "keys": [
@@ -532,19 +532,19 @@
        "at": 0,
        "scale": 1.24,
        "x": 0,
-       "y": 0
+       "y": -6
       },
       {
        "at": 1.82,
        "scale": 1.32,
        "x": 0,
-       "y": 0
+       "y": 0.0
       },
       {
        "at": 3.54,
        "scale": 1.4,
        "x": 0,
-       "y": 0
+       "y": 6
       }
      ]
     },
@@ -580,7 +580,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-003-bridge-v1.jpg",
     "backing_dimmed": true
@@ -727,7 +727,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-004-fall-v0.jpg",
     "backing_dimmed": true
@@ -823,12 +823,12 @@
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
+     "tyFrom": 7,
      "tyTo": 0
     },
     "focal": {
      "x": 0.585,
-     "y": 0.38
+     "y": 0.28
     },
     "camera_path": {
      "keys": [
@@ -836,13 +836,13 @@
        "at": 0,
        "scale": 1.16,
        "x": 0,
-       "y": 0
+       "y": 7
       },
       {
        "at": 2.75,
        "scale": 1.08,
        "x": 0,
-       "y": 0
+       "y": 3.5
       },
       {
        "at": 5.4,
@@ -1038,7 +1038,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-006-lanes-v0.jpg",
     "backing_dimmed": true
@@ -1362,7 +1362,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-009-node-v1.jpg",
     "backing_dimmed": true
@@ -1523,7 +1523,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-010-canal-v0.jpg",
     "backing_dimmed": true
@@ -1606,7 +1606,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-011-bridge-v2.jpg",
     "backing_dimmed": true
@@ -1778,7 +1778,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-013-pylon-v0.jpg",
     "backing_dimmed": true
@@ -1861,7 +1861,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-014-pylon-v1.jpg",
     "backing_dimmed": true
@@ -1944,7 +1944,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-015-truss-v0.jpg",
     "backing_dimmed": true
@@ -2101,7 +2101,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-017-design-v0.jpg",
     "backing_dimmed": true
@@ -2184,7 +2184,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-018-truss-v2.jpg",
     "backing_dimmed": true
@@ -2341,7 +2341,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-020-scale-v1.jpg",
     "backing_dimmed": true
@@ -2572,7 +2572,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-023-authority-v0.jpg",
     "backing_dimmed": true
@@ -2655,7 +2655,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-024-authority-v1.jpg",
     "backing_dimmed": true
@@ -2738,7 +2738,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-025-design-v1.jpg",
     "backing_dimmed": true
@@ -2895,7 +2895,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-027-inspection-v0.jpg",
     "backing_dimmed": true
@@ -3052,7 +3052,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-029-parties-v1.jpg",
     "backing_dimmed": true
@@ -3135,7 +3135,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-030-parties-v2.jpg",
     "backing_dimmed": true
@@ -3327,7 +3327,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-032-node-v2.jpg",
     "backing_dimmed": true
@@ -3410,7 +3410,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-033-demand-v0.jpg",
     "backing_dimmed": true
@@ -3523,7 +3523,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-034-design-v3.jpg",
     "backing_dimmed": true
@@ -3680,7 +3680,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-036-node-v3.jpg",
     "backing_dimmed": true
@@ -3763,7 +3763,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-037-demand-v2.jpg",
     "backing_dimmed": true
@@ -3984,7 +3984,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-039-demand-v4.jpg",
     "backing_dimmed": true
@@ -4131,7 +4131,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-040-demand-v5.jpg",
     "backing_dimmed": true
@@ -4273,7 +4273,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-041-capacity-v0.jpg",
     "backing_dimmed": true
@@ -4356,7 +4356,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-042-node-v4.jpg",
     "backing_dimmed": true
@@ -4558,7 +4558,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-044-capacity-v2.jpg",
     "backing_dimmed": true
@@ -4729,7 +4729,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-046-steel-v0.jpg",
     "backing_dimmed": true
@@ -4877,7 +4877,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-047-steel-v1.jpg",
     "backing_dimmed": true
@@ -5114,7 +5114,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-049-node-v5.jpg",
     "backing_dimmed": true
@@ -5197,7 +5197,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-050-node-v0.jpg",
     "backing_dimmed": true
@@ -5332,7 +5332,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-052-review-v1.jpg",
     "backing_dimmed": true
@@ -5489,7 +5489,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-054-review-v3.jpg",
     "backing_dimmed": true
@@ -5661,7 +5661,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-056-calendar-v0.jpg",
     "backing_dimmed": true
@@ -5744,7 +5744,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-057-review-v4.jpg",
     "backing_dimmed": true
@@ -5901,7 +5901,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-059-review-v0.jpg",
     "backing_dimmed": true
@@ -6058,7 +6058,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-061-review-v1.jpg",
     "backing_dimmed": true
@@ -6141,7 +6141,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-062-review-v2.jpg",
     "backing_dimmed": true
@@ -6302,7 +6302,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-063-node-v2.jpg",
     "backing_dimmed": true
@@ -6450,7 +6450,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-064-crack-v0.jpg",
     "backing_dimmed": true
@@ -6607,7 +6607,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-066-inspection-v1.jpg",
     "backing_dimmed": true
@@ -6764,7 +6764,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-068-bridge-v4.jpg",
     "backing_dimmed": true
@@ -6847,7 +6847,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-069-crack-v1.jpg",
     "backing_dimmed": true
@@ -7002,7 +7002,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-071-inspection-v2.jpg",
     "backing_dimmed": true
@@ -7068,8 +7068,8 @@
   {
    "shot_id": "E10_087",
    "start": 326.519,
-   "end": 328.459,
-   "duration_s": 1.94,
+   "end": 329.03,
+   "duration_s": 2.511,
    "template": "QuoteCard",
    "chapter": "3-the-cracks",
    "line": "Bolton-Perez sent a second report on February twenty-eighth. The cracks were not hidden in an unopened file; they were seen in the casting yard, before the span went over traffic.",
@@ -7085,7 +7085,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-072-inspection-v3.jpg",
     "backing_dimmed": true
@@ -7115,13 +7115,13 @@
        "y": 0
       },
       {
-       "at": 0.97,
+       "at": 1.26,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.84,
+       "at": 2.41,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7134,7 +7134,7 @@
       0.05,
       0.2
      ],
-     "out": 1.89,
+     "out": 2.461,
      "zone": "lower"
     },
     "attribution": {
@@ -7143,16 +7143,16 @@
       0.05,
       0.2
      ],
-     "out": 1.89
+     "out": 2.461
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E10_088",
-   "start": 328.459,
+   "start": 329.03,
    "end": 332.49,
-   "duration_s": 4.031,
+   "duration_s": 3.46,
    "template": "PhotoCard",
    "chapter": "3-the-cracks",
    "line": "Bolton-Perez sent a second report on February twenty-eighth. The cracks were not hidden in an unopened file; they were seen in the casting yard, before the span went over traffic.",
@@ -7197,13 +7197,13 @@
        "y": 0
       },
       {
-       "at": 2.02,
+       "at": 1.73,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.93,
+       "at": 3.36,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7217,7 +7217,7 @@
       0.05,
       0.3
      ],
-     "out": 3.651
+     "out": 3.08
     },
     "band_none": "coded scene shown whole; no document passage"
    }
@@ -7242,7 +7242,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-074-move-v1.jpg",
     "backing_dimmed": true
@@ -7399,7 +7399,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-075-node-v4.jpg",
     "backing_dimmed": true
@@ -7482,7 +7482,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-076-move-v2.jpg",
     "backing_dimmed": true
@@ -7639,7 +7639,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-078-rod-v0.jpg",
     "backing_dimmed": true
@@ -7722,7 +7722,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-079-crack-v2.jpg",
     "backing_dimmed": true
@@ -7805,7 +7805,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-080-inspection-v4.jpg",
     "backing_dimmed": true
@@ -7953,7 +7953,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-081-crack-v3.jpg",
     "backing_dimmed": true
@@ -8110,7 +8110,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-083-warning-v3.jpg",
     "backing_dimmed": true
@@ -8193,7 +8193,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-084-meeting-v0.jpg",
     "backing_dimmed": true
@@ -8350,7 +8350,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-086-voicemail-v0.jpg",
     "backing_dimmed": true
@@ -8433,7 +8433,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-087-warning-v5.jpg",
     "backing_dimmed": true
@@ -8493,10 +8493,6 @@
      ],
      "out": 3.35
     },
-    "source_chip": {
-     "file": "e10-chip-figg-ntsb-har1902-p57.jpg",
-     "citation": "NTSB HAR-19/02, p. 38 (FIGG email, Mar 13)"
-    },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
@@ -8520,7 +8516,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-088-inspection-v5.jpg",
     "backing_dimmed": true
@@ -8579,10 +8575,6 @@
       0.2
      ],
      "out": 5.41
-    },
-    "source_chip": {
-     "file": "e10-chip-bolton-ntsb-har1902-p53.jpg",
-     "citation": "NTSB HAR-19/02, p. 34 (Bolton-Perez reports)"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
@@ -8829,7 +8821,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-092-crack-v5.jpg",
     "backing_dimmed": true
@@ -8912,7 +8904,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-093-meeting-v1.jpg",
     "backing_dimmed": true
@@ -9069,7 +9061,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-095-rod-v1.jpg",
     "backing_dimmed": true
@@ -9152,7 +9144,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-096-rod-v2.jpg",
     "backing_dimmed": true
@@ -9300,7 +9292,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-097-rod-v3.jpg",
     "backing_dimmed": true
@@ -9457,7 +9449,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-099-review-v3.jpg",
     "backing_dimmed": true
@@ -9614,7 +9606,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-101-bridge-v5.jpg",
     "backing_dimmed": true
@@ -9706,36 +9698,36 @@
    "props": {
     "camera": {
      "name": "slow-pull-back",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.24,
+     "scaleTo": 1.08,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 6,
+     "tyTo": 2
     },
     "focal": {
-     "x": 0.71,
-     "y": 0.14
+     "x": 0.7,
+     "y": 0.06
     },
     "camera_path": {
      "keys": [
       {
        "at": 0,
-       "scale": 1.16,
+       "scale": 1.24,
        "x": 0,
-       "y": 0
+       "y": 6
       },
       {
        "at": 2.14,
-       "scale": 1.08,
+       "scale": 1.16,
        "x": 0,
-       "y": 0
+       "y": 4.0
       },
       {
        "at": 4.18,
-       "scale": 1.0,
+       "scale": 1.08,
        "x": 0,
-       "y": 0
+       "y": 2
       }
      ]
     },
@@ -9771,7 +9763,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-102-steel-v5.jpg",
     "backing_dimmed": true
@@ -9854,7 +9846,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-103-inspection-v0.jpg",
     "backing_dimmed": true
@@ -9937,7 +9929,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-104-inspection-v1.jpg",
     "backing_dimmed": true
@@ -10094,7 +10086,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-106-closure-v0.jpg",
     "backing_dimmed": true
@@ -10251,7 +10243,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-108-authority-v2.jpg",
     "backing_dimmed": true
@@ -10443,7 +10435,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-110-closure-v2.jpg",
     "backing_dimmed": true
@@ -10526,7 +10518,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-111-lanes-v3.jpg",
     "backing_dimmed": true
@@ -10683,7 +10675,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-113-fall-v2.jpg",
     "backing_dimmed": true
@@ -10861,7 +10853,7 @@
     },
     "focal": {
      "x": 0.23,
-     "y": 0.42
+     "y": 0.1
     },
     "camera_path": {
      "keys": [
@@ -10875,7 +10867,7 @@
        "at": 1.57,
        "scale": 1.08,
        "x": 0,
-       "y": 0
+       "y": 0.0
       },
       {
        "at": 3.04,
@@ -10991,7 +10983,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-116-ledger-v0.jpg",
     "backing_dimmed": true
@@ -11183,7 +11175,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-118-capacity-v4.jpg",
     "backing_dimmed": true
@@ -11266,7 +11258,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-119-review-v5.jpg",
     "backing_dimmed": true
@@ -11423,7 +11415,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-121-crack-v1.jpg",
     "backing_dimmed": true
@@ -11506,7 +11498,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-122-ledger-v1.jpg",
     "backing_dimmed": true
@@ -11698,7 +11690,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-124-closure-v4.jpg",
     "backing_dimmed": true
@@ -11859,7 +11851,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-125-crack-v2.jpg",
     "backing_dimmed": true
@@ -11942,7 +11934,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-126-road-v2.jpg",
     "backing_dimmed": true
@@ -12099,7 +12091,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-127-closure-v5.jpg",
     "backing_dimmed": true
@@ -12136,10 +12128,6 @@
       0.2
      ],
      "out": 4.27
-    },
-    "source_chip": {
-     "file": "e10-chip-ntsb-ntsb-har1902-p119.jpg",
-     "citation": "NTSB HAR-19/02, p. 100 (Findings)"
     },
     "diagram": {
      "layout": "chain",
@@ -12213,7 +12201,7 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard + source chip over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-128-inspection-v2.jpg",
     "backing_dimmed": true

@@ -7520,32 +7520,6 @@
     "numeric": false
    }
   },
-  "e10-chip-figg-ntsb-har1902-p57.jpg": {
-   "file": "e10-chip-figg-ntsb-har1902-p57.jpg",
-   "license": "Public domain",
-   "license_provenance": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "credit": "NTSB",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "narration_line": "E10_S043 \u2014 FIGG March 13 email as reproduced in NTSB HAR-19/02",
-   "subject": "FIGG March 13 email as reproduced in NTSB HAR-19/02",
-   "identity_as_read": "FIGG March 13 email as reproduced in NTSB HAR-19/02",
-   "identity": "FIGG March 13 email as reproduced in NTSB HAR-19/02",
-   "content_class": "document",
-   "visual_type": "document",
-   "source": "NTSB HAR-19/02 (research/NTSB-HAR-19-02.pdf)",
-   "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "width": 1096,
-   "height": 1096,
-   "sha256": "51f54d07887a5839022e53892f7b8c4dba3568fd20967a0b9c1e5161d07d29dc",
-   "inspected": "visually inspected 2026-12-30 (contact sheets)",
-   "notes": "S23 source-scan chip only; never full-frame",
-   "face_none": {
-    "identity_audit_ref": "e10-chip-figg-ntsb-har1902-p57.jpg",
-    "checked_by": "e10-builder",
-    "checked_on": "2026-12-30"
-   }
-  },
   "e10-coded-088-inspection-v5.jpg": {
    "file": "e10-coded-088-inspection-v5.jpg",
    "license": "generated in-house",
@@ -7785,32 +7759,6 @@
     ],
     "ocr_text": "no readable numeric text",
     "numeric": false
-   }
-  },
-  "e10-chip-bolton-ntsb-har1902-p53.jpg": {
-   "file": "e10-chip-bolton-ntsb-har1902-p53.jpg",
-   "license": "Public domain",
-   "license_provenance": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "credit": "NTSB",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "narration_line": "E10_S043 \u2014 Bolton-Perez crack reports section, NTSB HAR-19/02",
-   "subject": "Bolton-Perez crack reports section, NTSB HAR-19/02",
-   "identity_as_read": "Bolton-Perez crack reports section, NTSB HAR-19/02",
-   "identity": "Bolton-Perez crack reports section, NTSB HAR-19/02",
-   "content_class": "document",
-   "visual_type": "document",
-   "source": "NTSB HAR-19/02 (research/NTSB-HAR-19-02.pdf)",
-   "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "width": 1096,
-   "height": 1096,
-   "sha256": "f6fb5a743d6c8867d9b86ce7ae5a2a2262d8dfd58dd41c686a715e6b92c7ecab",
-   "inspected": "visually inspected 2026-12-30 (contact sheets)",
-   "notes": "S23 source-scan chip only; never full-frame",
-   "face_none": {
-    "identity_audit_ref": "e10-chip-bolton-ntsb-har1902-p53.jpg",
-    "checked_by": "e10-builder",
-    "checked_on": "2026-12-30"
    }
   },
   "e10-coded-089-crack-v4.jpg": {
@@ -8479,16 +8427,16 @@
    "visual_type": "photo",
    "source": "https://commons.wikimedia.org/wiki/File:Img_0115-1_40847502441_o.jpg",
    "source_url": "https://commons.wikimedia.org/wiki/File:Img_0115-1_40847502441_o.jpg",
-   "width": 2919,
+   "width": 2554,
    "height": 4651,
-   "sha256": "b1ce4cc888c9f51449091cdcc12695e4736a98cc40b3c16eb55f0f5c0a0d86cf",
+   "sha256": "df76504edff353f22202e65bdab26c025fd50642097de023e9a142680386782b",
    "inspected": "visually inspected 2026-12-30 (contact sheet)",
    "notes": "Chris O'Neill / National Transportation Safety Board (NTSB photo by Chris O'Neil)",
    "face": {
-    "x0": 0.64,
+    "x0": 0.59,
     "y0": 0.14,
-    "x1": 0.78,
-    "y1": 0.25
+    "x1": 0.75,
+    "y1": 0.24
    }
   },
   "e10-coded-102-steel-v5.jpg": {
@@ -11029,32 +10977,6 @@
     ],
     "ocr_text": "no readable numeric text",
     "numeric": false
-   }
-  },
-  "e10-chip-ntsb-ntsb-har1902-p119.jpg": {
-   "file": "e10-chip-ntsb-ntsb-har1902-p119.jpg",
-   "license": "Public domain",
-   "license_provenance": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "credit": "NTSB",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "narration_line": "E10_S061 \u2014 NTSB findings section, HAR-19/02",
-   "subject": "NTSB findings section, HAR-19/02",
-   "identity_as_read": "NTSB findings section, HAR-19/02",
-   "identity": "NTSB findings section, HAR-19/02",
-   "content_class": "document",
-   "visual_type": "document",
-   "source": "NTSB HAR-19/02 (research/NTSB-HAR-19-02.pdf)",
-   "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
-   "width": 1096,
-   "height": 1096,
-   "sha256": "9ab3fab172f5a36cd67e4d2df75c2707b516cb51de91ff315ba9f2bdfea63835",
-   "inspected": "visually inspected 2026-12-30 (contact sheets)",
-   "notes": "S23 source-scan chip only; never full-frame",
-   "face_none": {
-    "identity_audit_ref": "e10-chip-ntsb-ntsb-har1902-p119.jpg",
-    "checked_by": "e10-builder",
-    "checked_on": "2026-12-30"
    }
   },
   "e10-coded-128-inspection-v2.jpg": {

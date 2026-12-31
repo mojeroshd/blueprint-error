@@ -1,2 +1,2 @@
-VALIDATOR PASS: 151 shots, 61 cues covered exactly once, 139 unique assets, all text within limits, all holds satisfy D6
-  text fidelity (v2.7 A3): 0 statements, 85 quotes checked against the locked narration; 0 adjudicated differences
+VALIDATOR ADVISORY FAIL (1 violations):
+  - E10_120: props.focal (0.70, 0.06) lies outside the recorded face box (0.59, 0.14)-(0.75, 0.24) expanded by 0.25 of its size — the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)
