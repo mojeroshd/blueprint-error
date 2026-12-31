@@ -1,15 +1,18 @@
 {
- "film_seconds": 582.81,
- "narration_words": 1502,
+ "film_seconds": 581.741,
+ "narration_words": 1514,
  "voice": "Charon",
  "model": "gemini-3.8-flash-tts",
  "seam": [
-  245.91,
-  247.505
+  245.239,
+  246.839
  ],
  "music_track": "EBB-Density-and-Time",
  "music_rel_db": -21.0,
- "shots": 117,
+ "shots": 143,
  "cues": 61,
- "assets": 110
+ "assets": 131,
+ "master_lufs": -14.5,
+ "master_true_peak_dbtp": -2.21,
+ "audio_fix": "2026-12-30 para4 + para7-8 regenerated Charon segments spliced; Feb13/Feb24 wording clarified"
 }

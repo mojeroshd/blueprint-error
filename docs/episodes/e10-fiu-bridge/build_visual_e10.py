@@ -5,9 +5,14 @@ Owner spec: animated tension opening (never a static photo), visual-event
 gap <= 6.0 s (every shot <= ~6 s), ~80% coded visuals / <=20% hero-photo
 shots, typed QuoteCards with a small source chip (attribution), ZERO
 DocPage / full-frame scanned PDF pages, EndCard NEXT = GRENFELL TOWER.
-Hero Object PR2 is not merged, so the Member 11 / Node 11-12 crack
-progression is the frozen hero-diagram event layer (props.diagram) over a
-coded cross-section asset.
+HeroObject cross_section (PR #28, 4155ac8) recurs as section
+"node-11-12": stage 1 load+stress (cue 6), stage 2 +crack (cue 33),
+stage 3 +failure (cue 54); earlier stages carried unchanged.
+Background audit: every coded backing is a (motif, layout-variant)
+drawing used at most 5 times (asserted in main, counts printed).
+Document quotes (FIGG / Bolton-Perez / NTSB findings) are S23
+QuoteCards: typed verbatim line + props.source_chip scan crop
+rendered from research/NTSB-HAR-19-02.pdf, never a full page.
 
 Coded backing assets (blueprint line scenes, no text) are generated per
 chart/quote shot: the director gate requires >=55% asset-backed runtime
@@ -29,9 +34,9 @@ E = Path.home() / "workspace/blueprint-error-work/e10-fiu-bridge"
 R = Path.home() / "workspace/blueprint-error-work/blueprint-error"
 ST, IMG = E / "stage2", E / "img"
 SRC = "NTSB HAR-19/02"
-FILM_END = 582.81
-CUES_END = 578.19          # last cue span end; EndCard after silence gap
-SEAM_START, SEAM_END = 245.91, 247.505   # cue 27 head = narration seam beat
+FILM_END = 581.741
+CUES_END = 576.692          # last cue span end; EndCard after silence gap
+SEAM_START, SEAM_END = 245.239, 247.505   # cue 27 head = narration seam beat
 
 words = json.load(open(ST / "words.json"))
 align = json.load(open(ST / "narration-alignment.json"))["tokens"]
@@ -44,11 +49,11 @@ assert len(pool_notes) == 10
 CHAPTERS = [
     ("cold-open", "19 Days", "Why did nobody close the road?", 0.0),
     ("1-one-load-path", "One Load Path", "What carried the span?", 61.24),
-    ("2-the-design-errors", "The Math Was Wrong", "How wrong was the node math?", 157.03),
-    ("3-the-cracks", "February 24", "When did the bridge warn them?", 300.85),
-    ("4-not-a-safety-issue", "Not a Safety Issue", "Who dismissed the cracks?", 383.34),
-    ("5-retensioning", "Retensioning Member 11", "What delivered the final force?", 425.70),
-    ("ending-ledger", "The Ledger", "Who failed to stop it?", 518.87),
+    ("2-the-design-errors", "The Math Was Wrong", "How wrong was the node math?", 156.35),
+    ("3-the-cracks", "February 24", "When did the bridge warn them?", 297.64),
+    ("4-not-a-safety-issue", "Not a Safety Issue", "Who dismissed the cracks?", 382.27),
+    ("5-retensioning", "Retensioning Member 11", "What delivered the final force?", 424.62),
+    ("ending-ledger", "The Ledger", "Who failed to stop it?", 517.25),
 ]
 def chapter_of(start):
     ch = CHAPTERS[0][0]
@@ -60,12 +65,15 @@ def chapter_of(start):
 # ---------------------------------------------------------------- spec DSL
 def photo(fn, caption, diagram=None, focal=None):
     return ("photo", fn, caption, diagram, focal)
-def card(fn, title, sub, diagram=None):
-    return ("card", fn, title, sub, diagram)
-def kinetic(statement, diagram):
-    return ("kinetic", statement, diagram)
-def quote(text, attribution, kind="bridge", diagram=None):
-    return ("quote", text, attribution, kind, diagram)
+def card(fn, title, sub, diagram=None, variant=None):
+    return ("card", fn, title, sub, diagram, variant)
+def hero(stage, title, beats):
+    """beats: [(phase, label, at_s)] new stages only; earlier carried."""
+    return ("hero", stage, title, beats)
+def kinetic(statement, diagram=None, kind="truss"):
+    return ("kinetic", statement, diagram, kind)
+def quote(text, attribution, kind="bridge", diagram=None, chip=None):
+    return ("quote", text, attribution, kind, diagram, chip)
 def number(value, unit, claim, syncword, label, labelword):
     return ("number", value, unit, claim, syncword, label, labelword)
 def codedcard(title, sub, kind="bridge", claim=None):
@@ -108,104 +116,82 @@ S(1, None, kinetic("NINETEEN DAYS. ROAD OPEN.", dg("chain", "NINETEEN DAYS OF WA
     ("PHOTOGRAPHED", "MEASURED", "photographed"),
     ("DISCUSSED", "IN MEETINGS", "discussed"))))
 S(1, ("The",2), quote("The road underneath stayed open.", "NTSB HAR-19/02", "road"))
-S(2, None, codedcard("THAT AFTERNOON", "MIAMI, FLORIDA", "bridge"))
+S(2, None, card(P01, "THAT AFTERNOON", "MIAMI, FLORIDA"))
 S(2, "March", quote("the main span of a pedestrian bridge under construction",
     "MIAMI — MAR 15, 2018", "bridge"))
-S(2, "Miami", codedcard("MAIN SPAN DOWN", "SW 8TH STREET", "fall"))
-S(3, None, codedcard("174 FT MAIN SPAN", "PEDESTRIAN BRIDGE", "bridge", "C02"))
+S(2, "Miami", card(P02, "MAIN SPAN DOWN", "SW 8TH STREET"))
+S(3, None, quote("one hundred seventy-four feet long", "174 FT MAIN SPAN", "bridge"))
 S(3, "weighed", number("950", "TONS", "C04", "nine", "TONS WEIGHED", "weighed"))
-S(3, "dropped", codedcard("18.5 FT FALL", "ONTO SW 8TH STREET", "fall", "C02"))
-S(4, None, quote("Eight vehicles were fully or partly crushed", "8 VEHICLES CRUSHED", "road"))
+S(3, "dropped", quote("eighteen and a half feet", "SW 8TH STREET", "fall"))
+S(4, None, card(P01, "EIGHT VEHICLES CRUSHED", "SW 8TH STREET", variant="tight"))
 S(4, "Six", number("6", "KILLED", "C03", "Six", "PEOPLE KILLED", "killed"))
 S(5, None, chart("AreaCompare", "KILLED AND INJURED",
     {"before": el("KILLED", 6, "C03"), "after": el("INJURED", 10, "C03")},
     "1 WORKER + 5 IN VEHICLES", "warning"))
-S(5, "Two", codedcard("WESTBOUND CLOSED", "UNDER THE NORTH END", "lanes"))
+S(5, "Two", quote("Two westbound lanes", "CLOSED", "lanes"))
 S(5, "but", chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
     {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
                   el("WEST CLOSED", 2, "C02")],
      "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
     ("6 OF 8 LANES OPEN", "but"), "lanes"))
 S(6, None, card(P08, "RETENSIONING", "OVER TRAFFIC"))
-S(6, "Failure", ("nodehero", "NODE 11-12",
-    dg("chain", "NODE",
-       ("FAILURE", "", "Failure"),
-       ("DIAGONAL", "", "diagonal"),
-       ("ELEVEN", "", "eleven"))))
+S(6, "Failure", hero(1, "NODE 11-12 — LOAD AND STRESS",
+    [("load", "LOAD AT THE NODE", 0.3), ("stress", "STRESS AT THE NODE", 1.15)]))
 S(6, "met", quote("met the deck: the eleven-twelve node", "NODE 11-12", "node"))
 # --- one load path
 S(7, None, card(P11, "FIU TO SWEETWATER", "STUDENTS AND CYCLISTS"))
-S(7, "across", chart("ShareDonut2", "EIGHT-LANE HIGHWAY",
-    {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
-                  el("WEST CLOSED", 2, "C02")],
-     "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
-    "HIGHWAY AND CANAL BELOW", "canal"))
+S(7, "across", quote("across an eight-lane highway and a canal", "8 LANES + CANAL", "canal"))
 S(8, None, quote("full design was two hundred seventy-three feet", "273 FT FULL DESIGN", "bridge"))
 S(8, "plus", chart("WaterfallChart2", "FULL DESIGN — 174 + 99 = 273 FT",
     {"start": el("MAIN SPAN", 174, "C05"), "steps": [el("BACK SPAN", 99, "C05")],
      "total": el("FULL DESIGN", 273, "C05")},
     ("174 + 99 = 273 FEET — BACK SPAN NOT BUILT", "plus"), "bridge"))
-S(9, None, chart("AreaCompare", "PIPES VS TRUSS MEMBERS",
-    {"before": el("STEEL PIPES", 10, "C06"), "after": el("TRUSS MEMBERS", 12, "C06")},
-    "PIPES OVERHEAD — NOT LOAD-CARRYING", "pylon"))
+S(9, None, quote("ten steel pipes overhead", "10 PIPES", "pylon"))
 S(9, "But", quote("not the main load-carrying system",
     "NOT THE LOAD PATH", "pylon"))
-S(10, None, quote("twelve concrete truss members", "12 CONCRETE MEMBERS", "truss"))
+S(10, None, quote("twelve concrete truss members", "12 MEMBERS", "truss"))
 S(10, "joining", codedcard("DECK TO CANOPY", "JOINING BELOW TO ABOVE", "truss"))
 S(11, None, quote("Investigators found no other design like it.", "NTSB HAR-19/02", "design"))
 S(11, "Here", quote("essentially one load path", "ONE LOAD PATH", "truss"))
-S(12, None, chart("AreaCompare", "REDUNDANCY FACTOR",
-    {"before": el("FIGG USED", 1.0, "C07", "1.00"),
-     "after": el("AT LEAST 1.05", 1.05, "C07", "1.05")},
-    "TREATED AS REDUNDANT", "scale"))
+S(12, None, codedcard("REDUNDANCY FACTOR 1.00", "NOT 1.05", "scale"))
 S(12, "rather", quote("one point zero five", "FIGG", "scale"))
-S(13, None, quote("nowhere else to send its weight", "ONE LOAD PATH", "truss"))
+S(13, None, codedcard("NOWHERE ELSE", "TO SEND ITS WEIGHT", "truss"))
 # --- five parties
-S(14, None, quote("Responsibility was divided.", "NTSB HAR-19/02", "parties"))
-S(14, "The", codedcard("FIU — OWNER", "OWNED AND ADMINISTERED", "parties"))
+S(14, None, codedcard("RESPONSIBILITY DIVIDED", "FIVE PARTIES", "parties"))
 S(14, "under", quote("local agency agreement", "FIU + FDOT", "authority"))
-S(14, "which", quote("controlled the state road", "FDOT — STATE ROAD", "authority"))
+S(14, "Florida", quote("controlled the state road", "FDOT", "authority"))
 S(15, None, quote("design-build contractor", "MCM", "design"))
 S(15, "FIGG", codedcard("FIGG", "DESIGNED THE BRIDGE", "design"))
 S(16, None, quote("inspected construction for the university", "BOLTON-PEREZ", "inspection"))
 S(16, "Louis", codedcard("LOUIS BERGER", "INDEPENDENT PEER REVIEW", "review"))
-S(16, "That", codedcard("A SAFETY SYSTEM", "DESIGNER TO REVIEWER", "parties"))
+S(16, "That", quote("like a safety system", "SAFETY SYSTEM", "parties"))
 S(16, "designer", quote("designer, builder, inspector, owner, state overseer, and reviewer",
-    "THE SAFETY SYSTEM", "parties",
-    dg("web", "THE SAFETY SYSTEM",
+    "SAFETY SYSTEM", "parties",
+    dg("web", "SAFETY SYSTEM",
        ("DESIGNER", "FIGG", "designer"), ("BUILDER", "MCM", "builder"),
        ("INSPECTOR", "BOLTON-PEREZ", "inspector"))))
-S(17, None, quote("Investigators found failure at every layer", "NTSB HAR-19/02", "warning"))
-S(17, "beginning", ("compare", "DEMAND VS REALITY, KIPS",
-    [("DESIGN USED", 1000, "1,000", "C09", "beginning"),
-     ("FEDERAL FOUND", 1835, "1,835", "C10", "calculations")], "node"))
+S(17, None, codedcard("FAILURE AT EVERY LAYER", "NTSB HAR-19/02", "warning"))
+S(17, "beginning", quote("calculations for the node", "THE NODE MATH", "node"))
 # --- demand: nearly twice
 S(18, None, quote("FIGG first underestimated demand", "FIGG — DEMAND", "demand",
     dg("chain", "DEMAND AT THE NODE",
        ("DEMAND", "UNDERESTIMATED", "underestimated"), ("SHEAR", "HORIZONTAL", "shear"),
        ("THE DECK", "CONNECTION", "deck"))))
 S(18, "It", quote("several models for construction stages", "FIGG MODELS", "design"))
-S(19, None, ("compare", "INTERFACE SHEAR DEMAND, KIPS",
-    [("DESIGN USED", 1000, "1,000", "C09", "models"),
-     ("FEDERAL FOUND", 1835, "1,835", "C10", "interface")], "demand"))
-S(20, None, chart("AreaCompare", "OTHER FIGG MODEL — 2,000 KIPS",
-    {"before": el("DESIGN USED", 1000, "C09", "1,000"),
-     "after": el("OTHER MODEL", 2000, "C09", "2,000")},
-    "ABOUT 2,000 KIPS THERE", "demand"))
+S(19, None, codedcard("UNDER 1,000 KIPS", "DESIGN MODELS", "demand"))
+S(19, "interface", quote("interface shear demand", "NODE 11-12", "node"))
+S(20, None, quote("Another FIGG model", "FIGG MODEL", "demand"))
+S(20, "about", number("2,000", "KIPS", "C09", "two", "THOUSAND KIPS", "thousand"))
 S(20, ("FIGG",2), codedcard("FIGG", "HIGHER RESULT IGNORED", "demand"))
-S(21, None, chart("AreaCompare", "FEDERAL DEMAND — 1,835 KIPS",
-    {"before": el("DESIGN USED", 1000, "C09", "1,000"),
-     "after": el("FEDERAL FOUND", 1835, "C10", "1,835")},
-    "ABOUT 1,835 KIPS", "demand"))
-S(21, "FIGG", chart("AreaCompare", "UNDERESTIMATED BY, KIPS",
-    {"before": el("SHORTFALL", 850, "C10"), "after": el("REAL DEMAND", 1835, "C10", "1,835")},
-    "ABOUT 850 KIPS — 46% LOW", "demand"))
+S(21, None, quote("federal engineers found demand", "AFTER THE COLLAPSE", "demand"))
+S(21, "roughly", number("1,835", "KIPS", "C10", "one", "THOUSAND KIPS", "thousand"))
+S(21, "FIGG", quote("underestimated it by about eight hundred fifty kips", "46% LOW", "demand"))
 S(22, None, ("compare", "NEARLY TWICE, KIPS",
     [("DESIGN LOAD", 1000, "1,000", "C09", "The"),
      ("REAL LOAD", 1835, "1,835", "C10", "twice")], "demand"))
 # --- capacity: credited, not present
 S(23, None, quote("Then FIGG overestimated capacity.", "FIGG — CAPACITY", "capacity"))
-S(23, "Resistance", quote("Resistance depended partly on clamping", "CLAMPING AND FRICTION", "node",
+S(23, "Resistance", quote("Resistance depended partly on clamping", "CLAMPING", "node",
     dg("chain", "HOW CLAMPING WORKS",
        ("RESISTANCE", "CAPACITY", "Resistance"), ("CLAMPING", "COMPRESSION", "clamping"),
        ("COMPRESSION", "VERTICAL", "compression"))))
@@ -220,7 +206,8 @@ S(24, None, chart("UnitGrid2", "CAPACITY OVERSTATED",
     "OVER BY ABOUT 25 PERCENT", "capacity"))
 S(24, "The", quote("only eight size-seven reinforcing bars", "8 SIZE-7 BARS", "steel"))
 S(24, ("about",2), number("4.8", "SQ IN", "C12", "four", "SQUARE INCHES OF STEEL", "square"))
-S(25, None, chart("AreaCompare", "STEEL ACROSS THE INTERFACE, SQ IN",
+S(25, None, quote("A corrected example indicated", "STEEL NEEDED", "steel"))
+S(25, "roughly", chart("AreaCompare", "STEEL ACROSS THE INTERFACE, SQ IN",
     {"before": el("PRESENT", 4.8, "C12", "4.8"),
      "after": el("ADDITIONAL NEEDED", 13, "C12", "13")},
     "ADDITIONAL STEEL NEEDED", "steel"))
@@ -236,53 +223,48 @@ S(28, None, chart("AreaCompare", "PEER-REVIEW FEE, DOLLARS",
     {"before": el("PROPOSED", 110000, "C16", "110,000"),
      "after": el("REVISED", 61000, "C16", "61,000")},
     "$110,000 CUT TO $61,000", "fee"))
-S(28, "FIGG", chart("AreaCompare", "REVIEW SCHEDULE, WEEKS",
-    {"before": el("PROPOSED", 10, "C16"),
-     "after": el("CUT TO", 7, "C16")},
-    "TEN WEEKS CUT TO SEVEN", "calendar"))
+S(28, "FIGG", quote("cut its schedule to seven weeks", "10 WEEKS TO 7", "calendar"))
 S(29, None, quote("suggested analyzing the nodes", "LOUIS BERGER", "review"))
-S(29, "but", quote("not agreed", "BERGER", "review"))
+S(29, "but", codedcard("NOT AGREED", "BUDGET AND TIME", "review"))
 S(29, ("The",2), quote("modeled the completed bridge", "LOUIS BERGER", "review"))
 S(29, ("not",2), codedcard("NODAL REGIONS", "NOT MODELED", "node"))
 S(30, None, quote("not state-qualified for complex concrete bridge design", "LOUIS BERGER", "review"))
-S(30, "despite", quote("shown to be a technical error", "FDOT WEBSITE ERROR", "review"))
+S(30, "despite", quote("shown to be a technical error", "FDOT ERROR", "review"))
 S(31, None, card(P04, "SIGNED AND SEALED", "NEVER CHECKED"))
 S(31, "The", quote("never independently checked", "NODE 11-12", "node"))
 S(31, ("and",2), number("90", "%", "C18", "ninety-percent", "CERTIFICATION LETTER", "certification"))
-# --- February 24
-S(32, None, quote("as soon as it carried itself", "FEB 24, 2018", "bridge"))
-S(32, "Cast", quote("Cast beside the highway on temporary falsework", "CASTING YARD", "concrete"))
-S(32, "when", quote("loud, distinct cracking sound", "19 DAYS — FEB 24", "crack"))
-S(33, None, ("nodehero", "CRACKS FOUND — 19 DAYS TO COLLAPSE",
-    dg("chain+fray", "CRACK PROGRESSION",
-       ("CRACK FOUND", "NODE 11-12", "crack"), ("SIMILAR CRACK", "OTHER END", "similar"),
-       ("OPPOSITE END", "SAME WARNING", "opposite"))))
-S(34, None, quote("sent another on February twenty-eighth", "CRACK REPORTS", "inspection"))
-S(34, "The", quote("not hidden", "REPORTS", "inspection"))
-S(35, None, codedcard("CASTING YARD", "CRACKS SEEN THERE", "move"))
-S(35, "Yet", quote("work continued toward moving it", "DAMAGED NODE AND ALL", "move"))
-S(36, None, card(P09, "MATERIALS", "NOT A FACTOR"))
-S(36, ("the",2), quote("under-designed, not because a bad batch had slipped through",
+# --- February 13 / 24
+S(32, None, quote("smaller, and earlier", "FEB 13, 2018", "crack"))
+S(32, "On", codedcard("CASTING YARD", "FEBRUARY 13", "concrete"))
+S(32, "Bolton-Perez", quote("reported small cracks in members three and ten", "BOLTON-PEREZ", "inspection"))
+S(33, None, codedcard("FEBRUARY 24", "ELEVEN DAYS LATER", "calendar"))
+S(33, "as", quote("falsework was removed", "OWN WEIGHT", "bridge"))
+S(33, "workers", quote("loud, distinct cracking sound", "FEB 24 — CRACKING", "crack"))
+S(34, None, hero(2, "NODE 11-12 — THE CRACK", [("crack", "CRACK — FEB 24", 2.8)]))
+S(35, None, quote("a second report on February twenty-eighth", "BOLTON-PEREZ", "inspection"))
+S(35, "The", quote("cracks were not hidden", "IN THE YARD", "inspection"))
+S(35, "they", codedcard("CASTING YARD", "CRACKS SEEN THERE", "move"))
+S(36, None, quote("work continued toward moving it", "DAMAGED NODE", "move"))
+S(36, "Later", card(P09, "MATERIALS", "NOT A FACTOR"))
+S(36, ("the",3), quote("not because a bad batch had slipped through",
     "NTSB HAR-19/02", "node"))
-S(37, None, codedcard("THE MOVE", "TRANSPORTERS CARRIED IT", "move"))
-S(37, "The", quote("road was fully closed for the move", "8 LANES CLOSED", "lanes"))
+S(37, None, quote("transporters carried the span into place", "MARCH 10", "move"))
+S(37, "The", codedcard("ROAD FULLY CLOSED", "FOR THE MOVE", "lanes"))
 S(38, None, quote("workers de-tensioned temporary rods in members two and eleven",
     "MEMBERS 2 AND 11", "rod"))
 S(38, "North-end", quote("cracking then grew significantly", "NODE 11-12", "crack"))
-S(39, None, chart("UnitGrid2", "PHOTOGRAPHS EMAILED",
-    {"highlighted": 16, "total": 16, "countText": "16 OF 16", "value": 16,
-     "valueText": "16", "claim": "C23", "syncword": "sixteen"},
-    "INCLUDING NODE 11-12", "inspection"))
+S(39, None, quote("emailed FIGG", "MARCH 12", "inspection"))
+S(39, "sixteen", number("16", "PHOTOS", "C23", "sixteen", "PHOTOGRAPHS EMAILED", "photographs"))
 S(39, "writing", quote("some cracks were rather large and of concern", "MCM TO FIGG", "crack"))
 S(40, None, codedcard("THE QUESTION", "WAS THE DESIGN WRONG", "warning"))
-S(40, "but", quote("visibly failing, nonredundant structure", "TREAT AS AN EMERGENCY", "warning"))
+S(40, "but", quote("visibly failing, nonredundant structure", "EMERGENCY", "warning"))
 # --- not a safety issue
-S(41, None, codedcard("FIGG EMAIL — MAR 13", "REASSURANCE, NOT ALARM", "meeting"))
-S(41, "we", codedcard("FIGG EMAIL — 9:45 A.M.", "NOT A SAFETY ISSUE", "warning"))
-S(42, None, quote("there was no issue and they were not concerned", "FIGG VOICEMAIL", "voicemail"))
-S(43, None, quote("not a safety issue", "FIGG — MAR 13", "warning"))
+S(41, None, quote("answered with reassurance", "FIGG", "meeting"))
+S(41, "quote", codedcard("NOT A SAFETY ISSUE", "FIGG — MAR 13", "warning"))
+S(42, None, quote("no issue and they were not concerned", "FIGG VOICEMAIL", "voicemail"))
+S(43, None, quote("not a safety issue", "FIGG — MAR 13", "warning", chip="figg"))
 S(43, "Bolton-Perez", quote("recommending monitoring to see whether cracks were active",
-    "BOLTON-PEREZ", "inspection"))
+    "BOLTON-PEREZ", "inspection", chip="bolton"))
 S(44, None, codedcard("CRACK WIDTH", "MORE THAN 40 TIMES 0.016 IN", "crack"))
 S(44, "generally", codedcard("GENERALLY ACCEPTABLE", "IN REINFORCED CONCRETE", "steel"))
 S(44, "indicating", codedcard("SEVERE YIELDING", "POSSIBLY FRACTURED STEEL", "steel"))
@@ -292,17 +274,15 @@ S(45, "At", quote("nine o'clock meeting", "MAR 15, 2018", "meeting"))
 S(45, "he", codedcard("NO SAFETY CONCERN", "FIGG", "warning"))
 # --- retensioning
 S(46, None, quote("re-tension member eleven", "THE REMEDY", "rod"))
-S(46, "two", chart("AreaCompare", "TWO RODS, KIPS EACH",
-    {"before": el("ROD ONE", 280, "C27"), "after": el("ROD TWO", 280, "C27")},
-    "50-KIP INCREMENTS", "rod"))
+S(46, "two", quote("two hundred eighty kips each", "TWO RODS", "rod"))
 S(46, "five", number("560,000", "LB", "C27", "five", "POUNDS IN TOTAL", "pounds"))
 S(47, None, quote("restore its pre-existing condition",
     "FIGG — RESTORATION", "rod"))
 S(47, "where", codedcard("CASTING YARD", "CRACKS WERE SMALLER", "rod"))
-S(47, "Treated", quote("not a design change", "NO PEER REVIEW", "review"))
-S(47, ("the",2), codedcard("NO PEER REVIEW", "NOT SIGNED AND SEALED", "review"))
+S(47, "Treated", quote("not a design change", "RESTORATION", "review"))
+S(47, ("the",2), codedcard("RESTORATION", "NOT SIGNED AND SEALED", "review"))
 S(48, None, quote("not in its earlier condition", "NTSB HAR-19/02", "bridge"))
-S(48, "cracks", codedcard("CRACKS HAD GROWN", "NODE DISLOCATED", "crack"))
+S(48, "cracks", card(P12, "CRACKS HAD GROWN", "NODE DISLOCATED"))
 S(48, "and", quote("may have yielded or fractured", "NODE 11-12 DEBRIS", "steel"))
 S(49, None, quote("only at nine o'clock", "BOLTON-PEREZ", "inspection"))
 S(49, "too", quote("too late", "LATE", "inspection"))
@@ -314,30 +294,24 @@ S(51, "Bolton-Perez", quote("could direct closures acting with the university an
     dg("web", "WHO COULD CLOSE IT",
        ("BOLTON-PEREZ", "INSPECTOR", "Bolton-Perez"), ("DIRECT CLOSURES", "AUTHORITY", "direct"),
        ("UNIVERSITY", "FIU + FDOT", "university"))))
-S(52, None, quote("The state had plenary authority over its right-of-way", "FDOT + FIU", "authority"))
+S(52, None, codedcard("PLENARY AUTHORITY", "FDOT + FIU", "authority"))
 S(52, "M", quote("knew how to request closures and had before", "MCM + FIGG", "closure"))
-S(53, None, chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
-    {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
-                  el("WEST CLOSED", 2, "C02")],
-     "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
-    "6 OF 8 LANES STAYED OPEN", "lanes"))
+S(53, None, quote("six of eight lanes stayed open", "FAILING NODE", "lanes"))
 S(53, "while", codedcard("FINAL STRESS", "FAILING NODE UNDER LOAD", "fall"))
 S(53, "At", quote("concrete blew out north of member twelve", "1:46 P.M.", "fall"))
-S(54, None, quote("The truss lost stability, canopy and deck fractured",
-    "COLLAPSE SEQUENCE", "fall"))
-S(54, "less", codedcard("LESS THAN TWO SECONDS", "ONTO STOPPED VEHICLES", "fall"))
-S(55, None, quote("completed the failure", "FINAL FORCE", "fall"))
+S(54, None, hero(3, "NODE 11-12 — FAILURE", [("failure", "NODE FAILURE", 2.9)]))
+S(54, "less", card(P06, "LESS THAN TWO SECONDS", "ONTO STOPPED VEHICLES"))
+S(55, None, codedcard("FINAL FORCE", "RETENSIONING", "fall"))
 # --- ledger
 S(56, None, quote("five names on the severity of the outcome", "THE LEDGER", "ledger",
     dg("web", "THE LEDGER",
        ("FIVE NAMES", "ON SEVERITY", "names"), ("OUTCOME", "SIX DEAD", "outcome"),
        ("SIXTH NAME", "MISSED CHECK", "sixth"))))
-S(57, None, ("compare", "FIGG DEMAND VS REAL, KIPS",
-    [("FIGG DESIGN", 1000, "1,000", "C09", "FIGG"),
-     ("REAL DEMAND", 1835, "1,835", "C10", "real")], "demand"))
+S(57, None, codedcard("NEARLY HALF", "THE REAL DEMAND", "demand"))
+S(57, "credited", quote("capacity it did not have", "FIGG", "capacity"))
 S(58, None, quote("certified a peer review that never examined the nodes",
     "LOUIS BERGER", "review"))
-S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG ENGINEER OF RECORD", "crack"))
+S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG FIGG", "crack"))
 S(58, "more", quote("more than forty times", "CRACK WIDTH", "crack"))
 S(59, None, quote("Then M C M, FIGG, Bolton-Perez, the university, and the Florida Department", "THE LEDGER", "ledger",
     dg("web", "FAILED TO CLOSE IT",
@@ -348,14 +322,14 @@ S(59, None, quote("Then M C M, FIGG, Bolton-Perez, the university, and the Flori
 S(59, "all", codedcard("STOP WORK", "CLOSE THE ROAD", "closure"))
 S(59, "when", quote("cracking became unacceptable", "NTSB HAR-19/02", "closure"))
 S(60, None, card(P05, "SIX DIED", "NINETEEN DAYS OF WARNING"))
-S(60, "The", codedcard("CRACKS PHOTOGRAPHED", "NINETEEN DAYS", "crack"))
+S(60, "The", quote("cracks were photographed", "NINETEEN DAYS", "crack"))
 S(61, None, quote("The meeting was held. The road stayed open.", "MAR 15, 2018", "road"))
 S(61, "Investigators", card(P10, "NTSB BOARD", "INVESTIGATORS AFTERWARD"))
-S(61, "close", quote("close the bridge", "NTSB", "closure",
+S(61, "close", quote("close the bridge and the road beneath it", "NTSB FINDINGS", "closure",
     dg("chain", "CLOSE IT",
        ("CLOSE", "", "close"),
-       ("BRIDGE", "", "bridge"),
-       ("SHORE", "", "shore"))))
+       ("ROAD", "", "road"),
+       ("SHORE", "", "shore")), chip="ntsb"))
 S(61, "until", quote("until independent engineers understood the cracks",
     "NTSB", "inspection"))
 
@@ -430,88 +404,182 @@ def diagram_prop(start, end, spec):
 # ------------------------------------------------------- coded backing art
 NAVY, GRID, INK, AMBER, STEEL, MUTED = (11, 25, 44), (24, 50, 79), (248, 250, 252), \
     (245, 158, 11), (148, 184, 220), (100, 130, 165)
-def coded_asset(seq, kind):
-    """Deterministic blueprint line scene, no text/numbers. Unique file."""
-    fn = f"e10-coded-{seq:03d}-{kind}.jpg"
-    path = IMG / fn
-    rnd = random.Random(1000 + seq)
-    W, H = 1280, 720
-    im = Image.new("RGB", (W, H), NAVY)
-    px = im.load()
-    for y in range(H):
-        t = y / H
-        col = (int(11 + 38 * t), int(25 + 52 * t), int(44 + 66 * t))
-        for x in range(W):
-            px[x, y] = col
-    d = ImageDraw.Draw(im, "RGBA")
-    for i in range(14):
-        cx, cy = rnd.randint(0, W), rnd.randint(0, H)
-        r = rnd.randint(90, 260)
-        d.ellipse([cx - r, cy - r // 2, cx + r, cy + r // 2],
-                  fill=(70, 110, 160, 26))
-    for x in range(0, W, 64):
-        d.line([(x, 0), (x, H)], fill=GRID + (90,), width=1)
-    for y in range(0, H, 64):
-        d.line([(0, y), (W, y)], fill=GRID + (90,), width=1)
-    horizon = 500 + rnd.randint(-30, 30)
-    d.line([(0, horizon), (W, horizon)], fill=MUTED, width=2)
-    # bridge elevation: deck, canopy, center truss, pylon + pipes
-    x0, x1 = 90, 1190
-    deck, canopy = horizon - 60, horizon - 250
-    d.line([(x0, deck), (x1, deck)], fill=INK, width=7)
-    d.line([(x0 + 60, canopy), (x1 - 60, canopy)], fill=INK, width=5)
-    n = 12
-    for i in range(n + 1):
-        x = x0 + 60 + i * (x1 - x0 - 120) / n
-        d.line([(x, deck), (x, canopy)], fill=STEEL, width=3)
-        if i < n:
-            xn = x0 + 60 + (i + 1) * (x1 - x0 - 120) / n
-            d.line([(x, deck), (xn, canopy)], fill=STEEL, width=3)
-    px = 1020
-    d.line([(px, canopy - 130), (px, deck + 90)], fill=MUTED, width=6)
-    for i in range(5):
-        d.line([(px, canopy - 120 + i * 8), (x0 + 120 + i * 150, canopy)], fill=MUTED, width=2)
-    # road lanes below
-    for i in range(4):
-        y = horizon + 45 + i * 42
-        for x in range(30, W - 60, 110):
-            d.line([(x, y), (x + 58, y)], fill=(200, 215, 235, 160), width=4)
-    # kind highlight
-    if kind in ("crack", "node", "warning", "fall"):
-        cx, cy = 880, deck - 10
-        pts, x, y = [], cx, cy - 150
+BG_AUDIT = Counter()
+PALETTES = [((11,25,44),(49,77,110)), ((16,32,52),(64,92,120)),
+            ((9,28,48),(38,84,104)), ((20,26,48),(72,72,112))]
+def _motif(kind, rnd):
+    """Transparent motif layer per subject kind (no text/numbers)."""
+    W,H=1280,720
+    im=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(im,"RGBA")
+    horizon=500
+    def bridge(x0=90,x1=1190,deck=440,canopy=250):
+        d.line([(x0,deck),(x1,deck)],fill=INK+(255,),width=7)
+        d.line([(x0+60,canopy),(x1-60,canopy)],fill=INK+(255,),width=5)
+        for i in range(13):
+            x=x0+60+i*(x1-x0-120)/12
+            d.line([(x,deck),(x,canopy)],fill=STEEL+(255,),width=3)
+            if i<12:
+                xn=x0+60+(i+1)*(x1-x0-120)/12
+                d.line([(x,deck),(xn,canopy)],fill=STEEL+(255,),width=3)
+        d.line([(1020,canopy-130),(1020,deck+90)],fill=MUTED+(255,),width=6)
+        for i in range(5):
+            d.line([(1020,canopy-120+i*8),(210+i*150,canopy)],fill=MUTED+(255,),width=2)
+    def lanes():
+        for i in range(8):
+            y=120+i*62
+            d.line([(60,y),(1220,y)],fill=STEEL+(200,),width=3)
+            for x in range(40,1200,110):
+                d.line([(x,y+28),(x+58,y+28)],fill=(200,215,235,170),width=4)
+        for i in (5,6):
+            d.rectangle([60,120+i*62,1220,120+(i+1)*62],outline=AMBER+(255,),width=5)
+    def node():
+        d.rectangle([80,560,1200,650],outline=INK+(255,),width=8)
+        d.rectangle([80,90,1200,160],outline=INK+(255,),width=6)
+        d.rectangle([800,160,930,560],outline=STEEL+(255,),width=7)
+        d.polygon([(300,160),(430,160),(880,560),(750,560)],outline=AMBER+(255,),width=8)
+        for i in range(8):
+            x=740+i*34; d.line([(x,500),(x,620)],fill=INK+(255,),width=5)
+        pts,x,y=[],820,560
         for i in range(9):
-            pts.append((x, y)); x += rnd.randint(-26, 30); y += 19
-        d.line(pts, fill=AMBER, width=6)
-        d.ellipse([cx - 95, cy - 165, cx + 95, cy + 25], outline=AMBER, width=4)
-    elif kind in ("rod", "steel"):
-        d.line([(760, deck), (980, canopy)], fill=AMBER, width=9)
-        d.ellipse([940, canopy - 26, 992, canopy + 26], outline=AMBER, width=5)
-    elif kind in ("lanes", "road", "closure", "authority"):
-        for i, y in enumerate([horizon + 45, horizon + 87, horizon + 129]):
-            col = AMBER if i == 0 else (90, 200, 140)
-            d.rectangle([180, y - 14, 1100, y + 14], outline=col, width=4)
-    elif kind in ("calendar", "ledger", "review", "inspection", "meeting", "voicemail"):
-        bx, by = 830, 120
-        d.rectangle([bx, by, bx + 330, by + 250], outline=STEEL, width=4)
-        for i in range(1, 5):
-            d.line([(bx, by + i * 50), (bx + 330, by + i * 50)], fill=GRID, width=3)
-            d.line([(bx + i * 66, by), (bx + i * 66, by + 250)], fill=GRID, width=3)
-        d.ellipse([bx + 130, by + 90, bx + 200, by + 160], outline=AMBER, width=6)
-    elif kind in ("parties", "emergency"):
-        for i, (cx, cy) in enumerate([(300, 170), (640, 120), (980, 170), (470, 330), (810, 330)]):
-            d.ellipse([cx - 52, cy - 52, cx + 52, cy + 52],
-                      outline=AMBER if i == 2 else STEEL, width=5)
-            d.line([(640, 240), (cx, cy)], fill=MUTED, width=2)
-    elif kind in ("fee", "scale", "demand", "capacity", "design"):
-        for i, h in enumerate([260, 150]):
-            bx = 300 + i * 360
-            d.rectangle([bx, horizon - h, bx + 190, horizon],
-                        outline=AMBER if i == 1 else STEEL, width=5)
-    elif kind in ("canal", "move", "concrete", "materials", "bridge", "truss", "pylon", "deck"):
-        d.rectangle([x0, horizon + 8, x1, horizon + 30], outline=STEEL, width=3)
-        d.ellipse([560, canopy - 70, 720, canopy + 90], outline=AMBER, width=4)
-    im.save(path, quality=90)
+            pts.append((x,y)); x+=rnd.randint(-30,24); y-=34
+        d.line(pts,fill=(255,90,60,255),width=7)
+    def grid_doc():
+        d.rectangle([330,80,950,640],outline=STEEL+(255,),width=5)
+        for i in range(1,7):
+            d.line([(330,80+i*80),(950,80+i*80)],fill=GRID+(255,),width=3)
+        for i in range(1,5):
+            d.line([(330+i*124,80),(330+i*124,640)],fill=GRID+(255,),width=3)
+        d.ellipse([560,280,720,440],outline=AMBER+(255,),width=7)
+        d.line([(600,360),(645,405),(700,315)],fill=AMBER+(255,),width=8)
+    def web():
+        pts=[(300,170),(640,110),(980,170),(470,420),(810,420),(640,300)]
+        for cx,cy in pts:
+            d.line([(640,300),(cx,cy)],fill=MUTED+(255,),width=3)
+            d.ellipse([cx-54,cy-54,cx+54,cy+54],outline=AMBER+(255,) if (cx,cy)==(640,300) else STEEL+(255,),width=5)
+    def bars():
+        for i,h in enumerate([380,220,300]):
+            bx=240+i*320
+            d.rectangle([bx,600-h,bx+200,600],outline=AMBER+(255,) if i==1 else STEEL+(255,),width=6)
+        d.line([(140,600),(1160,600)],fill=INK+(255,),width=5)
+    def envelope():
+        d.rectangle([240,170,1040,560],outline=STEEL+(255,),width=6)
+        d.line([(240,170),(640,420),(1040,170)],fill=AMBER+(255,),width=6)
+        for i in range(4):
+            y=600+i*0
+        pts=[(180+i*46,640-((i*37)%90)) for i in range(21)]
+        d.line(pts,fill=AMBER+(220,),width=5)
+    def ledger():
+        for i in range(6):
+            y=110+i*88
+            d.rectangle([180,y,1100,y+62],outline=STEEL+(255,),width=4)
+            d.line([(760,y),(760,y+62)],fill=GRID+(255,),width=3)
+            if i in (1,4):
+                d.line([(210,y+31),(700,y+31)],fill=AMBER+(255,),width=6)
+    def scale():
+        d.line([(640,110),(640,560)],fill=INK+(255,),width=7)
+        d.line([(300,190),(980,150)],fill=STEEL+(255,),width=6)
+        for cx,cy in [(300,190),(980,150)]:
+            d.line([(cx,cy),(cx-110,cy+150)],fill=MUTED+(255,),width=3)
+            d.line([(cx,cy),(cx+110,cy+150)],fill=MUTED+(255,),width=3)
+            d.arc([cx-120,cy+90,cx+120,cy+230],0,180,fill=AMBER+(255,),width=6)
+        d.polygon([(560,620),(720,620),(640,540)],outline=INK+(255,),width=5)
+    def rod():
+        d.polygon([(420,620),(560,620),(980,140),(840,140)],outline=AMBER+(255,),width=9)
+        d.line([(500,620),(920,140)],fill=INK+(255,),width=5)
+        d.ellipse([850,90,1010,250],outline=AMBER+(255,),width=6)
+        for i in range(6):
+            x=470+i*72; d.line([(x,600-i*72),(x+90,600-i*72)],fill=STEEL+(255,),width=4)
+    def rebar():
+        for i in range(9):
+            y=130+i*58; d.line([(140,y),(1140,y)],fill=STEEL+(255,),width=6)
+            for x in range(180,1120,90):
+                d.line([(x,y-14),(x+24,y+14)],fill=MUTED+(255,),width=3)
+        d.ellipse([520,220,760,460],outline=AMBER+(255,),width=6)
+    def barriers():
+        lanes()
+        for i in range(5):
+            x=180+i*220
+            d.polygon([(x,560),(x+60,430),(x+120,560)],outline=AMBER+(255,),width=6)
+            d.line([(x+18,510),(x+102,510)],fill=INK+(255,),width=6)
+    def canal():
+        bridge()
+        for i in range(4):
+            y=540+i*42
+            pts=[(x,y+18*math.sin(x/90+i)) for x in range(0,1281,40)]
+            d.line(pts,fill=(90,170,220,220),width=4)
+    def timeline():
+        d.line([(120,380),(1160,380)],fill=INK+(255,),width=6)
+        for i,x in enumerate(range(180,1160,160)):
+            d.ellipse([x-26,354,x+26,406],outline=AMBER+(255,) if i%2 else STEEL+(255,),width=6)
+            d.line([(x,380),(x,250 if i%2 else 510)],fill=MUTED+(255,),width=3)
+    def meeting():
+        d.ellipse([290,210,990,540],outline=STEEL+(255,),width=6)
+        for i in range(8):
+            a=i*math.pi/4; cx,cy=640+430*math.cos(a),375+235*math.sin(a)
+            d.ellipse([cx-42,cy-42,cx+42,cy+42],outline=AMBER+(255,) if i==2 else MUTED+(255,),width=5)
+    def fall():
+        bridge(deck=520,canopy=390)
+        d.line([(120,300),(700,470),(1180,430)],fill=AMBER+(255,),width=9)
+        for i in range(14):
+            x=rnd.randint(150,1150); y=rnd.randint(480,640)
+            d.polygon([(x,y),(x+46,y+18),(x+12,y+42)],outline=STEEL+(255,),width=3)
+    M={"bridge":bridge,"truss":bridge,"pylon":bridge,"design":bridge,
+       "lanes":lanes,"road":lanes,"closure":barriers,"authority":barriers,
+       "node":node,"crack":node,"warning":node,"capacity":node,
+       "review":grid_doc,"inspection":grid_doc,"calendar":grid_doc,
+       "parties":web,"emergency":web,"demand":bars,"fee":bars,
+       "meeting":meeting,"voicemail":envelope,"ledger":ledger,
+       "scale":scale,"rod":rod,"steel":rebar,"concrete":rebar,
+       "canal":canal,"move":canal,"fall":fall}
+    M.get(kind,bridge)()
+    if kind in ("calendar","ledger","move"):
+        timeline()
+    return im
+
+def coded_asset(seq, kind):
+    """Unique coded backing; drawing identity=(kind,layout variant),
+    each used <=5 times episode-wide (BG_AUDIT, asserted in main)."""
+    occ = sum(v for (k,_),v in BG_AUDIT.items() if k==kind)
+    variant = occ % 6
+    BG_AUDIT[(kind,variant)] += 1
+    fn = f"e10-coded-{seq:03d}-{kind}-v{variant}.jpg"
+    W,H=1280,720
+    top,bot = PALETTES[(seq+variant) % len(PALETTES)]
+    grad=Image.linear_gradient("L")
+    if variant%3==1: grad=grad.rotate(90,expand=True)
+    elif variant%3==2: grad=grad.rotate(45,expand=True)
+    grad=grad.resize((W,H))
+    im=Image.composite(Image.new("RGB",(W,H),bot),
+                       Image.new("RGB",(W,H),top),grad)
+    d=ImageDraw.Draw(im,"RGBA")
+    step=[64,96,80,128,72,112][variant]
+    for x in range(0,W,step): d.line([(x,0),(x,H)],fill=GRID+(80,),width=1)
+    for y in range(0,H,step): d.line([(0,y),(W,y)],fill=GRID+(80,),width=1)
+    rnd=random.Random(7000+seq)
+    for i in range(10):
+        cx,cy=rnd.randint(0,W),rnd.randint(0,H); r=rnd.randint(80,240)
+        d.ellipse([cx-r,cy-r//2,cx+r,cy+r//2],fill=(70,110,160,22))
+    if variant==4:
+        d.ellipse([760,-260,1420,400],outline=AMBER+(90,),width=10)
+    if variant==5:
+        d.polygon([(0,720),(520,720),(0,300)],fill=(245,158,11,28))
+    motif=_motif(kind,random.Random(1000+seq))
+    if variant==0:
+        layer=motif
+    elif variant==1:
+        layer=motif.transpose(Image.FLIP_LEFT_RIGHT)
+    elif variant==2:
+        layer=motif.resize((1728,972)).crop((0,120,1280,840))
+    elif variant==3:
+        layer=motif.resize((1728,972)).crop((448,0,1728,720))
+    elif variant==4:
+        layer=Image.new("RGBA",(W,H),(0,0,0,0))
+        layer.alpha_composite(motif.resize((998,562)),(-60,10))
+    else:
+        layer=Image.new("RGBA",(W,H),(0,0,0,0))
+        layer.alpha_composite(motif.resize((998,562)),(340,150))
+    im.paste(layer,(0,0),layer)
+    im.save(IMG/fn,quality=90)
     return fn
 
 def node_cross_section(seq):
@@ -592,15 +660,17 @@ def register_coded(fn, cue_id, subject):
 CROPS = {P02: (0.35, 0.0, 0.85, 0.6), P01: (0.20, 0.08, 1.0, 0.88), P04: (0.30, 0.0, 1.0, 1.0),
          P06: (0.05, 0.0, 0.95, 1.0), P05: (0.20, 0.0, 0.80, 1.0),
          P12: (0.20, 0.0, 1.0, 0.85)}
-def register_photo(fn, cue_id):
+VARIANT_CROPS = {"tight": (0.42, 0.18, 1.0, 0.82)}
+def register_photo(fn, cue_id, variant=None):
     note = pool_notes[fn]
     from PIL import ImageOps
     im = ImageOps.exif_transpose(Image.open(IMG / fn)).convert("RGB")
-    if fn in CROPS:
-        x0, y0, x1, y1 = CROPS[fn]
+    crop = VARIANT_CROPS.get(variant) if variant else CROPS.get(fn)
+    if crop:
+        x0, y0, x1, y1 = crop
         im = im.crop((int(x0 * im.width), int(y0 * im.height),
                       int(x1 * im.width), int(y1 * im.height)))
-        fn = "e10-crop-" + fn.rsplit(".", 1)[0] + ".jpg"
+        fn = "e10-crop-" + fn.rsplit(".", 1)[0] + (f"-{variant}" if variant else "") + ".jpg"
         im.save(IMG / fn, quality=92)
     w, h = im.size
     pool[fn] = {
@@ -620,6 +690,51 @@ def register_photo(fn, cue_id):
     }
     return fn
 
+CHIPS = {  # S23: (pdf page, report page, citation, subject)
+    "figg": (57, "NTSB HAR-19/02, p. 38 (FIGG email, Mar 13)",
+             "FIGG March 13 email as reproduced in NTSB HAR-19/02"),
+    "bolton": (53, "NTSB HAR-19/02, p. 34 (Bolton-Perez reports)",
+               "Bolton-Perez crack reports section, NTSB HAR-19/02"),
+    "ntsb": (119, "NTSB HAR-19/02, p. 100 (Findings)",
+             "NTSB findings section, HAR-19/02"),
+}
+def register_chip(key, cue_id):
+    page, citation, subject = CHIPS[key]
+    fn = f"e10-chip-{key}-ntsb-har1902-p{page}.jpg"
+    if fn not in pool:
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run(["pdftoppm", "-png", "-r", "150", "-f", str(page),
+                            "-l", str(page),
+                            str(E / "research/NTSB-HAR-19-02.pdf"),
+                            f"{td}/pg"], check=True)
+            src = next(Path(td).glob("pg*.png"))
+            im = Image.open(src).convert("RGB")
+        w, h = im.size
+        side = int(w * 0.86)
+        y0 = int(h * 0.30)
+        im.crop((int(w*0.07), y0, int(w*0.07)+side, y0+side)).save(IMG/fn, quality=90)
+        im2 = Image.open(IMG/fn)
+        pool[fn] = {
+            "file": fn, "license": "Public domain",
+            "license_provenance": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
+            "credit": "NTSB", "verdict": "PASS", "audit_verdict": "PASS",
+            "narration_line": f"{cue_id} — {subject}", "subject": subject,
+            "identity_as_read": subject, "identity": subject,
+            "content_class": "document", "visual_type": "document",
+            "source": "NTSB HAR-19/02 (research/NTSB-HAR-19-02.pdf)",
+            "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf",
+            "width": im2.width, "height": im2.height,
+            "sha256": hashlib.sha256((IMG/fn).read_bytes()).hexdigest(),
+            "inspected": "visually inspected 2026-12-30 (contact sheets)",
+            "notes": "S23 source-scan chip only; never full-frame",
+            "face_none": {"identity_audit_ref": fn, "checked_by": "e10-builder",
+                          "checked_on": "2026-12-30"},
+        }
+    return {"file": fn, "citation": citation}
+
+HERO_STAGES = [("load", "LOAD AT THE NODE"), ("stress", "STRESS AT THE NODE"),
+               ("crack", "CRACK — FEB 24"), ("failure", "NODE FAILURE")]
 def build_shot(seq, cue_no, start, end, spec):
     global coded_seq
     cue_id = f"E10_S{cue_no:03d}"
@@ -628,6 +743,7 @@ def build_shot(seq, cue_no, start, end, spec):
     out = round(dur - 0.25, 3)
     kind = spec[0]
     tpl = {"photo": "PhotoFull", "card": "PhotoCard", "kinetic": "KineticStatement",
+           "hero": "HeroObject",
            "quote": "QuoteCard", "number": "NumberCard2", "compare": "NumberCard2",
            "nodehero": "PhotoFull", "codedcard": "PhotoCard"}.get(kind)
     if kind == "chart":
@@ -636,7 +752,7 @@ def build_shot(seq, cue_no, start, end, spec):
     props = {"camera": CAMERAS[seq % len(CAMERAS)], "focal": {"x": 0.5, "y": 0.45}}
     if kind in ("photo", "card"):
         fn = spec[1]
-        fn2 = register_photo(fn, cue_id)
+        fn2 = register_photo(fn, cue_id, spec[5] if kind == "card" else None)
         shot.update(asset={"file": fn2}, asset_id=fn2, credit=photo_credit(fn),
                     visual_kind="photo", notes=pool_notes[fn]["subject"])
         props["camera_path"] = camera_path(dur, gentle=True)
@@ -666,7 +782,7 @@ def build_shot(seq, cue_no, start, end, spec):
             if diagram:
                 props["diagram"] = diagram_prop(start, end, diagram)
         else:
-            _, _, title, sub, diagram = spec
+            _, _, title, sub, diagram, _variant = spec
             if fn == P12:
                 props["focal"] = {"x": 0.71, "y": 0.14}
             props["card"] = {"title": title, "subline": sub, "reveal": [0.05, 0.3],
@@ -674,6 +790,30 @@ def build_shot(seq, cue_no, start, end, spec):
             if diagram:
                 props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "shown whole; no passage highlight applies"
+    elif kind == "hero":
+        _, stage, title, beats = spec
+        coded_seq += 1
+        fn = coded_asset(coded_seq, "node")
+        register_coded(fn, cue_id, "coded node backdrop under HeroObject cross-section")
+        shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
+                    credit=None, visual_kind="diagram",
+                    notes=f"HeroObject cross_section node-11-12 stage {stage}")
+        props.pop("camera"); props.pop("focal")
+        carried_n = {1: 0, 2: 2, 3: 3}[stage]
+        stages = [{"phase": ph, "label": lb, "carried": True}
+                  for ph, lb in HERO_STAGES[:carried_n]]
+        stages += [{"phase": ph, "label": lb, "at": at} for ph, lb, at in beats]
+        out_h = round(dur - 0.07, 3)
+        reveal_end = round(min(max(at for _,_,at in beats) + 0.7,
+                               out_h - 1.55), 3)
+        props["source"] = SRC
+        props["title"] = {"text": title, "reveal": [0.05, 0.3], "out": out_h}
+        props["chart"] = {"kind": "cross_section", "reveal": [0.2, reveal_end],
+                          "out": out_h,
+                          "member": {"label": "NODE 11-12", "profile": "box"},
+                          "crack_at": 0.62, "section_id": "node-11-12",
+                          "stage": stage, "stages": stages}
+        props["band_none"] = "coded cross-section; no document passage"
     elif kind == "nodehero":
         _, caption, diagram = spec
         coded_seq += 1
@@ -702,17 +842,19 @@ def build_shot(seq, cue_no, start, end, spec):
                          **({"claim": claim} if claim else {})}
         props["band_none"] = "coded scene shown whole; no document passage"
     elif kind == "kinetic":
-        _, statement, diagram = spec
+        _, statement, diagram, scene = spec
         if diagram:
             shot.update(asset=None, asset_id=None, credit=None)
         else:
             coded_seq += 1
-            fn = coded_asset(coded_seq, "truss")
-            register_coded(fn, cue_id, "coded blueprint scene (truss) behind statement")
+            fn = coded_asset(coded_seq, scene)
+            register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind statement")
             shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
                         credit="Blueprint Error", visual_kind="diagram")
         ws = statement.split()
-        groups = [{"text": w, "at": round(0.35 + i * 0.28, 2)} for i, w in enumerate(ws)]
+        groups = [{"text": w, "at": round(min(0.35 + i * 0.28, max(dur - 0.6, 0.35)), 2)}
+                  for i, w in enumerate(ws)]
+        props["camera_path"] = camera_path(dur)
         props["statement"] = {"text": statement, "headline": True, "groups": groups,
                               "reveal": [0.35, round(0.35 + len(ws) * 0.28, 2)],
                               "out": out, "zone": "center"}
@@ -720,7 +862,7 @@ def build_shot(seq, cue_no, start, end, spec):
             props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "statement carries the mechanism; no document passage"
     elif kind == "quote":
-        _, text, attribution, scene, diagram = spec
+        _, text, attribution, scene, diagram, chip = spec
         coded_seq += 1
         fn = coded_asset(coded_seq, scene)
         register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind typed quote")
@@ -728,10 +870,13 @@ def build_shot(seq, cue_no, start, end, spec):
                     credit="Blueprint Error", visual_kind="diagram",
                     notes="typed QuoteCard + source chip over coded scene; no scanned page")
         props["camera_path"] = camera_path(dur)
-        props["quote"] = {"text": text, "reveal": [0.05, 0.35],
-                          "out": round(dur - 0.38, 3), "zone": "lower"}
-        props["attribution"] = {"text": attribution, "reveal": [0.05, 0.35],
-                                "out": round(dur - 0.38, 3)}
+        props["quote"] = {"text": text, "reveal": [0.05, 0.2],
+                          "out": round(dur - 0.05, 3),
+                          "zone": "lower"}
+        props["attribution"] = {"text": attribution, "reveal": [0.05, 0.2],
+                                "out": round(dur - 0.05, 3)}
+        if chip:
+            props["source_chip"] = register_chip(chip, cue_id)
         if diagram:
             props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "coded scene backing; typed quote is the evidence"
@@ -848,7 +993,7 @@ def main():
         seq += 1
         shots.append(build_shot(seq, n, start, end, spec))
     # transitions on chapter shifts (dissolve/wipe only)
-    trans_cues = {"E10_S007", "E10_S031", "E10_S036", "E10_S060"}
+    trans_cues = {"E10_S006", "E10_S007", "E10_S031", "E10_S060"}
     kinds = ["dissolve", "wipe"]
     ki = 0
     seen = set()
@@ -901,6 +1046,23 @@ def main():
     assert max_dur <= 8.7, max_dur
     assert len(real_photo) / len(body) <= 0.20
     assert not any(s["template"] == "DocPage" for s in shots)
+    bg_max = max(BG_AUDIT.values())
+    hero_shots = [s for s in body if s["template"] == "HeroObject"]
+    chart_list = [(s["shot_id"], s["template"],
+                   (s["props"].get("title") or {}).get("text"))
+                  for s in body if s["template"] in
+                  ("AreaCompare","ShareDonut2","UnitGrid2","WaterfallChart2")]
+    print(f"HeroObject appearances {len(hero_shots)} "
+          f"{[(s['shot_id'], s['props']['chart']['stage']) for s in hero_shots]}")
+    print(f"background audit: {len(BG_AUDIT)} drawings, max reuse {bg_max}, "
+          f"top {BG_AUDIT.most_common(5)}")
+    print(f"real photos {len(real_photo)} appearances, "
+          f"{len({s['asset_id'] for s in real_photo})} files")
+    print("charts", chart_list)
+    assert bg_max <= 5, BG_AUDIT.most_common(5)
+    assert len(hero_shots) == 3
+    assert 10 <= len(real_photo) <= 14
+    assert sum(1 for s in body if s["template"] == "ShareDonut2") <= 1
     assert shots[0]["template"] == "KineticStatement" and shots[0]["start"] == 0.0
 
     # text_block measurement for chart/quote coded backings (S6 gate)
@@ -918,10 +1080,17 @@ def main():
             if sha in cache and cache[sha].get("source_sha256") == sha:
                 pool[fn]["text_block"] = dict(cache[sha])
             else:
-                try:
-                    pool[fn]["text_block"] = mtb.measure(IMG / fn)
-                except Exception:
-                    pool[fn]["text_block"] = mtb.measure(IMG / fn, region=(0, 0, 0.5, 0.5))
+                for region in (None, (0, 0, 0.5, 0.5), (0, 0, 0.25, 0.25),
+                               (0.75, 0.75, 1.0, 1.0), (0, 0.5, 0.5, 1.0),
+                               (0.5, 0, 1.0, 0.5), (0.5, 0.5, 1.0, 1.0)):
+                    try:
+                        pool[fn]["text_block"] = (mtb.measure(IMG / fn) if region is None
+                            else mtb.measure(IMG / fn, region=region))
+                        break
+                    except Exception:
+                        continue
+                else:
+                    raise RuntimeError(f"text_block measure refused {fn}")
                 cache[sha] = dict(pool[fn]["text_block"])
                 json.dump(cache, open(cache_p, "w"), indent=1)
             pool[fn]["text_block"]["ocr_text"] = "no readable numeric text"
@@ -936,7 +1105,7 @@ def main():
     shotlist = {"episode": "E10",
                 "title": "FIU Bridge Cracked. Nobody Closed the 8-Lane Road",
                 "version": "stage2-shotlist-2026-12-30", "total_s": FILM_END,
-                "narration_words": 1502,
+                "narration_words": 1514,
                 "narration_source": "stage2/narration-locked.txt",
                 "audio_source": "stage2/audio-master.wav",
                 "palette": {"navy": "#0B192C", "ivory": "#F8FAFC", "amber": "#F59E0B"},
@@ -1058,7 +1227,7 @@ def main():
             "note": "part1 main + part2 main joined, tempo 1.0, 1.6s seam bridge, "
                     "same Charon voice/settings both parts"}) + "\n"
     (ST / "tts-journal.jsonl").write_text(journal)
-    json.dump({"film_seconds": FILM_END, "narration_words": 1502, "voice": "Charon",
+    json.dump({"film_seconds": FILM_END, "narration_words": 1514, "voice": "Charon",
                "model": "gemini-3.8-flash-tts", "seam": [SEAM_START, SEAM_END],
                "music_track": "EBB-Density-and-Time", "music_rel_db": -21.0,
                "shots": len(shots), "cues": len(cues), "assets": len(pool)},

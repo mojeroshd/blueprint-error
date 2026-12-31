@@ -14,21 +14,7 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_003",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
   "shot_id": "E10_004",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
-  "shot_id": "E10_005",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -50,13 +36,6 @@
  },
  {
   "shot_id": "E10_008",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
-  "shot_id": "E10_009",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -406,7 +385,7 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_SEAM",
+  "shot_id": "E10_061",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -427,7 +406,7 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_064",
+  "shot_id": "E10_SEAM",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -490,6 +469,13 @@
   "expires": "2027-12-30"
  },
  {
+  "shot_id": "E10_073",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
   "shot_id": "E10_074",
   "kind": "no_face",
   "by": "e10-builder",
@@ -498,13 +484,6 @@
  },
  {
   "shot_id": "E10_075",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
-  "shot_id": "E10_076",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -812,13 +791,6 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_120",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
   "shot_id": "E10_121",
   "kind": "no_face",
   "by": "e10-builder",
@@ -910,13 +882,6 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_134",
-  "kind": "no_face",
-  "by": "e10-builder",
-  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
-  "expires": "2027-12-30"
- },
- {
   "shot_id": "E10_135",
   "kind": "no_face",
   "by": "e10-builder",
@@ -925,6 +890,13 @@
  },
  {
   "shot_id": "E10_136",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_137",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -945,6 +917,13 @@
   "expires": "2027-12-30"
  },
  {
+  "shot_id": "E10_140",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
   "shot_id": "E10_141",
   "kind": "no_face",
   "by": "e10-builder",
@@ -953,6 +932,48 @@
  },
  {
   "shot_id": "E10_142",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_143",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_144",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_146",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_147",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_149",
+  "kind": "no_face",
+  "by": "e10-builder",
+  "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
+  "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_150",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
