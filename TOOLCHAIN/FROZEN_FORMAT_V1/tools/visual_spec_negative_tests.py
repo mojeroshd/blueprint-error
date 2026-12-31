@@ -21,13 +21,19 @@ fixed twins must pass:
     a full-frame asset fails from E10 (not at E09); a QuoteCard
     with props.source_chip {file, citation} passes; a broken or
     misplaced chip fails; the layout paints the chip small;
-  * hero photo quality — a binarized photocopy blob fails, a
-    1000 px wide gradient fails, a continuous 1600 px gradient
-    passes;
+  * hero photo quality — the ONE photo-quality check: a binarized
+    photocopy blob fails, a 1000 px wide or 500 px tall gradient
+    fails, a continuous 1600 px gradient passes; every photo-role
+    raster is judged (PhotoSplit, raster backgrounds), never a
+    source chip / .svg / MapShot; no --assets-dir is INCOMPLETE;
+  * dedupe — one binarized 800 px scan is exactly one finding
+    across the allowlist, E03 visual-defect and hero checks; one
+    slow opening is exactly one finding across the allowlist and
+    pacing checks; a DocPage is exactly one finding;
   * HeroObject (#27) — its cross_section stages and ledger entries
     are pacing events, it opens a film, and it is typed non-photo /
     animated in every list; a QuoteCard scan bound only as its
-    source chip is not judged by the #25 photo-clarity check;
+    source chip is not judged as a photo;
   * packaging (K24) — a 56-char title fails the proof, 55 passes;
     a title without its anchor or without a number/contrast
     fails; a focal box under 40% of the frame fails.
@@ -112,6 +118,7 @@ check("era: positive visual spec binds from Episode 10, caps as ordered",
       and vs.PHOTO_SHARE_CAP_PCT_V2 == 30.0
       and vs.PHOTO_SHARE_CAP_PCT == 55.0
       and vs.HERO_MIN_WIDTH_PX == 1200
+      and vs.HERO_MIN_HEIGHT_PX == 540
       and vs.HERO_MIN_GRAY_LEVELS == 32
       and vs.HERO_MIN_MIDTONE_SHARE == 0.15)
 
@@ -362,14 +369,95 @@ with tempfile.TemporaryDirectory() as td:
     v = vs.Violations()
     vs.check_hero_photo_quality(v, shots, N, pool_assets={},
                                 assets_dir=str(d))
-    check("hero: the gate judges PhotoFull/PhotoCard files only",
+    check("hero: one finding per bad file (the same scan as a "
+          "KineticStatement background is not reported twice)",
           len(v.findings) == 1 and "E10_001" in texts(v)[0]
           and v.findings[0]["check_id"]
           == "validator.asset_binding_audit", str(texts(v)))
+    shots[2]["asset"] = {"file": "narrow.png"}
+    v = vs.Violations()
+    vs.check_hero_photo_quality(v, shots, N, pool_assets={},
+                                assets_dir=str(d))
+    check("hero: a raster photo background on a non-photo template "
+          "is judged too",
+          len(v.findings) == 2 and "E10_003" in texts(v)[1]
+          and "1000 px wide" in texts(v)[1], str(texts(v)))
+    Image.fromarray(np.tile(np.linspace(0, 255, 1300), (500, 1))
+                    .astype("uint8"), "L").save(d / "short.png")
+    _h = vs.hero_photo_problems(d / "short.png")
+    check("hero: a 500 px tall image fails the folded height floor",
+          len(_h) == 1 and "500 px tall" in _h[0], str(_h))
+    ex = seq([("PhotoSplit", 5.0), ("MapShot", 5.0),
+              ("KineticStatement", 5.0), ("PhotoCard", 5.0),
+              ("EndCard", 5.0)])
+    for s_, f in zip(ex, ("photocopy.png", "photocopy.png",
+                          "chart.svg", "photocopy.png")):
+        s_["asset"] = {"file": f}
+    ex[3]["asset_id"] = "gen"
+    v = vs.Violations()
+    vs.check_hero_photo_quality(v, ex, N, pool_assets={
+        "gen": {"file": "photocopy.png",
+                "license": "generated in-house"}}, assets_dir=str(d))
+    check("hero: PhotoSplit judged; MapShot, .svg and generated "
+          "in-house never judged",
+          len(v.findings) == 1 and "E10_001" in texts(v)[0],
+          str(texts(v)))
+    v = vs.Violations()
+    vs.check_hero_photo_quality(v, shots, N, pool_assets={},
+                                assets_dir=None)
+    check("hero: no --assets-dir is INCOMPLETE per file, never a pass",
+          not v.findings and len(v.incomplete) == 3, str(v.incomplete))
+
+    # ---- dedupe: each defect fires exactly once (owner 2026-12-30)
+    Image.fromarray(np.where(rng.random((450, 800)) < 0.3, 0, 255)
+                    .astype("uint8"), "L").save(d / "scan800.png")
+    one = seq([("PhotoCard", 5.0), ("EndCard", 5.0)])
+    one[0]["asset"] = {"file": "scan800.png"}
+    v = vs.Violations()
+    vs.check_visual_allowlist(v, one, N, pool_assets={})
+    vs.check_visual_defects(v, one, N, pool_assets={},
+                            assets_dir=str(d))
+    vs.check_hero_photo_quality(v, one, N, pool_assets={},
+                                assets_dir=str(d))
+    check("dedupe: one binarized 800 px scan is exactly one finding "
+          "(hero floor: width, height, levels, midtones)",
+          len(v.findings) == 1 and "800 px wide" in texts(v)[0]
+          and "450 px tall" in texts(v)[0]
+          and "populated grey levels" in texts(v)[0], str(texts(v)))
+    v = vs.Violations()
+    vs.check_visual_defects(v, one, N - 1, pool_assets={},
+                            assets_dir=str(d))
+    check("dedupe: before E10 the E03 1-bit gate still reports the scan",
+          len(v.findings) == 1 and "scan800.png" in texts(v)[0],
+          str(texts(v)))
     v = vs.Violations()
     vs.check_hero_photo_quality(v, shots, N - 1, pool_assets={},
                                 assets_dir=str(d))
     check("hero: E09 is never judged", not v.findings)
+
+# ------------------------------------- dedupe: slow opening / DocPage
+slow = seq([OPEN, ("PhotoCard", 40.0)] + [("NumberCard2", 5.0)] * 10
+           + [("EndCard", 5.0)])
+for s_ in slow[:2]:
+    s_["asset"] = {"file": "hero.jpg"}
+v = vs.Violations()
+vs.check_visual_allowlist(v, slow, N, pool_assets={})
+vs.check_visual_pacing(v, slow, N)
+check("dedupe: one slow opening (a 40 s hold, 7.5 s/shot over 0:00-"
+      "1:30) is exactly one pacing finding",
+      len(v.findings) == 1 and "40.00 s with no new visual event"
+      in texts(v)[0], str(texts(v)))
+dp = seq([OPEN, ("DocPage", 5.0), ("EndCard", 5.0)])
+dp[0]["asset"] = {"file": "hero.jpg"}
+dp[1]["asset"] = {"file": "rc-p21.jpg"}
+v = vs.Violations()
+vs.check_visual_allowlist(v, dp, N, pool_assets=POOL)
+vs.check_document_format(v, dp, N, pool_assets=POOL)
+vs.check_hero_photo_quality(v, dp, N, pool_assets=POOL)
+check("dedupe: a DocPage is exactly one finding (document format)",
+      len(v.findings) == 1 and "DocPage shows the document scan"
+      in texts(v)[0] and "rc-p21" not in str(v.incomplete),
+      str(texts(v)) + str(v.incomplete))
 
 # -------------------------------------------------- packaging (K24)
 check("packaging: title cap is 55 characters",

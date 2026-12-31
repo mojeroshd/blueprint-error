@@ -393,6 +393,10 @@ SUPERSEDED_PHRASES = (
     # production line said "query-first" while RULES K24 says
     # story-first; one rule now, the query-led wording is gone.
     'query-first title',
+    # Visual gate dedupe (2026-12-30): #26's unified photo and
+    # pacing rules replace the #25 allowlist's own floors.
+    "the visual allowlist's photo floor",
+    'the opening 0:00–1:30 averages',
 )
 
 # Named-route mandates banned from the skills archive too
