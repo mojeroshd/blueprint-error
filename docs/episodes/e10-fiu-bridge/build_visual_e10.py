@@ -182,10 +182,10 @@ S(18, "It", quote("several models for construction stages", "FIGG MODELS", "desi
 S(19, None, codedcard("UNDER 1,000 KIPS", "DESIGN MODELS", "demand"))
 S(19, "interface", quote("interface shear demand", "NODE 11-12", "node"))
 S(20, None, quote("Another FIGG model", "FIGG MODEL", "demand"))
-S(20, "about", number("2,000", "KIPS", "C09", "two", "THOUSAND KIPS", "thousand"))
+S(20, "about", number("2,000", "KIPS", "C09", "two", "THOUSAND-KIP DEMAND", "thousand"))
 S(20, ("FIGG",2), codedcard("FIGG", "HIGHER RESULT IGNORED", "demand"))
 S(21, None, quote("federal engineers found demand", "AFTER THE COLLAPSE", "demand"))
-S(21, "roughly", number("1,835", "KIPS", "C10", "one", "THOUSAND KIPS", "thousand"))
+S(21, "roughly", number("1,835", "KIPS", "C10", "one", "THOUSAND-KIP DEMAND", "thousand"))
 S(21, "FIGG", quote("underestimated it by about eight hundred fifty kips", "46% LOW", "demand"))
 S(22, None, ("compare", "NEARLY TWICE, KIPS",
     [("DESIGN LOAD", 1000, "1,000", "C09", "The"),
@@ -233,7 +233,7 @@ S(30, None, quote("not state-qualified for complex concrete bridge design", "LOU
 S(30, "despite", quote("shown to be a technical error", "FDOT ERROR", "review"))
 S(31, None, card(P04, "SIGNED AND SEALED", "NEVER CHECKED"))
 S(31, "The", quote("never independently checked", "NODE 11-12", "node"))
-S(31, ("and",2), number("90", "%", "C18", "ninety-percent", "CERTIFICATION LETTER", "certification"))
+S(31, ("and",2), number("90", "%", "C18", "ninety-percent", "PERCENT CERTIFICATION LETTER", "certification"))
 # --- February 13 / 24
 S(32, None, quote("smaller, and earlier", "FEB 13, 2018", "crack"))
 S(32, "On", codedcard("CASTING YARD", "FEBRUARY 13", "concrete"))
@@ -312,7 +312,7 @@ S(57, None, codedcard("NEARLY HALF", "THE REAL DEMAND", "demand"))
 S(57, "credited", quote("capacity it did not have", "FIGG", "capacity"))
 S(58, None, quote("certified a peer review that never examined the nodes",
     "LOUIS BERGER", "review"))
-S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG FIGG", "crack"))
+S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG", "crack"))
 S(58, "more", quote("more than forty times", "CRACK WIDTH", "crack"))
 S(59, None, quote("Then M C M, FIGG, Bolton-Perez, the university, and the Florida Department", "THE LEDGER", "ledger",
     dg("web", "FAILED TO CLOSE IT",
