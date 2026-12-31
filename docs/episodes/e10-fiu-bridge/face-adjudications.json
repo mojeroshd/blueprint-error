@@ -1024,5 +1024,23 @@
   ],
   "note": "viewed still 2026-12-30: registered investigator face in hero photo",
   "expires": "2027-12-30"
+ },
+ {
+  "shot_id": "E10_133",
+  "kind": "false_face",
+  "by": "e10-builder",
+  "event": [
+   830.68,
+   373.77,
+   374.29,
+   419.11
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "viewed_crop_sha256": "837c69a38cc78545dcdb197be5afecc06a2f3f6327e0baf15f865c8a283eb66c",
+  "note": "viewed still crop 2026-12-30: detector box is the HeroObject crack glow and zigzag crack on the node cross-section, no human face",
+  "expires": "2027-12-30"
  }
 ]
