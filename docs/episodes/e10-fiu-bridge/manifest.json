@@ -1,16 +1,16 @@
 {
- "stage2/script-locked.md": "bf7bb435b26e48ebc0801ce5b646ea2742f9fb91024de1110db179edd72a2a01",
- "stage2/narration-locked.txt": "c238a2321a06dbdd563ad0accd7e85049a516089aea9956af33e06431230a059",
- "stage2/review-audio.mp3": "04f8e756d98127900c108895d082ea0b2c0315ac6411bbc727b15091a30958ad",
+ "stage2/script-locked.md": "15b303f409baa5984e7cdb47a814acdac7e6e3f15b1779ec5e34cf2576253f68",
+ "stage2/narration-locked.txt": "017d1423ff196221310c64cf55444d37e86b7ff8cfabf5a13717745d90632b78",
+ "stage2/review-audio.mp3": "4e94b895d5fcc017b500e9f88650f2d217945d98acb85ac63749be3a2f90528f",
  "stage2/contact-sheet-1.jpg": "30aa7a0d885d3fb4fb402805aa449f74687b52c6efdfc8c248a395c7232fe62f",
  "stage2/contact-sheet-2.jpg": "9db81f21295bd4c8ebf0ca0596fe32538f3c81cca312804ed819fb0471cb4bd2",
  "stage2/contact-sheet-3.jpg": "43098fccac25b5f5ef1154540540f5daa892aa9d63cbb0a1d6c5b72f14902d67",
  "stage2/contact-sheet-4.jpg": "5c599048119964e23a36312eeda38cba3764c08b130fc092c0e0a97fce3ce16c",
- "stage2/shotlist.json": "f76467207ab28ba043be48efc6aa83c2338d58ab5c1b0ddc7e808151932a19ed",
- "stage2/cues.json": "160b7e893ac2a04c29c5d6f89f4205479293fb62edcde99fd36a54f536ed5536",
+ "stage2/shotlist.json": "79285783792dd2526c4144773837597b9b528d0007a3d3c0ff37edbce9db8d41",
+ "stage2/cues.json": "f52673a6aef72385fea40c4afb54e946895cda413ecbd19776f5f264f7120f64",
  "stage2/pool.json": "0ae421b88d3071e6cf296fed36c011bbe471acd0972d635c2679cce2e63b6340",
- "stage2/validator.txt": "e04a6d126833e2815e3ecf1b39ecec4c60963c16a63707ed6ae0fee75fa2538d",
+ "stage2/validator.txt": "0564c4e366c053771250d76f6198024f09025cb9c91764f6a3c3553436592ab9",
  "stage2/preflight.txt": "e791745988ff6bbec3d6591e29e83814cddeb70037893af9c7030166f04154f3",
- "description.txt": "860f51ee5c6c5c9c85fdd2ac8b02045fa014eddc9b022f9b0230b78d481a96ad",
- "metadata.json": "3934629de539db31de9352c303547b8a842fcc9651ba8e09040c59e5582780f2"
+ "description.txt": "cd80124467c6d467cc298a453048f291f4224e0b5778804dcf33caddb6dd067c",
+ "metadata.json": "97e29992ef783a6af72ba7e605a18c15b46cb40549587af8e1e138089d0acc18"
 }

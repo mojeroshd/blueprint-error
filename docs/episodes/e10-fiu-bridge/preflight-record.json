@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-31T02:34:27.409695+00:00",
+ "created": "2026-12-31T03:35:25.136361+00:00",
  "episode": 10,
- "shotlist_sha256": "f76467207ab28ba043be48efc6aa83c2338d58ab5c1b0ddc7e808151932a19ed",
- "data_sha256": "089fdf24f1a01968407ed4be1ef9fc94df6579ab599fcc65a6ba4fcc8aebc056",
+ "shotlist_sha256": "79285783792dd2526c4144773837597b9b528d0007a3d3c0ff37edbce9db8d41",
+ "data_sha256": "986a6d573940aa57c9c17197c271f608987bf2e870daf67af09f95022eae365b",
  "pool_sha256": "0ae421b88d3071e6cf296fed36c011bbe471acd0972d635c2679cce2e63b6340",
  "cues_sha256": "f52673a6aef72385fea40c4afb54e946895cda413ecbd19776f5f264f7120f64",
- "manifest_sha256": "291f045bddc1b56d880e013d98062d1811cb1405f785f766c4e06cbcc9dc38d4",
- "manifest_540p_sha256": "ee3aa6f3308b8fe01aeb23695dedeb6248068d5b693d5ddf79156d29066ecd95",
- "pack_sha256": "1130dd3cc98d7c2e3190a1e42915327f2d73b99d72b0236aeff10575d2f7d16d",
+ "manifest_sha256": "168684f33dfe37437f3206f85ce0f695f6840406cd02f3929b0d5361242acb5d",
+ "manifest_540p_sha256": "588419a6bf6a95ce38906d09509b47957ba9772947144736e6f73316ec4f5d8a",
+ "pack_sha256": "71879816b739a9d892497895c2f3a2640702d9c6b80d561f7ac6e2253449e3f8",
  "pack_dir": "/home/hatch/workspace/blueprint-error-work/e10-fiu-bridge/stage2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/blueprint-error-work/e10-fiu-bridge/stills",
  "fps": 30,
@@ -3301,7 +3301,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "CRACKING DISMISSED",
-    "subline": "FIGG FIGG",
+    "subline": "FIGG",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -17455,7 +17455,7 @@
   "dir": "/home/hatch/workspace/blueprint-error-work/e10-fiu-bridge/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 453,
-  "fingerprint": "6688a6f606dfe2a102ceb571f1c790402a62e068ed6ba74e42d11de7b54d21cc",
+  "fingerprint": "0a43eb8ccaa82af11c800a9037c524b8c6fa90507beca473ead179bf86a7d96f",
   "files": [
    {
     "name": "E10_001-final.png",
@@ -18003,11 +18003,11 @@
    },
    {
     "name": "E10_046-mid.png",
-    "sha256": "310cb83993b8296ec4b79a090884f3dbe871895192a0f399511419c6da3f2bb2"
+    "sha256": "705dfc7ed2295ef3d0ecf26833c287da1ea9c28c079f1b7c5c40018c98152ef2"
    },
    {
     "name": "E10_046-start.png",
-    "sha256": "d5a76b5ea0b4279db0a69f0b7dbcbd3c6be38cafa9db18423f7c7a8dc6618ae0"
+    "sha256": "4cd943185c387dc316f42097b1d9e8cd7d7267646aeedbe839fdca47d9df95f3"
    },
    {
     "name": "E10_047-final.png",
@@ -18039,11 +18039,11 @@
    },
    {
     "name": "E10_049-mid.png",
-    "sha256": "b84b8690ca4f7f2d9268c2bbf1b8715329d1c6833cf2324fd5f2399a1b9fe7f2"
+    "sha256": "3e8b46fc06ca94624d8e21757d53813523f5fddf52eae89c996a92cf12f908a1"
    },
    {
     "name": "E10_049-start.png",
-    "sha256": "e058a2013e8849caaba2096176dabbf92ca7ae545dd178193ed9cdf6bc7ce1de"
+    "sha256": "78999712f384a9cd2c53fa4e3cc68adc9a4a9ff1967b51cc8254cfccbf4d9332"
    },
    {
     "name": "E10_050-final.png",
@@ -18375,7 +18375,7 @@
    },
    {
     "name": "E10_078-mid.png",
-    "sha256": "df77ba530a1dcbc64f14fac3c0da811a0ba95b41f4872fa6b63d0c85abcf83cd"
+    "sha256": "444ee2baee7e848b43a8a82aa58940a44dd663d2e05b969b4690eae10a3157f2"
    },
    {
     "name": "E10_078-start.png",
@@ -19119,11 +19119,11 @@
    },
    {
     "name": "E10_140-mid.png",
-    "sha256": "4304478d67286f4ed23c51f2ef9f03a4008f0ce3f4fb1167d522e27c9e85f447"
+    "sha256": "932578e76cc50d6541f1d25e0efda5f1bf65fb52e9f594a4c09dbf6e72d68817"
    },
    {
     "name": "E10_140-start.png",
-    "sha256": "739f2cfac2abbec0ffe32dd77a612f391c78c930e952c3ddbdafae9987b7cb9f"
+    "sha256": "fa612a1e499fb745a346b807bb85438b348058bcd5faa95a57abaafdf55cd7a7"
    },
    {
     "name": "E10_141-final.png",
@@ -19272,7 +19272,7 @@
   ]
  },
  "receipt": {
-  "run_id": "a6dde7d5a88f4bcc",
+  "run_id": "d829705ddc64e0d9",
   "tools": {
    "still_preflight.py": "a18115c8fffbfad7fef2aa5b504b0964bb81b0ba346f410d8ff25267de2d5279",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -19296,8 +19296,8 @@
   "config_sha256": "2c0eb7f7316e02317500e869b84c47c1fa22c50a3642e6a54333a40002aa0de5",
   "spec_sha256": "4ef455fda66ea6f6c964877dcc0075c336611330983be6c706e4c4b504a6663c",
   "git": {
-   "commit": "822fc17dc5451effb2e5ebb84cbb1ddd630fa037",
-   "dirty": false
+   "commit": "d76241b01d0012d02032bf7f215d42cc38e8ae74",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -19323,8 +19323,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "1341d130edd92fd84c89459b5c5d88e6cd504e73a6c8276a1b8bf527670e550f",
- "tool_commit": "822fc17dc5451effb2e5ebb84cbb1ddd630fa037",
+ "inputs_sha256": "bbfb61b85e7a6c600110c47182d0659fd5b475debfcd8e9942881cf56edb9020",
+ "tool_commit": "d76241b01d0012d02032bf7f215d42cc38e8ae74",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -19391,5 +19391,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "b8c9fedad96d1fb239d407d0e378c6de40f907d06d53b574b6ebfd949341b3fc"
+ "record_sha256": "f9db497ce0db5e9ed74b22499d1b0d9b7e9136d8c62b659c43fbfdda46f62ff4"
 }
