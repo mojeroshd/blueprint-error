@@ -532,6 +532,248 @@ def check_vo_chain(record):
     return out
 
 
+# ---------- two-part seam continuity (port from Time And Ledger, 2027-01-01) ----------
+#
+# WHY (Blueprint Error): the two narration parts are two stateless TTS
+# requests. E11 Pass 2 still reported an audible voice shift with the
+# session seed locked, and this repo had no measurement of the join at
+# all: the voice lock compares config strings, never the audio. This is
+# the Time And Ledger seam gate verbatim (same tolerances, same record
+# schema): `seam_continuity` measures the last SEAM_WINDOW_S of Part 1's
+# speech against the first SEAM_WINDOW_S of Part 2's (loudness, median
+# pitch, spectral centroid, speaking rate), binds both part hashes, and
+# FAILS a shift; the fix is a part regeneration, never a mix cover-up.
+# The validator requires the PASS record from VOICE_SEAM_FROM_EPISODE.
+# Music REL (-21.0 dB) and the VO chain are untouched: the gate reads the
+# raw part WAVs before any mix.
+SEAM_WINDOW_S = 15.0
+SEAM_FRAME_S = 0.040
+SEAM_MAX_LOUDNESS_DB = 1.5
+SEAM_MAX_PITCH_PCT = 6.0       # about one semitone
+SEAM_MAX_CENTROID_PCT = 10.0
+SEAM_MAX_RATE_PCT = 10.0
+SEAM_PITCH_HZ = (60.0, 320.0)
+SEAM_VOICED_CORR = 0.45
+SEAM_SILENCE_DB = 30.0         # frames this far under the window peak are pauses
+
+
+def _np():
+    try:
+        import numpy
+    except ImportError:  # pragma: no cover - CI installs numpy
+        raise HygieneError('seam continuity needs numpy (pip install '
+                           'numpy); an unmeasured seam is not a pass')
+    return numpy
+
+
+def _mono_array(raw):
+    np = _np()
+    params, samples = _read(raw)
+    channels, _width, rate = params
+    x = np.frombuffer(samples.tobytes(), dtype='<i2').astype(np.float64)
+    if channels > 1:
+        x = x.reshape(-1, channels).mean(axis=1)
+    return x / 32768.0, rate
+
+
+def _window_features(x, rate, t0, t1):
+    """Loudness (dBFS, energy mean of the non-pause frames), median F0
+    (Hz), median spectral centroid (Hz) over [t0, t1) seconds."""
+    np = _np()
+    a = max(0, int(round(t0 * rate)))
+    b = min(len(x), int(round(t1 * rate)))
+    seg = x[a:b]
+    n = int(round(SEAM_FRAME_S * rate))
+    if n < 64 or len(seg) < 4 * n:
+        raise HygieneError('seam window holds too little audio to measure')
+    frames = seg[:len(seg) // n * n].reshape(-1, n)
+    rms = np.sqrt((frames ** 2).mean(axis=1)) + 1e-12
+    db = 20 * np.log10(rms)
+    speech = db > db.max() - SEAM_SILENCE_DB
+    if speech.sum() < 4:
+        raise HygieneError('seam window holds no speech to measure')
+    loud = 10 * np.log10((rms[speech] ** 2).mean())
+    win = np.hanning(n)
+    lo = int(rate / SEAM_PITCH_HZ[1])
+    hi = min(n - 1, int(rate / SEAM_PITCH_HZ[0]))
+    f0s, cents = [], []
+    freqs = np.fft.rfftfreq(2 * n, 1.0 / rate)
+    for fr in frames[speech]:
+        fr = fr - fr.mean()
+        spec = np.fft.rfft(fr * win, 2 * n)
+        mag = np.abs(spec)
+        if mag.sum() > 0:
+            cents.append(float((freqs * mag).sum() / mag.sum()))
+        ac = np.fft.irfft(np.abs(np.fft.rfft(fr, 2 * n)) ** 2)[:n]
+        if ac[0] <= 0 or hi <= lo:
+            continue
+        ac = ac / ac[0]
+        k = lo + int(np.argmax(ac[lo:hi]))
+        if ac[k] >= SEAM_VOICED_CORR:
+            # parabolic refinement of the lag
+            if 0 < k < n - 1:
+                y0, y1, y2 = ac[k - 1], ac[k], ac[k + 1]
+                den = y0 - 2 * y1 + y2
+                k = k + (0.5 * (y0 - y2) / den if den else 0.0)
+            f0s.append(rate / k)
+    if len(f0s) < 4:
+        raise HygieneError('seam window holds too few voiced frames to '
+                           'measure pitch')
+    return {'loudness_dbfs': round(float(loud), 3),
+            'pitch_hz': round(float(np.median(f0s)), 3),
+            'centroid_hz': round(float(np.median(cents)), 3),
+            'voiced_frames': len(f0s)}
+
+
+def _window_rate(words, t0, t1):
+    ws = [w for w in words if w['start'] >= t0 - 1e-6 and w['end'] <= t1 + 1e-6]
+    if len(ws) < 3:
+        raise HygieneError('seam window holds fewer than 3 heard words')
+    tokens = sum(len(spoken.compare_tokens(w['word'])) for w in ws)
+    span = ws[-1]['end'] - ws[0]['start']
+    if span <= 0:
+        raise HygieneError('seam window speech span is not positive')
+    return round(tokens / (span / 60.0), 3)
+
+
+def _pct(a, b):
+    return abs(b - a) / abs(a) * 100.0 if a else float('inf')
+
+
+def seam_continuity(p1_raw, p2_raw, p1_words, p2_words,
+                    window_s=SEAM_WINDOW_S):
+    """BLOCKING: Part 2 sounds like the same read as Part 1 across the
+    seam. Measures the last `window_s` of Part 1's speech (from its
+    heard words) against the first `window_s` of Part 2's and returns
+    a record binding both part hashes, every measurement, the
+    tolerances, the Part 2 gain that matches the seam loudness, and
+    verdict PASS/FAIL with the problems named."""
+    w1, w2 = load_words(p1_words), load_words(p2_words)
+    x1, r1 = _mono_array(p1_raw)
+    x2, r2 = _mono_array(p2_raw)
+    e1 = w1[-1]['end']
+    a1 = max(w1[0]['start'], e1 - window_s)
+    s2 = w2[0]['start']
+    b2 = min(w2[-1]['end'], s2 + window_s)
+    f1 = _window_features(x1, r1, a1, e1)
+    f2 = _window_features(x2, r2, s2, b2)
+    f1['wpm'] = _window_rate(w1, a1, e1)
+    f2['wpm'] = _window_rate(w2, s2, b2)
+    gain = round(f1['loudness_dbfs'] - f2['loudness_dbfs'], 3)
+    checks = {
+        'loudness_db': (abs(gain), SEAM_MAX_LOUDNESS_DB),
+        'pitch_pct': (_pct(f1['pitch_hz'], f2['pitch_hz']), SEAM_MAX_PITCH_PCT),
+        'centroid_pct': (_pct(f1['centroid_hz'], f2['centroid_hz']),
+                         SEAM_MAX_CENTROID_PCT),
+        'rate_pct': (_pct(f1['wpm'], f2['wpm']), SEAM_MAX_RATE_PCT),
+    }
+    problems = []
+    names = {'loudness_db': 'loudness', 'pitch_pct': 'median pitch',
+             'centroid_pct': 'spectral centroid (timbre)',
+             'rate_pct': 'speaking rate'}
+    for k, (got, tol) in checks.items():
+        if got > tol + 1e-9:
+            unit = 'dB' if k == 'loudness_db' else '%'
+            problems.append('%s shifts %.2f %s across the seam (limit '
+                            '%.2f %s) -- regenerate the part with the '
+                            'episode seed; never patch the join in the mix'
+                            % (names[k], got, unit, tol, unit))
+    return {'schema': SCHEMA + '.vo-seam',
+            'verdict': 'FAIL' if problems else 'PASS',
+            'blocking': True,
+            'parts': [{'part': 1, 'sha256': hashlib.sha256(p1_raw).hexdigest(),
+                       'window_s': [round(a1, 3), round(e1, 3)], **f1},
+                      {'part': 2, 'sha256': hashlib.sha256(p2_raw).hexdigest(),
+                       'window_s': [round(s2, 3), round(b2, 3)], **f2}],
+            'deltas': {k: round(v[0], 3) for k, v in checks.items()},
+            'tolerances': {k: v[1] for k, v in checks.items()},
+            'part2_gain_db': gain,
+            'problems': problems,
+            'rule': 'the last %.0f s of Part 1 and the first %.0f s of '
+                    'Part 2 match in loudness, pitch, timbre and rate'
+                    % (window_s, window_s)}
+
+
+def seam_gain_db(p1_raw, p2_raw, p1_words, p2_words,
+                 window_s=SEAM_WINDOW_S):
+    """The gain (dB) to apply to Part 2 so its opening speech matches
+    the loudness of Part 1's closing speech -- the seam windows, not
+    whole-part integrated loudness."""
+    return seam_continuity(p1_raw, p2_raw, p1_words, p2_words,
+                           window_s)['part2_gain_db']
+
+
+def _seam_session_rows(journal_rows):
+    """sha256 -> the sampling session (seed, temperature) of each OK
+    journal row. An OK row that does not carry the session itself
+    inherits it from the latest DISPATCH row of the same part and
+    take before it (older journals log the session on DISPATCH)."""
+    last, out = {}, {}
+    for r in journal_rows or []:
+        if not isinstance(r, dict):
+            continue
+        key = (r.get('part'), r.get('take'))
+        if r.get('status') == 'DISPATCH':
+            last[key] = r
+        elif r.get('status') == 'OK' and r.get('sha256'):
+            d = last.get(key) or {}
+            out[r['sha256']] = {
+                'part': r.get('part'),
+                'seed': r['seed'] if 'seed' in r else d.get('seed'),
+                'temperature': (r['temperature'] if 'temperature' in r
+                                else d.get('temperature'))}
+    return out
+
+
+def seam_record_problems(record, journal_rows):
+    """BLOCKING: the packet's vo-seam.json is a PASS seam record, and
+    both part hashes it binds are journal OK rows generated in one
+    sampling session: the same episode decoding seed and, when either
+    part carries one, the same temperature."""
+    if not isinstance(record, dict):
+        return ['no seam record (build/vo-seam.json) -- the two-part '
+                'join carries no measured continuity (voice_hygiene.py '
+                'seam)']
+    out = []
+    if record.get('schema') != SCHEMA + '.vo-seam':
+        out.append('seam record schema is %r' % record.get('schema'))
+    if record.get('verdict') != 'PASS':
+        out.append('seam record verdict is %r: %s' % (
+            record.get('verdict'), '; '.join(record.get('problems') or [])))
+    parts = record.get('parts') if isinstance(record.get('parts'), list) else []
+    if len(parts) != 2:
+        out.append('seam record binds %d parts, not 2' % len(parts))
+        return out
+    rows = _seam_session_rows(journal_rows)
+    seeds, temps = [], []
+    for p in parts:
+        row = rows.get(p.get('sha256'))
+        if row is None:
+            out.append('seam part %s (sha256 %s) is no OK row of the TTS '
+                       'journal -- a part from another session or cache '
+                       'cannot be joined' % (p.get('part'),
+                                             str(p.get('sha256'))[:12]))
+            continue
+        sd = row.get('seed')
+        if not isinstance(sd, int) or isinstance(sd, bool):
+            out.append('seam part %s was generated with no decoding seed '
+                       '-- every part carries the one episode seed '
+                       '(voice_dispatch spec.seed)' % p.get('part'))
+        seeds.append(sd)
+        temps.append(row.get('temperature'))
+    if len(seeds) == 2 and seeds[0] != seeds[1]:
+        out.append('seam parts were generated with different seeds '
+                   '(%r != %r) -- one seed per episode' % tuple(seeds))
+    if len(temps) == 2 and temps[0] != temps[1]:
+        out.append('seam parts were generated with different temperatures '
+                   '(%r != %r) -- one sampling session per episode'
+                   % tuple(temps))
+    return out
+
+
+
+# ---------- CLI ----------
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='voice_hygiene',
                                  description='Post-TTS hygiene for '
@@ -567,9 +809,21 @@ def main(argv=None):
     ch.add_argument('--narration-stem', required=True)
     ch.add_argument('--out', required=True)
     ch.add_argument('--record')
+    sm = sub.add_parser('seam', help='BLOCKING two-part seam '
+                        'continuity (loudness, pitch, timbre, rate)')
+    sm.add_argument('--part1-wav', required=True)
+    sm.add_argument('--part2-wav', required=True)
+    sm.add_argument('--part1-words', required=True)
+    sm.add_argument('--part2-words', required=True)
+    sm.add_argument('--record')
     a = ap.parse_args(argv)
     try:
-        if a.cmd == 'voice-lock':
+        if a.cmd == 'seam':
+            record = seam_continuity(
+                Path(a.part1_wav).read_bytes(),
+                Path(a.part2_wav).read_bytes(),
+                a.part1_words, a.part2_words)
+        elif a.cmd == 'voice-lock':
             rows = [json.loads(x) for x in Path(a.journal).read_text(
                 encoding='utf-8').splitlines() if x.strip()]
             record = journal_voice_lock(rows)
@@ -589,7 +843,7 @@ def main(argv=None):
             record = stem_silence(a.narration_stem, a.max_internal_s)
         else:
             record = rate_parity(a.part1_words, a.part2_words, a.tolerance)
-    except (OSError, HygieneError) as exc:
+    except (OSError, HygieneError, wave.Error) as exc:
         print('VOICE HYGIENE COULD NOT RUN: ' + str(exc))
         return 2
     text = json.dumps(record, indent=1, ensure_ascii=False) + '\n'
@@ -604,6 +858,9 @@ def main(argv=None):
     if a.cmd == 'silence':
         print('narration stem silence: ' + record['verdict'])
         return 1 if record['verdict'] != 'PASS' else 0
+    if a.cmd == 'seam':
+        print('seam continuity: ' + record['verdict'])
+        return 0 if record['verdict'] == 'PASS' else 1
     return 0
 
 
