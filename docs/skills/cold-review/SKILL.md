@@ -223,6 +223,13 @@ below has been checked on the file itself:
       the artifact's own text; the spotlit person is the one the line names; a
       monogram is correct only where the shotlist names no `photoSrc` — a
       monogram where a portrait was named is a missing asset (defect).
+- [ ] **Flow, map and code cards (FlowNetworkDiagram / MapLocationZoom /
+      CodeSpecTerminal):** each edge lands on the words that name it and
+      the broken link is the one the line says failed; the held map stop
+      is the place the line names, on real geography; the marked code
+      token is the spoken one on its exact line, and the excerpt's source
+      line names a real file / spec (no "illustrative" or invented code —
+      RULES S06). A missing or unsourced citation line is a defect.
 - [ ] **Fresh-eyes factual pass:** the fresh-eyes factual viewer pass (above)
       has run on this file by an agent that did not build the episode, and
       every mismatch it reported is triaged.

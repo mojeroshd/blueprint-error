@@ -284,7 +284,9 @@ voice stage seals.
 - [ ] `motion_checklist` — BLOCKING (owner 2026-12-13): reuse existing
       animated SVG/motion templates (MoneyFlow2, AnimatedLineChart, MapShot,
       UnitGrid2, ShareDonut2, TimelineChart2, charts; DossierCastGrid for a
-      cast breakdown, PrimaryArtifactCard for a tweet/email/headline/filing)
+      cast breakdown, PrimaryArtifactCard for a tweet/email/headline/filing,
+      FlowNetworkDiagram for a who-to-whom chain, MapLocationZoom for a
+      locator / zoom map, CodeSpecTerminal for a cited code/spec excerpt)
       — never rebuild from
       scratch, never decorative stock. Abstract line = animated diagram/
       data-viz with 2.5D parallax depth, living camera, continuity

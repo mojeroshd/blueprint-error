@@ -1683,6 +1683,153 @@
     "timestamp": "Nov 7, 2022 · Later deleted",
     "source": "Source: archived post, @SBF_FTX, Nov 7, 2022"
    }
+  },
+  {
+   "shot_id": "G-FlowNetworkDiagram",
+   "template": "FlowNetworkDiagram",
+   "duration_s": 8,
+   "props": {
+    "kicker": "Where the deposits went",
+    "title": "The fiat@ftx.com pipeline",
+    "nodes": [
+     {
+      "id": "customers",
+      "label": "FTX customers",
+      "role": "Wired USD deposits",
+      "icon": "people"
+     },
+     {
+      "id": "fiat",
+      "label": "fiat@ftx.com",
+      "role": "Alameda account",
+      "icon": "server",
+      "tone": "gold"
+     },
+     {
+      "id": "alameda",
+      "label": "Alameda Research",
+      "role": "Trading firm",
+      "icon": "building"
+     },
+     {
+      "id": "spend",
+      "label": "Investments",
+      "role": "Venture, property, loans",
+      "icon": "coins"
+     }
+    ],
+    "edges": [
+     {
+      "from": "customers",
+      "to": "fiat",
+      "label": "Bank wires",
+      "value": "USD"
+     },
+     {
+      "from": "fiat",
+      "to": "alameda",
+      "label": "Customer funds",
+      "value": "$8 billion"
+     },
+     {
+      "from": "alameda",
+      "to": "spend",
+      "label": "Spent"
+     },
+     {
+      "from": "alameda",
+      "to": "customers",
+      "label": "Repayment",
+      "broken": true,
+      "warning": "No path back: the money was gone when withdrawals surged in Nov 2022."
+     }
+    ],
+    "layout": "auto",
+    "startFrame": 18,
+    "stepFrames": 40,
+    "drawFrames": 26,
+    "source": "Source: U.S. v. Bankman-Fried, SDNY trial record, 2023 (simplified)"
+   }
+  },
+  {
+   "shot_id": "G-MapLocationZoom",
+   "template": "MapLocationZoom",
+   "duration_s": 15,
+   "props": {
+    "kicker": "The FTX trail",
+    "stops": [
+     {
+      "name": "Hong Kong",
+      "lon": 114.1694,
+      "lat": 22.3193,
+      "zoom": 14,
+      "date": "May 2019",
+      "caption": "FTX launches from Hong Kong."
+     },
+     {
+      "name": "Nassau",
+      "lon": -77.3504,
+      "lat": 25.0443,
+      "zoom": 14,
+      "date": "Sept 2021",
+      "caption": "Headquarters moves to the Bahamas."
+     },
+     {
+      "name": "Wilmington, Delaware",
+      "lon": -75.5398,
+      "lat": 39.7391,
+      "zoom": 12,
+      "date": "Nov 11, 2022",
+      "caption": "FTX files for Chapter 11 bankruptcy.",
+      "pinTone": "crimson"
+     }
+    ],
+    "introFrames": 24,
+    "travelFrames": 66,
+    "holdFrames": 75,
+    "source": "Source: FTX Chapter 11 filings, D. Del. Case 22-11068"
+   }
+  },
+  {
+   "shot_id": "G-CodeSpecTerminal",
+   "template": "CodeSpecTerminal",
+   "duration_s": 8,
+   "props": {
+    "kicker": "The missing bounds check",
+    "windowTitle": "ssl/t1_lib.c, tls1_process_heartbeat",
+    "variant": "editor",
+    "language": "c",
+    "code": "\t/* Read type and payload length first */\n\thbtype = *p++;\n\tn2s(p, payload);\n\tpl = p;",
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 60,
+      "toFrame": 150,
+      "match": "payload",
+      "tone": "gold",
+      "annotation": {
+       "label": "Length",
+       "title": "Taken on trust",
+       "body": "The requested length is read from the message itself."
+      }
+     },
+     {
+      "line": 4,
+      "fromFrame": 150,
+      "match": "pl = p;",
+      "tone": "crimson",
+      "annotation": {
+       "label": "Copy",
+       "title": "Never checked",
+       "body": "Nothing compares it with the real record length."
+      }
+     }
+    ],
+    "reveal": "lines",
+    "startFrame": 10,
+    "lineRevealFrames": 3,
+    "source": "Source: OpenSSL 1.0.1f, ssl/t1_lib.c (CVE-2014-0160)"
+   }
   }
  ]
 }

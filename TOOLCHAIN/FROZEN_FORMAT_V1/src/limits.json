@@ -276,6 +276,46 @@
    "email_max_lines": 9,
    "headline_max_lines": 3,
    "filing_max_lines": 7
+  },
+  "FlowNetworkDiagram": {
+   "min_nodes": 3,
+   "max_nodes": 6,
+   "max_edges": 8,
+   "min_duration_s": 4.0,
+   "kicker_max_chars": 48,
+   "title_max_chars": 60,
+   "label_max_chars": 40,
+   "role_max_chars": 40,
+   "edge_label_max_chars": 28,
+   "value_max_chars": 16,
+   "warning_max_chars": 140,
+   "source_max_chars": 120
+  },
+  "MapLocationZoom": {
+   "min_stops": 1,
+   "max_stops": 3,
+   "max_zoom": 2000,
+   "max_overlays": 8,
+   "min_duration_s": 4.0,
+   "kicker_max_chars": 48,
+   "name_max_chars": 40,
+   "date_max_chars": 32,
+   "caption_max_chars": 110,
+   "overlay_label_max_chars": 28,
+   "source_max_chars": 120
+  },
+  "CodeSpecTerminal": {
+   "max_lines": 40,
+   "min_visible_lines": 3,
+   "max_highlights": 6,
+   "min_duration_s": 4.0,
+   "kicker_max_chars": 48,
+   "window_title_max_chars": 60,
+   "match_max_chars": 60,
+   "annotation_label_max_chars": 24,
+   "annotation_title_max_chars": 48,
+   "annotation_body_max_chars": 140,
+   "source_max_chars": 120
   }
  },
  "version": "2.11",

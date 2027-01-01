@@ -5,7 +5,7 @@ sidelined, and slideshow cannot pass as motion (owner orders
 
 Inventory half: contracts.json, templates.tsx TEMPLATES and the
 docs/SCENE-AS-EVENT.md inventory table name exactly the same
-32 templates; classification is 23 kept (14 originals + 9
+35 templates; classification is 26 kept (17 originals + 9
 successors), 1 banned (BarChart, E13+), 8 superseded (E14+);
 every kept template lays out a real golden sample through
 src/layout.mjs (successors under their own name on their
@@ -85,8 +85,8 @@ check("inventory: contracts == templates.tsx == selection table",
       f"doc-extra={sorted(set(doc_names) - contract_names)}")
 kept = {n for n, c in classes.items()
         if c.startswith(("kept-", "successor-"))}
-check("inventory: 32 total = 23 kept + 1 banned + 8 superseded",
-      len(classes) == 32 and len(kept) == 23
+check("inventory: 35 total = 26 kept + 1 banned + 8 superseded",
+      len(classes) == 35 and len(kept) == 26
       and classes.get("BarChart") == "banned"
       and sum(c == "superseded" for c in classes.values()) == 8
       and {n for n, c in classes.items() if c == "superseded"}
@@ -150,8 +150,8 @@ else:
 for res in laid:
     check(f"sample lays out: {res['template']}",
           res["ok"] and res["elements"] > 0, str(res))
-check("samples: every kept template laid out (23 of 23)",
-      len(laid) == 23 and all(x["ok"] for x in laid),
+check("samples: every kept template laid out (26 of 26)",
+      len(laid) == 26 and all(x["ok"] for x in laid),
       f"{sum(x['ok'] for x in laid)} of {len(laid)}")
 
 # ------------------------------------------------------------- motion
@@ -1130,7 +1130,10 @@ _typed = [_vshot("PhotoCard", "A1", 0.0, 5.0, "grey.png"),
           _vshot("HeroObject", "A8", 35.0, 40.0),
           _vshot("DossierCastGrid", "A10", 40.0, 45.0),
           _vshot("PrimaryArtifactCard", "A11", 45.0, 50.0),
-          _vshot("EndCard", "A9", 50.0, 55.0)]
+          _vshot("FlowNetworkDiagram", "A12", 50.0, 55.0),
+          _vshot("MapLocationZoom", "A13", 55.0, 60.0),
+          _vshot("CodeSpecTerminal", "A14", 60.0, 65.0),
+          _vshot("EndCard", "A9", 65.0, 70.0)]
 check("visual allowlist: every typed template passes",
       not _va(_typed).findings and not _va(_typed).incomplete,
       str(_texts(_va(_typed))))
