@@ -20,6 +20,7 @@ import {
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
+import { textLockSpans } from './templates/storytelling/text-lock.mjs';
 import {
   ICONS, ICON_NAMES, STATUS_MARKS, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -6161,10 +6162,28 @@ export function layoutShot(shot, env) {
             || excerpt.lines.some((t) => typeof t !== 'string' || !t.trim())) {
           throw new LimitError(`${shot.shot_id}: source_excerpt.lines must be 1..${L.excerpt_max_lines} non-empty strings`);
         }
-        const hi = excerpt.highlight ?? 0;
-        if (!Number.isInteger(hi) || hi < 0 || hi >= excerpt.lines.length) {
-          throw new LimitError(`${shot.shot_id}: source_excerpt.highlight must index one of its lines`);
+        // TEXT-LOCKED HIGHLIGHT (owner order 2027-01-01, mirror of
+        // Time And Ledger E38 Render #3 fix a): highlight may be the
+        // exact quoted substring (a string). Its character spans are
+        // derived here (text-lock.mjs, one exact occurrence or refuse)
+        // and only those characters carry the marker; every line that
+        // holds a span is set as a highlighted line. The legacy integer
+        // form (a whole line) still renders for sealed episodes; the
+        // validator refuses it from RENDER3_FIXES_FROM_EPISODE.
+        let hi = excerpt.highlight ?? 0;
+        let lockSpans = null;
+        if (typeof excerpt.highlight === 'string') {
+          try {
+            lockSpans = textLockSpans(excerpt.lines, excerpt.highlight);
+          } catch (e) {
+            throw new LimitError(`${shot.shot_id}: source_excerpt ${e.message}`);
+          }
+          hi = null;
+        } else if (!Number.isInteger(hi) || hi < 0 || hi >= excerpt.lines.length) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt.highlight must index one of its lines or be the exact quoted substring`);
         }
+        const isHiLine = (i) => (lockSpans ? lockSpans.some((sp) => sp.line === i) : i === hi);
+        const spansOf = (i) => (lockSpans ? lockSpans.filter((sp) => sp.line === i).map((sp) => ({ start: sp.start, end: sp.end })) : null);
         if (typeof excerpt.citation !== 'string' || !excerpt.citation.trim()) {
           throw new LimitError(`${shot.shot_id}: source_excerpt.citation must be non-empty — the citation stays`);
         }
@@ -6179,7 +6198,7 @@ export function layoutShot(shot, env) {
         const minCtx = G.essential_text_min_px_at_1080 * s;
         const hiMin = Math.max(L.excerpt_highlight_min_px_at_1080, 30) * s;
         const fits = excerpt.lines.map((t, i) => {
-          const isHi = i === hi;
+          const isHi = isHiLine(i);
           const f = fitText(t, {
             fontKey: isHi ? 'garamond700' : 'garamond400',
             startSize: isHi ? L.excerpt_highlight_font_px_at_1080 * s : minCtx,
@@ -6189,7 +6208,7 @@ export function layoutShot(shot, env) {
           if (f.lines && f.lines.length > 1) {
             throw new LimitError(`${shot.shot_id}: source_excerpt line ${i} does not fit one line at a legible size — shorten it`);
           }
-          return { t, isHi, f, fontKey: isHi ? 'garamond700' : 'garamond400' };
+          return { t, isHi, f, fontKey: isHi ? 'garamond700' : 'garamond400', spans: spansOf(i) };
         });
         const citeSize = minCtx;
         const citeFit = fitText(excerpt.citation, {
@@ -6217,7 +6236,17 @@ export function layoutShot(shot, env) {
           const tx = px + padX + rule;
           exEls.push({
             id: `${shot.shot_id}:excerpt-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'excerpt',
-            highlight: x.isHi, ...(x.isHi ? { rule: { x: round2(px + padX - 2 * s), w: round2(rule) } } : {}), text: x.t, fontKey: x.fontKey, fontSize: round2(x.f.size), plate: true,
+            highlight: x.isHi, ...(x.isHi ? { rule: { x: round2(px + padX - 2 * s), w: round2(rule) } } : {}),
+            ...(x.spans && x.spans.length ? {
+              spans: x.spans,
+              // measured extent of each span (registration / overlap
+              // evidence only — the renderer paints the characters)
+              span_boxes: x.spans.map((sp) => ({
+                x: round2(tx + measureText(x.t.slice(0, sp.start), x.fontKey, x.f.size)),
+                w: round2(measureText(x.t.slice(sp.start, sp.end), x.fontKey, x.f.size)),
+              })),
+            } : {}),
+            text: x.t, fontKey: x.fontKey, fontSize: round2(x.f.size), plate: true,
             bbox: { x: round2(tx), y: round2(ly), w: round2(x.f.width + inkOverhang(x.fontKey, x.f.size)), h: round2(x.f.height) },
             frames: exWin,
           });

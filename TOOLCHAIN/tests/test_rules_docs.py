@@ -40,6 +40,7 @@ CLASSIFICATION = {
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
+    'docs/TEMPLATE_ARCHAEOLOGY.md': ('history', 'template archaeology audit record (2027-01-01)'),
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
     'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),

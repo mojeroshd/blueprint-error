@@ -3484,8 +3484,19 @@ def check_slope_time(v, shots, ep_num):
                   f"changed over time", check_id=cid)
         lines = [ln for ln in ch.get("lines") or []
                  if isinstance(ln, dict)]
-        if lines and all(ln.get("before") == ln.get("after")
-                         for ln in lines):
+        if _r3_judged(ep_num):
+            # Render #3 mirror (2027-01-01): decided PER LINE — any one
+            # flat line (identical endpoints) is refused, not only an
+            # all-flat chart.
+            for ln in lines:
+                if ln.get("before") == ln.get("after"):
+                    v.add(f"{sid}: {_r3_era('no flat slope lines')}: line "
+                          f"{ln.get('label')!r} is flat ({ln.get('before')!r}"
+                          f" -> {ln.get('after')!r}) — a line with identical "
+                          f"endpoints shows no change; drop it or state the "
+                          f"number on a NumberCard2", check_id=cid)
+        elif lines and all(ln.get("before") == ln.get("after")
+                           for ln in lines):
             v.add(f"{sid}: {era}: every line is flat (before == after) "
                   f"— a slope chart with no change says nothing; use a "
                   f"NumberCard or a BarChart", check_id=cid)
@@ -3525,6 +3536,13 @@ def check_duplicate_bars(v, shots, ep_num):
                 BC_COMPARISON_TEMPLATES | {"BarChart"}):
             continue
         sid = s.get("shot_id")
+        if s.get("template") == "AreaCompare" and _r3_judged(ep_num):
+            n_items = len(_bc_chart_items(s))
+            if n_items == 2:
+                v.add(f"{sid}: {_r3_era('no 1-vs-1 AreaCompare')}: an "
+                      f"AreaCompare of exactly two items is a filler "
+                      f"comparison — say the two numbers (NumberCard2) or "
+                      f"show the real mechanism", check_id=cid)
         seen = {}
         for it in _bc_chart_items(s):
             lab = it.get("label")
@@ -3563,6 +3581,11 @@ def check_single_chart_centered(v, shots, ep_num):
                   f"left-pinned — set chart.align 'center' so grid + "
                   f"readout sit as one group centred in the 16:9 frame",
                   check_id=cid)
+        if _r3_judged(ep_num):
+            why = waffle_unit_problem(ch)
+            if why:
+                v.add(f"{s.get('shot_id')}: {_r3_era('waffle = percentage')}"
+                      f": {why}", check_id=cid)
 
 
 def _dx_copy_problems(text):
@@ -3716,7 +3739,9 @@ def check_source_excerpt(v, shots, ep_num):
                   f"non-empty lines of the printed passage", check_id=cid)
             continue
         hi = ex.get("highlight", 0)
-        if not isinstance(hi, int) or isinstance(hi, bool) \
+        if isinstance(hi, str):
+            pass  # text-locked form: judged by check_text_locked_highlights
+        elif not isinstance(hi, int) or isinstance(hi, bool) \
                 or not 0 <= hi < len(lines):
             v.add(f"{sid}: {era}: source_excerpt.highlight must index "
                   f"one of its lines", check_id=cid)
@@ -3735,6 +3760,232 @@ def check_delta_fixes(v, shots, ep_num, pool_assets=None):
     check_copy_quality(v, shots, ep_num)
     check_archival_reuse(v, shots, ep_num, pool_assets=pool_assets)
     check_source_excerpt(v, shots, ep_num)
+    check_render3_fixes(v, shots, ep_num)
+
+# ---------------------------------------------------------------------------
+# RENDER #3 MIRROR (owner order 2027-01-01): the Time And Ledger E38
+# Render #3 fixes, mirrored. They bind from RENDER3_FIXES_FROM_EPISODE
+# = 11 — E10 FIU Bridge already rendered (render run 53113295675 built
+# all 19 chunks at 710fbe02), so E11 is the next unrendered episode;
+# E10 and earlier are never newly failed. Each rule rides an existing
+# core check id, so preflight exits 1.
+#
+#   a text lock  a highlight is locked to TEXT. A QuoteCard
+#                source_excerpt.highlight is the exact quoted substring
+#                (a string; one exact occurrence in the excerpt lines;
+#                for a document quote it is the quote itself). A banded
+#                DocPage carries props.text_lock {quote, words|ocr} and
+#                its band_derived is the OCR word-box derivation of that
+#                exact substring (tools/text_lock.py); no OCR words =
+#                refused. Raw highlight pixel coordinates with no text
+#                lock are refused.
+#   b fatigue    quantitative charts (Bar, Line, Slope, AreaCompare,
+#                Donut, Waffle by this repo's names) are at most 25 % of
+#                the shots, never more than 2 in a row; a 1-vs-1
+#                AreaCompare (exactly two items) is refused; a waffle is
+#                a percentage or it is refused; a slope line with
+#                identical endpoints is refused per line (extends
+#                check_slope_time / check_duplicate_bars /
+#                check_single_chart_centered).
+# ---------------------------------------------------------------------------
+RENDER3_FIXES_FROM_EPISODE = 11
+QUANT_CHART_TEMPLATES = frozenset({
+    "BarChart", "LineChart", "AnimatedLineChart", "DualLineChart",
+    "DualLineChart2", "SlopeChart", "SlopeChart2", "AreaCompare",
+    "ShareDonut", "ShareDonut2", "UnitGrid", "UnitGrid2"})
+QUANT_CHART_MAX_SHARE_PCT = 25.0
+QUANT_CHART_MAX_CONSECUTIVE = 2
+#: Highlight geometry keys that are raw pixel/fraction coordinates.
+RAW_HIGHLIGHT_KEYS = ("highlight_box", "highlight_rect", "highlight_boxes",
+                      "highlight_px", "box", "boxes", "rect", "band_derived")
+_WAFFLE_NON_PERCENT_UNITS = re.compile(
+    r"(?i)\b(?:SECONDS?|MINUTES?|HOURS?|DAYS?|WEEKS?|MONTHS?|YEARS?|"
+    r"DECADES?|TONS?|TONNES?|FEET|FT|METERS?|MILES?|PEOPLE|WORKERS?|"
+    r"DEATHS?|LIVES|FLIGHTS?|CYCLES?|LANES?|UNITS?|DOLLARS?|USD|\$)")
+_QUOTE_MARKS = "\"'“”‘’…. "
+
+
+def _r3_judged(ep_num):
+    return ep_num is not None and ep_num >= RENDER3_FIXES_FROM_EPISODE
+
+
+def _r3_era(what):
+    return (f"{what} (render #3 mirror 2027-01-01, from episode "
+            f"{RENDER3_FIXES_FROM_EPISODE})")
+
+
+def waffle_unit_problem(ch):
+    """Why a waffle (UnitGrid/UnitGrid2) chart is not a percentage, or
+    None. A waffle cell is 1 %: total 100, a '%' (or chart.unit '%'/
+    'percent') on its readout, and no other unit named."""
+    if not isinstance(ch, dict):
+        return "waffle chart props missing"
+    states = [ch] + [x for x in (ch.get("states") or []) if isinstance(x, dict)]
+    texts = []
+    for st in states:
+        for k in ("countText", "valueText", "label", "unit"):
+            if isinstance(st.get(k), str):
+                texts.append(st[k])
+    total = ch.get("total")
+    if total != 100:
+        return (f"a waffle is a percentage (100 cells, 1 % each); total "
+                f"{total!r} makes a cell mean something else — use a "
+                f"NumberCard2 or a counted diagram")
+    unit = str(ch.get("unit") or "").strip().lower()
+    hit = next((t for t in texts if _WAFFLE_NON_PERCENT_UNITS.search(t)), None)
+    if hit:
+        return (f"waffle readout {hit!r} names a non-percentage unit — a "
+                f"waffle of months/people/tons is refused; state it as a "
+                f"NumberCard2")
+    if unit not in ("%", "percent", "pct") and not any(
+            "%" in t or re.search(r"(?i)\bper ?cent\b", t) for t in texts):
+        return ("waffle readout carries no '%' (or chart.unit '%') — a "
+                "waffle cell is 1 %; write '41%' or declare chart.unit '%'")
+    return None
+
+
+def check_chart_fatigue(v, shots, ep_num):
+    """Fix b: quantitative charts <= 25 % of shots, never > 2 in a row."""
+    if not _r3_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _r3_era("chart fatigue")
+    seq = [s for s in shots or []
+           if isinstance(s, dict) and s.get("template") != "EndCard"]
+    if not seq:
+        return
+    quant = [s for s in seq if s.get("template") in QUANT_CHART_TEMPLATES]
+    share = 100.0 * len(quant) / len(seq)
+    if share > QUANT_CHART_MAX_SHARE_PCT + 1e-9:
+        v.add(f"{quant[0].get('shot_id')}: {era}: {len(quant)} of "
+              f"{len(seq)} shots ({share:.1f}%) are quantitative charts — "
+              f"at most {QUANT_CHART_MAX_SHARE_PCT:.0f}%; replace the "
+              f"weakest with the document, the mechanism or the people",
+              check_id=cid)
+    run = []
+    for s in seq + [None]:
+        if s is not None and s.get("template") in QUANT_CHART_TEMPLATES:
+            run.append(s)
+            continue
+        if len(run) > QUANT_CHART_MAX_CONSECUTIVE:
+            v.add(f"{run[0].get('shot_id')}: {era}: {len(run)} quantitative "
+                  f"charts in a row ({', '.join(str(x.get('shot_id')) for x in run)})"
+                  f" — never more than {QUANT_CHART_MAX_CONSECUTIVE} "
+                  f"consecutive", check_id=cid)
+        run = []
+
+
+def _strip_quote(text):
+    return _collapse_ws(str(text or "")).strip(_QUOTE_MARKS)
+
+
+def _collapse_ws(text):
+    return re.sub(r"\s+", " ", _unicodedata.normalize("NFC", text)).strip()
+
+
+def _ocr_words(lock, base_dir=None):
+    """(words, why) for a text_lock: inline words, else an OCR file."""
+    words = lock.get("words")
+    if isinstance(words, list):
+        return words, None
+    ocr = lock.get("ocr")
+    if isinstance(ocr, str) and ocr.strip():
+        path = Path(ocr)
+        if not path.is_absolute() and base_dir is not None:
+            path = Path(base_dir) / path
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            return None, f"text_lock.ocr {ocr!r} unreadable ({exc})"
+        words = doc.get("words") if isinstance(doc, dict) else doc
+        return (words, None) if isinstance(words, list) else \
+            (None, f"text_lock.ocr {ocr!r} holds no word list")
+    return None, ("no OCR word boxes (text_lock.words or text_lock.ocr) — "
+                  "a highlight on a scan derives from OCR words matching "
+                  "the exact quote; without them it is refused")
+
+
+def check_text_locked_highlights(v, shots, ep_num, base_dir=None):
+    """Fix a: every highlight is locked to text, never to pixels."""
+    if not _r3_judged(ep_num):
+        return
+    import text_lock as _tl
+    era = _r3_era("text-locked highlight")
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id")
+        tpl = s.get("template")
+        props = s.get("props") if isinstance(s.get("props"), dict) else {}
+        lock = props.get("text_lock")
+        # raw pixel coordinates with no text lock
+        if not isinstance(lock, dict):
+            for key in RAW_HIGHLIGHT_KEYS:
+                if key in props:
+                    v.add(f"{sid}: {era}: props.{key} is a raw highlight "
+                          f"coordinate with no text lock — name the exact "
+                          f"quoted words (props.text_lock) and derive the "
+                          f"box from them", check_id='validator.docpage_band_derivation')
+        ex = props.get("source_excerpt")
+        if isinstance(ex, dict) and "highlight" in ex:
+            hi = ex.get("highlight")
+            if not isinstance(hi, str):
+                v.add(f"{sid}: {era}: source_excerpt.highlight {hi!r} marks "
+                      f"a whole line or a position — write the exact quoted "
+                      f"substring as a string; only its words are "
+                      f"highlighted", check_id='validator.template_contracts')
+            else:
+                try:
+                    _tl.excerpt_spans(ex.get("lines"), hi)
+                except _tl.TextLockError as exc:
+                    v.add(f"{sid}: {era}: source_excerpt {exc}",
+                          check_id='validator.template_contracts')
+                q = props.get("quote")
+                if isinstance(q, dict) and q.get("origin") == "document" \
+                        and isinstance(q.get("text"), str) \
+                        and _strip_quote(q["text"]) != _strip_quote(hi):
+                    v.add(f"{sid}: {era}: the highlighted excerpt words "
+                          f"{_strip_quote(hi)!r} are not the quoted words "
+                          f"{_strip_quote(q['text'])!r} — a document quote "
+                          f"highlights exactly what it quotes, verbatim",
+                          check_id='validator.template_contracts')
+        if tpl == "DocPage" and props.get("passage") is not None:
+            if not isinstance(lock, dict):
+                v.add(f"{sid}: {era}: banded DocPage carries no "
+                      f"props.text_lock {{quote, words|ocr}} — the band is "
+                      f"derived from the OCR words of the exact quote, not "
+                      f"from ink lines or authored pixels",
+                      check_id='validator.docpage_band_derivation')
+                continue
+            words, why = _ocr_words(lock, base_dir)
+            if why:
+                v.add(f"{sid}: {era}: {why}",
+                      check_id='validator.docpage_band_derivation')
+                continue
+            try:
+                want = _tl.derive_band(words, lock.get("quote"),
+                                       lock.get("occurrence"))
+            except _tl.TextLockError as exc:
+                v.add(f"{sid}: {era}: {exc}",
+                      check_id='validator.docpage_band_derivation')
+                continue
+            got = props.get("band_derived")
+            same = isinstance(got, dict) and got.get("method") == want["method"] \
+                and got.get("rect") == want["rect"] \
+                and got.get("lines") == want["lines"]
+            if not same:
+                v.add(f"{sid}: {era}: props.band_derived is not the text-lock "
+                      f"derivation of {want['quote']!r} — record exactly "
+                      f"{json.dumps({k: want[k] for k in ('method', 'rect', 'lines')})}"
+                      f" (tools/text_lock.py band)",
+                      check_id='validator.docpage_band_derivation')
+
+
+def check_render3_fixes(v, shots, ep_num, base_dir=None):
+    """The render #3 mirror rules not already folded into the e10
+    checks (wired in check_delta_fixes and main())."""
+    check_chart_fatigue(v, shots, ep_num)
+    check_text_locked_highlights(v, shots, ep_num, base_dir=base_dir)
 
 
 def _hero_stage_key(st):
@@ -9823,6 +10074,10 @@ def _main_inner(v: Violations) -> int:
         check_duplicate_bars(v, shots, _ep_num)
         check_single_chart_centered(v, shots, _ep_num)
         check_source_excerpt(v, shots, _ep_num)
+        check_chart_fatigue(v, shots, _ep_num)
+    with v.check('validator.docpage_band_derivation'):
+        check_text_locked_highlights(v, shots, _ep_num,
+                                     base_dir=Path(args.shotlist).parent)
     with v.check('validator.asset_binding_audit'):
         check_archival_reuse(v, shots, _ep_num,
                              pool_assets=pool.get("assets", {}))
@@ -10082,7 +10337,12 @@ def _main_inner(v: Violations) -> int:
                       f"(window_gates, check_render)", check_id='validator.docpage_band_derivation')
             passage = props.get("passage")
             band = passage is not None
-            if band:
+            # From RENDER3_FIXES_FROM_EPISODE a text-locked band is
+            # judged by check_text_locked_highlights (OCR words of the
+            # exact quote) — the ink-line derivation it replaces is
+            # not applied to it.
+            if band and not (_r3_judged(_ep_num)
+                             and isinstance(props.get("text_lock"), dict)):
                 with v.check('validator.docpage_band_derivation'):
                     check_band_derived(
                         v, sid, passage,
