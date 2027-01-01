@@ -3704,6 +3704,22 @@ function buildTimeBreakdown2(shot, ctx, plot, L) {
   return { rows: rows.map((r, ri) => ({ rects: r.rects, markers: rowMarkers[ri] })), labels: [...labels, ...markerLabels], legendRows };
 }
 
+// SINGLE-CHART CENTRING (owner order 2026-12-31, e10 delta fix 4):
+// a unit grid (waffle) was left-pinned to the plot edge with its
+// count readout beside it, leaving the right of the 16:9 frame
+// empty. With chart.align 'center' (required by the validator from
+// Episode 10) the grid + gap + readout is ONE group centred on the
+// frame's vertical axis, clamped inside the plot. Absent = the
+// legacy left-pinned origin (sealed episodes and goldens unchanged).
+function unitGridOriginX(shot, ctx, plot, side, readoutW) {
+  const c = shot.props.chart;
+  if (c.align === undefined || c.align === null || c.align === 'left') return plot.x;
+  if (c.align !== 'center') throw new LimitError(`${shot.shot_id}: ${shot.template} chart.align must be 'center' or 'left'`);
+  const groupW = side + 42 * ctx.s + readoutW;
+  const x = ctx.W / 2 - groupW / 2;
+  return Math.min(Math.max(x, plot.x), plot.x + plot.w - groupW);
+}
+
 function buildUnitGrid(shot, ctx, plot, L) {
   const { s } = ctx;
   const c = shot.props.chart;
@@ -3720,7 +3736,10 @@ function buildUnitGrid(shot, ctx, plot, L) {
   const side = Math.min(plot.h, plot.w * 0.56);
   const cell = side / n;
   const gap = Math.max(2 * s, cell * 0.1);
-  const gx = plot.x;
+  const countSize = L.count_font_px_at_1080 * s;
+  const countH = countSize * FONT_METRICS.playfair900.line_height;
+  const countW = measureText(c.countText, 'playfair900', countSize);
+  const gx = unitGridOriginX(shot, ctx, plot, side, countW);
   const gy = plot.y + (plot.h - side) / 2;
   const cells = [];
   for (let i = 0; i < c.total; i++) {
@@ -3732,9 +3751,6 @@ function buildUnitGrid(shot, ctx, plot, L) {
       on: i < c.highlighted,
     });
   }
-  const countSize = L.count_font_px_at_1080 * s;
-  const countH = countSize * FONT_METRICS.playfair900.line_height;
-  const countW = measureText(c.countText, 'playfair900', countSize);
   const rx = gx + side + 42 * s;
   if (rx + countW > plot.x + plot.w) throw new LimitError(`${shot.shot_id}: UnitGrid count readout does not fit beside the grid`);
   const labels = [chartLabel(c.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left', 'value-label')];
@@ -3791,7 +3807,8 @@ function buildUnitGrid2(shot, ctx, plot, L) {
   const side = Math.min(plot.h, plot.w * 0.56);
   const cell = side / n;
   const gap = Math.max(2 * s, cell * 0.1);
-  const gx = plot.x;
+  const readoutW = Math.max(...states.map((st) => measureText(st.countText, 'playfair900', L.count_font_px_at_1080 * s)));
+  const gx = unitGridOriginX(shot, ctx, plot, side, readoutW);
   const gy = plot.y + (plot.h - side) / 2;
   const settled = states[states.length - 1];
   const cells = [];
@@ -6068,9 +6085,19 @@ export function layoutShot(shot, env) {
       // horizon line at ~0.68 H, and a lower seat would put the
       // quote on/under that line — so an asset-less card always
       // centres at 0.47 H, above the horizon (owner 2026-12-27).
-      const by = (q.zone === 'lower' && shot.asset)
-        ? H * 0.68 - totalH / 2
-        : H * 0.47 - totalH / 2;
+      // A QuoteCard carrying a source excerpt (e10 delta fix 7)
+      // seats its quote higher (0.34 H) so the readable excerpt
+      // panel sits beneath it; without one the seat is unchanged.
+      const excerpt = shot.props.source_excerpt;
+      const hasExcerpt = excerpt !== undefined && excerpt !== null;
+      if (hasExcerpt && q.zone === 'lower') {
+        throw new LimitError(`${shot.shot_id}: a QuoteCard with source_excerpt seats its quote high — drop quote.zone 'lower'`);
+      }
+      const by = hasExcerpt
+        ? H * 0.34 - totalH / 2
+        : (q.zone === 'lower' && shot.asset)
+          ? H * 0.68 - totalH / 2
+          : H * 0.47 - totalH / 2;
       // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
       // build — the NumberCard/KineticStatement principle): the
       // quote and the attribution each get a plate hugging that
@@ -6113,6 +6140,106 @@ export function layoutShot(shot, env) {
       // chip never carries the reading: a full-frame or
       // reading-size scan is refused by the validator from
       // Episode 10. Optional; absent = layout unchanged.
+      // SOURCE EXCERPT (owner order 2026-12-31, e10 delta fix 7;
+      // amends the RULES S23 source_chip): the tiny corner scan
+      // thumbnail read as noise. The provenance is now a clean,
+      // readable excerpt of the source typeset in code — 1..3
+      // lines of the printed passage with ONE highlighted line
+      // (the quoted sentence) at >= excerpt_highlight_min_px_at_1080
+      // (36 px, above the owner's 30 px floor), context lines at the
+      // essential-text floor, and the citation kept beneath. It is
+      // centred under the quote on its own plate with an amber rule
+      // marking the highlighted line. A chip and an excerpt never
+      // ride together.
+      if (hasExcerpt) {
+        const chipToo = shot.props.source_chip;
+        if (chipToo !== undefined && chipToo !== null) {
+          throw new LimitError(`${shot.shot_id}: QuoteCard carries source_excerpt and source_chip — the excerpt replaces the chip`);
+        }
+        if (typeof excerpt !== 'object' || !Array.isArray(excerpt.lines)
+            || excerpt.lines.length < 1 || excerpt.lines.length > L.excerpt_max_lines
+            || excerpt.lines.some((t) => typeof t !== 'string' || !t.trim())) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt.lines must be 1..${L.excerpt_max_lines} non-empty strings`);
+        }
+        const hi = excerpt.highlight ?? 0;
+        if (!Number.isInteger(hi) || hi < 0 || hi >= excerpt.lines.length) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt.highlight must index one of its lines`);
+        }
+        if (typeof excerpt.citation !== 'string' || !excerpt.citation.trim()) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt.citation must be non-empty — the citation stays`);
+        }
+        if (excerpt.citation.length > L.chip_citation_max_chars) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt citation over ${L.chip_citation_max_chars} chars`);
+        }
+        const capW = W * L.excerpt_width_frac;
+        const padX = 28 * s;
+        const padY = 20 * s;
+        const rule = 6 * s;
+        const lineGap = 8 * s;
+        const minCtx = G.essential_text_min_px_at_1080 * s;
+        const hiMin = Math.max(L.excerpt_highlight_min_px_at_1080, 30) * s;
+        const fits = excerpt.lines.map((t, i) => {
+          const isHi = i === hi;
+          const f = fitText(t, {
+            fontKey: isHi ? 'garamond700' : 'garamond400',
+            startSize: isHi ? L.excerpt_highlight_font_px_at_1080 * s : minCtx,
+            minSize: isHi ? hiMin : minCtx,
+            maxWidth: capW - 2 * padX - rule, maxLines: 1,
+          });
+          if (f.lines && f.lines.length > 1) {
+            throw new LimitError(`${shot.shot_id}: source_excerpt line ${i} does not fit one line at a legible size — shorten it`);
+          }
+          return { t, isHi, f, fontKey: isHi ? 'garamond700' : 'garamond400' };
+        });
+        const citeSize = minCtx;
+        const citeFit = fitText(excerpt.citation, {
+          fontKey: 'garamond400', startSize: citeSize, minSize: citeSize,
+          maxWidth: capW - 2 * padX, maxLines: 1,
+        });
+        const innerW = Math.max(...fits.map((x) => x.f.width + inkOverhang(x.fontKey, x.f.size)), citeFit.width) + rule;
+        const panelW = innerW + 2 * padX;
+        const linesH = fits.reduce((a, x) => a + x.f.height, 0) + lineGap * (fits.length - 1);
+        const panelH = linesH + lineGap * 2 + citeFit.height + 2 * padY;
+        const px = (W - panelW) / 2;
+        const quoteBottom = by + totalH + (shot.asset ? 22 * s : 0);
+        const py = quoteBottom + 40 * s;
+        if (py + panelH > H - safe.y) {
+          throw new LimitError(`${shot.shot_id}: source_excerpt panel runs past the bottom safe margin — fewer or shorter lines`);
+        }
+        const exWin = excerpt.reveal ? frames(env.fps, excerpt.reveal[0], excerpt.out ?? shot.duration_s) : frames(env.fps, win.rs, win.out);
+        const exEls = [{
+          id: `${shot.shot_id}:excerpt-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, role: 'excerpt-plate',
+          bbox: { x: round2(px), y: round2(py), w: round2(panelW), h: round2(panelH) },
+          frames: exWin,
+        }];
+        let ly = py + padY;
+        for (const [i, x] of fits.entries()) {
+          const tx = px + padX + rule;
+          exEls.push({
+            id: `${shot.shot_id}:excerpt-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'excerpt',
+            highlight: x.isHi, ...(x.isHi ? { rule: { x: round2(px + padX - 2 * s), w: round2(rule) } } : {}), text: x.t, fontKey: x.fontKey, fontSize: round2(x.f.size), plate: true,
+            bbox: { x: round2(tx), y: round2(ly), w: round2(x.f.width + inkOverhang(x.fontKey, x.f.size)), h: round2(x.f.height) },
+            frames: exWin,
+          });
+          ly += x.f.height + lineGap;
+        }
+        exEls.push({
+          id: `${shot.shot_id}:excerpt-citation`, shot_id: shot.shot_id, kind: 'text', role: 'excerpt-citation',
+          text: excerpt.citation, fontKey: 'garamond400', fontSize: round2(citeFit.size), plate: true, align: 'right',
+          bbox: { x: round2(px + panelW - padX - citeFit.width), y: round2(ly + lineGap), w: round2(citeFit.width), h: round2(citeFit.height) },
+          frames: exWin,
+        });
+        const panel = exEls[0].bbox;
+        for (const e of elements) {
+          if (e.shot_id !== shot.shot_id || !['text', 'plate', 'credit'].includes(e.kind)) continue;
+          const dx = Math.min(panel.x + panel.w, e.bbox.x + e.bbox.w) - Math.max(panel.x, e.bbox.x);
+          const dy = Math.min(panel.y + panel.h, e.bbox.y + e.bbox.h) - Math.max(panel.y, e.bbox.y);
+          if (dx > 0.01 && dy > 0.01) {
+            throw new LimitError(`${shot.shot_id}: source_excerpt panel overlaps ${e.id} — shorten the quote or the excerpt`);
+          }
+        }
+        elements.push(...exEls);
+      }
       const chip = shot.props.source_chip;
       if (chip !== undefined && chip !== null) {
         if (typeof chip !== 'object' || typeof chip.file !== 'string' || !chip.file.trim()

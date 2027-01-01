@@ -32,7 +32,7 @@
 // own modules, imported directly (one definition, no drift).
 import { FONT_METRICS } from './font-metrics.mjs';
 import { CH, MARKER_GEOMETRY, markerReach } from './chart.mjs';
-import { valueTextConsistent } from './format.mjs';
+import { valueTextConsistent, formatAxisTick } from './format.mjs';
 
 const r2 = (x) => Math.round(x * 100) / 100;
 
@@ -82,14 +82,8 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
     }
     return 10 * m;
   }
-  const tickText = (v, unit) => {
-    const t = Number.isInteger(v)
-      ? Math.abs(v) >= 1000
-        ? v.toLocaleString('en-US')
-        : String(v)
-      : String(Math.round(v * 100) / 100);
-    return unit ? `${unit}${t}` : t;
-  };
+  // One shared broadcast-style formatter (format.mjs): $2B, 200%.
+  const tickText = (v, unit) => formatAxisTick(v, unit);
 
   function buildAnimatedLineChart(shot, ctx, plot, L) {
     const { s } = ctx;

@@ -46,7 +46,7 @@ export type ShotData = {
 type El = {
   id: string; kind: string; role?: string; text?: string;
   fontKey?: string; fontSize?: number; plate?: boolean; frosted?: boolean;
-  file?: string;
+  file?: string; highlight?: boolean;
   bbox: { x: number; y: number; w: number; h: number };
   frames: { from: number; to: number };
 };
@@ -874,6 +874,22 @@ const ChipEl: React.FC<{ el: El }> = ({ el }) => {
   );
 };
 
+const ExcerptLine: React.FC<{ el: El }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const r = (el as any).rule as { x: number; w: number } | undefined;
+  return (
+    <>
+      {el.highlight && r ? (
+        <div style={{
+          position: 'absolute', left: r.x, top: el.bbox.y, width: r.w, height: el.bbox.h,
+          background: BP_AMBER, opacity: elOpacity(frame, el, 6, 4),
+        }} />
+      ) : null}
+      <TextEl el={el} color={el.highlight ? INK : MUTED} />
+    </>
+  );
+};
+
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   // Per-element plates (post-E8 fix build): quote and attribution
@@ -887,6 +903,12 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   // small, as provenance, with its citation — never the reading.
   const chip = elements.find((e) => e.kind === 'chip');
   const cite = pick(elements, 'text', 'chip-citation');
+  // Source excerpt (e10 delta fix 7, amends S23's chip): the
+  // passage typeset readable on its own plate, the quoted line
+  // highlighted (700 weight, INK, amber rule), context MUTED,
+  // citation kept beneath.
+  const excerptLines = elements.filter((e) => e.kind === 'text' && e.role === 'excerpt');
+  const excerptCite = pick(elements, 'text', 'excerpt-citation');
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} />
@@ -897,6 +919,8 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {attr ? <TextEl el={attr} color={BP_AMBER} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
       {chip ? <ChipEl el={chip} /> : null}
       {cite ? <TextEl el={cite} color={MUTED} align="right" /> : null}
+      {excerptLines.map((e) => <ExcerptLine key={e.id} el={e} />)}
+      {excerptCite ? <TextEl el={excerptCite} color={MUTED} align="right" /> : null}
       <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
