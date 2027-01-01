@@ -59,6 +59,16 @@ film (frames + timing), before owner viewing.
    `carried: true` (no `at`, complete from frame one), at least one
    new stage animating in per appearance, never stepping back, and
    nothing after failure (docs/SCENE-AS-EVENT.md "Hero Object").
+   **Storytelling cards (owner 2027-01-01):** a people / cast
+   breakdown is a `DossierCastGrid` (2-5 named people: role, one key
+   fact, optional status badge and archival portrait — a monogram
+   stands in when none is pooled; spotlight each person on the beat
+   the line names them). A tweet, email, headline or court /
+   engineering filing shown as the evidence is a `PrimaryArtifactCard`
+   with the artifact's exact words and the spoken phrase highlighted
+   (the phrase must occur in the text; crimson for the damning line).
+   Neither takes a shot asset or credit: the source line is
+   `props.source` (docs/SCENE-AS-EVENT.md "Storytelling templates").
 
 9. **Retention upgrades (owner 2026-12-25; narration half in
    docs/STORY_FORMAT.md, scene half in docs/SCENE-AS-EVENT.md).**

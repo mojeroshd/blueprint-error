@@ -140,6 +140,8 @@ same-template run), that machine check also applies.
 | LineChart | kept-used | 0 | 0 | 2 | one series over time |
 | AnimatedLineChart | kept-used | 2 | 0 | 0 | series drawn on its spoken beats |
 | HeroObject | kept-unused | 0 | 0 | 0 | the episode's hero object, 2.5D: a structural cross-section walking load -> stress -> crack -> failure, or a Living Ledger whose claim-bound entries flow between accounts |
+| DossierCastGrid | kept-unused | 0 | 0 | 0 | a people / cast breakdown: 2..5 named people (the inner circle, the board, the defendants), each with role, one key fact and an optional status badge; archival portrait optional (monogram fallback); timed spotlight cues walk the narration from person to person |
+| PrimaryArtifactCard | kept-unused | 0 | 0 | 0 | a primary artifact shown verbatim: a tweet/post, an email, a newspaper headline, or a court / engineering filing, with the spoken phrase highlighted on the artifact's exact words (never guessed) |
 | AreaCompare | kept-unused | 0 | 0 | 0 | two magnitudes as areas (promised vs present) |
 | MoneyFlow2 | successor-unused | 0 | 0 | 0 | money flowing between named parties (Sankey) |
 | DualLineChart2 | successor-unused | 0 | 0 | 0 | two series diverging/converging |
@@ -159,11 +161,12 @@ same-template run), that machine check also applies.
 | UnitGrid | superseded | 0 | 0 | 0 | never from E14; use UnitGrid2 |
 | TimelineChart | superseded | 0 | 0 | 0 | never from E14; use TimelineChart2 |
 
-Kept templates: 21 (12 kept + 9 successors); banned 1,
-superseded 8 — 30 total. No kept template is deleted: the
-unused nine (MapShot, NumberCard, AreaCompare, MoneyFlow2,
+Kept templates: 23 (14 kept + 9 successors); banned 1,
+superseded 8 — 32 total (HeroObject 2026-12-30; DossierCastGrid and
+PrimaryArtifactCard 2027-01-01). No kept template is deleted: the
+unused ones (MapShot, NumberCard, AreaCompare, MoneyFlow2,
 DualLineChart2, WaterfallChart2, SlopeChart2, ShareDonut2,
-TimeBreakdown2) each render from their golden sample (layout
+TimeBreakdown2, HeroObject, DossierCastGrid, PrimaryArtifactCard) each render from their golden sample (layout
 proof in CI; successors share their original's golden props
 under the successor name, the edge-grid contract) and are
 selection-listed above. Banned/superseded names stay in the
@@ -194,6 +197,49 @@ rectangle overlap (layout.mjs assertEventClearance, mirrored in
 tools/event_overlap.py). The one motion gate (asset_mix) counts a
 connected hero diagram as motion/data-viz. First use: E21 S9 loop,
 S31 chain, S78 web (S74 dials is a deleted class, to be rebuilt).
+
+## Storytelling templates (DossierCastGrid, PrimaryArtifactCard — owner order 2027-01-01)
+
+Two self-painting structured graphics from the storytelling registry
+(`src/templates/storytelling/`), registered as shot templates: no
+shot `asset`, no free-text `credit` (the attribution line renders
+from `props.source`; portrait credits go there too), no event props.
+Cues are integer frames at 30 fps inside the shot. Layout computes
+every box and wrapped line (`story-geometry.mjs`) and the component
+paints exactly those, so the phone floors (36 px essential, 30 px
+attribution), the 64 px safe margin and the fail-closed fit apply
+as everywhere else; an over-long prop set refuses instead of
+clipping — shorten the copy or (cast) switch `layout`.
+
+- **`DossierCastGrid`** — pick it for a people / cast breakdown.
+  `props = {title, kicker?, members: [{name, role, keyFact,
+  photoSrc?, status?: {label, tone crimson|gold|neutral|cream}}]
+  (2..5), layout?: grid|sequential, spotlight?: [{fromFrame,
+  index|null}] (strictly increasing) | activeIndex?, holdFrames?,
+  revealDelay?, staggerFrames?, source}`. `photoSrc` is a bare pool
+  file name under `img/`; omitted or failing to load, the card
+  paints a deterministic monogram (initials + a shade hashed from
+  the name) and the render never waits on it. Grid for up to 4 with
+  room; 5 cards are narrow (two-line badges) — use `sequential` for
+  long copy. Spotlight a person on the beat the narration names
+  them.
+- **`PrimaryArtifactCard`** — pick it for a tweet, an email, a
+  headline or a court / engineering filing shown as the evidence.
+  `props = {variant tweet|email|headline|court_filing, text (the
+  artifact's exact words), highlightPhrase?, highlightOccurrence?,
+  highlightColor? gold|crimson, highlightStartFrame?,
+  highlightDurationFrames?, <variant fields>, source}`. The phrase
+  must occur in `text` (exact substring; a case-insensitive match is
+  accepted and paints the artifact's own characters); a phrase that
+  is not there refuses. Crimson for the damning line, gold for the
+  neutral key line. Engineering filings (NTSB dockets, inspection
+  reports) use `court_filing` with the agency in `court` and the
+  docket in `caseNumber`.
+
+Both count toward the 4 distinct animated templates; neither is a
+motion/data-viz shot for the director's motion quota, and the
+artifact card (a document card, like QuoteCard) does not satisfy the
+animated-opening rule. Typed non-photo for the visual allowlist.
 
 ## Hero Object template (HeroObject, owner order 2026-12-30)
 

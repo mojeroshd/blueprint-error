@@ -206,7 +206,8 @@ the music balance (REL −21.0 dB ±1.0).
   shotlist unless every shot template is typed, either a photo
   template (PhotoCard / PhotoFull / PhotoSplit, each binding a
   raster) or an explicit non-photo component (charts, HeroObject,
-  NumberCard, KineticStatement, QuoteCard, MapShot, EndCard).
+  NumberCard, KineticStatement, QuoteCard, MapShot, EndCard,
+  DossierCastGrid, PrimaryArtifactCard).
   DocPage is in neither list: the positive visual spec's document
   format (1) below refuses it from Episode 10. Photo quality and
   pacing are NOT judged here (owner dedupe 2026-12-30): the unified
@@ -296,6 +297,8 @@ Data-to-template map — which data goes to which template:
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
 | a document is the evidence | QuoteCard + `props.source_chip` (verbatim line typeset, scan as a small chip; DocPage only before Episode 10) |
 | verbatim words are the evidence | QuoteCard |
+| a tweet/post, an email, a newspaper headline or a court / engineering filing is the evidence | PrimaryArtifactCard (the artifact's exact words, spoken phrase highlighted — never guessed) |
+| a people / cast breakdown (2–5 named people, role, key fact, status) | DossierCastGrid (portrait optional: monogram fallback; spotlight on the spoken beat) |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (30% cap from Episode 10; 55% E08–E09; 70% before) |

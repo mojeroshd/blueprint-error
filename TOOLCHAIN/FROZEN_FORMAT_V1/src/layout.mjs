@@ -21,6 +21,7 @@ import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
 import { textLockSpans } from './templates/storytelling/text-lock.mjs';
+import { STORY_FPS, createStoryGeometry, effectiveCues } from './templates/storytelling/story-geometry.mjs';
 import {
   ICONS, ICON_NAMES, STATUS_MARKS, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -882,6 +883,20 @@ const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText,
 // template (2.5D cross_section failure progression / Living
 // Ledger money flow) lives in src/hero-object.mjs, same factory.
 const { buildHeroObject } = createHeroObjectBuilder({ measureText, LimitError, chartLabel });
+// Storytelling shot templates (owner 2027-01-01): DossierCastGrid and
+// PrimaryArtifactCard. ONE geometry instance, shared with the React
+// components (src/templates/storytelling/*.tsx import it from here),
+// so the boxes layout registers and judges are the boxes painted.
+const STORY_GEOMETRY = createStoryGeometry({ measureText, wrapText, FONT_METRICS, LimitError, G });
+export const STORY_TEMPLATES = new Set(['DossierCastGrid', 'PrimaryArtifactCard']);
+/** Geometry of a DossierCastGrid (props as the component takes them). */
+export function dossierGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.dossierGeometry(props, env, templateLimits('DossierCastGrid') ?? {});
+}
+/** Geometry of a PrimaryArtifactCard (props as the component takes them). */
+export function artifactGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.artifactGeometry(props, env, templateLimits('PrimaryArtifactCard') ?? {});
+}
 
 // Pushes photo + chart plate + optional title (+ optional bottom
 // caption), returns { plot, win } for the caller's geometry builder.
@@ -1146,7 +1161,30 @@ const ELEMENT_REGISTRATION_ROLES = {
   // that declare an event prop.
   icon: 'event-icon', 'diagram-node': 'event-node', 'diagram-edge': 'event-edge',
   'diagram-lift': 'occluder', 'compare-bar': 'event-bar',
+  // Storytelling shot templates (owner 2027-01-01): the self-painting
+  // host; its text lines and portraits register as internal records.
+  story: 'story-host',
 };
+
+// Internal registration of a storytelling element: every painted text
+// block (role = its label role) and every portrait/avatar box.
+function storyRegistration(shot, el) {
+  const out = [];
+  const g = el.geometry ?? {};
+  (g.labels ?? []).forEach((l, i) => {
+    out.push({ id: `${el.id}:label-${i}`, shot_id: shot.shot_id, kind: 'story-label', role: `story-${l.role}`,
+      space: 'frame', bbox: { x: l.x, y: l.y, w: l.w, h: l.h }, frames: el.frames, basis: 'story-geometry' });
+  });
+  const boxes = [];
+  if (g.grid) g.grid.cards.forEach((c, i) => boxes.push([`portrait-${i}`, c.portrait]));
+  if (g.sequential) boxes.push(['portrait', g.sequential.portrait]);
+  if (g.card) boxes.push(['card', g.card]);
+  for (const [k, b] of boxes) {
+    out.push({ id: `${el.id}:${k}`, shot_id: shot.shot_id, kind: 'story-surface', role: 'story-surface',
+      space: 'frame', bbox: { x: b.x, y: b.y, w: b.w, h: b.h }, frames: el.frames, basis: 'story-geometry' });
+  }
+  return out;
+}
 
 function regBox(o) {
   return { x: o.x, y: o.y, w: o.w, h: o.h };
@@ -1430,6 +1468,7 @@ export function registrationFor(shot, elements) {
       records.push(...cr.records);
       for (const r of cr.residuals) residuals.push({ ...r, elementId: el.id });
     }
+    if (el.kind === 'story') records.push(...storyRegistration(shot, el));
   }
   return { registration: records, registration_residuals: residuals };
 }
@@ -1461,6 +1500,9 @@ export function assertRegistrationComplete(shotId, elements, registration, resid
     }
   }
   for (const el of elements) {
+    if (el.kind === 'story' && !registration.some((r) => r.id.startsWith(el.id + ':'))) {
+      throw new LimitError(`${shotId}: storytelling element ${el.id} registered no internal drawables — registration is incomplete`);
+    }
     if (el.kind !== 'chart') continue;
     const internal = registration.some((r) => r.id.startsWith(el.id + ':'));
     const named = (residuals ?? []).some((r) => r.elementId === el.id);
@@ -5014,6 +5056,12 @@ export function assertPaintedText(shotId, elements, ctx) {
       check(e.id, e.bbox, e.fontSize, true);
     } else if (e.kind === 'text' && e.text !== undefined) {
       check(e.id, e.bbox, e.fontSize, e.role === 'attribution');
+    } else if (e.kind === 'story' && e.geometry) {
+      // Storytelling templates: every painted line block, the
+      // attribution line judged at the credit/attribution floor.
+      for (const l of e.geometry.labels ?? []) {
+        check(`${e.id}:${l.role} ${JSON.stringify(l.text)}`, l, l.size, l.attribution === true);
+      }
     } else if (e.kind === 'chart' && e.geometry) {
       const walk = (node) => {
         if (!node || typeof node !== 'object') return;
@@ -5031,6 +5079,70 @@ export function assertPaintedText(shotId, elements, ctx) {
       walk(e.geometry);
     }
   }
+}
+
+// Storytelling shot templates (owner 2027-01-01). The component
+// paints its own backdrop, header, cards and attribution from the
+// shared geometry; the shot carries no asset and no free-text credit
+// (portraits/avatars ride in props, credits in props.source), no event
+// props, and every frame cue inside the shot.
+function layoutStoryShot(shot, ctx, elements, L, credit) {
+  const sid = shot.shot_id;
+  const tpl = shot.template;
+  const p = shot.props ?? {};
+  if (shot.asset) throw new LimitError(`${sid}: ${tpl} takes no shot asset — it paints its own backdrop; portraits/avatars are props (file names under img/)`);
+  if (credit || shot.credit) throw new LimitError(`${sid}: ${tpl} carries no free-text credit — its attribution line renders from props.source`);
+  if (hasEventProps(shot)) throw new LimitError(`${sid}: ${tpl} does not paint the event layer (diagram/compare/parallax/camera_path)`);
+  if (ctx.fps !== STORY_FPS) throw new LimitError(`${sid}: ${tpl} frame cues are authored at ${STORY_FPS} fps (env fps ${ctx.fps})`);
+  const dur = Math.round(shot.duration_s * ctx.fps);
+  if (L.min_duration_s !== undefined && shot.duration_s < L.min_duration_s - 1e-6) {
+    throw new LimitError(`${sid}: ${tpl} holds ${shot.duration_s}s < ${L.min_duration_s}s — the card must be readable`);
+  }
+  const frameCue = (v, what) => {
+    if (v === undefined || v === null) return;
+    if (!Number.isInteger(v) || v < 0 || v >= dur) throw new LimitError(`${sid}: ${tpl} ${what}=${v} must be an integer frame inside the shot [0, ${dur})`);
+  };
+  let geometry;
+  const env = { width: ctx.W, height: ctx.H };
+  if (tpl === 'DossierCastGrid') {
+    if (!p.title) throw new LimitError(`${sid}: DossierCastGrid requires props.title`);
+    if (!p.source) throw new LimitError(`${sid}: DossierCastGrid requires props.source (the attribution line; portrait credits go here)`);
+    geometry = STORY_GEOMETRY.dossierGeometry(p, env, L);
+    const n = p.members.length;
+    for (const k of ['revealDelay', 'staggerFrames']) frameCue(p[k], k);
+    if (p.holdFrames !== undefined && !(Number.isInteger(p.holdFrames) && p.holdFrames > 0)) throw new LimitError(`${sid}: DossierCastGrid holdFrames must be a positive integer`);
+    if (p.activeIndex !== undefined && p.activeIndex !== null && !(Number.isInteger(p.activeIndex) && p.activeIndex >= 0 && p.activeIndex < n)) {
+      throw new LimitError(`${sid}: DossierCastGrid activeIndex ${p.activeIndex} is not a member index`);
+    }
+    if (p.spotlight !== undefined) {
+      if (!Array.isArray(p.spotlight)) throw new LimitError(`${sid}: DossierCastGrid spotlight must be a list of cues`);
+      let prev = -1;
+      p.spotlight.forEach((c, i) => {
+        frameCue(c.fromFrame, `spotlight[${i}].fromFrame`);
+        if (c.fromFrame <= prev) throw new LimitError(`${sid}: DossierCastGrid spotlight cues must run in strictly increasing fromFrame order`);
+        prev = c.fromFrame;
+        if (c.index !== null && !(Number.isInteger(c.index) && c.index >= 0 && c.index < n)) {
+          throw new LimitError(`${sid}: DossierCastGrid spotlight[${i}].index ${c.index} is not a member index (null = nobody)`);
+        }
+      });
+    }
+    geometry.cues = effectiveCues(p, n);
+  } else {
+    if (!p.source) throw new LimitError(`${sid}: PrimaryArtifactCard requires props.source (the attribution line)`);
+    geometry = STORY_GEOMETRY.artifactGeometry(p, env, L);
+    frameCue(p.highlightStartFrame, 'highlightStartFrame');
+    if (p.highlightDurationFrames !== undefined && !(Number.isInteger(p.highlightDurationFrames) && p.highlightDurationFrames > 0)) {
+      throw new LimitError(`${sid}: PrimaryArtifactCard highlightDurationFrames must be a positive integer`);
+    }
+    const hs = p.highlightStartFrame ?? 36;
+    const hd = p.highlightDurationFrames ?? 30;
+    if (p.highlightPhrase && hs + hd > dur) throw new LimitError(`${sid}: PrimaryArtifactCard highlight ends at frame ${hs + hd}, after the shot (${dur} frames)`);
+  }
+  elements.push({
+    id: `${sid}:story`, shot_id: sid, kind: 'story', storyKind: tpl,
+    bbox: { x: 0, y: 0, w: ctx.W, h: ctx.H }, frames: frames(ctx.fps, 0, shot.duration_s), plate: false,
+    geometry,
+  });
 }
 
 export function layoutShot(shot, env) {
@@ -6793,6 +6905,11 @@ export function layoutShot(shot, env) {
       pushChart(shot, ctx, elements, 'TimelineChart2', plot, win, geometry);
       break;
     }
+    case 'DossierCastGrid':
+    case 'PrimaryArtifactCard': {
+      layoutStoryShot(shot, ctx, elements, L, credit);
+      break;
+    }
     default:
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
@@ -6840,7 +6957,7 @@ export function validateTransitions(shots, env) {
     const win = Math.round(tr.dur_s * env.fps);
     const inc = layoutShot(shots[i], env).elements;
     for (const e of inc) {
-      if (['text', 'plate', 'diagram-node', 'diagram-edge', 'compare-bar'].includes(e.kind) && e.frames.from < win) {
+      if (['text', 'plate', 'diagram-node', 'diagram-edge', 'compare-bar', 'story'].includes(e.kind) && e.frames.from < win) {
         throw new LimitError(`${sid}: TRANSITION-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) appears at frame ${e.frames.from}, inside the ${tr.kind} window (${win} frames) — text would cross-fade over the outgoing shot; reveal it after the transition`);
       }
     }

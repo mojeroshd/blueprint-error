@@ -253,6 +253,30 @@ export const LIMITS = {
    "title_min_font_px_at_1080": 36,
    "value_font_px_at_1080": 40,
    "value_max_chars": 10
+  },
+  "DossierCastGrid": {
+   "min_members": 2,
+   "max_members": 5,
+   "min_duration_s": 4.0,
+   "min_portrait_px_at_1080": 150,
+   "title_max_chars": 60,
+   "kicker_max_chars": 48,
+   "name_max_chars": 40,
+   "role_max_chars": 60,
+   "fact_max_chars": 110,
+   "status_max_chars": 18,
+   "source_max_chars": 120
+  },
+  "PrimaryArtifactCard": {
+   "min_duration_s": 4.0,
+   "text_max_chars": 420,
+   "phrase_max_chars": 160,
+   "field_max_chars": 90,
+   "source_max_chars": 110,
+   "tweet_max_lines": 7,
+   "email_max_lines": 9,
+   "headline_max_lines": 3,
+   "filing_max_lines": 7
   }
  },
  "version": "2.11",

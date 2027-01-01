@@ -1598,6 +1598,91 @@
      ]
     }
    }
+  },
+  {
+   "shot_id": "G-DossierCastGrid",
+   "template": "DossierCastGrid",
+   "duration_s": 9,
+   "props": {
+    "kicker": "United States v. Bankman-Fried",
+    "title": "The inner circle",
+    "layout": "grid",
+    "members": [
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder & CEO, FTX",
+      "keyFact": "Convicted on all seven counts, Nov 2023",
+      "status": {
+       "label": "25 years",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Caroline Ellison",
+      "role": "CEO, Alameda Research",
+      "keyFact": "Cooperated and testified for three days",
+      "status": {
+       "label": "2 years",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Gary Wang",
+      "role": "Co-founder & CTO, FTX",
+      "keyFact": "Wrote the code that let Alameda go negative",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Director of Engineering",
+      "keyFact": "Pleaded guilty to six counts, Feb 2023",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 0,
+      "index": null
+     },
+     {
+      "fromFrame": 80,
+      "index": 0
+     },
+     {
+      "fromFrame": 140,
+      "index": 1
+     },
+     {
+      "fromFrame": 200,
+      "index": null
+     }
+    ],
+    "source": "Source: U.S. Department of Justice, SDNY sentencing records, 2024"
+   }
+  },
+  {
+   "shot_id": "G-PrimaryArtifactCard",
+   "template": "PrimaryArtifactCard",
+   "duration_s": 6,
+   "props": {
+    "variant": "tweet",
+    "authorName": "SBF",
+    "authorHandle": "@SBF_FTX",
+    "verified": true,
+    "text": "1) FTX is fine. Assets are fine.",
+    "highlightPhrase": "Assets are fine.",
+    "highlightColor": "gold",
+    "highlightStartFrame": 36,
+    "highlightDurationFrames": 28,
+    "timestamp": "Nov 7, 2022 · Later deleted",
+    "source": "Source: archived post, @SBF_FTX, Nov 7, 2022"
+   }
   }
  ]
 }

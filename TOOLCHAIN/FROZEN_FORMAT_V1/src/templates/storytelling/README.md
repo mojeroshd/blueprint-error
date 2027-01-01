@@ -14,6 +14,10 @@ marks it REVIVE or DISCARD.
 | `motion.ts` | Shared spring and easing presets (`EASE.linear/spring/drift/smooth`, `SPRING.sweep/reveal/exit`, `progressAt`). They are built on the format's baked critically damped spring (`../../camera.mjs`). Every preset is monotone and lands exactly on 1, so data never overshoots. |
 | `text-lock.mjs` | Text-locked highlight derivation. `textLockSpans` finds the one exact occurrence of the quoted substring in a typeset excerpt. `textLockBand` finds the OCR word boxes that spell the quote on a scan. Each one refuses rather than guesses. Its Python twin is `tools/text_lock.py`, and `tools/storytelling_render3_tests.py` pins their parity. |
 | `TextLockedHighlight.tsx` | **REVIVE** of the Premium Dark 3D kit's `HighlightSweep`. The line is split at the exact character spans, and only those characters carry the marker. The marker sweeps on `EASE.spring`. |
+| `story-geometry.mjs` | The ONE geometry of the two storytelling shot templates (owner order 2027-01-01): every box and wrapped line of `DossierCastGrid` / `PrimaryArtifactCard`, measured with the format's font metrics. `layout.mjs` instantiates it (injected measurer) for layout, registration and the painted-text law; the components paint exactly those boxes. Also the pure helpers: `findPhraseRange`, `resolveCue` / `cueEmphasis`, `initialsOf`, `monogramShadeIndex`. Types in `story-geometry.d.mts`. |
+| `story-palette.ts` | The components' palette: WARM UNIFIED tokens from `../../theme.ts` plus `alpha()` tints of them; the one per-repository file (the channel crimson). |
+| `DossierCastGrid.tsx` | Registered shot template `DossierCastGrid`: a people / cast breakdown (2..5 members, grid or sequential, timed spotlight cues). Portrait optional; omitted or failing to load, a deterministic monogram (the `<Img onError>` state flip releases delayRender). |
+| `PrimaryArtifactCard.tsx` | Registered shot template `PrimaryArtifactCard`: tweet / email / headline / court_filing, the artifact's exact words with a never-guessed phrase highlight swept across line wraps. |
 | `index.ts` | The registry: one `export` line per component, so parallel PRs do not conflict. |
 
 ## Registering a component
@@ -36,3 +40,10 @@ added, and cadence is unchanged.
 `tools/sync_library.py` vendors `src/` recursively, so this folder ships with
 the host bundle. `layout.mjs` imports `text-lock.mjs` and `templates.tsx`
 imports `index.ts`.
+
+`DossierCastGrid` and `PrimaryArtifactCard` (2027-01-01) are the first
+components registered as shot templates of their own, by the same route:
+`TEMPLATES` painters, `contracts.json` / `limits.json` envelopes,
+`validate_shotlist.check_story_template`, golden props + edge-grid cases,
+`tools/storytelling_templates_tests.py` and
+`tools/storytelling_templates_smoke.mjs` in CI.

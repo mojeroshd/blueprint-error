@@ -389,6 +389,32 @@
     "source",
     "chart"
    ]
+  },
+  "DossierCastGrid": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the template paints its own backdrop; archival portraits ride in props.members[].photoSrc (pool file names under img/), each optional \u2014 omitted or failing to load, the card paints a deterministic monogram"
+   },
+   "kinds": "props.layout grid | sequential; 2..5 members {name, role, keyFact, photoSrc?, status? {label, tone crimson|gold|neutral|cream}}; spotlight cues [{fromFrame, index|null}] strictly increasing, integer frames at 30 fps inside the shot (or a static activeIndex). Strict grammar.",
+   "required_props": [
+    "title",
+    "members",
+    "source"
+   ]
+  },
+  "PrimaryArtifactCard": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the card is typeset from props; a tweet avatar (props.avatarSrc, pool file name) is optional and falls back to initials"
+   },
+   "kinds": "props.variant tweet | email | headline | court_filing; props.text is the artifact's exact words; props.highlightPhrase must occur in the text (exact substring, case-insensitive fallback; highlightOccurrence picks a repeat) \u2014 never guessed; highlightStartFrame/highlightDurationFrames integer frames at 30 fps inside the shot. Strict grammar.",
+   "required_props": [
+    "variant",
+    "text",
+    "source"
+   ]
   }
  },
  "version": "2.4"

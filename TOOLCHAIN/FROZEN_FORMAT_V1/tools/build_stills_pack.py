@@ -278,6 +278,32 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
                     "The chart is complete. What does its title "
                     "say, and what values does it show?"),
                 "expected": expected})
+        elif template == "DossierCastGrid":
+            # Storytelling cast card (2027-01-01): the props are
+            # the data of record (the card paints them verbatim).
+            members = (shot.get("props") or {}).get("members") or []
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The cast card is complete. Which people does it "
+                    "show, and what role and status does each carry?"),
+                "expected": {"people": [
+                    {"name": m.get("name", ""), "role": m.get("role", ""),
+                     "status": (m.get("status") or {}).get("label", "")}
+                    for m in members if isinstance(m, dict)]}})
+        elif template == "PrimaryArtifactCard":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The artifact card is complete. What kind of "
+                    "document is it (post, email, headline or filing), "
+                    "and which words are highlighted?"),
+                "expected": {"variant": props.get("variant", ""),
+                             "highlight": props.get("highlightPhrase", ""),
+                             "source": props.get("source", "")}})
     return questions
 
 
