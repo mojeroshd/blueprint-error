@@ -1,0 +1,30 @@
+{
+ "voice": "Charon",
+ "model": "gemini-3.8-flash-tts",
+ "style": "Investigative, conversational",
+ "parts": 2,
+ "part1_s": 237.062,
+ "part2_s": 307.452,
+ "seam_s": [
+  237.062,
+  238.662
+ ],
+ "bridge_s": 1.6,
+ "seed": null,
+ "session_sha256": null,
+ "note": "same voice/model/style both parts; no seed/session lock recorded by tts.py",
+ "master_loudnorm": {
+  "input_i": "-14.38",
+  "input_tp": "-1.75",
+  "input_lra": "3.40",
+  "input_thresh": "-25.02",
+  "output_i": "-23.72",
+  "output_tp": "-10.99",
+  "output_lra": "3.30",
+  "output_thresh": "-34.34",
+  "normalization_type": "dynamic",
+  "target_offset": "-0.28"
+ },
+ "music_rel_db": -21.0,
+ "film_s": 552.113
+}

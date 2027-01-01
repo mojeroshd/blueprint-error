@@ -1,0 +1,21 @@
+claim_id,claim,status,source,claim_value
+C01,"Hook verbatim owner-supplied; body timeline: 00:54 first 999 call flat 16, ~01:09 fire into cladding (15 min), ~01:27 roof/horizontal spread",confirmed,Phase 1 Report Vol.1 Ch.2 timeline; Phase 1 Overview,54;9;27;15
+C02,"14 June 2017 fridge-freezer fire flat 16 fourth floor, likely electrical fault, resident raised alarm/no blame",confirmed,Phase 1 Overview paras 2.1-2.13,14;2017;16;4
+C03,72 died including 18 children,confirmed,Phase 1/2 Reports; official death toll 72,72;18
+C04,"24 storeys, ~67 m, completed 1974, Lancaster West Estate, 129 flats",confirmed,Phase 1 Vol.1 building description,24;67;1974;129
+C05,Compartmentation + stay put; single central staircase; no centrally activated fire alarm,confirmed,Phase 1 Overview/Vol.1,
+C06,"Refurbishment 2012-2016; RBKC owner, KCTMO manager/client, Studio E architect, Rydon main contractor, Harley Facades cladding",confirmed,Phase 2 Vol.4 Part 6; Vol.3 Part 4,2012;2016
+C07,"Zinc rainscreen originally specified, replaced by ACM cassette in value engineering; saving presented to KCTMO £293,368",confirmed,Phase 2 Vol.4 Part 6; Inquiry evidence Artelia post-tender amendments July 2014,293368
+C08,"Leadbitter ~£11.2m over budget; Rydon bid ~£9.2m; ~£800k still to find; Harley cassette saving quoted ~£419,627, Rydon retained part of difference",confirmed,Phase 2 Vol.4; Inquiry Module 1 evidence (Inside Housing/Housing Today reports of evidence),11.2;9.2;800000;419627
+C09,"Reynobond 55 PE by Arconic: aluminium sheets + polyethylene core; principal reason for rapid spread, insulation contributed",confirmed,Phase 1 Overview para 2.13; Phase 2 Vol.2 Ch.15.2,55
+C10,"Mainly Celotex RS5000 PIR insulation, smaller amount Kingspan K15 phenolic (~5% in evidence, narration says smaller amount)",confirmed,Phase 1/2; Phase 2 Vol.2 Part 3,5000;15
+C11,"Arconic from 2005 knew cassette Reynobond PE dangerous/could not be classified, deliberately concealed extent especially high-rise until after fire",confirmed,Phase 2 Vol.1 overview; Vol.2 Arconic chapter,2005
+C12,"Celotex RS5000 BS 8414 test 2014 manipulated with magnesium oxide boards in critical positions, undisclosed; marketed acceptable >18m",confirmed,Phase 2 Vol.1/Vol.2 Celotex chapter,8414;2014;18
+C13,"Kingspan K15 knowingly created false market >18m, relied on unrepresentative/different-system tests",confirmed,Phase 2 Vol.1/Vol.2 Kingspan chapter,15;18
+C14,"National Class 0 small-scale surface test inappropriate for external walls, govt warned repeatedly; BS 8414 is whole-system test, pass blurred to product claim; Grenfell wall as built never tested",confirmed,Phase 2 Vol.1/Vol.2; Vol.7 Part 12 fire testing regime,0;8414
+C15,"BBA, LABC, BRE certification/testing failures (narration names all three)",confirmed,Phase 2 Vol.1 overview,
+C16,Grenfell Action Group 20 Nov 2016 'KCTMO - Playing with fire!' catastrophic event / serious fire warning; residents campaigned years,confirmed,GAG blog 20 Nov 2016 (Inquiry exhibit LFB00061071); Phase 2 Vol.3,20;2016
+C17,"Stay put: evacuation decision should 01:30-01:50, control room changed 02:35, revoked 02:47",confirmed,Phase 1 Overview paras 2.17-2.19,30;50;35;47
+C18,"Phase 1 Oct 2019 night/origin/spread/stay put; Phase 2 4 Sep 2024 decades of failure, deaths avoidable, 58 recommendations",confirmed,"Phase 1 Report 30 Oct 2019; Phase 2 Report HC 19, 4 Sep 2024",2019;4;2024;58
+C19,Systematic dishonesty manufacturers; inquiry findings not criminal convictions,confirmed,Phase 2 Vol.1 overview,
+C20,"Design/construction/client/building control buck-passing, incompetence in refurbishment choice of combustible materials",confirmed,Phase 2 Vol.1/Vol.4 conclusions,

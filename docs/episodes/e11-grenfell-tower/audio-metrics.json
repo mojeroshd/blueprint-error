@@ -1,0 +1,19 @@
+{
+ "film_seconds": 552.113,
+ "narration_words": 1514,
+ "voice": "Charon",
+ "model": "gemini-3.8-flash-tts",
+ "vo": "single-session one TTS request",
+ "visual_chapter_beat": [
+  237.06,
+  238.66
+ ],
+ "music_track": "EBB-Density-and-Time",
+ "music_rel_db": -21.0,
+ "music_acts": 4,
+ "sfx_cues": 0,
+ "vo_chain": "vo-chain@1 whole-vo",
+ "shots": 145,
+ "cues": 58,
+ "assets": 143
+}

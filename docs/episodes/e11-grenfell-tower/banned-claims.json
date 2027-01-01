@@ -1,0 +1,65 @@
+{
+ "patterns": [
+  {
+   "id": "B01",
+   "match": "cables carried the bridge",
+   "negated_by": []
+  },
+  {
+   "id": "B02",
+   "match": "materials caused the collapse",
+   "negated_by": []
+  },
+  {
+   "id": "B03",
+   "match": "peer review checked the nodes",
+   "negated_by": []
+  },
+  {
+   "id": "B04",
+   "match": "Louis Berger designed the bridge",
+   "negated_by": []
+  },
+  {
+   "id": "B05",
+   "match": "MCM peer-reviewed the design",
+   "negated_by": []
+  },
+  {
+   "id": "B06",
+   "match": "Bolton-Perez designed the bridge",
+   "negated_by": []
+  },
+  {
+   "id": "B07",
+   "match": "FDOT designed the bridge",
+   "negated_by": []
+  },
+  {
+   "id": "B08",
+   "match": "nineteen weeks of warning",
+   "negated_by": []
+  },
+  {
+   "id": "B09",
+   "match": "all eight lanes were closed",
+   "negated_by": []
+  },
+  {
+   "id": "B10",
+   "match": "560 kips each",
+   "negated_by": []
+  },
+  {
+   "id": "B11",
+   "match": "bad batch caused the failure",
+   "negated_by": []
+  },
+  {
+   "id": "B12",
+   "match": "FIGG closed the road",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

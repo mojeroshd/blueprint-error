@@ -1,0 +1,584 @@
+{
+ "spans": [
+  {
+   "id": "E11_S001",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "A small kitchen fire should have stayed in one flat. Fifteen minutes later, the entire tower was engulfed.",
+   "span_start": 0.0,
+   "span_end": 7.6,
+   "cue_start": 0.0,
+   "cue_end": 7.6
+  },
+  {
+   "id": "E11_S002",
+   "para": "1",
+   "beat": "cold-open",
+   "text": "The reason was already bolted to its walls.",
+   "span_start": 7.6,
+   "span_end": 10.84,
+   "cue_start": 7.6,
+   "cue_end": 10.84
+  },
+  {
+   "id": "E11_S003",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "At twelve fifty-four in the morning on June fourteenth, two thousand seventeen, a resident of flat sixteen, on the fourth floor of Grenfell Tower in North Kensington, London, called nine nine nine.",
+   "span_start": 10.84,
+   "span_end": 22.38,
+   "cue_start": 10.84,
+   "cue_end": 22.38
+  },
+  {
+   "id": "E11_S004",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "A large fridge-freezer in his kitchen was on fire, most likely from an electrical fault. The inquiry later cleared him of blame: he raised the alarm and left.",
+   "span_start": 22.38,
+   "span_end": 32.02,
+   "cue_start": 22.38,
+   "cue_end": 32.02
+  },
+  {
+   "id": "E11_S005",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "Firefighters arrived five minutes later. By about one oh nine, flames had escaped through the kitchen window into the cladding outside.",
+   "span_start": 32.02,
+   "span_end": 39.2,
+   "cue_start": 32.02,
+   "cue_end": 39.2
+  },
+  {
+   "id": "E11_S006",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "By about one twenty-seven, fire had reached the roof and begun spreading sideways. Seventy-two people died, including eighteen children.",
+   "span_start": 39.2,
+   "span_end": 48.42,
+   "cue_start": 39.2,
+   "cue_end": 48.42
+  },
+  {
+   "id": "E11_S007",
+   "para": "2",
+   "beat": "cold-open",
+   "text": "That speed is the central fact. An ordinary kitchen fire had found a second building wrapped around the first, and that second building could burn.",
+   "span_start": 48.42,
+   "span_end": 57.86,
+   "cue_start": 48.42,
+   "cue_end": 57.86
+  },
+  {
+   "id": "E11_S008",
+   "para": "3",
+   "beat": "1-the-wall",
+   "text": "Grenfell Tower was a twenty-four-storey concrete block, about sixty-seven metres tall, completed in nineteen seventy-four on the Lancaster West Estate.",
+   "span_start": 57.86,
+   "span_end": 66.3,
+   "cue_start": 57.86,
+   "cue_end": 66.3
+  },
+  {
+   "id": "E11_S009",
+   "para": "3",
+   "beat": "1-the-wall",
+   "text": "It contained one hundred twenty-nine flats. Its fire strategy rested on compartmentation. Thick concrete walls and floors and fire doors were meant to hold a fire inside the flat where it started, long enough for firefighters to put it out.",
+   "span_start": 66.3,
+   "span_end": 80.3,
+   "cue_start": 66.3,
+   "cue_end": 80.3
+  },
+  {
+   "id": "E11_S010",
+   "para": "3",
+   "beat": "1-the-wall",
+   "text": "Only that household needed to leave. Everyone else was told to stay put. Because a full evacuation was assumed to be unnecessary, the tower had one central staircase and no centrally activated fire alarm.",
+   "span_start": 80.3,
+   "span_end": 93.1,
+   "cue_start": 80.3,
+   "cue_end": 93.1
+  },
+  {
+   "id": "E11_S011",
+   "para": "3",
+   "beat": "1-the-wall",
+   "text": "That design was not irrational on its own terms. But it depended on one condition holding forever: fire must not travel from flat to flat, or around the outside of the building.",
+   "span_start": 93.1,
+   "span_end": 103.82,
+   "cue_start": 93.1,
+   "cue_end": 103.82
+  },
+  {
+   "id": "E11_S012",
+   "para": "4",
+   "beat": "1-the-wall",
+   "text": "Between two thousand twelve and two thousand sixteen, the tower was refurbished. The Royal Borough of Kensington and Chelsea owned it.",
+   "span_start": 103.82,
+   "span_end": 111.4,
+   "cue_start": 103.82,
+   "cue_end": 111.4
+  },
+  {
+   "id": "E11_S013",
+   "para": "4",
+   "beat": "1-the-wall",
+   "text": "Its housing was managed by the Kensington and Chelsea Tenant Management Organisation, known as the K C T M O.",
+   "span_start": 111.4,
+   "span_end": 118.14,
+   "cue_start": 111.4,
+   "cue_end": 118.14
+  },
+  {
+   "id": "E11_S014",
+   "para": "4",
+   "beat": "1-the-wall",
+   "text": "Studio E were the architects. Rydon became the main contractor, and Harley Facades handled the cladding. The work added new windows, heating, and a new external skin to improve insulation and appearance.",
+   "span_start": 118.14,
+   "span_end": 131.022,
+   "cue_start": 118.14,
+   "cue_end": 131.022
+  },
+  {
+   "id": "E11_S015",
+   "para": "4",
+   "beat": "1-the-wall",
+   "text": "Done safely, that skin should have protected the concrete tower behind it. Instead, the refurbishment connected every flat to a continuous combustible layer outside its windows.",
+   "span_start": 131.022,
+   "span_end": 141.262,
+   "cue_start": 131.022,
+   "cue_end": 141.262
+  },
+  {
+   "id": "E11_S016",
+   "para": "4",
+   "beat": "1-the-wall",
+   "text": "Compartmentation still existed on paper. In physical terms, the building had been given a way around it.",
+   "span_start": 141.262,
+   "span_end": 147.862,
+   "cue_start": 141.262,
+   "cue_end": 147.862
+  },
+  {
+   "id": "E11_S017",
+   "para": "5",
+   "beat": "2-the-decisions",
+   "text": "The original design used zinc rainscreen panels. Then cost took over. The first contractor, Leadbitter, priced the work at about eleven point two million pounds, well above budget.",
+   "span_start": 147.862,
+   "span_end": 159.042,
+   "cue_start": 147.862,
+   "cue_end": 159.042
+  },
+  {
+   "id": "E11_S018",
+   "para": "5",
+   "beat": "2-the-decisions",
+   "text": "Rydon won with a bid of about nine point two million, and still about eight hundred thousand pounds had to be found.",
+   "span_start": 159.042,
+   "span_end": 165.542,
+   "cue_start": 159.042,
+   "cue_end": 165.542
+  },
+  {
+   "id": "E11_S019",
+   "para": "5",
+   "beat": "2-the-decisions",
+   "text": "In a value-engineering exercise, zinc was replaced with aluminium composite material, in cassette form. The saving presented to the K C T M O was two hundred ninety-three thousand, three hundred sixty-eight pounds.",
+   "span_start": 165.542,
+   "span_end": 177.322,
+   "cue_start": 165.542,
+   "cue_end": 177.322
+  },
+  {
+   "id": "E11_S020",
+   "para": "5",
+   "beat": "2-the-decisions",
+   "text": "The inquiry heard that Harley had quoted a larger saving, about four hundred nineteen thousand pounds for cassettes, and that Rydon kept part of the difference.",
+   "span_start": 177.322,
+   "span_end": 186.622,
+   "cue_start": 177.322,
+   "cue_end": 186.622
+  },
+  {
+   "id": "E11_S021",
+   "para": "5",
+   "beat": "2-the-decisions",
+   "text": "A cheaper panel was not a minor finish change. It changed what the outside of a high-rise home was made of.",
+   "span_start": 186.622,
+   "span_end": 192.922,
+   "cue_start": 186.622,
+   "cue_end": 192.922
+  },
+  {
+   "id": "E11_S022",
+   "para": "6",
+   "beat": "2-the-decisions",
+   "text": "The new wall was a ventilated rainscreen. Outside were Reynobond fifty-five P E panels, made by Arconic: two thin aluminium sheets bonded to a polyethylene core.",
+   "span_start": 192.922,
+   "span_end": 203.102,
+   "cue_start": 192.922,
+   "cue_end": 203.102
+  },
+  {
+   "id": "E11_S023",
+   "para": "6",
+   "beat": "2-the-decisions",
+   "text": "Polyethylene is plastic, and it burns fiercely, melts, and drips. Behind the panels was a cavity, then mostly Celotex R S five thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen phenolic foam.",
+   "span_start": 203.102,
+   "span_end": 217.502,
+   "cue_start": 203.102,
+   "cue_end": 217.502
+  },
+  {
+   "id": "E11_S024",
+   "para": "6",
+   "beat": "2-the-decisions",
+   "text": "The Phase One inquiry found that the polyethylene-core panels were the principal reason flames spread so rapidly up, around, and down the tower, with the combustible insulation contributing.",
+   "span_start": 217.502,
+   "span_end": 227.902,
+   "cue_start": 217.502,
+   "cue_end": 227.902
+  },
+  {
+   "id": "E11_S025",
+   "para": "6",
+   "beat": "2-the-decisions",
+   "text": "Once fire entered that cavity, it was no longer inside one flat. It was in a vertical system running past window after window, able to break back inside far from where it began.",
+   "span_start": 227.902,
+   "span_end": 237.062,
+   "cue_start": 227.902,
+   "cue_end": 237.062
+  },
+  {
+   "id": "E11_S026",
+   "para": "7",
+   "beat": "2-the-decisions",
+   "text": "Arconic knew the danger of the form used at Grenfell. Reynobond P E could be fixed flat with rivets or folded into three-dimensional cassettes.",
+   "span_start": 237.062,
+   "span_end": 248.162,
+   "cue_start": 237.062,
+   "cue_end": 248.162
+  },
+  {
+   "id": "E11_S027",
+   "para": "7",
+   "beat": "2-the-decisions",
+   "text": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
+   "span_start": 248.162,
+   "span_end": 265.082,
+   "cue_start": 248.162,
+   "cue_end": 265.082
+  },
+  {
+   "id": "E11_S028",
+   "para": "7",
+   "beat": "2-the-decisions",
+   "text": "That matters because the panel on the tower was not simply a product that surprised its maker. Its most dangerous configuration was the one installed, while the information that might have stopped specifiers choosing it was withheld.",
+   "span_start": 265.082,
+   "span_end": 277.762,
+   "cue_start": 265.082,
+   "cue_end": 277.762
+  },
+  {
+   "id": "E11_S029",
+   "para": "7",
+   "beat": "2-the-decisions",
+   "text": "The inquiry called the manufacturers' conduct, taken together, systematic dishonesty.",
+   "span_start": 277.762,
+   "span_end": 283.242,
+   "cue_start": 277.762,
+   "cue_end": 283.242
+  },
+  {
+   "id": "E11_S030",
+   "para": "8",
+   "beat": "3-the-tests",
+   "text": "Celotex and Kingspan supplied the insulation behind the panels, and their claims were also false. Celotex marketed R S five thousand as acceptable above eighteen metres after a large-scale B S eighty-four fourteen test in two thousand fourteen.",
+   "span_start": 283.242,
+   "span_end": 298.262,
+   "cue_start": 283.242,
+   "cue_end": 298.262
+  },
+  {
+   "id": "E11_S031",
+   "para": "8",
+   "beat": "3-the-tests",
+   "text": "The inquiry found that test had been manipulated, with fire-resistant magnesium oxide boards placed in critical positions to help it pass, and that the boards were not disclosed in the report.",
+   "span_start": 298.262,
+   "span_end": 308.822,
+   "cue_start": 298.262,
+   "cue_end": 308.822
+  },
+  {
+   "id": "E11_S032",
+   "para": "8",
+   "beat": "3-the-tests",
+   "text": "Kingspan, for years, claimed K fifteen had been successfully tested as part of a system suitable for buildings over eighteen metres.",
+   "span_start": 308.822,
+   "span_end": 315.91,
+   "cue_start": 308.822,
+   "cue_end": 315.91
+  },
+  {
+   "id": "E11_S033",
+   "para": "8",
+   "beat": "3-the-tests",
+   "text": "The inquiry found it knowingly created a false market, relying on tests of different or unrepresentative systems. Neither product had honestly earned the confidence placed in it.",
+   "span_start": 315.91,
+   "span_end": 326.43,
+   "cue_start": 315.91,
+   "cue_end": 326.43
+  },
+  {
+   "id": "E11_S034",
+   "para": "9",
+   "beat": "3-the-tests",
+   "text": "A weak rule let these products through. For years, national Class zero, a small-scale test of surface spread of flame, was treated as a route to compliance for external walls.",
+   "span_start": 326.43,
+   "span_end": 337.39,
+   "cue_start": 326.43,
+   "cue_end": 337.39
+  },
+  {
+   "id": "E11_S035",
+   "para": "9",
+   "beat": "3-the-tests",
+   "text": "It could rate the surface of a panel without exposing the plastic core behind the aluminium skin. A B S eighty-four fourteen test was different: it tested a whole wall system as built.",
+   "span_start": 337.39,
+   "span_end": 347.77,
+   "cue_start": 337.39,
+   "cue_end": 347.77
+  },
+  {
+   "id": "E11_S036",
+   "para": "9",
+   "beat": "3-the-tests",
+   "text": "But a pass for one exact system was repeatedly blurred into a claim that a single product was safe in almost any wall.",
+   "span_start": 347.77,
+   "span_end": 354.41,
+   "cue_start": 347.77,
+   "cue_end": 354.41
+  },
+  {
+   "id": "E11_S037",
+   "para": "9",
+   "beat": "3-the-tests",
+   "text": "The inquiry found government had been warned repeatedly that Class zero was inappropriate, and that certification and testing bodies, including the British Board of Agr\u00e9ment, Local Authority Building Control, and the Building Research Establishment, failed to stop misleading claims.",
+   "span_start": 354.41,
+   "span_end": 368.65,
+   "cue_start": 354.41,
+   "cue_end": 368.65
+  },
+  {
+   "id": "E11_S038",
+   "para": "9",
+   "beat": "3-the-tests",
+   "text": "Nobody tested the Grenfell wall as it was actually built.",
+   "span_start": 368.65,
+   "span_end": 372.11,
+   "cue_start": 368.65,
+   "cue_end": 372.11
+  },
+  {
+   "id": "E11_S039",
+   "para": "10",
+   "beat": "4-stay-put",
+   "text": "Residents warned that fire safety was being neglected. The Grenfell Action Group campaigned for years about the K C T M O, repairs, and the lack of clear fire instructions.",
+   "span_start": 372.11,
+   "span_end": 382.33,
+   "cue_start": 372.11,
+   "cue_end": 382.33
+  },
+  {
+   "id": "E11_S040",
+   "para": "10",
+   "beat": "4-stay-put",
+   "text": "On November twentieth, two thousand sixteen, under the heading, quote, K C T M O, playing with fire, it wrote that only a catastrophic event would expose the landlord's ineptitude, and that a serious fire was the most likely way those in power would be found out.",
+   "span_start": 382.33,
+   "span_end": 396.659,
+   "cue_start": 382.33,
+   "cue_end": 396.659
+  },
+  {
+   "id": "E11_S041",
+   "para": "10",
+   "beat": "4-stay-put",
+   "text": "The inquiry later found serious failures in how the tower was managed and how residents' complaints were handled.",
+   "span_start": 396.659,
+   "span_end": 402.619,
+   "cue_start": 396.659,
+   "cue_end": 402.619
+  },
+  {
+   "id": "E11_S042",
+   "para": "10",
+   "beat": "4-stay-put",
+   "text": "The people with the least power in the project were not silent. They were treated as a nuisance, while companies and officials who held the technical information failed to act on what they knew.",
+   "span_start": 402.619,
+   "span_end": 411.619,
+   "cue_start": 402.619,
+   "cue_end": 411.619
+  },
+  {
+   "id": "E11_S043",
+   "para": "11",
+   "beat": "5-the-night",
+   "text": "On the night, stay put outlived the building it depended on. As fire spread outside and smoke entered lobbies and flats, residents calling nine nine nine were still told to remain where they were.",
+   "span_start": 411.619,
+   "span_end": 423.559,
+   "cue_start": 411.619,
+   "cue_end": 423.559
+  },
+  {
+   "id": "E11_S044",
+   "para": "11",
+   "beat": "5-the-night",
+   "text": "The Phase One inquiry found the decision to organise an evacuation could and should have been made between one thirty and one fifty.",
+   "span_start": 423.559,
+   "span_end": 431.159,
+   "cue_start": 423.559,
+   "cue_end": 431.159
+  },
+  {
+   "id": "E11_S045",
+   "para": "11",
+   "beat": "5-the-night",
+   "text": "The control room changed its advice at two thirty-five, and the incident commander revoked stay put at two forty-seven.",
+   "span_start": 431.159,
+   "span_end": 438.019,
+   "cue_start": 431.159,
+   "cue_end": 438.019
+  },
+  {
+   "id": "E11_S046",
+   "para": "11",
+   "beat": "5-the-night",
+   "text": "By then, the single staircase was filling with smoke, and there was no building-wide alarm with which to warn everyone at once.",
+   "span_start": 438.019,
+   "span_end": 445.059,
+   "cue_start": 438.019,
+   "cue_end": 445.059
+  },
+  {
+   "id": "E11_S047",
+   "para": "11",
+   "beat": "5-the-night",
+   "text": "The inquiry also recognised the bravery of firefighters and the impossible conditions they faced. But a strategy built for a contained flat fire was held long after containment had visibly failed.",
+   "span_start": 445.059,
+   "span_end": 456.439,
+   "cue_start": 445.059,
+   "cue_end": 456.439
+  },
+  {
+   "id": "E11_S048",
+   "para": "12",
+   "beat": "5-the-night",
+   "text": "The public inquiry reported in two phases. Phase One, in October two thousand nineteen, reconstructed the night, the origin in flat sixteen, the rapid external spread, and the failure of stay put.",
+   "span_start": 456.439,
+   "span_end": 468.719,
+   "cue_start": 456.439,
+   "cue_end": 468.719
+  },
+  {
+   "id": "E11_S049",
+   "para": "12",
+   "beat": "5-the-night",
+   "text": "Phase Two, on September fourth, two thousand twenty-four, traced how the tower came to be wrapped in combustible materials.",
+   "span_start": 468.719,
+   "span_end": 474.887,
+   "cue_start": 468.719,
+   "cue_end": 474.887
+  },
+  {
+   "id": "E11_S050",
+   "para": "12",
+   "beat": "5-the-night",
+   "text": "It called the fire the culmination of decades of failure by central government and other bodies in positions of responsibility in the construction industry.",
+   "span_start": 474.887,
+   "span_end": 483.547,
+   "cue_start": 474.887,
+   "cue_end": 483.547
+  },
+  {
+   "id": "E11_S051",
+   "para": "12",
+   "beat": "5-the-night",
+   "text": "It found the deaths were avoidable, criticised the council, the K C T M O, the design and construction team, building control, certifiers, and manufacturers, and made fifty-eight recommendations.",
+   "span_start": 483.547,
+   "span_end": 495.627,
+   "cue_start": 483.547,
+   "cue_end": 495.627
+  },
+  {
+   "id": "E11_S052",
+   "para": "12",
+   "beat": "5-the-night",
+   "text": "These are inquiry findings, not criminal convictions, and they leave no single villain carrying the whole story.",
+   "span_start": 495.627,
+   "span_end": 501.747,
+   "cue_start": 495.627,
+   "cue_end": 501.747
+  },
+  {
+   "id": "E11_S053",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "So the ledger is long. A fridge-freezer fault started the fire, but it did not cause seventy-two deaths by itself.",
+   "span_start": 501.747,
+   "span_end": 509.147,
+   "cue_start": 501.747,
+   "cue_end": 509.147
+  },
+  {
+   "id": "E11_S054",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Value engineering swapped zinc for a plastic-core panel to save two hundred ninety-three thousand pounds. Arconic concealed how dangerous that panel was in cassette form.",
+   "span_start": 509.147,
+   "span_end": 517.887,
+   "cue_start": 509.147,
+   "cue_end": 517.887
+  },
+  {
+   "id": "E11_S055",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Celotex and Kingspan sold insulation on manipulated or false test claims. A surface test called Class zero was allowed to stand in for the safety of a whole wall.",
+   "span_start": 517.887,
+   "span_end": 527.387,
+   "cue_start": 517.887,
+   "cue_end": 527.387
+  },
+  {
+   "id": "E11_S056",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Designers, contractor, cladding specialist, client, and building control each assumed someone else had checked. Residents warned, and were ignored.",
+   "span_start": 527.387,
+   "span_end": 536.147,
+   "cue_start": 527.387,
+   "cue_end": 536.147
+  },
+  {
+   "id": "E11_S057",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "Then stay put was kept after the fire had escaped the flat it was meant to contain. The kitchen fire was ordinary.",
+   "span_start": 536.147,
+   "span_end": 542.447,
+   "cue_start": 536.147,
+   "cue_end": 542.447
+  },
+  {
+   "id": "E11_S058",
+   "para": "13",
+   "beat": "ending-ledger",
+   "text": "The tower around it had been made extraordinary, one decision at a time.",
+   "span_start": 542.447,
+   "span_end": 547.387,
+   "cue_start": 542.447,
+   "cue_end": 547.387
+  }
+ ]
+}
