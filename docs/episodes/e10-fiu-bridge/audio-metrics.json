@@ -1,9 +1,10 @@
 {
- "film_seconds": 556.143,
+ "film_seconds": 559.772,
  "narration_words": 1514,
  "voice": "Charon",
  "model": "gemini-3.8-flash-tts",
- "seam": [
+ "vo": "single-session one TTS request",
+ "visual_chapter_beat": [
   272.802,
   274.402
  ],
@@ -12,7 +13,7 @@
  "music_acts": 4,
  "sfx_cues": 0,
  "vo_chain": "vo-chain@1 whole-vo",
- "shots": 153,
+ "shots": 155,
  "cues": 61,
- "assets": 144
+ "assets": 141
 }

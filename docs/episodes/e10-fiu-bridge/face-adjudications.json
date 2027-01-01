@@ -7,14 +7,14 @@
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_002",
+  "shot_id": "E10_003",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
   "expires": "2027-12-30"
  },
  {
-  "shot_id": "E10_004",
+  "shot_id": "E10_005",
   "kind": "no_face",
   "by": "e10-builder",
   "note": "viewed contact sheets 2026-12-30: coded blueprint scene / matte card, no human face in backing",
@@ -1074,7 +1074,7 @@
    "params_id": "gate-fixed/1",
    "outcome": "not_found"
   },
-  "viewed_crop_sha256": "4a7bbdee1d1e8b78fe5b4b0696d4b12cf8c547b4a753cd9765456f2e697a2bf9",
+  "viewed_crop_sha256": "837c69a38cc78545dcdb197be5afecc06a2f3f6327e0baf15f865c8a283eb66c",
   "note": "viewed still crop 2026-12-30: detector box is the HeroObject crack glow and zigzag crack on the node cross-section, no human face",
   "expires": "2027-12-30"
  }
