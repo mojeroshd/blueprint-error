@@ -218,6 +218,74 @@ for (const shot of laid) {
   }
 }
 
+// SOURCE-CREDIT CORNER (broadcast standard, owner 2026-12-31; from
+// CREDIT_CORNER_FROM_EPISODE, the next unrendered episode): every
+// source credit sits in ONE fixed lower corner of the format's safe
+// frame (limits.json global.safe_margin_* — the title-safe frame every
+// layout seats text in): its left edge on the safe-frame left, its
+// bottom on the credit baseline (global.credit_bottom_frac). It stays
+// clear of channel branding (EndCard / brand / logo / channel
+// elements, with a BRAND_GAP_PX gap) and never touches diagram or
+// chart geometry (chart plots, bars, diagram nodes/edges, icons, map
+// paths by their real bbox, highlight bands, and every other text).
+const CREDIT_CORNER_FROM_EPISODE = 10;
+const BRAND_GAP_PX = 16;
+const episodeNum = (() => {
+  const m = /^e(\d+)\b/.exec(String(shotlist.episode || '').trim().toLowerCase());
+  return m ? Number(m[1]) : null;
+})();
+const CREDIT_GEOMETRY_KINDS = new Set(['chart', 'chart-bar', 'compare-bar', 'diagram-node', 'diagram-edge',
+  'diagram-lift', 'icon', 'band', 'path', 'text', 'chip', 'count']);
+const isBrand = (e) => /brand|logo|channel|endcard/i.test(`${e.id} ${e.role || ''} ${e.kind}`);
+if (episodeNum !== null && episodeNum >= CREDIT_CORNER_FROM_EPISODE) {
+  const s = W / 1920;
+  const safeX = G.safe_margin_x_frac * W;
+  const safeTop = G.safe_margin_top_frac * H;
+  const safeBottom = H - G.safe_margin_bottom_frac * H;
+  const baseline = H - G.credit_bottom_frac * H;
+  const overlap = (a, b, pad = 0) => Math.min(a.x + a.w, b.x + b.w) + pad > Math.max(a.x, b.x) + 0.5
+    && Math.min(a.y + a.h, b.y + b.h) + pad > Math.max(a.y, b.y) + 0.5;
+  for (const shot of laid) {
+    const credits = shot.elements.filter((e) => e.kind === 'credit');
+    if (!credits.length) continue;
+    const src = shotById.get(shot.shot_id) || {};
+    if (src.template === 'EndCard') {
+      failures.push(`${shot.shot_id}: source credit on the EndCard — the branding frame carries no source credit (credit corner, broadcast standard 2026-12-31)`);
+    }
+    for (const cr of credits) {
+      const c = cr.bbox;
+      if (c.x < safeX - 1 || c.y < safeTop - 1 || c.x + c.w > W - safeX + 1 || c.y + c.h > safeBottom + 1) {
+        failures.push(`${cr.id}: source credit ${JSON.stringify(c)} leaves the title-safe frame (credit corner, broadcast standard 2026-12-31)`);
+      }
+      if (Math.abs(c.x - safeX) > 1 || Math.abs(c.y + c.h - baseline) > 1) {
+        failures.push(`${cr.id}: source credit ${JSON.stringify(c)} is not in the fixed lower-left title-safe corner (x ${safeX.toFixed(1)}, bottom ${baseline.toFixed(1)}) — one corner for every credit (credit corner, broadcast standard 2026-12-31)`);
+      }
+      for (const e of shot.elements) {
+        if (e === cr) continue;
+        const live = Math.min(e.frames.to, cr.frames.to) > Math.max(e.frames.from, cr.frames.from);
+        if (!live) continue;
+        if (isBrand(e) && overlap(c, e.bbox, BRAND_GAP_PX * s)) {
+          failures.push(`${cr.id}: source credit sits within ${BRAND_GAP_PX}px of channel branding ${e.id} — keep the credit separate from branding (credit corner, broadcast standard 2026-12-31)`);
+          continue;
+        }
+        if (!CREDIT_GEOMETRY_KINDS.has(e.kind)) continue;
+        let b = e.bbox;
+        if (e.kind === 'path' && Array.isArray(e.points) && e.points.length) {
+          const mapEl = shot.elements.find((x) => x.kind === 'map');
+          const mb = mapEl ? mapEl.bbox : e.bbox;
+          const xs = e.points.map((p) => p[0]);
+          const ys = e.points.map((p) => p[1]);
+          b = { x: mb.x + Math.min(...xs) * mb.w, y: mb.y + Math.min(...ys) * mb.h,
+            w: (Math.max(...xs) - Math.min(...xs)) * mb.w, h: (Math.max(...ys) - Math.min(...ys)) * mb.h };
+        }
+        if (overlap(c, b)) {
+          failures.push(`${cr.id}: source credit collides with ${e.kind} ${e.id} — the credit never touches diagram or chart geometry (credit corner, broadcast standard 2026-12-31)`);
+        }
+      }
+    }
+  }
+}
+
 for (const s of skips) console.log(`skip: ${s}`);
 if (failures.length) {
   console.error(`GEOMETRY FAIL (${failures.length}):`);

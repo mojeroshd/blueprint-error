@@ -21,7 +21,7 @@ import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
 import {
-  ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
+  ICONS, ICON_NAMES, STATUS_MARKS, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
   verifyCompareDelta,
 } from './events.mjs';
@@ -4336,6 +4336,22 @@ function heroDiagramElements(shot, ctx, elements) {
     if (nd.icon !== undefined && !ICONS[nd.icon]) {
       throw new LimitError(`${shot.shot_id}: diagram node ${i} icon ${JSON.stringify(nd.icon)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
     }
+    // Status polarity (broadcast standard, owner 2026-12-31): a status
+    // mark is always declared with its polarity — positive/verified =
+    // check; violation/omission/disqualification/missing = cross or
+    // stamp. The bare glyph is never a free icon.
+    if (nd.status !== undefined) {
+      const st = nd.status;
+      if (!st || typeof st !== 'object' || !STATUS_MARKS[st.polarity]
+          || !STATUS_MARKS[st.polarity].includes(st.mark)) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} status must be {polarity: positive, mark: check} or {polarity: negative, mark: cross | stamp}`);
+      }
+      if (nd.icon !== undefined) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} carries both icon and status — the status mark is the node's icon`);
+      }
+    } else if (nd.icon !== undefined && (STATUS_MARKS.positive.includes(nd.icon) || STATUS_MARKS.negative.includes(nd.icon))) {
+      throw new LimitError(`${shot.shot_id}: diagram node ${i} icon ${JSON.stringify(nd.icon)} is a status mark — declare it as status {polarity, mark}`);
+    }
     const hasValue = nd.value !== undefined || nd.valueText !== undefined;
     if (hasValue) {
       if (!(typeof nd.value === 'number' && Number.isFinite(nd.value)) || typeof nd.valueText !== 'string') {
@@ -4544,7 +4560,8 @@ function heroDiagramElements(shot, ctx, elements) {
       textBox: { x: box.x, y: box.y, w: box.w, h: round2(titleFit.height) },
     });
     // Stack: [icon] title value sub, centred in the node.
-    const iconSize = nd.icon ? 72 * s : 0;
+    const iconName = nd.status ? nd.status.mark : nd.icon;
+    const iconSize = iconName ? 72 * s : 0;
     const parts = [];
     if (iconSize) parts.push({ kind: 'icon', h: iconSize + 10 * s });
     parts.push({ kind: 'title', h: titleFit.height });
@@ -4567,7 +4584,8 @@ function heroDiagramElements(shot, ctx, elements) {
       if (part.kind === 'icon') {
         elements.push({
           id: `${nodeId(i)}-icon`, shot_id: shot.shot_id, kind: 'icon',
-          name: nd.icon, plate: false, parent: nodeId(i),
+          name: iconName, plate: false, parent: nodeId(i),
+          ...(nd.status ? { polarity: nd.status.polarity } : {}),
           bbox: {
             x: round2(box.x + (box.w - iconSize) / 2), y: round2(y),
             w: round2(iconSize), h: round2(iconSize),
@@ -6008,8 +6026,16 @@ export function layoutShot(shot, env) {
       // plate inherited the slack. Fit against the cap, then
       // shrink the block to the widest fitted line.
       const blockCapW = W * L.block_width_frac;
+      // Structured copy (broadcast standard, owner 2026-12-31): a
+      // quote whose origin is 'authored' is typeset shotlist copy, set
+      // upright; the italic face stays the voice of a verbatim
+      // document quote (origin 'document' or undeclared).
+      if (q.origin !== undefined && !['authored', 'document'].includes(q.origin)) {
+        throw new LimitError(`${shot.shot_id}: quote.origin must be 'authored' or 'document'`);
+      }
+      const quoteFont = q.origin === 'authored' ? 'garamond700' : 'garamond400i';
       const fit = fitText(q.text, {
-        fontKey: 'garamond400i', startSize: L.quote_font_px_at_1080 * s, minSize: L.quote_min_font_px_at_1080 * s,
+        fontKey: quoteFont, startSize: L.quote_font_px_at_1080 * s, minSize: L.quote_min_font_px_at_1080 * s,
         maxWidth: blockCapW, maxLines: 6,
       });
       const blockW = fit.width;
@@ -6061,7 +6087,7 @@ export function layoutShot(shot, env) {
       }
       elements.push({
         id: `${shot.shot_id}:quote`, shot_id: shot.shot_id, kind: 'text', role: 'quote',
-        text: q.text, fontKey: 'garamond400i', fontSize: round2(fit.size), plate: !!shot.asset,
+        text: q.text, fontKey: quoteFont, fontSize: round2(fit.size), plate: !!shot.asset,
         bbox: { x: round2((W - blockW) / 2), y: round2(by), w: round2(blockW), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
       });

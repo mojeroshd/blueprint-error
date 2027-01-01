@@ -45,8 +45,12 @@ export const HERO_PHASES = ['load', 'stress', 'crack', 'failure'];
 export const HERO_PROFILES = ['i_beam', 'box', 'slab', 'eyebar'];
 
 const PROP_KEYS = new Set(['source', 'title', 'chart', 'focal', 'camera', 'band_none']);
-const CS_KEYS = new Set(['kind', 'reveal', 'out', 'member', 'stages', 'crack_at', 'section_id', 'stage']);
-const MEMBER_KEYS = new Set(['label', 'profile']);
+// `orientation` {left, right} and member `source` (broadcast standard,
+// owner 2026-12-31) are declarations the validator binds: the
+// episode's locked spatial orientation, and the citation proving the
+// member's real section profile. Neither changes the painted object.
+const CS_KEYS = new Set(['kind', 'reveal', 'out', 'member', 'stages', 'crack_at', 'section_id', 'stage', 'orientation']);
+const MEMBER_KEYS = new Set(['label', 'profile', 'source']);
 const STAGE_KEYS = new Set(['phase', 'at', 'label', 'value', 'valueText', 'claim', 'carried']);
 const LEDGER_KEYS = new Set(['kind', 'reveal', 'out', 'accounts', 'entries']);
 const ACCOUNT_KEYS = new Set(['label']);
@@ -174,6 +178,16 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     reqLabel(shot, chart.member.label, L.label_max_chars, 'member label');
     const prof = unitProfile(chart.member.profile);
     if (!prof) fail(shot, `member profile must be one of ${HERO_PROFILES.join(' | ')}`);
+    if (chart.member.source !== undefined && (typeof chart.member.source !== 'string' || !chart.member.source.trim())) {
+      fail(shot, 'member source must be a non-empty citation (the document proving the section profile)');
+    }
+    if (chart.orientation !== undefined) {
+      const o = chart.orientation;
+      if (!o || typeof o !== 'object' || Object.keys(o).some((k) => k !== 'left' && k !== 'right')
+          || typeof o.left !== 'string' || !o.left.trim() || typeof o.right !== 'string' || !o.right.trim()) {
+        fail(shot, 'orientation must be {left, right} with both non-empty (the episode\'s locked orientation)');
+      }
+    }
     const stages = chart.stages;
     if (!Array.isArray(stages) || stages.length < L.min_stages || stages.length > L.max_stages) {
       fail(shot, `cross_section needs ${L.min_stages}..${L.max_stages} stages (got ${Array.isArray(stages) ? stages.length : 'none'})`);

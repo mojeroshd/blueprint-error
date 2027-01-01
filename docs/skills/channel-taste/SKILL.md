@@ -244,7 +244,7 @@ Included because a "visual" delivery is judged with sound on:
 - [ ] Is the sound **narration + the approved music recipe only**?
 - [ ] Does the **music bed cover the whole film** (owner rule 2026-12-10)? When a track ends, the next rotation track is placed on the
       timeline — no silent tail.
-- [ ] Is there **no sound effect** anywhere in the sample? SFX are removed.
+- [ ] Is there **no chapter-cut slap/shutter or repetitive effect** anywhere in the sample? Only a subtle, motivated UI/scene cue declared on the mix record may sound (RULES S27, owner 2026-12-31).
 - [ ] Is the **horn motif absent**? It is banned forever, not merely unused.
 
 ## Verification

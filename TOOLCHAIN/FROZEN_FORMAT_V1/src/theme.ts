@@ -52,3 +52,13 @@ export const BP_RAISED = '#18324F';
 export const BP_INK = '#F8FAFC';
 export const BP_MUTED = '#CBD5E1';
 export const BP_AMBER = '#F59E0B';
+
+// Status ink (broadcast standard, owner order 2026-12-31): the only two
+// semantic colours a polarity mark may carry. Positive / verified =
+// the channel GOLD (no new positive hue); negative (violation,
+// omission, disqualification, missing document) = a warm signal red
+// chosen to sit inside the WARM UNIFIED grade. Marks only — the image
+// grade, the navy/amber palette and every existing element are
+// unchanged.
+export const STATUS_POSITIVE = GOLD;
+export const STATUS_NEGATIVE = '#C2412D';

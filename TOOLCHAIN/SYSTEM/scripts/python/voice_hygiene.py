@@ -59,6 +59,9 @@ Usage:
       [--tolerance 0.10] [--record R.json]
   voice_hygiene.py silence --narration-stem narration.wav \
       [--max-internal-s 2.0] [--record R.json]
+  voice_hygiene.py voice-lock --journal tts-journal.jsonl [--record R.json]
+  voice_hygiene.py chain --narration-stem joined.wav --out vo.wav \
+      [--record R.json]
 Words JSON: a list of {"word", "start", "end"} or {"words": [...]}.
 """
 import argparse
@@ -402,6 +405,108 @@ def stem_silence(path, max_internal_s=MAX_INTERNAL_SILENCE_S,
 
 # ---------- CLI ----------
 
+# 5. VOICE LOCK + ONE VO CHAIN (broadcast standard, owner order
+# 2026-12-31). The episode's VO is one locked voice session: every
+# journal DISPATCH row carries the same voice id, model and style
+# (`voice-lock` refuses any difference). The joined VO then passes ONE
+# chain, once, over the whole stem — a high-pass, a fixed broadcast
+# EQ, one continuous room-tone bed and one loudness target — never a
+# per-segment chain or per-part loudness matching (`chain` builds it
+# and records it; check_vo_chain refuses anything else).
+VO_LOCK_KEYS = ('voice', 'model', 'style')
+VO_CHAIN_ID = 'vo-chain@1'
+VO_HIGHPASS_HZ = 80
+VO_EQ = ((200, 1.0, -2.0), (3000, 1.2, 2.0))   # (Hz, width q, gain dB)
+VO_ROOM_TONE_DBFS = -62.0
+VO_LOUDNESS_LUFS = -16.0
+VO_TRUE_PEAK_DB = -1.5
+
+
+def journal_voice_lock(rows):
+    """{verdict, lock, problems} over tts-journal rows: every DISPATCH
+    row shares one voice/model/style."""
+    seen = {}
+    problems = []
+    for r in rows or []:
+        if not isinstance(r, dict) or r.get('status') != 'DISPATCH':
+            continue
+        for key in VO_LOCK_KEYS:
+            if key not in r:
+                continue
+            if key in seen and r[key] != seen[key][0]:
+                problems.append(
+                    'segment part ' + str(r.get('part')) + ' take ' +
+                    str(r.get('take')) + ' ' + key + ' ' + repr(r[key]) +
+                    ' differs from part ' + str(seen[key][1]) + ' ' +
+                    repr(seen[key][0]) + ' — one locked voice session')
+            seen.setdefault(key, (r[key], r.get('part')))
+    return {'schema': SCHEMA, 'check': 'voice-lock',
+            'verdict': 'PASS' if not problems else 'FAIL',
+            'lock': {k: v[0] for k, v in seen.items()},
+            'problems': problems}
+
+
+def vo_chain_filter():
+    """The one VO chain as an ffmpeg filter graph over input 0 (the
+    joined narration) and input 1 (the room-tone source)."""
+    eq = ','.join(f'equalizer=f={f}:t=q:w={w}:g={g}' for f, w, g in VO_EQ)
+    return (f'[0:a]highpass=f={VO_HIGHPASS_HZ},{eq}[vo];'
+            f'[1:a]volume={VO_ROOM_TONE_DBFS}dB[rt];'
+            f'[vo][rt]amix=inputs=2:duration=first:normalize=0,'
+            f'loudnorm=I={VO_LOUDNESS_LUFS}:TP={VO_TRUE_PEAK_DB}:LRA=11[out]')
+
+
+def vo_chain_command(stem, out):
+    return ['ffmpeg', '-y', '-i', str(stem), '-f', 'lavfi', '-i',
+            'anoisesrc=color=pink:amplitude=1:sample_rate=48000',
+            '-filter_complex', vo_chain_filter(), '-map', '[out]',
+            '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', str(out)]
+
+
+def apply_vo_chain(stem, out):
+    """Run the one chain over the WHOLE joined VO stem; returns the
+    chain record binding input and output by SHA-256."""
+    import subprocess
+    stem, out = Path(stem), Path(out)
+    if stem.resolve() == out.resolve():
+        raise HygieneError('--out must not overwrite the narration stem')
+    proc = subprocess.run(vo_chain_command(stem, out),
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        out.unlink(missing_ok=True)
+        raise HygieneError('vo chain failed: ' + proc.stderr[-800:])
+    return {'schema': SCHEMA, 'check': 'vo-chain', 'chain': VO_CHAIN_ID,
+            'applied_to': 'whole-vo', 'filter': vo_chain_filter(),
+            'highpass_hz': VO_HIGHPASS_HZ, 'eq': [list(x) for x in VO_EQ],
+            'room_tone_dbfs': VO_ROOM_TONE_DBFS,
+            'loudness_lufs': VO_LOUDNESS_LUFS,
+            'input_sha256': hashlib.sha256(stem.read_bytes()).hexdigest(),
+            'output_sha256': hashlib.sha256(out.read_bytes()).hexdigest()}
+
+
+def check_vo_chain(record):
+    """Problems with a mix's VO chain record ([] = one chain, once,
+    over the whole VO at the one loudness target)."""
+    if not isinstance(record, dict):
+        return ['no vo chain record — run voice_hygiene.py chain over '
+                'the joined VO']
+    out = []
+    if record.get('chain') != VO_CHAIN_ID:
+        out.append('vo chain ' + repr(record.get('chain')) + ' is not '
+                   + VO_CHAIN_ID)
+    if record.get('applied_to') != 'whole-vo':
+        out.append('vo chain applied to ' + repr(record.get('applied_to'))
+                   + ' — one chain runs once over the whole VO')
+    if record.get('segments') or record.get('per_part'):
+        out.append('per-segment chains/loudness matching are refused — '
+                   'one EQ/room-tone chain over the whole VO')
+    if record.get('loudness_lufs') != VO_LOUDNESS_LUFS:
+        out.append('vo loudness target ' + repr(record.get('loudness_lufs'))
+                   + ' is not the one channel target '
+                   + str(VO_LOUDNESS_LUFS) + ' LUFS')
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='voice_hygiene',
                                  description='Post-TTS hygiene for '
@@ -428,9 +533,24 @@ def main(argv=None):
     s.add_argument('--max-internal-s', type=float,
                    default=MAX_INTERNAL_SILENCE_S)
     s.add_argument('--record')
+    vl = sub.add_parser('voice-lock', help='refuse VO segments that '
+                        'differ in voice id, model or style')
+    vl.add_argument('--journal', required=True)
+    vl.add_argument('--record')
+    ch = sub.add_parser('chain', help='run the one EQ/room-tone/'
+                        'loudness chain over the whole joined VO')
+    ch.add_argument('--narration-stem', required=True)
+    ch.add_argument('--out', required=True)
+    ch.add_argument('--record')
     a = ap.parse_args(argv)
     try:
-        if a.cmd == 'clean':
+        if a.cmd == 'voice-lock':
+            rows = [json.loads(x) for x in Path(a.journal).read_text(
+                encoding='utf-8').splitlines() if x.strip()]
+            record = journal_voice_lock(rows)
+        elif a.cmd == 'chain':
+            record = apply_vo_chain(a.narration_stem, a.out)
+        elif a.cmd == 'clean':
             raw = Path(a.wav).read_bytes()
             script = Path(a.script).read_text(encoding='utf-8')
             out, words, record = clean(raw, a.words, script)
@@ -453,6 +573,9 @@ def main(argv=None):
     print(text, end='')
     if a.cmd == 'parity':
         print('rate parity: ' + record['verdict'] + ' (advisory)')
+    if a.cmd == 'voice-lock':
+        print('voice lock: ' + record['verdict'])
+        return 1 if record['verdict'] != 'PASS' else 0
     if a.cmd == 'silence':
         print('narration stem silence: ' + record['verdict'])
         return 1 if record['verdict'] != 'PASS' else 0

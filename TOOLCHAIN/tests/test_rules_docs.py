@@ -349,6 +349,9 @@ SUPERSEDED_PHRASES = (
     'the ChatGPT web route is required', 'up to two synthesis requests',
     'at most five synthesis requests', 'Bodoni Moda',
     'tie sparse varied sound effects', 'SFX varied, sparse',
+    # Broadcast standard 2026-12-31: S27's blanket SFX ban became the
+    # positive rule (subtle, motivated UI/scene cues only).
+    'no sound effects of any kind',
     'do not render or publish video', 'Do not deliver an image or asset list',
     'DONE_WITH_CONCERNS', 'The owner approves the locked script',
     # Verifier verdict 2026-12-10: the RUNBOOK's legacy

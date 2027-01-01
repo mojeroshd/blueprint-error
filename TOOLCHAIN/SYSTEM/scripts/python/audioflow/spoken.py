@@ -243,14 +243,73 @@ def load_aliases(*docs):
 # can read is returned in `unknown`; callers refuse to send
 # it (never silently read) until AUDIO_ALIASES.json resolves
 # it once.
-DELIVERY_VERSION = VERSION + '+tts-delivery@1'
+DELIVERY_VERSION = VERSION + '+tts-delivery@2'
 
-def tts_delivery(text, aliases=None):
+# Narration normalization before TTS (broadcast standard, owner order
+# 2026-12-31). Runs on the delivery text only (the locked script keeps
+# its exact form):
+#   * a slash number pair "11/12" (a member or node label) is spoken as
+#     its hyphen form "11-12" -> "eleven-twelve", never "eleven out of
+#     twelve" or "eleven slash twelve"; a three-part date (3/15/2018)
+#     and a simple fraction 1/2..1/9 are left to the fixed rules and
+#     aliases;
+#   * an ambiguous technical abbreviation is expanded from the
+#     maintained table (AUDIO_ALIASES.json "abbreviations", a
+#     case-sensitive whole token).
+SLASH_PAIR = re.compile(r'(?<![\w/])(\d{1,3})/(\d{1,3})(?![\w/])')
+
+def _slash_pair(m):
+    a, b = int(m.group(1)), int(m.group(2))
+    if a == 1 and 2 <= b <= 9 and len(m.group(2)) == 1:
+        return m.group(0)   # 1/2 .. 1/9: a fraction, not a label
+    return cardinal(a) + '-' + cardinal(b)
+
+def normalize_narration(text, abbreviations=None):
+    """(text, readings) — slash number pairs spoken as their hyphen
+    label and table abbreviations expanded, in one left-to-right
+    pass; each change is recorded as a reading."""
+    readings = []
+    def _pair(m):
+        out = _slash_pair(m)
+        if out != m.group(0):
+            readings.append({'original': m.group(0), 'spoken': out, 'kind': 'slash-pair'})
+        return out
+    text = SLASH_PAIR.sub(_pair, text)
+    for key in sorted(abbreviations or {}, key=len, reverse=True):
+        rx = re.compile(r'(?<![\w/])' + re.escape(key) + (r'(?!\w)' if key[-1].isalnum() else ''))
+        def _abbr(m, key=key):
+            readings.append({'original': m.group(0), 'spoken': abbreviations[key], 'kind': 'abbreviation'})
+            return abbreviations[key]
+        text = rx.sub(_abbr, text)
+    return text, readings
+
+def channel_abbreviations(*extra_docs):
+    """The maintained abbreviation table: the channel
+    AUDIO_ALIASES.json "abbreviations", then each later document's."""
+    import json
+    from pathlib import Path
+    path = (Path(__file__).resolve().parents[3] / 'config' / 'shared'
+            / 'AUDIO_ALIASES.json')
+    docs = [json.loads(path.read_text(encoding='utf-8'))] if path.is_file() else []
+    table = {}
+    for d in [*docs, *extra_docs]:
+        for k, v in ((d or {}).get('abbreviations') or {}).items():
+            if not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip():
+                raise ValueError('abbreviations entries must map nonempty text to nonempty spoken text')
+            table[k] = v
+    return table
+
+def tts_delivery(text, aliases=None, abbreviations=None):
     """{'text', 'readings', 'unknown', 'version'} for one
-    locked text: `text` is what the TTS provider receives."""
+    locked text: `text` is what the TTS provider receives.
+    `abbreviations` defaults to the channel table."""
     if not isinstance(text, str):
         raise TypeError('TTS delivery text must be a string')
+    if abbreviations is None:
+        abbreviations = channel_abbreviations()
+    text, pre = normalize_narration(text, abbreviations)
     result = convert(text, aliases)
+    result['readings'] = pre + result['readings']
     return {'text': result['spoken'], 'readings': result['readings'],
             'unknown': result['unknown'], 'version': DELIVERY_VERSION}
 

@@ -26,6 +26,7 @@ import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.m
 import {
   BP_AMBER, BP_INK, BP_MUTED, BP_NAVY, BP_RAISED, BP_SURFACE,
   FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
+  STATUS_NEGATIVE, STATUS_POSITIVE,
 } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
@@ -1856,7 +1857,7 @@ const IconEl: React.FC<{ el: any }> = ({ el }) => {
           <g key={i}>
             <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={(el.stroke * 2.4) * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
-            <path d={d} fill="none" stroke={BP_AMBER} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
+            <path d={d} fill="none" stroke={el.polarity === 'negative' ? STATUS_NEGATIVE : el.polarity === 'positive' ? STATUS_POSITIVE : BP_AMBER} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
           </g>
         );

@@ -99,6 +99,19 @@ export const ICONS = {
     'M80 14 C80 8 86 6 90 4',
   ],
 };
+// Status marks (broadcast standard, owner 2026-12-31): the polarity
+// glyphs a diagram node's `status` draws. `check` marks a positive or
+// verified item; `cross` and `stamp` mark a violation, omission,
+// disqualification or missing document. layout.mjs binds each mark to
+// its polarity and the painter inks it in the status colour.
+ICONS.check = ['M18 54 L40 76 L84 26'];
+ICONS.cross = ['M22 22 L78 78', 'M78 22 L22 78'];
+ICONS.stamp = [
+  'M10 30 L90 30 L90 70 L10 70 Z',
+  'M16 36 L84 36 L84 64 L16 64 Z',
+  'M24 50 L76 50',
+];
+export const STATUS_MARKS = { positive: ['check'], negative: ['cross', 'stamp'] };
 export const ICON_NAMES = Object.keys(ICONS);
 
 // ------------------------------------------------------- camera path
