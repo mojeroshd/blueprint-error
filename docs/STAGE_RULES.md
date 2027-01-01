@@ -114,6 +114,7 @@ it unblocks.
 ## Voice (state stage: voice)
 
 - V1 — Synthesize the locked narration in TWO planned parts (owner ruling 2026-12-12; a one-part legacy take refuses at every episode), split at a section/breath boundary near the middle, same voice/style, joined seamlessly; alignment verified on the joined narration. Cap: up to 10 attempts per part, then rotate to the next Gemini key (docs/RULES.md [K06]); `checks.synthesis_requests` is the main-take count (2 for a clean two-part narration) and `checks.repair_requests` counts per-part regenerations of a part carrying an acoustically proven defect — word/sentence splices are retired (owner ruling, 2026-11-22) — each repair logged with its defect proof and post-repair verification in the voice record referenced by `checks.repair_log`; never retry automatically beyond the cap; a quota or rate-limit error follows docs/RULES.md C18. This count is advisory at the seal for every open entry, not stage-blocking; journal/count agreement and repair adjudication still bind, and the production-line narration_two_part item is the deciding form. [machine] Source: docs/RULES.md [K06].
+- V1a — From Episode 10 (owner order 2026-12-31) the whole VO is ONE locked voice session: every segment carries the same voice id, model and settings (`voice_dispatch.voice_lock_refusal` refuses a plan or journal that differs; `voice_hygiene.py voice-lock --journal` re-checks the journal), the joined VO passes ONE EQ/room-tone/loudness chain once over the whole stem (`voice_hygiene.py chain`, −16 LUFS; `check_vo_chain` refuses per-segment chains or per-part loudness matching), and the TTS text is normalized first (`audioflow.spoken.normalize_narration`: a slash pair such as 11/12 is spoken "eleven-twelve"; ambiguous technical abbreviations expand from AUDIO_ALIASES.json `abbreviations`). [machine] Source: docs/DECISIONS.md, 2026-12-31 (broadcast standard).
 - V2 — Deliver the whole episode in one flat, consistent voice style, exactly "Investigative, conversational" (docs/RULES.md [K07]); never vary style per section; allow only minimal inline bracket tags on individual words or sentences. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [K07].
 - V3 — Default audio route is docs/RULES.md [K07] (one home: model, voice, style, alignment, fallback rule). [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [K07].
 - V4 — Bind the audio plan to the Text Lock receipt and to the request caps in code before any synthesis runs. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [K06].
@@ -123,7 +124,7 @@ it unblocks.
 
 ## Scene design and samples (state stage: scene_sample)
 
-- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, scored music; no sound effects, S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
+- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, scored music in acts; no chapter-cut sound effect, S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
 - D2 — Carry the series motif: the Blueprint Error navy + amber identity, the recurring schematic/DocPage evidence look, and the closing accountability Ledger in the same card style every episode. [advisory] Source: docs/CHANNEL.md; docs/STORY_FORMAT.md. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. Image-stage discovery: search Arkivism (arkivism.com) as the discovery front-end before archive-by-archive hunting and record `arkivism_searched: Y/N` in the pool record (N only with the reason); Arkivism's public-domain label is a pre-filter, never proof — every image's licence binds from the ORIGINAL source page only, never from Arkivism's label. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [S06]; docs/DECISIONS.md, 2026-12-05 (Arkivism adopted) and 2026-12-10 (image-stage checklist).
@@ -299,6 +300,60 @@ Data-to-template map — which data goes to which template:
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (30% cap from Episode 10; 55% E08–E09; 70% before) |
 | the next episode's question | EndCard (silent, last) |
+
+### Broadcast standard from Episode 10 (owner order 2026-12-31)
+
+Positive specifications; E09 and earlier are sealed and never
+re-judged, E10 FIU Bridge is re-rendered under them. Shot-list rules
+live in `TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py`
+(`BROADCAST_STANDARD_FROM_EPISODE = 10`) on existing core check ids,
+so preflight exits 1 on a finding.
+
+- Structured copy (`check_authored_copy`, validator.text_fidelity) —
+  every QuoteCard callout declares `props.quote.origin`: `authored`
+  (typeset shotlist copy, set upright) or `document` (a verbatim
+  official line with `quote.source_ref` or a `source_chip`, and
+  `quote.sync {cue, word}` on the exact spoken word). Authored copy
+  that reuses narration reuses a whole phrase, boundary to boundary.
+- Polarity (`check_copy_polarity`, validator.text_fidelity) — every
+  negation the narration speaks about an item stays in that item's
+  screen copy; a diagram node's `status` carries its polarity
+  (positive + `check`, inked gold; negative + `cross` | `stamp`, inked
+  status red) and its words agree (NOT QUALIFIED, MISSING, FAILED TO
+  CLOSE); a node stating a violation/omission/missing item wears a
+  negative mark.
+- Source-credit corner (`tools/geometry_check.mjs`) — every source
+  credit sits in the one lower-left corner of the safe frame, never on
+  the EndCard, at least 16 px from branding, and never touches chart or
+  diagram geometry or other text.
+- Accurate charts (`check_chart_quantities`, validator.template_contracts)
+  — comparison charts carry a title naming the quantity and unit and
+  every item's label and exact valueText; a stated N% change draws two
+  true magnitudes in the ratio 1 ± N/100 (100 vs 125 for +25%), never N
+  of 100; a count stated in the chart copy equals the items drawn (or
+  their total).
+- Orientation lock (`check_spatial_orientation`) — an episode with
+  spatial diagrams declares `orientation {left, right}` once at the top
+  of the shotlist; hero cross-sections and diagrams read in it.
+- Hero anchors (`check_hero_anchors`) — 2–3 HeroObject cross-sections
+  (distinct `chart.section_id`, each `member.source` citing the real
+  section), at least one licensed archival photo and one synced
+  document quote.
+- Generic metaphors (`check_generic_metaphors`,
+  validator.asset_binding_audit) — the maintained
+  `GENERIC_METAPHOR_RULES` table refuses a snapping box-beam, waves
+  under a land structure, an unlabelled scale, an empty conference
+  circle and an envelope for a voicemail.
+- Music acts (`tools/music_bed.py --acts`) — 3–4 acts, hook → (build) →
+  tension → breath, tiling the film; non-breath acts within ±1 dB of
+  the body (the REL −21.0 dB ±1.0 balance holds); the closing breath and
+  every declared casualty window at ≤ −12 dB or silent; breaths and act
+  ramps are excluded from the level/balance measurement.
+- SFX (`music_bed.check_sfx_cues`) — no chapter-cut slap/shutter class;
+  a cue is declared with motivation ui | scene, a reason, ≥ 12 dB under
+  the narration and ≥ 0.5 s from any chapter cut.
+- Review — every 540p and 1080p render gets the Tier-1 broadcast audit
+  (six pillars, P0/P1/P2 timestamped defects) in docs/skills/cold-review.
 
 ## Full render (state stage: full_render)
 

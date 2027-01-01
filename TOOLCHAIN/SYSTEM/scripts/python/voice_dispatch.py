@@ -97,6 +97,64 @@ def _log(work, event):
              **event}, ensure_ascii=False) + '\n')
 
 
+# VOICE LOCK (broadcast standard, owner order 2026-12-31; from
+# VOICE_LOCK_FROM_EPISODE = 10): the whole episode's VO is one locked
+# voice session — every segment carries the same voice id, model and
+# settings (style and any provider setting). The lock is the plan's
+# top-level voice/model/settings plus the one style every part shares;
+# a part may not override them, and every journal DISPATCH row already
+# written for the episode must match the lock.
+VOICE_LOCK_FROM_EPISODE = 10
+VOICE_SETTING_KEYS = ('style', 'temperature', 'speaking_rate', 'pitch',
+                      'seed', 'language_code', 'voice_settings')
+
+
+def voice_lock(spec):
+    """The episode's locked voice config, or (None, why)."""
+    parts = [p for p in (spec.get('parts') or []) if isinstance(p, dict)]
+    lock = {'voice': spec.get('voice'), 'model': spec.get('model')}
+    for key in VOICE_SETTING_KEYS:
+        vals = {json.dumps(p.get(key, spec.get(key)), sort_keys=True)
+                for p in parts}
+        if len(vals) > 1:
+            return None, ('voice lock: parts differ in ' + key + ' (' +
+                          ', '.join(sorted(vals)) + ') — one voice '
+                          'session: the same voice id, model and '
+                          'settings for every segment')
+        if vals:
+            val = json.loads(vals.pop())
+            if val is not None:
+                lock[key] = val
+    for p in parts:
+        for key in ('voice', 'model'):
+            if key in p and p[key] != spec.get(key):
+                return None, ('voice lock: part ' + str(p.get('part')) +
+                              ' overrides ' + key + ' (' + repr(p[key]) +
+                              ' vs ' + repr(spec.get(key)) + ')')
+    return lock, None
+
+
+def voice_lock_refusal(spec, rows, episode):
+    """Why the plan or the journal breaks the voice lock, or None."""
+    if not isinstance(episode, int) or episode < VOICE_LOCK_FROM_EPISODE:
+        return None
+    lock, why = voice_lock(spec)
+    if why:
+        return why
+    for r in rows:
+        if r.get('status') != 'DISPATCH':
+            continue
+        for key in ('voice', 'model', 'style'):
+            if key in r and key in lock and r[key] != lock[key]:
+                return ('voice lock: the journal already holds part ' +
+                        str(r.get('part')) + ' take ' +
+                        str(r.get('take')) + ' with ' + key + ' ' +
+                        repr(r[key]) + ' but the plan locks ' +
+                        repr(lock[key]) + ' — every segment is one '
+                        'voice session')
+    return None
+
+
 def refusal(spec, rows, take, part=None):
     """Why this dispatch is refused, or None when it may run.
 
@@ -129,6 +187,9 @@ def refusal(spec, rows, take, part=None):
         _d=[str(x.get('delivery','')) for x in parts]
         if _d[0]==_d[1] or not all(_d):
             return 'two narration parts must carry distinct delivery text'
+    why = voice_lock_refusal(spec, rows, _ep)
+    if why is not None:
+        return why
     if take == 'main':
         prior = [r for r in rows
                  if r.get('take') == 'main'

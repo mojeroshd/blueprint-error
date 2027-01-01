@@ -432,8 +432,240 @@ def gain_for_ratio(bed_body_rms_db: float,
     return target + narration_active_db - bed_body_rms_db
 
 
+# MUSIC ACTS (broadcast standard, owner order 2026-12-31; from
+# ACTS_FROM_EPISODE = 10). The bed is scored in 3-4 acts that follow
+# the story: `hook` (the cold open), `build` (the analytical middle,
+# optional), `tension` (the approach to the failure) and `breath` (a
+# deliberate low or silent bed under the casualties and the closing).
+# Acts tile the film in that order; the last act is a breath covering
+# the closing, and every casualty window the episode declares lies
+# inside a breath (the closing act or a `breaths` window). The
+# non-breath acts ride within +/- ACT_BODY_SPREAD_DB of the body gain,
+# so the REL -21.0 dB +/- 1.0 balance holds; a breath sits at
+# BREATH_MAX_DB or lower (or silent) and, with each act ramp, joins the
+# fade windows the level and balance measurements exclude.
+ACTS_FROM_EPISODE = 10
+ACT_ROLES = ("hook", "build", "tension", "breath")
+ACT_BODY_SPREAD_DB = 1.0
+BREATH_MAX_DB = -12.0
+ACT_RAMP_S = 1.5
+MIN_ACT_S = 8.0
+
+
+def _episode_number(episode: str):
+    import re as _re
+    m = _re.match(r"[eE](\d+)", str(episode or "").strip())
+    return int(m.group(1)) if m else None
+
+
+def require_act_plan(episode: str, acts) -> None:
+    """The episode mix (the CLI bed build) refuses a bed with no act
+    plan from ACTS_FROM_EPISODE; sealed episodes keep their bed."""
+    ep_num = _episode_number(episode)
+    if ep_num is not None and ep_num >= ACTS_FROM_EPISODE and acts is None:
+        raise MusicBedError(
+            f"episode {episode} needs a music act plan (hook -> build "
+            f"-> tension -> breath; --acts) from E{ACTS_FROM_EPISODE}")
+
+
+def check_acts(acts: dict, duration_s: float) -> list:
+    """Problems with an act plan {acts: [{role, start_s, end_s,
+    gain_db}], breaths: [{start_s, end_s, gain_db}], casualties:
+    [[start_s, end_s]]}; [] when the plan is sound."""
+    out = []
+    if not isinstance(acts, dict) or not isinstance(acts.get("acts"), list):
+        return ["the act plan needs an acts list"]
+    seq = acts["acts"]
+    if not 3 <= len(seq) <= 4:
+        out.append(f"the bed needs 3-4 acts (got {len(seq)})")
+    roles = [a.get("role") if isinstance(a, dict) else None for a in seq]
+    expect = ["hook", "build", "tension", "breath"] if len(seq) == 4 \
+        else ["hook", "tension", "breath"]
+    if roles != expect:
+        out.append(f"acts must run {' -> '.join(expect)} (got "
+                   f"{' -> '.join(str(r) for r in roles)})")
+    cursor = 0.0
+    for i, a in enumerate(seq):
+        if not isinstance(a, dict):
+            continue
+        st, en = a.get("start_s"), a.get("end_s")
+        if not all(isinstance(x, (int, float)) for x in (st, en)) \
+                or en - st < MIN_ACT_S - 1e-6:
+            out.append(f"act {i} ({a.get('role')}) needs start_s/end_s "
+                       f"spanning >= {MIN_ACT_S}s")
+            continue
+        if abs(st - cursor) > 1e-3:
+            out.append(f"act {i} ({a.get('role')}) starts at {st}s — "
+                       f"acts tile the film from 0 with no gap")
+        cursor = en
+        g = a.get("gain_db", 0.0)
+        if not isinstance(g, (int, float)):
+            out.append(f"act {i} gain_db must be a number")
+        elif a.get("role") == "breath":
+            if a.get("silent") is not True and g > BREATH_MAX_DB + 1e-9:
+                out.append(f"breath act {i} at {g} dB — a breath sits "
+                           f"at <= {BREATH_MAX_DB} dB or silent")
+        elif abs(g) > ACT_BODY_SPREAD_DB + 1e-9:
+            out.append(f"act {i} ({a.get('role')}) gain {g} dB is "
+                       f"outside +/- {ACT_BODY_SPREAD_DB} dB of the body "
+                       f"(the REL balance would drift)")
+    if abs(cursor - duration_s) > 0.05:
+        out.append(f"acts end at {cursor}s, the film at {duration_s}s")
+    breaths = [(a["start_s"], a["end_s"]) for a in seq
+               if isinstance(a, dict) and a.get("role") == "breath"
+               and isinstance(a.get("start_s"), (int, float))
+               and isinstance(a.get("end_s"), (int, float))]
+    for j, b in enumerate(acts.get("breaths") or []):
+        if not isinstance(b, dict) or not all(
+                isinstance(b.get(k), (int, float))
+                for k in ("start_s", "end_s")):
+            out.append(f"breath window {j} needs start_s/end_s")
+            continue
+        g = b.get("gain_db", BREATH_MAX_DB)
+        if b.get("silent") is not True and (not isinstance(
+                g, (int, float)) or g > BREATH_MAX_DB + 1e-9):
+            out.append(f"breath window {j} at {g} dB — <= "
+                       f"{BREATH_MAX_DB} dB or silent")
+        breaths.append((b["start_s"], b["end_s"]))
+    cas = acts.get("casualties")
+    if not isinstance(cas, list) or not cas:
+        out.append("the act plan declares no casualty window — name "
+                   "the casualty line(s) the breath falls under")
+        cas = []
+    for c in cas:
+        if not (isinstance(c, (list, tuple)) and len(c) == 2):
+            out.append(f"casualty window {c!r} must be [start_s, end_s]")
+            continue
+        if not any(b0 - 1e-6 <= c[0] and c[1] <= b1 + 1e-6
+                   for b0, b1 in breaths):
+            out.append(f"casualty window {list(c)} is not under a "
+                       f"breath — the bed drops low or silent there")
+    return out
+
+
+def act_segments(acts: dict) -> list:
+    """[(start_s, end_s, gain_db)] tiling the film: the acts, with
+    each breath window cut in over them (a silent act or window is
+    -120 dB)."""
+    segs = [(float(a["start_s"]), float(a["end_s"]),
+             -120.0 if a.get("silent") else float(a.get("gain_db", 0.0)))
+            for a in acts["acts"]]
+    for b in acts.get("breaths") or []:
+        b0, b1 = float(b["start_s"]), float(b["end_s"])
+        g = -120.0 if b.get("silent") else float(
+            b.get("gain_db", BREATH_MAX_DB))
+        cut = []
+        for st, en, gg in segs:
+            if en <= b0 or st >= b1:
+                cut.append((st, en, gg))
+                continue
+            if st < b0:
+                cut.append((st, b0, gg))
+            if en > b1:
+                cut.append((b1, en, gg))
+        cut.append((b0, b1, g))
+        segs = sorted(cut)
+    return segs
+
+
+def act_envelope(acts: dict) -> list:
+    """Piecewise-linear gain breakpoints [(t, linear gain)]: each
+    segment holds its gain, and every change ramps linearly over
+    ACT_RAMP_S centred on the boundary."""
+    segs = act_segments(acts)
+    half = ACT_RAMP_S / 2.0
+    pts = [(segs[0][0], 10 ** (segs[0][2] / 20.0))]
+    for (s0, e0, g0), (s1, _e1, g1) in zip(segs, segs[1:]):
+        if abs(g0 - g1) < 1e-9:
+            continue
+        a = max(s0, e0 - half)
+        b = min(s1 + half, _e1)
+        pts.append((a, 10 ** (g0 / 20.0)))
+        pts.append((b, 10 ** (g1 / 20.0)))
+    pts.append((segs[-1][1], 10 ** (segs[-1][2] / 20.0)))
+    return pts
+
+
+def act_gain_filter(acts: dict) -> tuple:
+    """(ffmpeg volume filter, extra windows the level/balance
+    measurements exclude: every breath and every act ramp)."""
+    pts = act_envelope(acts)
+    terms = []
+    for (t0, l0), (t1, l1) in zip(pts, pts[1:]):
+        if t1 - t0 <= 1e-9:
+            continue
+        slope = (l1 - l0) / (t1 - t0)
+        terms.append(f"gte(t,{t0:.3f})*lt(t,{t1:.3f})*"
+                     f"({l0:.6f}+{slope:.6f}*(t-{t0:.3f}))")
+    terms.append(f"gte(t,{pts[-1][0]:.3f})*{pts[-1][1]:.6f}")
+    expr = "+".join(terms)
+    windows = []
+    for st, en, g in act_segments(acts):
+        if g <= BREATH_MAX_DB + 1e-9:
+            windows.append([round(st, 6), round(en, 6)])
+    for (t0, l0), (t1, l1) in zip(pts, pts[1:]):
+        if abs(l1 - l0) > 1e-9:
+            windows.append([round(t0, 6), round(t1, 6)])
+    return f"volume='{expr}':eval=frame", windows
+
+
+def closing_breath_start(acts: dict):
+    """Start of the closing breath act (the bed is low or silent
+    from there by design), or None."""
+    seq = (acts or {}).get("acts") or []
+    if seq and seq[-1].get("role") == "breath":
+        return float(seq[-1]["start_s"])
+    return None
+
+
+# SFX (broadcast standard, owner order 2026-12-31): the chapter-cut
+# slap/shutter is gone from the format; a sound effect is allowed only
+# as a subtle, motivated UI or scene cue declared on the mix record:
+# {at_s, kind, motivation: ui|scene, reason, level_db_under_narration}.
+SFX_MOTIVATIONS = ("ui", "scene")
+SFX_MIN_UNDER_NARRATION_DB = 12.0
+SFX_CUT_CLEARANCE_S = 0.5
+#: Kinds that are never a motivated cue (the repetitive chapter-cut
+#: slap/shutter class and the banned horn).
+SFX_REFUSED_KINDS = ("slap", "shutter", "whoosh", "swoosh", "impact",
+                     "hit", "riser", "stinger", "sting", "horn",
+                     "boom", "braam")
+
+
+def check_sfx_cues(cues, chapter_cuts=()) -> list:
+    """Problems with declared SFX cues; [] when every cue is a subtle,
+    motivated UI/scene sound away from the chapter cuts."""
+    out = []
+    for i, c in enumerate(cues or []):
+        if not isinstance(c, dict):
+            out.append(f"sfx cue {i} must be an object")
+            continue
+        kind = str(c.get("kind") or "").lower()
+        if not kind or any(k in kind for k in SFX_REFUSED_KINDS):
+            out.append(f"sfx cue {i} kind {kind!r} is the chapter-cut "
+                       f"slap/shutter class — not a motivated cue")
+        if c.get("motivation") not in SFX_MOTIVATIONS:
+            out.append(f"sfx cue {i} needs motivation ui | scene")
+        if not str(c.get("reason") or "").strip():
+            out.append(f"sfx cue {i} needs the on-screen action it "
+                       f"follows (reason)")
+        lvl = c.get("level_db_under_narration")
+        if not isinstance(lvl, (int, float)) \
+                or lvl < SFX_MIN_UNDER_NARRATION_DB:
+            out.append(f"sfx cue {i} sits {lvl} dB under the narration "
+                       f"— subtle is >= {SFX_MIN_UNDER_NARRATION_DB} dB")
+        at = c.get("at_s")
+        if not isinstance(at, (int, float)):
+            out.append(f"sfx cue {i} needs at_s")
+        elif any(abs(at - t) < SFX_CUT_CLEARANCE_S for t in chapter_cuts):
+            out.append(f"sfx cue {i} at {at}s lands on a chapter cut — "
+                       f"no sound marks a chapter cut")
+    return out
+
+
 def build_bed(episode: str, duration_s: float, out,
-              bank: Path = DEFAULT_BANK, fetch: bool = True) -> dict:
+              bank: Path = DEFAULT_BANK, fetch: bool = True,
+              acts: dict = None, require_acts: bool = False) -> dict:
     """Produce the bed stem covering the WHOLE film: rotation
     tracks (each hash-verified) laid end to end with an
     equal-power crossfade between them until the film
@@ -458,6 +690,13 @@ def build_bed(episode: str, duration_s: float, out,
             f"film duration {duration_s}s is too short for the "
             f"bed edges (fade-in {FADE_IN_S:.3f}s + "
             f"{PRE_FADE_CHECK_S}s body + fade-out {FADE_OUT_S}s)")
+    if require_acts:
+        require_act_plan(episode, acts)
+    if acts is not None:
+        problems = check_acts(acts, duration_s)
+        if problems:
+            raise MusicBedError("music act plan refused: "
+                                + "; ".join(problems))
     out = Path(out)
     registry = _registry(bank)
     order = rotation_order(episode, bank)
@@ -500,8 +739,13 @@ def build_bed(episode: str, duration_s: float, out,
             f"c1=qsin:c2=qsin[x{k}]")
         current = f"[x{k}]"
     fade_out_start = duration_s - FADE_OUT_S
+    act_chain = ""
+    if acts is not None:
+        act_filter, act_windows = act_gain_filter(acts)
+        act_chain = act_filter + ","
+        windows = windows + act_windows
     filters.append(
-        f"{current}afade=t=in:st=0:d={FADE_IN_S:.6f},"
+        f"{current}{act_chain}afade=t=in:st=0:d={FADE_IN_S:.6f},"
         f"afade=t=out:st={fade_out_start:.6f}:d={FADE_OUT_S},"
         # mp3 decoders deliver a few ms less than the probed
         # duration per track; the pad lands inside the
@@ -526,6 +770,13 @@ def build_bed(episode: str, duration_s: float, out,
     # fade: the second BEFORE the fade-out window opens must
     # carry signal (the fade-out itself decays by design).
     check_start = max(0.0, fade_out_start - PRE_FADE_CHECK_S)
+    breath0 = closing_breath_start(acts)
+    if breath0 is not None:
+        # The closing breath is low or silent by design: the bed's
+        # coverage is proven in the second before the breath opens.
+        check_start = max(0.0, min(check_start,
+                                   breath0 - ACT_RAMP_S / 2.0
+                                   - PRE_FADE_CHECK_S))
     tail = subprocess.run(
         ["ffmpeg", "-ss", f"{check_start:.6f}",
          "-t", f"{PRE_FADE_CHECK_S:.6f}",
@@ -552,6 +803,7 @@ def build_bed(episode: str, duration_s: float, out,
                       "crossfade_curve": "qsin (equal power)",
                       "fade_out_s": FADE_OUT_S},
             "fade_windows": windows,
+            "acts": acts,
             "bed_body_rms_db": round(level, 2),
             "level_window": ("pooled RMS outside fade_windows "
                              "(head fade-in, crossfades, tail "
@@ -579,6 +831,10 @@ def main() -> int:
                          "--duration is covered)")
     ap.add_argument("--duration", type=float,
                     help="film duration in seconds (with --build-bed)")
+    ap.add_argument("--acts", default=None,
+                    help="music act plan JSON (hook/build/tension/"
+                         "breath + casualty windows; required from "
+                         f"E{ACTS_FROM_EPISODE})")
     args = ap.parse_args()
     bank = Path(args.bank) if args.bank else DEFAULT_BANK
     try:
@@ -587,9 +843,12 @@ def main() -> int:
                 print("music_bed FAIL: --build-bed needs --duration",
                       file=sys.stderr)
                 return 2
+            acts = json.loads(Path(args.acts).read_text(
+                encoding="utf-8")) if args.acts else None
             record = build_bed(args.episode, args.duration,
                                args.build_bed, bank,
-                               fetch=not args.no_fetch)
+                               fetch=not args.no_fetch, acts=acts,
+                               require_acts=True)
         else:
             record = pick_track(args.episode, bank,
                                 fetch=not args.no_fetch)

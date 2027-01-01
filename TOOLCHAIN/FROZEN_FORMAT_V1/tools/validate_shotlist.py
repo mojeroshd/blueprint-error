@@ -2590,6 +2590,706 @@ def check_document_format(v, shots, ep_num, pool_assets=None):
                   f"verbatim line in props.quote.text", check_id=cid)
 
 
+# ---------------------------------------------------------------------------
+# BROADCAST STANDARD (owner order 2026-12-31, "broadcast standard
+# upgrade"; overrides the earlier no-new-gates freeze). Positive
+# specifications, judged from BROADCAST_STANDARD_FROM_EPISODE = 10
+# (owner cutoff 2026-12-31: E10 FIU Bridge is not locked and is
+# re-rendered under these rules; E09 West Gate and earlier are sealed
+# and never re-judged). Each rule rides an existing core check id, so
+# preflight exits 1 on a finding.
+#
+#   copy      every on-screen callout is authored copy: a QuoteCard's
+#             props.quote declares origin 'authored' (typeset shotlist
+#             copy, set upright) or 'document' (a verbatim official
+#             line with quote.source_ref or a source_chip, and
+#             quote.sync {cue, word} on the exact spoken line). Authored
+#             copy that reuses the narration reuses a whole phrase,
+#             boundary to boundary.
+#   polarity  every negation the narration speaks about an item stays
+#             on the screen copy for that item; a status mark carries
+#             its polarity (positive = check in gold; violation /
+#             omission / disqualification / missing = cross or stamp
+#             in red) and its words agree with it.
+#   charts    comparison charts draw every item labelled with its exact
+#             value under a title naming the quantity; a stated
+#             relative change of N% draws two true magnitudes in the
+#             ratio 1 +/- N/100 (base 100 vs 125 for +25%); a count
+#             stated in the chart copy equals the items drawn (or the
+#             total they add up to).
+#   space     the shotlist declares its spatial orientation once
+#             (orientation {left, right}); every hero cross-section and
+#             every diagram reads in that orientation.
+#   anchors   2-3 accurate hero cross-sections (distinct
+#             chart.section_id, each member carrying member.source, the
+#             citation for its real section) plus real archival evidence
+#             (a licensed photo and a synced document quote).
+#   metaphor  generated backings name the real object: the maintained
+#             GENERIC_METAPHOR_RULES table lists the generic fallbacks
+#             that are refused.
+# ---------------------------------------------------------------------------
+BROADCAST_STANDARD_FROM_EPISODE = 10
+
+_BC_WORD = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?")
+_BC_BOUNDARY = re.compile(r"[,;:.!?()\"“”—–]|\s-\s")
+#: Words that carry a negation on the screen or in the narration.
+BC_NEGATION_WORDS = frozenset({
+    "not", "no", "never", "without", "none", "nobody", "nothing",
+    "neither", "nor", "cannot", "nowhere", "missing", "failed",
+    "fails", "fail", "failure", "unqualified", "disqualified",
+    "omitted", "absent", "denied", "rejected", "refused", "lacked",
+    "lacking", "lacks", "unsafe", "unchecked", "unverified",
+    "unsigned", "unreviewed", "violation", "violated", "violates",
+    "breach", "breached", "zero"})
+#: Negation words that open a scope in the narration.
+BC_NEGATORS = frozenset({"not", "no", "never", "without", "none",
+                         "nobody", "nothing", "neither", "nor",
+                         "cannot", "nowhere"})
+#: Words a positive (verified) status card states.
+BC_POSITIVE_WORDS = frozenset({
+    "verified", "approved", "qualified", "passed", "confirmed",
+    "checked", "safe", "complied", "compliant", "certified",
+    "closed", "signed", "met", "reviewed"})
+#: Negative status lexicon — a card stating any of these is a
+#: violation / omission / disqualification / missing document.
+BC_NEGATIVE_STATUS_WORDS = frozenset({
+    "missing", "failed", "unqualified", "disqualified", "omitted",
+    "violation", "violated", "denied", "rejected", "refused",
+    "absent", "unsigned", "unverified", "unreviewed", "unsafe"})
+_BC_STOP = frozenset({"a", "an", "the", "be", "been", "being", "is",
+                      "was", "were", "are", "to", "of", "yet", "any",
+                      "its", "it", "their", "this", "that", "so",
+                      "and", "or", "in", "on", "at", "for", "by",
+                      "as", "even", "ever", "one", "single"})
+BC_COMPARISON_TEMPLATES = frozenset({
+    "AreaCompare", "WaterfallChart", "WaterfallChart2", "SlopeChart",
+    "SlopeChart2", "ShareDonut", "ShareDonut2", "UnitGrid",
+    "UnitGrid2", "TimeBreakdown", "TimeBreakdown2", "BarChart"})
+_BC_CHANGE_WORDS = ("over", "overestimat", "inflat", "higher", "more",
+                    "increas", "larger", "greater", "exceed", "above",
+                    "under", "underestimat", "less", "lower", "fewer",
+                    "reduc", "below", "short", "drop", "cut")
+_BC_NUMBER_WORDS = {w: i for i, w in enumerate(
+    ["zero", "one", "two", "three", "four", "five", "six", "seven",
+     "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+     "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+     "nineteen", "twenty"])}
+_BC_COMPASS = ("NORTH", "SOUTH", "EAST", "WEST")
+#: The maintained generic-metaphor table (owner 2026-12-31): a
+#: generated (license "generated in-house") backing or a shot whose
+#: words match `match` is refused when its context matches
+#: `context` (None = always). Each entry names the accurate visual.
+GENERIC_METAPHOR_RULES = (
+    {"id": "water-waves-under-land",
+     "match": r"\b(waves?|ocean|sea|surf|tide)\b",
+     "context": r"\b(bridge|road|street|highway|building|walkway|"
+                r"truss|span|deck|tower|plant|refinery|mine|tank)\b",
+     "why": "water waves under a land structure — draw the real "
+            "ground (road, canal, soil) the structure stood on"},
+    {"id": "unlabelled-scale",
+     "match": r"\b(scales?|balance|gauge|dial|meter)\b",
+     "context": None, "needs_value": True,
+     "why": "an unlabelled scale/gauge metaphor — show the real "
+            "quantity as a labelled chart with its exact value"},
+    {"id": "empty-conference-circle",
+     "match": r"\b(meeting|conference|roundtable|round table)\b",
+     "context": None,
+     "why": "an empty conference circle — show the real meeting "
+            "record (minutes, attendee list, photo) or a diagram "
+            "naming each participant"},
+    {"id": "envelope-for-voicemail",
+     "match": r"\b(envelope|mail icon|letter icon)\b",
+     "context": r"\b(voicemail|voice mail|phone|call|called|message "
+                r"left)\b",
+     "why": "an envelope icon for a voicemail — show the real "
+            "voicemail transcript/record, typeset as a document "
+            "quote"},
+    {"id": "snapping-box-beam",
+     "match": r"\b(box[- ]beam|hollow beam|snapping beam)\b",
+     "context": None,
+     "why": "a generic snapping hollow box-beam — anchor on a "
+            "HeroObject cross-section of the real member with "
+            "member.source"},
+)
+
+
+def _bc_tokens(text):
+    """[(folded word, starts_phrase, ends_phrase)] of a text: a
+    phrase boundary is the text edge or punctuation; hyphenated
+    compounds split into their words."""
+    text = str(text or "")
+    out = []
+    pos = 0
+    pending_start = True
+    for m in _BC_WORD.finditer(text):
+        gap = text[pos:m.start()]
+        if out and _BC_BOUNDARY.search(gap):
+            w, st, _e = out[-1]
+            out[-1] = (w, st, True)
+            pending_start = True
+        word = m.group(0).lower().replace("’", "'")
+        out.append((word, pending_start, False))
+        pending_start = False
+        pos = m.end()
+    if out:
+        w, st, _e = out[-1]
+        out[-1] = (w, st, True)
+    return out
+
+
+def _bc_words(text):
+    return [w for w, _s, _e in _bc_tokens(text)]
+
+
+def _bc_has_negation(text):
+    for w in _bc_words(text):
+        if w in BC_NEGATION_WORDS or w.endswith("n't"):
+            return True
+    return False
+
+
+def _bc_narration(shot):
+    nar = shot.get("narration") if isinstance(shot, dict) else None
+    if isinstance(nar, dict) and isinstance(nar.get("text"), str):
+        return nar["text"]
+    return str(shot.get("line") or "") if isinstance(shot, dict) else ""
+
+
+def _bc_cue_ids(shot):
+    nar = shot.get("narration") if isinstance(shot, dict) else None
+    if not isinstance(nar, dict):
+        return set()
+    ids = set(nar.get("cue_ids") or [])
+    if nar.get("cue_id"):
+        ids.add(nar["cue_id"])
+    return ids
+
+
+def _bc_text(x):
+    if isinstance(x, str):
+        return x
+    if isinstance(x, dict) and isinstance(x.get("text"), str):
+        return x["text"]
+    return None
+
+
+def bc_screen_copy(shot):
+    """[(field, text, node_or_None)] — every authored string the
+    shot puts on screen (titles, captions, labels, cards, quotes,
+    statements, diagram nodes, chart labels)."""
+    props = shot.get("props") if isinstance(shot.get("props"), dict) \
+        else {}
+    out = []
+    # One callout reads as one unit: a quote with its attribution,
+    # a card's title with its subline.
+    q = " ".join(t for t in (_bc_text(props.get("quote")),
+                             _bc_text(props.get("attribution"))) if t)
+    if q:
+        out.append(("quote", q, None))
+    for key in ("title", "caption", "label", "statement"):
+        t = _bc_text(props.get(key))
+        if t:
+            out.append((key, t, None))
+    card = props.get("card")
+    if isinstance(card, dict):
+        t = " ".join(card[k] for k in ("title", "subline")
+                     if isinstance(card.get(k), str) and card[k].strip())
+        if t:
+            out.append(("card", t, None))
+    dg = props.get("diagram")
+    if isinstance(dg, dict):
+        if isinstance(dg.get("title"), str):
+            out.append(("diagram.title", dg["title"], None))
+        for i, nd in enumerate(dg.get("nodes") or []):
+            if isinstance(nd, dict):
+                t = " ".join(str(nd.get(k)) for k in ("text", "sub")
+                             if isinstance(nd.get(k), str))
+                if t.strip():
+                    out.append((f"diagram.nodes[{i}]", t, nd))
+    ch = props.get("chart")
+    if isinstance(ch, dict):
+        for item in _bc_chart_items(shot):
+            if isinstance(item.get("label"), str):
+                out.append(("chart.label", item["label"], None))
+        if isinstance(ch.get("countText"), str):
+            out.append(("chart.countText", ch["countText"], None))
+    return out
+
+
+def _bc_chart_items(shot):
+    """The drawn items (bars / segments / columns / compared
+    magnitudes) of a chart shot, each a dict with value/label."""
+    props = shot.get("props") if isinstance(shot.get("props"), dict) \
+        else {}
+    ch = props.get("chart")
+    if not isinstance(ch, dict):
+        return []
+    items = []
+    for key in ("before", "start"):
+        if isinstance(ch.get(key), dict):
+            items.append(ch[key])
+    for key in ("items", "bars", "segments", "steps", "columns",
+                "series", "rows", "points"):
+        if isinstance(ch.get(key), list):
+            items.extend(x for x in ch[key] if isinstance(x, dict))
+    for key in ("after", "total", "end"):
+        if isinstance(ch.get(key), dict):
+            items.append(ch[key])
+    return items
+
+
+def _bc_is_generated(entry, shot):
+    entry = entry if isinstance(entry, dict) else {}
+    lic = str(entry.get("license") or "").lower()
+    return "generated" in lic or str(shot.get("credit") or "") \
+        == "Blueprint Error"
+
+
+def check_authored_copy(v, shots, ep_num):
+    """Structured on-screen copy (owner 2026-12-31): every QuoteCard
+    callout is authored copy or a synced verbatim document line;
+    narration is reused only phrase-whole, never sliced."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.text_fidelity'
+    era = (f"structured copy (broadcast standard 2026-12-31, from "
+           f"episode {BROADCAST_STANDARD_FROM_EPISODE})")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") != "QuoteCard":
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        q = props.get("quote")
+        if not isinstance(q, dict) or not _bc_text(q):
+            v.add(f"{sid}: {era}: QuoteCard callout has no authored "
+                  f"copy — write props.quote {{text, origin}} in the "
+                  f"shotlist", check_id=cid)
+            continue
+        origin = q.get("origin")
+        if origin not in ("authored", "document"):
+            v.add(f"{sid}: {era}: callout {q.get('text')!r} has no "
+                  f"authored copy — declare props.quote.origin "
+                  f"'authored' (typeset shotlist copy) or 'document' "
+                  f"(a verbatim official line with source_ref and "
+                  f"sync); narration is never sliced into a callout",
+                  check_id=cid)
+            continue
+        if origin == "document":
+            ref = q.get("source_ref")
+            chip = props.get("source_chip")
+            if not (isinstance(ref, str) and ref.strip()) \
+                    and not isinstance(chip, dict):
+                v.add(f"{sid}: {era}: document quote needs "
+                      f"quote.source_ref (document + page) or a "
+                      f"source_chip naming where the line is printed",
+                      check_id=cid)
+            sync = q.get("sync")
+            nar_words = set(_bc_words(_bc_narration(s)))
+            if not isinstance(sync, dict) \
+                    or not isinstance(sync.get("word"), str) \
+                    or not isinstance(sync.get("cue"), str):
+                v.add(f"{sid}: {era}: document quote needs quote.sync "
+                      f"{{cue, word}} — the line appears on the exact "
+                      f"spoken word", check_id=cid)
+            else:
+                cues = _bc_cue_ids(s)
+                if cues and sync["cue"] not in cues:
+                    v.add(f"{sid}: {era}: quote.sync cue "
+                          f"{sync['cue']!r} is not one of the shot's "
+                          f"cues {sorted(cues)}", check_id=cid)
+                sw = _bc_words(sync["word"])
+                if not sw or sw[0] not in nar_words:
+                    v.add(f"{sid}: {era}: quote.sync word "
+                          f"{sync['word']!r} is not spoken in the "
+                          f"shot's narration", check_id=cid)
+            continue
+        # authored: a narration slice must be phrase-whole.
+        copy = _bc_words(q.get("text"))
+        nar = _bc_tokens(_bc_narration(s))
+        n = len(copy)
+        if n < 2 or n > len(nar):
+            continue
+        words = [w for w, _a, _b in nar]
+        for i in range(len(words) - n + 1):
+            if words[i:i + n] == copy:
+                if not (nar[i][1] and nar[i + n - 1][2]):
+                    v.add(f"{sid}: {era}: authored copy "
+                          f"{q.get('text')!r} is narration sliced "
+                          f"mid-phrase — write the callout as its own "
+                          f"copy (a headline or label) or reuse the "
+                          f"whole phrase", check_id=cid)
+                break
+
+
+def _bc_negation_scopes(narration):
+    """[(negator, [content words in its scope])] — the up-to-four
+    content words after each negator, stopping at a phrase boundary."""
+    toks = _bc_tokens(narration)
+    out = []
+    for i, (w, _st, end) in enumerate(toks):
+        neg = w in BC_NEGATORS or w.endswith("n't")
+        if not neg or end:
+            continue
+        scope = []
+        for w2, _s2, e2 in toks[i + 1:]:
+            if w2 not in _BC_STOP and len(w2) >= 3:
+                scope.append(w2)
+            if e2 or len(scope) >= 4:
+                break
+        if scope:
+            out.append((w, scope))
+    return out
+
+
+def check_copy_polarity(v, shots, ep_num):
+    """Semantic polarity (owner 2026-12-31): negations survive onto
+    the screen; status marks carry their polarity and agree with
+    their words."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.text_fidelity'
+    era = (f"polarity (broadcast standard 2026-12-31, from episode "
+           f"{BROADCAST_STANDARD_FROM_EPISODE})")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") == "EndCard":
+            continue
+        sid = s.get("shot_id")
+        scopes = _bc_negation_scopes(_bc_narration(s))
+        for field, text, node in bc_screen_copy(s):
+            words = set(_bc_words(text))
+            negated = _bc_has_negation(text) or (
+                isinstance(node, dict)
+                and isinstance(node.get("status"), dict)
+                and node["status"].get("polarity") == "negative")
+            if not negated:
+                for neg, scope in scopes:
+                    hit = [w for w in scope if w in words]
+                    if len(hit) >= min(2, len(scope)):
+                        v.add(f"{sid}: {era}: {field} {text!r} drops "
+                              f"the narration's negation ({neg!r} "
+                              f"{' '.join(scope)!r}) — keep the "
+                              f"negation verbatim on screen",
+                              check_id=cid)
+                        break
+            if not isinstance(node, dict):
+                continue
+            st = node.get("status")
+            has_neg = _bc_has_negation(text)
+            neg_status = bool(words & BC_NEGATIVE_STATUS_WORDS) or (
+                has_neg and bool(words & BC_POSITIVE_WORDS))
+            if st is None:
+                if neg_status:
+                    v.add(f"{sid}: {era}: {field} {text!r} states a "
+                          f"violation/omission/missing item — mark it "
+                          f"status {{polarity: negative, mark: cross | "
+                          f"stamp}}", check_id=cid)
+                continue
+            pol = st.get("polarity") if isinstance(st, dict) else None
+            mark = st.get("mark") if isinstance(st, dict) else None
+            if (pol, mark) not in (("positive", "check"),
+                                   ("negative", "cross"),
+                                   ("negative", "stamp")):
+                v.add(f"{sid}: {era}: {field} status must be positive "
+                      f"+ check or negative + cross | stamp (got "
+                      f"{pol!r} + {mark!r})", check_id=cid)
+                continue
+            if pol == "positive" and (has_neg or neg_status):
+                v.add(f"{sid}: {era}: polarity mismatch — {field} "
+                      f"{text!r} carries a negation but a positive "
+                      f"check mark", check_id=cid)
+            if pol == "negative" and not has_neg and not neg_status:
+                v.add(f"{sid}: {era}: polarity mismatch — {field} "
+                      f"{text!r} carries a negative {mark} but no "
+                      f"negative words (NOT QUALIFIED, MISSING, FAILED "
+                      f"TO CLOSE)", check_id=cid)
+
+
+def _bc_percent_changes(text):
+    """Relative changes stated in a text: [N] for '+N%', 'N percent
+    higher', 'overestimated by N percent', ..."""
+    out = []
+    raw = str(text or "")
+    for m in re.finditer(r"([+−-])\s?(\d+(?:\.\d+)?)\s?%", raw):
+        out.append(float(m.group(2)))
+    toks = _nn.canonical_tokens(raw).tokens
+    for i, t in enumerate(toks):
+        m = re.fullmatch(r"num<([\d.]+)>", t)
+        if not m or i + 1 >= len(toks) or toks[i + 1] != "percent":
+            continue
+        window = toks[max(0, i - 4):i + 6]
+        if any(w.startswith(c) for w in window for c in _BC_CHANGE_WORDS):
+            out.append(float(m.group(1)))
+    return sorted(set(out))
+
+
+def _bc_stated_counts(text):
+    """[(N, noun)] for 'N NOUNS' / 'EIGHT FACTORS' in chart copy —
+    never 'N OF M' (a part of a whole)."""
+    out = []
+    toks = _bc_words(text)
+    for i, w in enumerate(toks[:-1]):
+        n = int(w) if w.isdigit() else _BC_NUMBER_WORDS.get(w)
+        if n is None or n < 2:
+            continue
+        nxt = toks[i + 1]
+        if nxt == "of" or (i > 0 and toks[i - 1] == "of"):
+            continue
+        if len(nxt) >= 3 and nxt.endswith("s") and not nxt.isdigit():
+            out.append((n, nxt))
+    return out
+
+
+def check_chart_quantities(v, shots, ep_num):
+    """Accurate charts (owner 2026-12-31): labelled exact values on a
+    titled true scale; relative changes drawn as two magnitudes;
+    stated counts equal the items drawn."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    era = (f"accurate charts (broadcast standard 2026-12-31, from "
+           f"episode {BROADCAST_STANDARD_FROM_EPISODE})")
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        tpl = s.get("template")
+        if tpl not in BC_COMPARISON_TEMPLATES:
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        items = _bc_chart_items(s)
+        title = _bc_text(props.get("title"))
+        if not title or not title.strip():
+            v.add(f"{sid}: {era}: {tpl} needs props.title naming the "
+                  f"quantity and its unit — the scale's label",
+                  check_id=cid)
+        for i, it in enumerate(items):
+            if not (isinstance(it.get("label"), str)
+                    and it["label"].strip()):
+                v.add(f"{sid}: {era}: {tpl} item {i} has no label",
+                      check_id=cid)
+            if isinstance(it.get("value"), (int, float)) \
+                    and not (isinstance(it.get("valueText"), str)
+                             and it["valueText"].strip()):
+                v.add(f"{sid}: {era}: {tpl} item {i} "
+                      f"{it.get('label')!r} draws {it['value']} with no "
+                      f"exact valueText", check_id=cid)
+        copy = " ".join(t for t in (
+            title, _bc_text(props.get("caption")),
+            _bc_text(props.get("label")),
+            ch.get("countText") if isinstance(ch.get("countText"), str)
+            else None) if t)
+        values = [float(it["value"]) for it in items
+                  if isinstance(it.get("value"), (int, float))
+                  and not isinstance(it.get("value"), bool)]
+        for pct in _bc_percent_changes(copy + " " + _bc_narration(s)):
+            part_whole = (
+                isinstance(ch.get("highlighted"), (int, float))
+                and isinstance(ch.get("total"), (int, float))
+                and abs(float(ch["highlighted"]) - pct) < 1e-6
+                and abs(float(ch["total"]) - 100.0) < 1e-6) or (
+                any(abs(x - pct) < 1e-6 for x in values)
+                and any(abs(x - 100.0) < 1e-6 for x in values))
+            ratios_ok = any(
+                a > 0 and (abs(b / a - (1 + pct / 100.0)) <= 0.005
+                           or abs(b / a - (1 - pct / 100.0)) <= 0.005)
+                for a in values for b in values if a != b)
+            if part_whole:
+                v.add(f"{sid}: {era}: {tpl} draws the stated {pct:g}% "
+                      f"change as {pct:g} of 100 — draw the two true "
+                      f"magnitudes (base 100 vs {100 + pct:g})",
+                      check_id=cid)
+            elif not ratios_ok:
+                v.add(f"{sid}: {era}: {tpl} does not draw the stated "
+                      f"{pct:g}% change — its items must include two "
+                      f"magnitudes in the ratio 1 +/- {pct / 100:g}",
+                      check_id=cid)
+        for n, noun in _bc_stated_counts(copy):
+            total = sum(values) if values else None
+            if n != len(items) and (total is None
+                                    or abs(total - n) > 1e-6):
+                v.add(f"{sid}: {era}: {tpl} copy states {n} {noun} but "
+                      f"draws {len(items)} item(s) — the count in the "
+                      f"copy equals the bars drawn", check_id=cid)
+
+
+def check_spatial_orientation(v, shotlist, shots, ep_num):
+    """Orientation lock (owner 2026-12-31): declared once per episode
+    (shotlist.orientation {left, right}); no diagram mirrors it."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    era = (f"orientation lock (broadcast standard 2026-12-31, from "
+           f"episode {BROADCAST_STANDARD_FROM_EPISODE})")
+    lock = (shotlist or {}).get("orientation")
+    spatial = []
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        texts = " ".join(t for _f, t, _n in bc_screen_copy(s)).upper()
+        if s.get("template") == "MapShot" \
+                or ch.get("kind") == "cross_section" \
+                or any(re.search(rf"\b{c}\b", texts) for c in _BC_COMPASS):
+            spatial.append(s)
+    if not spatial:
+        return
+    if not (isinstance(lock, dict) and isinstance(lock.get("left"), str)
+            and lock["left"].strip()
+            and isinstance(lock.get("right"), str)
+            and lock["right"].strip()):
+        v.add(f"{spatial[0].get('shot_id')}: {era}: the episode shows "
+              f"spatial diagrams but declares no shotlist orientation "
+              f"{{left, right}} (e.g. SOUTH left, NORTH right)",
+              check_id=cid)
+        return
+    left, right = lock["left"].strip().upper(), lock["right"].strip().upper()
+    for s in spatial:
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        o = ch.get("orientation")
+        if isinstance(o, dict) and (
+                str(o.get("left", "")).strip().upper() != left
+                or str(o.get("right", "")).strip().upper() != right):
+            v.add(f"{sid}: {era}: cross-section orientation "
+                  f"{o.get('left')!r}/{o.get('right')!r} mirrors the "
+                  f"episode lock {left}/{right}", check_id=cid)
+        dg = props.get("diagram")
+        if isinstance(dg, dict) and isinstance(dg.get("nodes"), list):
+            seq = [str(nd.get("text", "")).upper() + " "
+                   + str(nd.get("sub", "")).upper()
+                   for nd in dg["nodes"] if isinstance(nd, dict)]
+            li = [i for i, t in enumerate(seq)
+                  if re.search(rf"\b{re.escape(left)}\b", t)]
+            ri = [i for i, t in enumerate(seq)
+                  if re.search(rf"\b{re.escape(right)}\b", t)]
+            if li and ri and min(li) > max(ri):
+                v.add(f"{sid}: {era}: diagram reads {right} before "
+                      f"{left} — mirrored against the locked "
+                      f"orientation ({left} left, {right} right)",
+                      check_id=cid)
+
+
+def check_hero_anchors(v, shots, ep_num, pool_assets=None):
+    """Episode anchors (owner 2026-12-31): 2-3 accurate hero
+    cross-sections with member.source, plus real archival evidence
+    (a licensed photo and a synced document quote)."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    era = (f"hero anchors (broadcast standard 2026-12-31, from episode "
+           f"{BROADCAST_STANDARD_FROM_EPISODE})")
+    pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
+    sections = {}
+    photo = doc = False
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        if s.get("template") == "HeroObject" \
+                and ch.get("kind") == "cross_section":
+            member = ch.get("member") if isinstance(ch.get("member"), dict) \
+                else {}
+            if not (isinstance(member.get("source"), str)
+                    and member["source"].strip()):
+                v.add(f"{sid}: {era}: cross-section member "
+                      f"{member.get('label')!r} needs member.source — "
+                      f"the citation proving its real section profile",
+                      check_id=cid)
+            key = ch.get("section_id") or f"{sid}:{member.get('label')}"
+            sections.setdefault(key, sid)
+        if s.get("template") in VISUAL_PHOTO_TEMPLATES:
+            entry = _pool_entry(s, pool_assets)
+            if not _bc_is_generated(entry, s):
+                photo = True
+        q = props.get("quote")
+        if s.get("template") == "QuoteCard" and isinstance(q, dict) \
+                and q.get("origin") == "document" \
+                and isinstance(q.get("sync"), dict):
+            doc = True
+    body = [s for s in shots or [] if isinstance(s, dict)
+            and s.get("template") != "EndCard"]
+    if not body:
+        return
+    first = body[0].get("shot_id")
+    if not 2 <= len(sections) <= 3:
+        v.add(f"{first}: {era}: the episode anchors on "
+              f"{len(sections)} hero cross-section(s) "
+              f"({sorted(sections)}) — anchor it on 2-3 accurate "
+              f"HeroObject cross-sections (distinct chart.section_id)",
+              check_id=cid)
+    if not photo:
+        v.add(f"{first}: {era}: no real archival photo — anchor the "
+              f"episode on licensed photographs as well as diagrams",
+              check_id=cid)
+    if not doc:
+        v.add(f"{first}: {era}: no synced document quote — highlight "
+              f"the official line (origin 'document', quote.sync on the "
+              f"spoken word)", check_id=cid)
+
+
+def check_generic_metaphors(v, shots, ep_num, pool_assets=None):
+    """Generic fallback metaphors (owner 2026-12-31): the maintained
+    GENERIC_METAPHOR_RULES table, judged on generated backings and on
+    every shot's own notes and screen copy."""
+    if ep_num is None or ep_num < BROADCAST_STANDARD_FROM_EPISODE:
+        return
+    cid = 'validator.asset_binding_audit'
+    era = (f"generic metaphor (broadcast standard 2026-12-31, from "
+           f"episode {BROADCAST_STANDARD_FROM_EPISODE})")
+    pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") == "EndCard":
+            continue
+        sid = s.get("shot_id")
+        entry = _pool_entry(s, pool_assets)
+        described = []
+        if entry is not None and _bc_is_generated(entry, s):
+            described += [str(entry.get(k) or "") for k in
+                          ("file", "subject", "identity", "description",
+                           "tags")]
+            asset = s.get("asset")
+            if isinstance(asset, dict):
+                described.append(str(asset.get("file") or ""))
+        described.append(str(s.get("notes") or ""))
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        dg = props.get("diagram")
+        if isinstance(dg, dict):
+            described += [str(nd.get("icon") or "")
+                          for nd in dg.get("nodes") or []
+                          if isinstance(nd, dict)]
+        blob = " ".join(described).lower().replace("_", " ") \
+            .replace("-", " ")
+        context = (_bc_narration(s) + " " + " ".join(
+            t for _f, t, _n in bc_screen_copy(s)) + " " + blob).lower()
+        has_value = bool(re.search(r"\d", " ".join(
+            t for _f, t, _n in bc_screen_copy(s))))
+        for rule in GENERIC_METAPHOR_RULES:
+            if not re.search(rule["match"], blob):
+                continue
+            if rule.get("context") and not re.search(rule["context"],
+                                                     context):
+                continue
+            if rule.get("needs_value") and has_value:
+                continue
+            v.add(f"{sid}: {era} [{rule['id']}]: {rule['why']}",
+                  check_id=cid)
+
+
 # HERO SECTION STAGES (owner order 2026-12-30, Hero Object PR #2):
 # a HeroObject cross_section that declares chart.section_id +
 # chart.stage is one appearance of the episode's recurring hero
@@ -8664,6 +9364,21 @@ def _main_inner(v: Violations) -> int:
     # cross_section accumulates across its appearances.
     with v.check('validator.template_caps_totals'):
         check_hero_section_stages(v, shots)
+    # Broadcast standard (owner order 2026-12-31) from
+    # BROADCAST_STANDARD_FROM_EPISODE: structured copy, polarity,
+    # accurate charts, orientation lock, hero anchors, and the
+    # generic-metaphor table (closed episodes never re-judged).
+    with v.check('validator.text_fidelity'):
+        check_authored_copy(v, shots, _ep_num)
+        check_copy_polarity(v, shots, _ep_num)
+    with v.check('validator.template_contracts'):
+        check_chart_quantities(v, shots, _ep_num)
+        check_spatial_orientation(v, shotlist, shots, _ep_num)
+        check_hero_anchors(v, shots, _ep_num,
+                           pool_assets=pool.get("assets", {}))
+    with v.check('validator.asset_binding_audit'):
+        check_generic_metaphors(v, shots, _ep_num,
+                                pool_assets=pool.get("assets", {}))
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----
@@ -9183,10 +9898,13 @@ def _main_inner(v: Violations) -> int:
 
                     if kind == "cross_section":
                         for k in chart:
-                            if k not in ("kind", "reveal", "out", "member", "stages", "crack_at", "section_id", "stage"):
+                            if k not in ("kind", "reveal", "out", "member", "stages", "crack_at", "section_id", "stage", "orientation"):
                                 v.add(f"{sid}: {_ho} cross_section undeclared chart key {k!r}", check_id='validator.template_caps_totals')
                         member = chart.get("member") or {}
                         _str_check(v, sid, member.get("label"), L["label_max_chars"], f"{_ho} member label")
+                        for k in member:
+                            if k not in ("label", "profile", "source"):
+                                v.add(f"{sid}: {_ho} member undeclared key {k!r} — strict grammar", check_id='validator.template_caps_totals')
                         if member.get("profile") not in ("i_beam", "box", "slab", "eyebar"):
                             v.add(f"{sid}: {_ho} member profile must be i_beam | box | slab | eyebar", check_id='validator.template_caps_totals')
                         ca = chart.get("crack_at", 0.62)

@@ -216,6 +216,14 @@ review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
       completed main take per part, parts [1, 2]
       (a one-part legacy take refuses), each naming model
       `gemini-3.8-flash-tts`, voice Charon, settled style).
+      From E10 (owner 2026-12-31) the parts are ONE locked
+      voice session — same voice id, model and settings for
+      every segment (`voice_dispatch` refuses a mismatch;
+      `voice_hygiene.py voice-lock --journal`) — the TTS text
+      is normalized first (slash pairs, abbreviation table),
+      and the joined VO runs through ONE chain
+      (`voice_hygiene.py chain`: high-pass, fixed EQ, one
+      room-tone bed, −16 LUFS) over the whole stem.
 - [ ] `alignment_checked` — alignment verified, impossible
       ASR words excluded and counted (V7; evidence: the
       sealed `narration-alignment/1` artifact bound in
@@ -333,7 +341,10 @@ and never seals; the ticks below bind the 1080p film.
       480p ~17 MB copy; findings frame/audio-verified; the owner is never handed a link or
       prompt to run), every finding triaged (F7; evidence:
       the cold-review triage whose hash the entry's review
-      record binds).
+      record binds). Every 540p and 1080p render also gets
+      the Tier-1 broadcast audit (docs/skills/cold-review:
+      six pillars, P0/P1/P2 timestamped defects, owner
+      2026-12-31); confirmed P0/P1 go into the fix sweep.
 
 RENDER CAP (owner order 2026-12-26, hard operational rule): maximum 2 renders per episode. After the first GREEN render, or after render #2 whatever its outcome, the agent STOPS automatically and dispatches no further `render.yml` run until the owner explicitly approves it in writing. Never dispatch `render.yml` without a new git commit carrying the fix the next render is meant to prove (re-running the same commit is not a fix round). A render dispatched against these limits is a process violation, whatever its verdict.
 

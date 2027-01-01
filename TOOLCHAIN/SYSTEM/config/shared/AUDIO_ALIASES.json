@@ -31,5 +31,27 @@
     "FEMA": "Feema",
     "DOT": "D O T",
     "°F": "degrees Fahrenheit"
+  },
+  "_abbreviations_usage": "Ambiguous technical abbreviations (broadcast standard, owner order 2026-12-31): key = the abbreviation exactly as written in the locked script (case-sensitive whole token); value = the expansion the narrator speaks. Applied by audioflow.spoken.normalize_narration before TTS; the locked script keeps its spelling. Maintain this table when a script introduces a new ambiguous abbreviation.",
+  "abbreviations": {
+    "PT": "post-tensioning",
+    "P/T": "post-tensioning",
+    "ksi": "K S I",
+    "EOR": "engineer of record",
+    "CEI": "construction engineering and inspection",
+    "QA": "quality assurance",
+    "QC": "quality control",
+    "RFI": "request for information",
+    "DB": "design-build",
+    "LRFD": "L R F D",
+    "ft": "feet",
+    "lb": "pounds",
+    "lbs": "pounds",
+    "sq in": "square inches",
+    "sq ft": "square feet",
+    "max.": "maximum",
+    "min.": "minimum",
+    "est.": "estimated",
+    "approx": "approximately"
   }
 }
