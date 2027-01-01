@@ -16,7 +16,10 @@ import voice_dispatch  # noqa: E402
 
 def spec(n, ep=21):
     s={'episode':ep} if ep else {}
+    # 'seed': the voice session seed every plan carries from E11
+    # (voice_dispatch VOICE_SESSION_FROM_EPISODE, 2027-01-01).
     return {**s,'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
+            'seed': 1101,
             'max_characters_per_request': 16000,
             'parts': [{'part': i + 1,
                        'delivery': ('narration words here. ' * 80) + str(i),

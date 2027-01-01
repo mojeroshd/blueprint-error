@@ -60,11 +60,17 @@ def main() -> int:
     commit = subprocess.run(["git", "-C", str(kit), "rev-parse", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
     files = {}
-    for path in sorted(SRC.iterdir()):
-        if path.is_file():
-            target = dest / path.name
-            target.write_bytes(path.read_bytes())
-            files[path.name] = sha256(target)
+    # Recursive (storytelling registry, 2027-01-01): src/templates/
+    # storytelling/ is imported by layout.mjs and templates.tsx, so a
+    # top-level-only copy would leave the host bundle unresolvable.
+    # Top-level files keep their bare-name keys; nested files are keyed
+    # by their POSIX path relative to src/.
+    for path in sorted(p for p in SRC.rglob("*") if p.is_file()):
+        rel = path.relative_to(SRC).as_posix()
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(path.read_bytes())
+        files[rel] = sha256(target)
     assets = {}
     bank = LIB / "assets" / "quote-backdrops"
     if bank.is_dir():

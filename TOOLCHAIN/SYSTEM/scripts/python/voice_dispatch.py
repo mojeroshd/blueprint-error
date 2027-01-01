@@ -108,6 +108,44 @@ VOICE_LOCK_FROM_EPISODE = 10
 VOICE_SETTING_KEYS = ('style', 'temperature', 'speaking_rate', 'pitch',
                       'seed', 'language_code', 'voice_settings')
 
+# VOICE SESSION (owner order 2027-01-01, mirror of the Time And Ledger
+# E38 Render #3 voice shift; from VOICE_SESSION_FROM_EPISODE = 11, the
+# next unvoiced episode — E10 is already rendered).
+# ROOT CAUSE: the voice lock above compared LABELS only (voice id, model,
+# style) while every part went to the provider as an independent,
+# unseeded request — the plan's seed/temperature were validated into the
+# lock and then dropped: dispatch() built the request from
+# model/voice/style alone and providers.gemini_tts sent only the voice.
+# Two parts with identical labels were two different random samples of
+# the voice, so the timbre/pace moved at the part seam, and the one
+# vo-chain over the joined stem (voice_hygiene) cannot undo a timbre
+# shift — it applies the same EQ/loudness to both sides of it.
+# FIX: the plan carries one integer session seed; every request carries
+# the locked sampling settings (seed, temperature) to the provider; every
+# DISPATCH row journals them plus the lock's hash (session_sha256), and
+# the lock compares all of them, not just the labels. voice_hygiene's
+# voice-lock additionally refuses a master whose parts come from
+# different takes (a part-1 repair joined to an old part 2).
+VOICE_SESSION_FROM_EPISODE = 11
+PROVIDER_SESSION_KEYS = ('seed', 'temperature')
+
+
+def session_sha256(lock):
+    """The identity of one voice session: the hash of its full lock."""
+    return hashlib.sha256(json.dumps(
+        lock, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+
+
+def session_settings(spec, p):
+    """The provider sampling settings one part's request carries
+    (seed/temperature from the part, else the plan top level)."""
+    out = {}
+    for key in PROVIDER_SESSION_KEYS:
+        val = p.get(key, spec.get(key))
+        if val is not None:
+            out[key] = val
+    return out
+
 
 def voice_lock(spec):
     """The episode's locked voice config, or (None, why)."""
@@ -141,10 +179,24 @@ def voice_lock_refusal(spec, rows, episode):
     lock, why = voice_lock(spec)
     if why:
         return why
+    if episode >= VOICE_SESSION_FROM_EPISODE:
+        seed = lock.get('seed')
+        if not isinstance(seed, int) or isinstance(seed, bool):
+            return ('voice session: the plan carries no integer seed — '
+                    'each part would be an independent random sample of '
+                    'the voice and the timbre shifts at the part seam '
+                    '(the vo-chain cannot undo it); lock one seed for '
+                    'every part')
+    sess = session_sha256(lock)
     for r in rows:
         if r.get('status') != 'DISPATCH':
             continue
-        for key in ('voice', 'model', 'style'):
+        if 'session_sha256' in r and r['session_sha256'] != sess:
+            return ('voice session: the journal already holds part ' +
+                    str(r.get('part')) + ' take ' + str(r.get('take')) +
+                    ' from another session (seed/settings differ) — every '
+                    'segment is one voice session')
+        for key in ('voice', 'model', 'style') + PROVIDER_SESSION_KEYS:
             if key in r and key in lock and r[key] != lock[key]:
                 return ('voice lock: the journal already holds part ' +
                         str(r.get('part')) + ' take ' +
@@ -310,12 +362,17 @@ def dispatch(work, spec, part, take, key_label='unknown',
         return {'status': 'DRY_RUN', 'part': part, 'take': take,
                 'chars': p.get('chars'), **delivery}
     environ = os.environ if environ is None else environ
+    settings = session_settings(spec, p)
     cfg = {'provider': 'gemini_interactions_tts',
            'model': spec['model'], 'voice': spec['voice'],
            'api_key_env': 'GEMINI_API_KEY',
            'max_characters_per_request':
                spec['max_characters_per_request'],
-           'style': p['style']}
+           'style': p['style'], **settings}
+    lock, _why = voice_lock(spec)
+    session = {**settings}
+    if lock is not None:
+        session['session_sha256'] = session_sha256(lock)
     if send is None:
         key = environ['GEMINI_API_KEY'].strip()
         send = providers.gemini_tts
@@ -327,7 +384,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
                 'status': 'DISPATCH', 'spec_sha256': spec_sha,
                 'chars': p['chars'], 'words': p['words'],
                 'model': spec['model'], 'voice': spec['voice'],
-                'style': p['style'], **delivery})
+                'style': p['style'], **session, **delivery})
     try:
         data = send(text, cfg, key)
     except Exception as exc:  # one attempt; no retry

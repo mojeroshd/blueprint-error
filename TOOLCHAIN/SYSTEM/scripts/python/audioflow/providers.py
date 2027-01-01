@@ -94,15 +94,23 @@ def validate_tts_config(cfg):
     limit=cfg.get('max_characters_per_request')
     if not isinstance(limit,int) or isinstance(limit,bool) or limit<1:raise Blocked('Explicit TTS request text limit required')
     if 'style' in cfg and not isinstance(cfg['style'],str):raise Blocked('TTS style must be separate text metadata')
+    if 'seed' in cfg and (not isinstance(cfg['seed'],int) or isinstance(cfg['seed'],bool)):raise Blocked('TTS session seed must be an integer')
+    if 'temperature' in cfg and (not isinstance(cfg['temperature'],(int,float)) or isinstance(cfg['temperature'],bool)):raise Blocked('TTS temperature must be a number')
 
 def gemini_tts(text,cfg,key,send=request):
     validate_tts_config(cfg)
     if len(text)>cfg['max_characters_per_request']:raise Blocked('Source span exceeds configured provider turn limit; split the source explicitly before generation')
     content={'type':'text','text':text}
     if cfg.get('style'):content['annotations']=[{'type':'speech_metadata','style':cfg['style']}]
+    gen={'speech_config':[{'voice':cfg['voice']}]}
+    # Voice session (2027-01-01): the locked sampling settings ride EVERY
+    # request, so each part is drawn from the same seeded session instead
+    # of an independent random sample (the E38 part-seam voice shift).
+    for k in ('seed','temperature'):
+        if k in cfg:gen[k]=cfg[k]
     payload={'model':cfg['model'],'input':[{'type':'user_input','content':[content]}],
              'response_format':{'type':'audio','mime_type':'audio/wav'},
-             'generation_config':{'speech_config':[{'voice':cfg['voice']}]}}
+             'generation_config':gen}
     raw=send('https://generativelanguage.googleapis.com/v1beta/interactions',{'x-goog-api-key':key,'Content-Type':'application/json'},canonical(payload))
     try:
         doc=json.loads(raw);parts=[c for step in doc['steps'] if step.get('type')=='model_output' for c in step.get('content',[]) if c.get('type')=='audio']

@@ -33,6 +33,7 @@ import {
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
 // @ts-ignore - vendored package, no bundled types resolution in host
 import { fitText as luFitText, fitTextOnNLines } from '@remotion/layout-utils';
+import { EASE, SPRING, TextLockedHighlight, progressAt } from './templates/storytelling';
 
 export type ShotData = {
   shot_id: string;
@@ -877,6 +878,30 @@ const ChipEl: React.FC<{ el: El }> = ({ el }) => {
 const ExcerptLine: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
   const r = (el as any).rule as { x: number; w: number } | undefined;
+  // Text-locked spans (storytelling registry, 2027-01-01): the quoted
+  // characters carry the marker, swept on the shared spring; a line
+  // without spans renders exactly as before (legacy integer highlight).
+  const spans = (el as any).spans as { start: number; end: number }[] | undefined;
+  let body: React.ReactNode;
+  if (spans && spans.length && el.fontKey && el.fontSize) {
+    fitGuard(el, 0);
+    body = (
+      <TextLockedHighlight
+        text={el.text || ''}
+        spans={spans}
+        frames={el.frames}
+        color={el.highlight ? INK : MUTED}
+        sweep={progressAt(frame, el.frames.from + SPRING.reveal, SPRING.sweep, EASE.spring)}
+        style={{
+          ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize,
+          lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`,
+          opacity: elOpacity(frame, el), overflow: 'visible',
+        }}
+      />
+    );
+  } else {
+    body = <TextEl el={el} color={el.highlight ? INK : MUTED} />;
+  }
   return (
     <>
       {el.highlight && r ? (
@@ -885,7 +910,7 @@ const ExcerptLine: React.FC<{ el: El }> = ({ el }) => {
           background: BP_AMBER, opacity: elOpacity(frame, el, 6, 4),
         }} />
       ) : null}
-      <TextEl el={el} color={el.highlight ? INK : MUTED} />
+      {body}
     </>
   );
 };

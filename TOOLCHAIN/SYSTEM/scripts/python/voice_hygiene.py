@@ -413,7 +413,8 @@ def stem_silence(path, max_internal_s=MAX_INTERNAL_SILENCE_S,
 # EQ, one continuous room-tone bed and one loudness target — never a
 # per-segment chain or per-part loudness matching (`chain` builds it
 # and records it; check_vo_chain refuses anything else).
-VO_LOCK_KEYS = ('voice', 'model', 'style')
+VO_LOCK_KEYS = ('voice', 'model', 'style', 'seed', 'temperature',
+                'session_sha256')
 VO_CHAIN_ID = 'vo-chain@1'
 VO_HIGHPASS_HZ = 80
 VO_EQ = ((200, 1.0, -2.0), (3000, 1.2, 2.0))   # (Hz, width q, gain dB)
@@ -440,6 +441,30 @@ def journal_voice_lock(rows):
                     ' differs from part ' + str(seen[key][1]) + ' ' +
                     repr(seen[key][0]) + ' — one locked voice session')
             seen.setdefault(key, (r[key], r.get('part')))
+    # ONE GENERATION PER MASTER (2027-01-01, the E38 voice-shift class):
+    # once the journal carries voice sessions (session_sha256, written by
+    # voice_dispatch from VOICE_SESSION_FROM_EPISODE), the newest OK take
+    # of every part must be the SAME take — a part-1 repair joined to an
+    # older part 2 is two generations in one master.
+    if any(isinstance(r, dict) and 'session_sha256' in r for r in rows or []):
+        dispatched = {}
+        for r in rows or []:
+            if isinstance(r, dict) and r.get('status') == 'DISPATCH' \
+                    and r.get('part') is not None:
+                dispatched[(r.get('part'), r.get('take'))] = r
+        newest = {}
+        for r in rows or []:
+            if isinstance(r, dict) and r.get('status') == 'OK' \
+                    and (r.get('part'), r.get('take')) in dispatched:
+                newest[r.get('part')] = r.get('take')
+        takes = sorted({str(t) for t in newest.values()})
+        if len(takes) > 1:
+            problems.append(
+                'the master would join different takes (' + ', '.join(
+                    'part ' + str(k) + ' ' + str(v)
+                    for k, v in sorted(newest.items(), key=str)) +
+                ') — re-voice every part in the same take so the whole '
+                'VO is one generation')
     return {'schema': SCHEMA, 'check': 'voice-lock',
             'verdict': 'PASS' if not problems else 'FAIL',
             'lock': {k: v[0] for k, v in seen.items()},
