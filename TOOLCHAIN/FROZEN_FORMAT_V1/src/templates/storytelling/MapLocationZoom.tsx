@@ -37,12 +37,13 @@
  *   (props.source, required) — never an invented or AI-drawn place.
  */
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {z} from 'zod';
 import {FONT_CSS} from '../../theme';
 import {mapGeometry} from '../../layout.mjs';
 import {mapCameraAt, mapTimeline, mapToScreen, mercator, unprojectLat} from './story-geometry.mjs';
 import {STORY_TOKENS as T, alpha, storyTone} from './story-palette';
+import {EASE} from './motion';
 
 /* ------------------------------------------------------------------ */
 /* Theme (WARM UNIFIED tokens)                                          */
@@ -56,15 +57,15 @@ export const MAP_THEME = {
   grid: alpha(T.INK, 0.06),
   text: T.INK,
   textMuted: T.MUTED,
-  textFaint: alpha(T.INK, 0.5),
+  textFaint: T.TEXT_FAINT,
   gold: T.GOLD,
   crimson: T.CRIMSON,
+  crimsonText: T.CRIMSON_TEXT,
   plate: T.PLATE_BG,
   display: T.SERIF_DISPLAY,
   body: T.SERIF_TEXT,
 } as const;
 
-const EASE_MAP = Easing.bezier(0.65, 0, 0.35, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /* ------------------------------------------------------------------ */
@@ -95,6 +96,11 @@ export const mapLocationZoomSchema = z.object({
   introFrames: z.number().int().min(0).optional(),
   travelFrames: z.number().int().positive().optional(),
   holdFrames: z.number().int().positive().optional(),
+  /** Optional frame the camera lands on each stop (one per stop,
+   * strictly increasing), e.g. beat-timed from word-level VO cues
+   * (./schemas/vo-cues.ts); each flight starts travelFrames earlier and
+   * the previous stop holds until then (>= 18 frames). */
+  arriveFrames: z.array(z.number().int().min(0)).optional(),
   showRoutes: z.boolean().optional(),
   showBorders: z.boolean().optional(),
   overlays: z.array(mapOverlaySchema).optional(),
@@ -237,7 +243,7 @@ export const MapLocationZoom: React.FC<MapLocationZoomProps> = (props) => {
   const masks: React.ReactNode[] = [];
   if (showRoutes) {
     for (let i = 1; i < stops.length; i++) {
-      const p = interpolate(frame, [segs[i].travelStart + 4, segs[i].arrive - 4], [0, 1], {...clamp, easing: EASE_MAP});
+      const p = interpolate(frame, [segs[i].travelStart + 4, segs[i].arrive - 4], [0, 1], {...clamp, easing: EASE.GLIDE});
       if (p <= 0) continue;
       const a = scr(stopPts[i - 1]);
       const b = scr(stopPts[i]);

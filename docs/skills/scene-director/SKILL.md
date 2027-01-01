@@ -79,7 +79,10 @@ film (frames + timing), before owner viewing.
    excerpt and the spoken token as an exact `match`. All three
    require `props.source` (RULES S06) and take no shot asset or
    credit (docs/SCENE-AS-EVENT.md "Storytelling templates, second
-   set").
+   set"). Before picking any of the five, read the recipe cards
+   (when to use / avoid, word and size caps, 2–3 hero diagrams per
+   episode, one crimson accent per frame) and time its beats to the
+   spoken words: docs/storytelling-recipes.md.
 
 9. **Retention upgrades (owner 2026-12-25; narration half in
    docs/STORY_FORMAT.md, scene half in docs/SCENE-AS-EVENT.md).**

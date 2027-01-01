@@ -211,6 +211,8 @@ STORY_DATA = {
     "startFrame": "storytelling timing (frames)",
     "stepFrames": "FlowNetworkDiagram edge cadence (frames)",
     "drawFrames": "FlowNetworkDiagram edge draw time (frames)",
+    "edgeStarts": "FlowNetworkDiagram beat-timed edge starts (frames)",
+    "arriveFrames": "MapLocationZoom beat-pinned stop arrivals (frames)",
     "revealNodes": "FlowNetworkDiagram node reveal enum",
     "flowParticles": "FlowNetworkDiagram particle flag",
     "introFrames": "MapLocationZoom timing (frames)",

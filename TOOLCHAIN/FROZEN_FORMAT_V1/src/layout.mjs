@@ -21,7 +21,7 @@ import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
 import { textLockSpans } from './templates/storytelling/text-lock.mjs';
-import { STORY_FPS, createStoryGeometry, effectiveCues, flowTimeline, mapTimeline } from './templates/storytelling/story-geometry.mjs';
+import { STORY_FPS, STORY_MIN_HOLD_FRAMES, STORY_STAGGER_MAX, createStoryGeometry, effectiveCues, flowEdgeStartsError, flowTimeline, mapArriveFramesError, mapTimeline } from './templates/storytelling/story-geometry.mjs';
 import {
   ICONS, ICON_NAMES, STATUS_MARKS, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -5149,6 +5149,8 @@ function layoutStoryShot(shot, ctx, elements, L, credit) {
     for (const k of ['stepFrames', 'drawFrames']) {
       if (p[k] !== undefined && !(Number.isInteger(p[k]) && p[k] > 0)) throw new LimitError(`${sid}: FlowNetworkDiagram ${k} must be a positive integer`);
     }
+    const esErr = flowEdgeStartsError(p);
+    if (esErr) throw new LimitError(`${sid}: FlowNetworkDiagram ${esErr}`);
     const tl = flowTimeline(p);
     if (tl.end >= dur) throw new LimitError(`${sid}: FlowNetworkDiagram last edge finishes drawing at frame ${tl.end}, not inside the shot (${dur} frames) — lengthen the shot or tighten stepFrames`);
     if (p.spotlight !== undefined) {
@@ -5169,6 +5171,8 @@ function layoutStoryShot(shot, ctx, elements, L, credit) {
     for (const [k, v] of [['travelFrames', p.travelFrames], ['holdFrames', p.holdFrames], ...(p.stops ?? []).map((st, i) => [`stops[${i}].holdFrames`, st.holdFrames])]) {
       if (v !== undefined && !(Number.isInteger(v) && v > 0)) throw new LimitError(`${sid}: MapLocationZoom ${k} must be a positive integer`);
     }
+    const afErr = mapArriveFramesError(p, STORY_MIN_HOLD_FRAMES);
+    if (afErr) throw new LimitError(`${sid}: MapLocationZoom ${afErr}`);
     const tl = mapTimeline(p);
     if (tl.end > dur) throw new LimitError(`${sid}: MapLocationZoom timeline ends at frame ${tl.end}, after the shot (${dur} frames) — the last stop must hold inside the shot`);
   } else if (tpl === 'CodeSpecTerminal') {
@@ -5178,7 +5182,9 @@ function layoutStoryShot(shot, ctx, elements, L, credit) {
     if (p.lineRevealFrames !== undefined && !(Number.isInteger(p.lineRevealFrames) && p.lineRevealFrames > 0)) throw new LimitError(`${sid}: CodeSpecTerminal lineRevealFrames must be a positive integer`);
     if ((p.reveal ?? 'lines') === 'lines') {
       const n = geometry.rows.length;
-      const end = (p.startFrame ?? 8) + (n - 1) * (p.lineRevealFrames ?? 3) + 6;
+      // Row i starts at startFrame + min(i * lineRevealFrames, STAGGER.max)
+      // (motion.ts STAGGER; story-geometry STORY_STAGGER_MAX).
+      const end = (p.startFrame ?? 8) + Math.min((n - 1) * (p.lineRevealFrames ?? 3), STORY_STAGGER_MAX) + 6;
       if (end >= dur) throw new LimitError(`${sid}: CodeSpecTerminal line reveal ends at frame ${end}, not inside the shot (${dur} frames)`);
     }
     (p.highlights ?? []).forEach((h, i) => {

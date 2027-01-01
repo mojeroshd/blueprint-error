@@ -31,6 +31,11 @@ export const FONT_CSS: Record<string, React.CSSProperties> = {
   garamond400: { fontFamily: 'EB Garamond', fontWeight: 400 },
   garamond400i: { fontFamily: 'EB Garamond', fontWeight: 400, fontStyle: 'italic' },
   garamond700: { fontFamily: 'EB Garamond', fontWeight: 700 },
+  // CodeSpecTerminal's code rows and line numbers ONLY (owner order
+  // 2027-01-01 07:36 EST): the bundled IBM Plex Mono 400 (SIL OFL 1.1),
+  // loaded by templates/storytelling/font-loader.ts as a local FontFace
+  // held by delayRender. Every editorial text stays Playfair / EB Garamond.
+  plexmono400: { fontFamily: 'IBM Plex Mono', fontWeight: 400 },
 };
 
 export const LINE_HEIGHT: Record<string, number> = {
@@ -39,6 +44,7 @@ export const LINE_HEIGHT: Record<string, number> = {
   garamond400: 1.305,
   garamond400i: 1.305,
   garamond700: 1.305,
+  plexmono400: 1.3,
 };
 
 // Blueprint Error palette (channel identity reset 2026-12-23;

@@ -41,6 +41,8 @@ CLASSIFICATION = {
     'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
     'docs/TEMPLATE_ARCHAEOLOGY.md': ('history', 'template archaeology audit record (2027-01-01)'),
+    'docs/storytelling-recipes.md': ('rules', 'storytelling recipes, hero-diagram, cue and packaging rules'),
+    'TOOLCHAIN/FROZEN_FORMAT_V1/src/templates/storytelling/fonts/OFL.txt': ('data', 'license text'),
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
     'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
@@ -405,6 +407,12 @@ SUPERSEDED_PHRASES = (
     # fix sweep became the one Pass-1 fix commit.
     'on every verified finding',
     'confirmed P0/P1 go into the fix sweep',
+    # Storytelling guardrails (owner 2027-01-01 07:36 EST): the bundled
+    # IBM Plex Mono is CodeSpecTerminal's code face (S26 exception);
+    # the cold open is the 0:00–0:15 open loop (D11).
+    'avoid monospace and generic sans',
+    'inside the first 30 seconds',
+    'the format has no monospace face',
 )
 
 # Named-route mandates banned from the skills archive too

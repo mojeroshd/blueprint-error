@@ -33,12 +33,13 @@
  *   never an invented network.
  */
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {z} from 'zod';
 import {FONT_CSS} from '../../theme';
 import {flowGeometry} from '../../layout.mjs';
 import {flowActiveNode, qAt, qTangent} from './story-geometry.mjs';
-import {STORY_TOKENS as T, alpha, storyTone} from './story-palette';
+import {STORY_TOKENS as T, alpha, storyTone, storyToneText} from './story-palette';
+import {EASE} from './motion';
 
 /* ------------------------------------------------------------------ */
 /* Theme (WARM UNIFIED tokens)                                          */
@@ -49,16 +50,16 @@ export const FLOW_THEME = {
   bgRaised: alpha(T.INK, 0.06),
   text: T.INK,
   textMuted: T.MUTED,
-  textFaint: alpha(T.INK, 0.5),
+  textFaint: T.TEXT_FAINT,
   gold: T.GOLD,
   crimson: T.CRIMSON,
+  crimsonText: T.CRIMSON_TEXT,
   hairline: alpha(T.INK, 0.16),
   plate: T.PLATE_BG,
   display: T.SERIF_DISPLAY,
   body: T.SERIF_TEXT,
 } as const;
 
-const EASE_FLOW = Easing.bezier(0.65, 0, 0.35, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /* ------------------------------------------------------------------ */
@@ -111,6 +112,10 @@ export const flowNetworkDiagramSchema = z.object({
   stepFrames: z.number().int().positive().optional(),
   /** Frames one edge takes to draw. */
   drawFrames: z.number().int().positive().optional(),
+  /** Optional per-edge start frames (one per edge, strictly increasing),
+   * e.g. beat-timed from word-level VO cues (./schemas/vo-cues.ts);
+   * overrides startFrame + k * stepFrames. */
+  edgeStarts: z.array(z.number().int().min(0)).optional(),
   revealNodes: z.enum(['progressive', 'all']).optional(),
   /** Overrides the automatic spotlight (target of the latest drawn edge). */
   spotlight: z.array(flowSpotlightCueSchema).optional(),
@@ -214,6 +219,7 @@ export const FlowNetworkDiagram: React.FC<FlowNetworkDiagramProps> = (props) => 
   const edgeEls = g.edges.map((e: any) => {
     const s = e.start;
     const color = e.broken ? FLOW_THEME.crimson : storyTone(e.tone, FLOW_THEME.gold);
+    const textColor = e.broken ? FLOW_THEME.crimsonText : storyToneText(e.tone, FLOW_THEME.gold);
     if (e.broken) {
       const xIn = spring({frame: frame - (s + draw * 0.6), fps, config: {damping: 12, stiffness: 180}});
       const bp = {x: e.xmark.cx, y: e.xmark.cy};
@@ -236,7 +242,7 @@ export const FlowNetworkDiagram: React.FC<FlowNetworkDiagramProps> = (props) => 
               <path d="M12 3l10 18H2z" fill="none" stroke={FLOW_THEME.crimson} strokeWidth={2} strokeLinejoin="round" />
               <path d="M12 10v5M12 18h.01" stroke={FLOW_THEME.crimson} strokeWidth={2.2} strokeLinecap="round" />
             </svg>
-            <Lines l={co.head} color={FLOW_THEME.crimson} />
+            <Lines l={co.head} color={FLOW_THEME.crimsonText} />
             <Lines l={co.body} color={FLOW_THEME.text} />
           </div>,
         );
@@ -259,14 +265,14 @@ export const FlowNetworkDiagram: React.FC<FlowNetworkDiagramProps> = (props) => 
         </g>
       );
     }
-    const p = interpolate(frame, [s, s + draw], [0, 1], {...clamp, easing: EASE_FLOW});
+    const p = interpolate(frame, [s, s + draw], [0, 1], {...clamp, easing: EASE.GLIDE});
     if (e.pill) {
       const pl = e.pill;
       const lIn = interpolate(p, [0.45, 0.9], [0, 1], clamp);
       overlays.push(
         <div key={`pill-${e.k}`} data-flow-pill={e.k} style={{position: 'absolute', inset: 0, opacity: lIn, transform: `translateY(${(1 - lIn) * 8}px)`}}>
           <div style={{position: 'absolute', left: pl.x, top: pl.y, width: pl.w, height: pl.h, backgroundColor: FLOW_THEME.plate, outline: `1px solid ${FLOW_THEME.hairline}`, borderRadius: 4}} />
-          {pl.value ? <Lines l={pl.value} color={color} /> : null}
+          {pl.value ? <Lines l={pl.value} color={textColor} /> : null}
           {pl.label ? <Lines l={pl.label} color={FLOW_THEME.textMuted} /> : null}
         </div>,
       );
@@ -348,7 +354,7 @@ export const FlowNetworkDiagram: React.FC<FlowNetworkDiagramProps> = (props) => 
               <mask key={e.k} id={`${maskBase}-m${e.k}`} maskUnits="userSpaceOnUse" x={0} y={0} width={g.W} height={g.H}>
                 <path
                   d={e.d} fill="none" stroke="white" strokeWidth={14} pathLength={1} strokeDasharray="1 1"
-                  strokeDashoffset={1 - 0.55 * interpolate(frame, [e.start, e.start + draw * 0.6], [0, 1], {...clamp, easing: EASE_FLOW})}
+                  strokeDashoffset={1 - 0.55 * interpolate(frame, [e.start, e.start + draw * 0.6], [0, 1], {...clamp, easing: EASE.GLIDE})}
                 />
               </mask>
             ) : null,

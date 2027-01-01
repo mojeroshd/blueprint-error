@@ -219,7 +219,15 @@ check('golden props carry a FlowNetworkDiagram, a MapLocationZoom and a CodeSpec
     const g = r.elements?.find((x) => x.kind === 'story')?.geometry;
     check(`${gsh.template}: every painted label clears the 36 px floor (30 px source)`, g && g.labels.every((l) => l.size >= (l.attribution ? 30 : 36) - 0.01));
     check(`${gsh.template}: registration records every painted label`, r.registration && r.registration.filter((x) => x.kind === 'story-label').length === g.labels.length);
-    check(`${gsh.template}: no theme-external font key`, g && g.labels.every((l) => /^(garamond|playfair)/.test(l.fontKey)));
+    // Editorial text is Playfair / EB Garamond; the bundled mono face
+    // (plexmono400) paints CodeSpecTerminal's code rows and line numbers
+    // and nothing else (owner order 2027-01-01 07:36 EST).
+    check(`${gsh.template}: no theme-external font key`, g && g.labels.every((l) => /^(garamond|playfair)/.test(l.fontKey)
+      || (gsh.template === 'CodeSpecTerminal' && l.fontKey === 'plexmono400' && ['code', 'line-number'].includes(l.role))));
+    if (gsh.template === 'CodeSpecTerminal') {
+      check('CodeSpecTerminal: every code row and line number is measured in the mono face', g && g.labels.filter((l) => ['code', 'line-number'].includes(l.role)).every((l) => l.fontKey === 'plexmono400')
+        && g.labels.filter((l) => !['code', 'line-number'].includes(l.role)).every((l) => /^(garamond|playfair)/.test(l.fontKey)));
+    }
   }
   const noSrc = (sh) => { const x = clone(sh); delete x.props.source; return x; };
   for (const gsh of [G_FLOW, G_MAP, G_CODE]) check(`${gsh.template}: no source refuses (RULES S06 citation)`, /requires props\.source/.test(lay(noSrc(gsh)).error ?? ''));
@@ -361,9 +369,12 @@ export { React, renderToString };
   const c100 = safeRender(lib.CodeSpecTerminal, G_CODE, 100);
   const c200 = safeRender(lib.CodeSpecTerminal, G_CODE, 200);
   check('markup: code — no row is active before the first highlight', !/data-active="1"/.test(c20) && !/data-code-match/.test(c20));
-  check('markup: code — highlight 1 marks "payload" on line 3 with its annotation', /data-code-row="3" data-active="1"/.test(c100) && /data-code-match="1"[^>]*>payload</.test(c100) && /data-code-annotation="0"/.test(c100));
-  check('markup: code — highlight 2 takes over on line 4', /data-code-row="4" data-active="1"/.test(c200) && /data-code-annotation="1"/.test(c200) && !/data-code-row="3" data-active="1"/.test(c200));
-  check('markup: code — set in EB Garamond (the format has no monospace face)', /font-family:EB Garamond/.test(c100) && !/monospace|Mono|Menlo|Consolas/.test(c100));
+  // The golden is OpenSSL 1.0.1f ssl/t1_lib.c lines 2562-2564, verbatim.
+  check('markup: code — highlight 1 marks "payload" on line 2563 with its annotation', /data-code-row="2563" data-active="1"/.test(c100) && /data-code-match="1"[^>]*>payload</.test(c100) && /data-code-annotation="0"/.test(c100));
+  check('markup: code — highlight 2 takes over on line 2564', /data-code-row="2564" data-active="1"/.test(c200) && /data-code-annotation="1"/.test(c200) && !/data-code-row="2563" data-active="1"/.test(c200));
+  const monoRuns = (c100.match(/font-family:IBM Plex Mono/g) ?? []).length;
+  check('markup: code — rows and line numbers set in the bundled IBM Plex Mono, never EB Garamond', monoRuns === 2 * codeRowsOf(G_CODE) && !/font-family:EB Garamond;font-weight:400;font-size:36px;line-height:52px;white-space:pre">\s*(hbtype|n2s|pl)/.test(c100), String(monoRuns));
+  check('markup: code — editorial text stays Playfair / EB Garamond', /font-family:Playfair Display/.test(c100) && /font-family:EB Garamond/.test(c100) && !/Menlo|Consolas|JetBrains|monospace/.test(c100));
 }
 
 // ---------------------------------------------------------- 3. pixels
@@ -556,7 +567,9 @@ registerRoot(Root);
     const codeG = LAY.layoutShot(G_CODE, env).elements.find((e) => e.kind === 'story').geometry;
     const cimg = decode(fs.readFileSync(bases.Code.file));
     const w2 = codeG.window;
-    const row3 = { x: w2.x + w2.gutW, y: w2.y + w2.tb + w2.padY + 2 * w2.lh + 6, w: w2.w - w2.gutW, h: w2.lh - 12 };
+    // Frame 100: highlight 1 is active on line 2563 — row index 1 of the
+    // excerpt (lines 2562-2564).
+    const row3 = { x: w2.x + w2.gutW, y: w2.y + w2.tb + w2.padY + 1 * w2.lh + 6, w: w2.w - w2.gutW, h: w2.lh - 12 };
     const row1 = { x: w2.x + w2.gutW, y: w2.y + w2.tb + w2.padY + 0 * w2.lh + 6, w: w2.w - w2.gutW, h: w2.lh - 12 };
     check('pixels: code — the gold marker paints on the highlighted row only', countNear(cimg, row3, gold2, 60) > 400 && countNear(cimg, row1, gold2, 60) < 100,
       `${countNear(cimg, row3, gold2, 60)} / ${countNear(cimg, row1, gold2, 60)}`);
@@ -576,6 +589,7 @@ function lib_crimson() {
   const theme = fs.readFileSync(path.join(SRC, 'theme.ts'), 'utf8');
   return new RegExp(`export const ${name} = '(#[0-9a-fA-F]{6})'`).exec(theme)[1];
 }
+function codeRowsOf(shot) { return String(shot.props.code).split('\n').length; }
 function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function countWarm(img, box) {
   let n = 0;
