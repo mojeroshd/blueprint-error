@@ -2552,16 +2552,19 @@ def check_document_format(v, shots, ep_num, pool_assets=None):
         if tpl == "DocPage":
             v.add(f"{sid}: {era}: DocPage shows the document scan "
                   f"full-frame at reading size — typeset the verbatim "
-                  f"line on a QuoteCard and show the scan as a small "
-                  f"props.source_chip {{file, citation}}", check_id=cid)
+                  f"line on a QuoteCard and show the source as a "
+                  f"readable props.source_excerpt {{lines, highlight, "
+                  f"citation}} (S23 amended 2026-12-31; the small "
+                  f"source_chip is replaced)", check_id=cid)
         else:
             entry = _pool_entry(s, pool_assets)
             if has_asset and isinstance(entry, dict) \
                     and entry.get("content_class") == "document":
                 v.add(f"{sid}: {era}: {tpl} shows the document scan "
                       f"{asset.get('file')!r} full-frame — a document "
-                      f"appears only as a QuoteCard's small "
-                      f"props.source_chip", check_id=cid)
+                      f"appears only as a QuoteCard's readable "
+                      f"props.source_excerpt (S23 amended 2026-12-31)",
+                      check_id=cid)
         chip = (s.get("props") or {}).get("source_chip")
         if chip is None:
             continue
@@ -2878,8 +2881,10 @@ def check_authored_copy(v, shots, ep_num):
         if origin == "document":
             ref = q.get("source_ref")
             chip = props.get("source_chip")
+            excerpt = props.get("source_excerpt")
             if not (isinstance(ref, str) and ref.strip()) \
-                    and not isinstance(chip, dict):
+                    and not isinstance(chip, dict) \
+                    and not isinstance(excerpt, dict):
                 v.add(f"{sid}: {era}: document quote needs "
                       f"quote.source_ref (document + page) or a "
                       f"source_chip naming where the line is printed",
@@ -3304,6 +3309,434 @@ def check_generic_metaphors(v, shots, ep_num, pool_assets=None):
 # never shortens, and failure is terminal: nothing follows a failed
 # member. (#27's grammar has no unload phase, so no documented
 # unload exists to exempt.) check_id validator.template_caps_totals.
+# ---------------------------------------------------------------------------
+# E10 DELTA FIXES (owner order 2026-12-31, second PR after the broadcast
+# standard; judged from DELTA_FIXES_FROM_EPISODE = 10 — E10 FIU Bridge is
+# re-rendered under them, E09 and earlier are sealed and never re-judged).
+# Each rule rides an existing core check id, so preflight exits 1.
+#
+#   1 ticks     unit order on chart copy is broadcast style: $2B, $1.5B,
+#               200%, never "$B2" or "%200" (the renderer's one shared
+#               axis formatter is src/format.mjs formatAxisTick).
+#   2 slope     a slope chart is only for real change over time: both
+#               endpoint labels name a time (year, month, quarter, FY,
+#               day/week), they differ, and at least one line moves.
+#   3 bars      no duplicate or synonymous items in one chart — the
+#               maintained BAR_SYNONYM_GROUPS table folds synonyms.
+#   4 centre    a single waffle (UnitGrid/UnitGrid2) is one centred group
+#               in the 16:9 frame: chart.align 'center' (layout.mjs
+#               unitGridOriginX); BarChart already spans the plot.
+#   5 copy      no double qualifier ("OVER >$8B"), no dangling or
+#               concatenated label ("TAKEN OVER"), no keyword-chunk box
+#               ("INVESTORS MEANWHILE"), no spelled-out numeral subtitle
+#               ("ONE HUNDRED EIGHTEEN %") — a numeral with concise
+#               context instead ("118% OVER DESIGN").
+#   6 archival  one archival photo appears at most ARCHIVAL_REUSE_MAX (2)
+#               times; each use of a reused photo declares asset.line,
+#               the spoken words it illustrates, found in that shot's
+#               narration, and the uses carry different lines.
+#   7 excerpt   a document QuoteCard shows its source as a readable
+#               props.source_excerpt {lines, highlight, citation}
+#               (highlighted line >= 36 px at 1080p, the owner's floor
+#               being 30 px), not the tiny corner source_chip — this
+#               amends RULES S23's source_chip from Episode 10.
+# ---------------------------------------------------------------------------
+DELTA_FIXES_FROM_EPISODE = 10
+ARCHIVAL_REUSE_MAX = 2
+EXCERPT_HIGHLIGHT_MIN_PX_AT_1080 = 30
+
+_DX_UNIT_BEFORE_NUMBER = re.compile(
+    r"(?<![A-Za-z0-9])(?:%\s*\d|[$£€¥]\s*[KMBTkmbt]\s*\d)")
+_DX_TIME = re.compile(
+    r"(?i)\b(?:1[5-9]\d\d|20\d\d|'\d\d|FY\s*\d{2,4}|Q[1-4]|H[12]|"
+    r"JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|"
+    r"JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|OCT(?:OBER)?|NOV(?:EMBER)?|"
+    r"DEC(?:EMBER)?|DAY\s*\d+|WEEK\s*\d+|MONTH\s*\d+|YEAR\s*\d+|"
+    r"\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2}:\d{2})\b")
+
+#: The maintained synonym table (owner 2026-12-31): labels whose
+#: words fold to the same group ids are the same bar twice.
+BAR_SYNONYM_GROUPS = (
+    ("deaths", ("DEATH", "DEATHS", "FATALITY", "FATALITIES", "KILLED",
+                "DEAD", "LIVES LOST")),
+    ("injured", ("INJURED", "INJURY", "INJURIES", "HURT", "WOUNDED")),
+    ("cost", ("COST", "COSTS", "PRICE", "SPEND", "SPENDING", "EXPENSE",
+              "EXPENSES", "OUTLAY")),
+    ("estimate", ("ESTIMATE", "ESTIMATED", "PROJECTED", "PROJECTION",
+                  "FORECAST", "PREDICTED", "EXPECTED")),
+    ("actual", ("ACTUAL", "REAL", "MEASURED", "OBSERVED", "TRUE")),
+    ("workers", ("WORKERS", "WORKER", "EMPLOYEES", "EMPLOYEE", "STAFF",
+                 "PERSONNEL", "WORKFORCE")),
+    ("total", ("TOTAL", "OVERALL", "ALL", "SUM", "COMBINED")),
+    ("loss", ("LOSS", "LOSSES", "DEFICIT", "SHORTFALL")),
+    ("profit", ("PROFIT", "PROFITS", "EARNINGS", "GAIN", "GAINS")),
+    ("revenue", ("REVENUE", "REVENUES", "SALES", "TURNOVER")),
+    ("debt", ("DEBT", "DEBTS", "BORROWING", "BORROWINGS", "LIABILITIES")),
+    ("investors", ("INVESTORS", "INVESTOR", "SHAREHOLDERS",
+                   "SHAREHOLDER", "STOCKHOLDERS", "STOCKHOLDER")),
+    ("start", ("START", "BEGINNING", "BEFORE", "INITIAL", "ORIGINAL",
+               "PRIOR")),
+    ("end", ("END", "FINAL", "AFTER", "ENDING")),
+)
+_DX_SYN = {}
+for _gid, _words in BAR_SYNONYM_GROUPS:
+    for _w in _words:
+        _DX_SYN[_w] = _gid
+_DX_LABEL_STOP = frozenset({"THE", "OF", "A", "AN", "IN", "ON", "AT",
+                            "FOR", "TO", "AND", "&"})
+
+_DX_QUAL_WORDS = ("MORE THAN", "LESS THAN", "FEWER THAN", "AT LEAST",
+                  "AT MOST", "UP TO", "OVER", "UNDER", "ABOVE", "BELOW",
+                  "NEARLY", "ALMOST", "ABOUT", "AROUND", "ROUGHLY",
+                  "APPROXIMATELY", "APPROX", "CIRCA", "SOME", "JUST")
+_DX_QUAL_SYMBOLS = (">", "<", "≥", "≤", "~", "≈", "+")
+_DX_DANGLING_END = frozenset({
+    "OVER", "UP", "OUT", "OFF", "DOWN", "IN", "ON", "BY", "TO", "OF",
+    "FOR", "WITH", "FROM", "AT", "AND", "OR", "THE", "A", "AN", "INTO",
+    "ONTO", "VIA", "THAN", "AS", "BUT"})
+_DX_CONNECTIVES = frozenset({
+    "MEANWHILE", "HOWEVER", "THEREFORE", "MOREOVER", "FURTHERMORE",
+    "NEVERTHELESS", "NONETHELESS", "CONSEQUENTLY", "ADDITIONALLY",
+    "INSTEAD", "THUS", "HENCE", "MEANTIME", "OTHERWISE", "LIKEWISE",
+    "ACCORDINGLY", "BESIDES", "SUBSEQUENTLY", "ALTERNATIVELY"})
+_DX_NUMBER_WORDS = frozenset({
+    "ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN",
+    "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN",
+    "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN", "TWENTY",
+    "THIRTY", "FORTY", "FIFTY", "SIXTY", "SEVENTY", "EIGHTY", "NINETY",
+    "HUNDRED", "THOUSAND", "MILLION", "BILLION", "TRILLION"})
+
+
+def _dx_judged(ep_num):
+    return ep_num is not None and ep_num >= DELTA_FIXES_FROM_EPISODE
+
+
+def _dx_era(what):
+    return (f"{what} (e10 delta fixes 2026-12-31, from episode "
+            f"{DELTA_FIXES_FROM_EPISODE})")
+
+
+def _dx_strings(x, path="chart"):
+    """Every (path, string) inside a nested chart prop."""
+    if isinstance(x, str):
+        yield path, x
+    elif isinstance(x, dict):
+        for k, val in x.items():
+            if k in ("claim", "sync", "cue", "reveal", "out"):
+                continue
+            yield from _dx_strings(val, f"{path}.{k}")
+    elif isinstance(x, list):
+        for i, val in enumerate(x):
+            yield from _dx_strings(val, f"{path}[{i}]")
+
+
+def check_axis_unit_order(v, shots, ep_num):
+    """Fix 1: chart copy never puts the unit ahead of the number."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _dx_era("broadcast number format")
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        texts = list(_dx_strings(props.get("chart"), "chart"))
+        texts += [(f, t) for f, t, _n in bc_screen_copy(s)
+                  if f != "quote"]
+        seen = set()
+        for path, t in texts:
+            if (path, t) in seen:
+                continue
+            seen.add((path, t))
+            if _DX_UNIT_BEFORE_NUMBER.search(t):
+                v.add(f"{s.get('shot_id')}: {era}: {path} {t!r} puts "
+                      f"the unit before the number — write $2B, $1.5B, "
+                      f"200%, never $B2 or %200", check_id=cid)
+
+
+def check_slope_time(v, shots, ep_num):
+    """Fix 2: a slope chart only for real change over time."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _dx_era("slope = change over time")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") not in (
+                "SlopeChart", "SlopeChart2"):
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        b = str(ch.get("beforeLabel") or "")
+        a = str(ch.get("afterLabel") or "")
+        for side, lab in (("beforeLabel", b), ("afterLabel", a)):
+            if not _DX_TIME.search(lab):
+                v.add(f"{sid}: {era}: {side} {lab!r} names no time — "
+                      f"a slope chart shows change between two moments "
+                      f"(a year, month, quarter, FY, day); a comparison "
+                      f"of categories is a BarChart or AreaCompare",
+                      check_id=cid)
+        if b and a and b.strip().upper() == a.strip().upper():
+            v.add(f"{sid}: {era}: identical endpoints {b!r} — nothing "
+                  f"changed over time", check_id=cid)
+        lines = [ln for ln in ch.get("lines") or []
+                 if isinstance(ln, dict)]
+        if lines and all(ln.get("before") == ln.get("after")
+                         for ln in lines):
+            v.add(f"{sid}: {era}: every line is flat (before == after) "
+                  f"— a slope chart with no change says nothing; use a "
+                  f"NumberCard or a BarChart", check_id=cid)
+
+
+def _dx_label_key(label):
+    words = re.findall(r"[A-Za-z0-9]+", str(label or "").upper())
+    text = " ".join(words)
+    # fold multi-word synonyms first
+    for w, gid in _DX_SYN.items():
+        if " " in w and re.search(rf"\b{w}\b", text):
+            text = re.sub(rf"\b{w}\b", f"@{gid}", text)
+    key = []
+    for w in text.split():
+        if w in _DX_LABEL_STOP:
+            continue
+        if w.startswith("@"):
+            key.append(w)
+            continue
+        if w in _DX_SYN:
+            key.append("@" + _DX_SYN[w])
+            continue
+        if len(w) > 3 and w.endswith("S") and not w.endswith("SS"):
+            w = w[:-1]
+        key.append("@" + _DX_SYN[w] if w in _DX_SYN else w)
+    return tuple(key)
+
+
+def check_duplicate_bars(v, shots, ep_num):
+    """Fix 3: no duplicate or synonymous bars in one chart."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _dx_era("distinct chart items")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") not in (
+                BC_COMPARISON_TEMPLATES | {"BarChart"}):
+            continue
+        sid = s.get("shot_id")
+        seen = {}
+        for it in _bc_chart_items(s):
+            lab = it.get("label")
+            if not isinstance(lab, str) or not lab.strip():
+                continue
+            key = _dx_label_key(lab)
+            if not key:
+                continue
+            if key in seen:
+                first = seen[key]
+                how = "the same bar twice" if first.strip().upper() \
+                    == lab.strip().upper() else "synonyms of one bar"
+                v.add(f"{sid}: {era}: items {first!r} and {lab!r} are "
+                      f"{how} (BAR_SYNONYM_GROUPS) — draw each quantity "
+                      f"once", check_id=cid)
+            else:
+                seen[key] = lab
+
+
+def check_single_chart_centered(v, shots, ep_num):
+    """Fix 4: a single waffle is one group centred in the frame."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _dx_era("single chart centred")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") not in (
+                "UnitGrid", "UnitGrid2"):
+            continue
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        ch = props.get("chart") if isinstance(props.get("chart"), dict) \
+            else {}
+        if ch.get("align") != "center":
+            v.add(f"{s.get('shot_id')}: {era}: {s.get('template')} is "
+                  f"left-pinned — set chart.align 'center' so grid + "
+                  f"readout sit as one group centred in the 16:9 frame",
+                  check_id=cid)
+
+
+def _dx_copy_problems(text):
+    """[why] for one on-screen string (fix 5)."""
+    out = []
+    up = str(text or "").upper()
+    # double qualifier: two qualifiers on one number
+    toks = re.findall(r"MORE THAN|LESS THAN|FEWER THAN|AT LEAST|AT MOST|"
+                      r"UP TO|[A-Z]+|[0-9][0-9.,]*|[>≥<≤~≈+$£€¥%]", up)
+    i = 0
+    quals = []
+    for t in toks:
+        if t in _DX_QUAL_WORDS or t in _DX_QUAL_SYMBOLS[:-1]:
+            quals.append(t)
+        elif t in ("BY", "$", "£", "€", "¥"):
+            continue
+        elif re.match(r"[0-9]", t):
+            if len(quals) >= 2:
+                out.append(f"double qualifier {' '.join(quals)!r} on one "
+                           f"number — keep one")
+            quals = []
+        else:
+            quals = []
+    if re.search(r"(?:MORE THAN|LESS THAN|OVER|UNDER|ABOVE|BELOW|"
+                 r"NEARLY|ALMOST|ABOUT|AROUND|UP TO|AT LEAST|[>≥~≈])\s*"
+                 r"[$£€¥]?\s*[0-9][0-9.,]*\s*[KMBT%]?\s*\+", up):
+        out.append("double qualifier: a qualifier word and a trailing "
+                   "'+' on one number — keep one")
+    words = re.findall(r"[A-Z0-9%$]+(?:['’][A-Z]+)?", up)
+    nwords = len(words)
+    if 1 <= nwords <= 4 and words[-1] in _DX_DANGLING_END \
+            and not re.search(r"[0-9]", up):
+        out.append(f"dangling label ending on {words[-1]!r} — a "
+                   f"concatenated fragment, not a statement; give it "
+                   f"its object or rewrite it")
+    if 2 <= nwords <= 4 and any(w in _DX_CONNECTIVES for w in words):
+        out.append("keyword-chunk box (a narration connective stuck to a "
+                   "keyword) — write the point as a short statement")
+    run = 0
+    best = 0
+    for w in words:
+        run = run + 1 if w in _DX_NUMBER_WORDS else 0
+        best = max(best, run)
+    if best >= 2 or re.search(
+            r"\b(?:" + "|".join(sorted(_DX_NUMBER_WORDS)) +
+            r")\s*(?:%|PERCENT\b|PER CENT\b)", up):
+        out.append("spelled-out numeral subtitle — put the numeral on "
+                   "screen with concise context (118% OVER DESIGN)")
+    return out
+
+
+def check_copy_quality(v, shots, ep_num):
+    """Fix 5: copy checks over every on-screen string except a
+    verbatim/authored quote (the quote's own words are governed by
+    check_authored_copy and the A3 text-fidelity gate)."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.text_fidelity'
+    era = _dx_era("copy checks")
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") == "EndCard":
+            continue
+        for field, text, _node in bc_screen_copy(s):
+            if field == "quote":
+                continue
+            for why in _dx_copy_problems(text):
+                v.add(f"{s.get('shot_id')}: {era}: {field} {text!r}: "
+                      f"{why}", check_id=cid)
+
+
+def check_archival_reuse(v, shots, ep_num, pool_assets=None):
+    """Fix 6: an archival photo appears at most twice per episode,
+    each use of a reused photo linked to its spoken line."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.asset_binding_audit'
+    era = _dx_era("archival reuse")
+    uses = {}
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") == "EndCard":
+            continue
+        asset = s.get("asset")
+        name = asset.get("file") if isinstance(asset, dict) else None
+        if not name:
+            continue
+        entry = _pool_entry(s, pool_assets)
+        if _bc_is_generated(entry, s):
+            continue
+        uses.setdefault(name, []).append(s)
+    for name, ss in uses.items():
+        if len(ss) > ARCHIVAL_REUSE_MAX:
+            v.add(f"{ss[0].get('shot_id')}: {era}: archival photo "
+                  f"{name!r} is used {len(ss)} times "
+                  f"({', '.join(str(x.get('shot_id')) for x in ss)}) — "
+                  f"at most {ARCHIVAL_REUSE_MAX} per episode",
+                  check_id=cid)
+        if len(ss) < 2:
+            continue
+        lines = {}
+        for x in ss:
+            sid = x.get("shot_id")
+            line = x["asset"].get("line")
+            if not (isinstance(line, str) and line.strip()):
+                v.add(f"{sid}: {era}: reused archival photo {name!r} "
+                      f"needs asset.line — the spoken words this use "
+                      f"illustrates", check_id=cid)
+                continue
+            nar = " ".join(_bc_words(_bc_narration(x)))
+            if " ".join(_bc_words(line)) not in nar:
+                v.add(f"{sid}: {era}: asset.line {line!r} is not spoken "
+                      f"in this shot's narration — each use links to "
+                      f"its own narration line", check_id=cid)
+            key = " ".join(_bc_words(line))
+            if key in lines:
+                v.add(f"{sid}: {era}: reused archival photo {name!r} "
+                      f"carries the same line as {lines[key]} — a reuse "
+                      f"must illustrate a different spoken line",
+                      check_id=cid)
+            lines.setdefault(key, sid)
+
+
+def check_source_excerpt(v, shots, ep_num):
+    """Fix 7: a readable highlighted excerpt replaces the corner
+    source_chip (amends RULES S23 from Episode 10)."""
+    if not _dx_judged(ep_num):
+        return
+    cid = 'validator.template_contracts'
+    era = _dx_era("readable source excerpt")
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") if isinstance(s.get("props"), dict) \
+            else {}
+        if props.get("source_chip") is not None:
+            v.add(f"{sid}: {era}: props.source_chip (a tiny corner scan "
+                  f"thumbnail) is replaced — show the passage as "
+                  f"props.source_excerpt {{lines, highlight, citation}} "
+                  f"(RULES S23 amended 2026-12-31)", check_id=cid)
+        ex = props.get("source_excerpt")
+        if ex is None:
+            continue
+        if s.get("template") != "QuoteCard":
+            v.add(f"{sid}: {era}: source_excerpt rides only on a "
+                  f"QuoteCard, not {s.get('template')}", check_id=cid)
+            continue
+        lines = ex.get("lines") if isinstance(ex, dict) else None
+        if not (isinstance(lines, list) and 1 <= len(lines) <= 3
+                and all(isinstance(t, str) and t.strip() for t in lines)):
+            v.add(f"{sid}: {era}: source_excerpt.lines must be 1..3 "
+                  f"non-empty lines of the printed passage", check_id=cid)
+            continue
+        hi = ex.get("highlight", 0)
+        if not isinstance(hi, int) or isinstance(hi, bool) \
+                or not 0 <= hi < len(lines):
+            v.add(f"{sid}: {era}: source_excerpt.highlight must index "
+                  f"one of its lines", check_id=cid)
+        if not (isinstance(ex.get("citation"), str)
+                and ex["citation"].strip()):
+            v.add(f"{sid}: {era}: source_excerpt.citation is required — "
+                  f"the citation text stays", check_id=cid)
+
+
+def check_delta_fixes(v, shots, ep_num, pool_assets=None):
+    """The seven e10 delta fixes, in one call (wired in main())."""
+    check_axis_unit_order(v, shots, ep_num)
+    check_slope_time(v, shots, ep_num)
+    check_duplicate_bars(v, shots, ep_num)
+    check_single_chart_centered(v, shots, ep_num)
+    check_copy_quality(v, shots, ep_num)
+    check_archival_reuse(v, shots, ep_num, pool_assets=pool_assets)
+    check_source_excerpt(v, shots, ep_num)
+
+
 def _hero_stage_key(st):
     return (st.get("phase"), st.get("label"), st.get("value"),
             st.get("valueText"), st.get("claim"))
@@ -3468,7 +3901,7 @@ def check_hero_photo_quality(v, shots, ep_num, pool_assets=None,
             v.add(f"{sid}: {era}: {s.get('template')} photo {name}: "
                   f"{'; '.join(probs)} — re-source a sharper, "
                   f"full-tone copy, rebuild the line in code, or for "
-                  f"a document scan use a QuoteCard props.source_chip",
+                  f"a document scan use a QuoteCard props.source_excerpt",
                   check_id=cid)
 
 
@@ -9379,6 +9812,20 @@ def _main_inner(v: Violations) -> int:
     with v.check('validator.asset_binding_audit'):
         check_generic_metaphors(v, shots, _ep_num,
                                 pool_assets=pool.get("assets", {}))
+    # E10 delta fixes (owner order 2026-12-31, second PR): tick/unit
+    # order, slope = time, distinct bars, centred waffle, copy checks,
+    # archival reuse cap, readable source excerpt.
+    with v.check('validator.text_fidelity'):
+        check_copy_quality(v, shots, _ep_num)
+    with v.check('validator.template_contracts'):
+        check_axis_unit_order(v, shots, _ep_num)
+        check_slope_time(v, shots, _ep_num)
+        check_duplicate_bars(v, shots, _ep_num)
+        check_single_chart_centered(v, shots, _ep_num)
+        check_source_excerpt(v, shots, _ep_num)
+    with v.check('validator.asset_binding_audit'):
+        check_archival_reuse(v, shots, _ep_num,
+                             pool_assets=pool.get("assets", {}))
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----

@@ -150,3 +150,42 @@ export function cubicBezierEase(x, x1, y1, x2, y2) {
 }
 
 export const FREE_COUNT_EASE = [0.22, 0.61, 0.36, 1];
+
+// AXIS TICK FORMATTER (owner order 2026-12-31, e10 delta fix 1):
+// the ONE y-axis tick formatter, broadcast style — the currency
+// mark leads, the number follows, the scale letter and the percent
+// sign trail: $2B, $1.5B, 200%, 150%, -$2B. Never "$B2" or "%200"
+// (the old AnimatedLineChart tickText pasted the whole unit string
+// ahead of the number). A unit is parsed into a currency prefix
+// ($ £ € ¥), a scale letter (K M B T) and a trailing suffix (%,
+// x, or a word such as FT, set after a thin space).
+const AXIS_CURRENCY = new Set(['$', '£', '€', '¥']);
+const AXIS_SCALE = new Set(['K', 'M', 'B', 'T']);
+
+export function parseAxisUnit(unit) {
+  let u = String(unit ?? '').trim();
+  let currency = '';
+  let scale = '';
+  let suffix = '';
+  if (u && AXIS_CURRENCY.has(u[0])) { currency = u[0]; u = u.slice(1).trim(); }
+  if (u && AXIS_SCALE.has(u[0].toUpperCase()) && (u.length === 1 || !/[A-Za-z]/.test(u[1]))) {
+    scale = u[0].toUpperCase(); u = u.slice(1).trim();
+  }
+  if (u) suffix = u;
+  return { currency, scale, suffix };
+}
+
+export function formatAxisNumber(v) {
+  const a = Math.abs(v);
+  if (Number.isInteger(a)) return a >= 1000 ? a.toLocaleString('en-US') : String(a);
+  return String(Math.round(a * 100) / 100);
+}
+
+export function formatAxisTick(v, unit) {
+  const { currency, scale, suffix } = parseAxisUnit(unit);
+  const sign = v < 0 ? '-' : '';
+  const core = formatAxisNumber(v);
+  let tail = scale;
+  if (suffix) tail += (suffix === '%' || suffix.toLowerCase() === 'x') ? suffix : ` ${suffix}`;
+  return `${sign}${currency}${core}${tail}`;
+}

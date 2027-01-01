@@ -162,7 +162,11 @@
    "chip_width_frac": 0.12,
    "chip_aspect": 1.0,
    "chip_citation_max_chars": 60,
-   "chip_citation_width_frac": 0.26
+   "chip_citation_width_frac": 0.26,
+   "excerpt_max_lines": 3,
+   "excerpt_width_frac": 0.72,
+   "excerpt_highlight_font_px_at_1080": 44,
+   "excerpt_highlight_min_px_at_1080": 36
   },
   "ShareDonut": {
    "label_font_px_at_1080": 36,

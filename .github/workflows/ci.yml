@@ -191,6 +191,7 @@ jobs:
             asr_binding_negative_tests \
             acoustic_onset_negative_tests \
             broadcast_standard_tests \
+            e10_delta_fixes_tests \
             chart_admission_negative_tests \
             hero_object_tests \
             hero_section_stages_tests \
