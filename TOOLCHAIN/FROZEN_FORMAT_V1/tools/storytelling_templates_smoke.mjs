@@ -1,0 +1,413 @@
+#!/usr/bin/env node
+// Storytelling shot templates smoke (owner order 2027-01-01):
+// DossierCastGrid + PrimaryArtifactCard.
+//
+// Three deterministic stages, one exit code:
+//   1. Unit: the pure helpers (story-geometry.mjs) — findPhraseRange
+//      (exact, occurrence, case-insensitive fallback, refusal), the
+//      spotlight cue state before / during / after a cue, deterministic
+//      initials + monogram shade, line segments of a wrapped phrase — and
+//      the real layout (layoutShot) of both templates: a phrase that
+//      wraps across two painted lines, painted-text floors, refusals.
+//   2. Markup: bundles the real library entry (src/index.ts) with esbuild
+//      from the pinned bootstrap tree and renders both registered shot
+//      templates with react-dom/server at fixed frames: the highlight
+//      sweep marks every phrase word on BOTH lines once complete and none
+//      before it starts; the spotlight dims/raises the right card before,
+//      during and after a cue; an omitted portrait paints the monogram;
+//      two renders of the same frame are byte-identical.
+//   3. Pixels (unless --no-pixels): bundles a tiny Remotion project with
+//      @remotion/bundler and renders real stills with @remotion/renderer
+//      (headless Chrome): a cast whose portrait src is BROKEN (404) and
+//      one with no portrait must finish rendering (the <Img> onError ->
+//      monogram state flip releases delayRender; no hang, no cancel) and
+//      paint the monogram disc; a court filing whose highlight wraps two
+//      lines paints the crimson marker on both line bands; each still
+//      rendered twice hashes identically.
+//
+// Run:
+//   node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_templates_smoke.mjs \
+//     --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+// Exit 0 = pass, 1 = a check failed, 3 = cannot run (no tree).
+import { createRequire } from 'node:module';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const LIB = path.resolve(HERE, '..');
+const SRC = path.join(LIB, 'src');
+const argi = process.argv.indexOf('--node-modules');
+const NM = path.resolve(argi > 0 ? process.argv[argi + 1] : path.join(LIB, 'bootstrap', 'node_modules'));
+const PIXELS = !process.argv.includes('--no-pixels');
+
+const fails = [];
+let ran = 0;
+const check = (name, cond, detail = '') => {
+  ran++;
+  console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${!cond && detail ? ' — ' + detail : ''}`);
+  if (!cond) fails.push(name);
+};
+
+const golden = JSON.parse(fs.readFileSync(path.join(LIB, 'goldens', 'golden-props.json'), 'utf8'));
+const env = golden.env ?? { width: 1920, height: 1080, fps: 30 };
+const G_CAST = golden.shots.find((s) => s.template === 'DossierCastGrid');
+const G_ART = golden.shots.find((s) => s.template === 'PrimaryArtifactCard');
+check('golden props carry a DossierCastGrid and a PrimaryArtifactCard shot', !!G_CAST && !!G_ART);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+// A court filing whose highlight wraps across two painted lines.
+const PHRASE = 'used those funds for venture investments';
+const FILING = {
+  shot_id: 'T-Filing', template: 'PrimaryArtifactCard', duration_s: 6,
+  props: {
+    variant: 'court_filing',
+    court: 'United States District Court\nSouthern District of New York',
+    caseCaption: 'UNITED STATES OF AMERICA\n\n– v. –\n\nSAMUEL BANKMAN-FRIED,\nDefendant.',
+    caseNumber: 'S6 22 Cr. 673 (LAK)',
+    documentTitle: 'Superseding indictment',
+    text: 'The defendant misappropriated customer deposits and used those funds for venture investments, real estate purchases, and political contributions, while publicly representing that customer assets were safe.',
+    highlightPhrase: PHRASE,
+    highlightColor: 'crimson',
+    highlightStartFrame: 30,
+    highlightDurationFrames: 30,
+    pageLabel: 'Page 3 of 14',
+    source: 'Source: SDNY, S6 22 Cr. 673, Dkt. 115',
+  },
+};
+const CAST = (photo) => {
+  const s = clone(G_CAST);
+  s.shot_id = 'T-Cast';
+  s.props.members = s.props.members.map((m, i) => {
+    const x = { ...m };
+    delete x.photoSrc;
+    if (i === 0 && photo) x.photoSrc = photo;
+    return x;
+  });
+  return s;
+};
+
+// ------------------------------------------------------------ 1. unit
+const SG = await import(pathToFileURL(path.join(SRC, 'templates', 'storytelling', 'story-geometry.mjs')).href);
+const LAY = await import(pathToFileURL(path.join(SRC, 'layout.mjs')).href);
+{
+  const t = 'Assets are fine. FTX is fine. assets ARE FINE.';
+  check('findPhraseRange: exact substring', JSON.stringify(SG.findPhraseRange(t, 'Assets are fine.')) === '[0,16]');
+  check('findPhraseRange: second occurrence (highlightOccurrence=1)', JSON.stringify(SG.findPhraseRange(t, 'is fine', 0)) === '[21,28]'
+    && SG.findPhraseRange('fine fine fine', 'fine', 2)?.[0] === 10);
+  check('findPhraseRange: case-insensitive fallback when no exact match', JSON.stringify(SG.findPhraseRange(t, 'ftx IS FINE')) === '[17,28]');
+  check('findPhraseRange: exact match wins over the fallback', SG.findPhraseRange(t, 'assets ARE FINE')?.[0] === 30);
+  check('findPhraseRange: absent phrase / occurrence past the end -> null',
+    SG.findPhraseRange(t, 'solvent') === null && SG.findPhraseRange(t, 'Assets', 5) === null && SG.findPhraseRange(t, '') === null);
+  const segs = SG.lineSegments('and used those funds for', 50, [54, 80]);
+  check('lineSegments: a phrase starting mid-line splits plain | highlighted',
+    segs.length === 2 && segs[0].text === 'and ' && !segs[0].hl && segs[1].text === 'used those funds for' && segs[1].hl);
+
+  const cues = SG.normalizeCues([{ fromFrame: 80, index: 0 }, { fromFrame: 0, index: null }, { fromFrame: 140, index: 9 }], 4);
+  check('cues: sorted, out-of-cast index -> null', JSON.stringify(cues) === '[{"fromFrame":0,"index":null},{"fromFrame":80,"index":0},{"fromFrame":140,"index":null}]');
+  const before = SG.resolveCue(79, cues);
+  const at = SG.resolveCue(80, cues);
+  const after = SG.resolveCue(139, cues);
+  check('cue state before the cue: nobody spotlit', before.current === null && before.hasCue);
+  check('cue state at the cue frame: transition starts from the previous state', at.current === 0 && at.previous === null && at.since === 80
+    && SG.cueEmphasis(at, 0, 0) === 0 && SG.cueEmphasis(at, 1, 0) === 0);
+  check('cue state during the transition: spotlit rises, others dim', SG.cueEmphasis(at, 0, 0.5) === 0.5 && SG.cueEmphasis(at, 1, 0.5) === -0.5);
+  check('cue state after the transition settles: 1 spotlit, -1 dimmed', after.current === 0 && SG.cueEmphasis(after, 0, 1) === 1 && SG.cueEmphasis(after, 2, 1) === -1);
+  check('cue state before any cue: no cue', SG.resolveCue(5, SG.normalizeCues([{ fromFrame: 10, index: 1 }], 3)).hasCue === false);
+  check('initials are deterministic', SG.initialsOf('Sam Bankman-Fried') === 'SB' && SG.initialsOf('  gary  wang ') === 'GW' && SG.initialsOf('Plato') === 'P' && SG.initialsOf('') === '?');
+  check('monogram shade is a stable hash of the name', SG.stableHash('Gary Wang') === SG.stableHash('Gary Wang')
+    && SG.monogramShadeIndex('Gary Wang', 4) === SG.monogramShadeIndex(' gary wang ', 4)
+    && new Set(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((n) => SG.monogramShadeIndex(n, 4))).size > 1);
+
+  const lay = (shot) => { try { return LAY.layoutShot(shot, env); } catch (e) { return { error: String(e.message) }; } };
+  const f = lay(FILING);
+  check('filing lays out', !f.error, f.error);
+  const g = f.elements?.find((e) => e.kind === 'story')?.geometry;
+  const body = g?.parts.find((p) => p.role === 'body');
+  const hitLines = body ? body.lines.map((ln, i) => [i, body.offsets[i], ln]).filter(([, o, ln]) => g.range[0] < o + ln.length && g.range[1] > o) : [];
+  check('filing highlight wraps across two painted lines (multi-line phrase)', hitLines.length === 2, JSON.stringify(body?.lines));
+  check('filing highlight range is the exact phrase', g && g.text.slice(g.range[0], g.range[1]) === PHRASE);
+  check('every painted label clears the phone floors', g && g.labels.every((l) => l.size >= (l.attribution ? 30 : 36) - 0.01));
+  check('registration records every painted line', f.registration && f.registration.filter((r) => r.kind === 'story-label').length === g.labels.length);
+  const bad = clone(FILING); bad.props.highlightPhrase = 'assets were solvent';
+  check('a phrase not in the text refuses at layout (never guessed)', /not in the artifact text/.test(lay(bad).error ?? ''));
+  const ci = clone(FILING); ci.props.highlightPhrase = 'USED THOSE FUNDS';
+  check('a case-insensitive phrase lays out on the artifact\'s own characters', !lay(ci).error);
+  const c = lay(CAST(null));
+  check('cast lays out (no portraits)', !c.error, c.error);
+  const cg = c.elements?.find((e) => e.kind === 'story')?.geometry;
+  check('cast: every card carries its monogram initials', cg && cg.grid.cards.every((cd, i) => cd.monogram.label.text === SG.initialsOf(G_CAST.props.members[i].name)));
+  const tight = CAST(null); tight.props.members.push({ name: 'Ryan Salame', role: 'Co-CEO, FTX Digital Markets', keyFact: 'Pleaded guilty to campaign-finance and money-transmitting charges, Sept 2023, and was sentenced to seven and a half years', status: { label: '7.5 years', tone: 'crimson' } });
+  check('an over-long key fact refuses (fail closed, never clipped)', /does not fit/.test(lay(tight).error ?? ''), lay(tight).error);
+  const credit = CAST(null); credit.credit = 'Photo: someone';
+  check('a free-text credit on the shot refuses (credits ride in props.source)', /free-text credit/.test(lay(credit).error ?? ''));
+  const cue = CAST(null); cue.props.spotlight = [{ fromFrame: 0, index: null }, { fromFrame: 400, index: 1 }];
+  check('a spotlight cue outside the shot refuses', /inside the shot/.test(lay(cue).error ?? ''));
+}
+
+// ---------------------------------------------------------- 2. markup
+if (!fs.existsSync(path.join(NM, 'esbuild')) || !fs.existsSync(path.join(NM, 'remotion'))) {
+  console.error(`CANNOT RUN: no esbuild/remotion under ${NM} (npm ci in TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap)`);
+  process.exit(3);
+}
+const req = createRequire(path.join(NM, 'noop.js'));
+const esbuild = req('esbuild');
+const realRemotion = req.resolve('remotion');
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'story-tpl-smoke-'));
+{
+  const shim = path.join(work, 'remotion-shim.mjs');
+  fs.writeFileSync(shim, `
+export * from ${JSON.stringify(realRemotion)};
+export const useCurrentFrame = () => globalThis.__STORY_SMOKE__.frame;
+export const useVideoConfig = () => globalThis.__STORY_SMOKE__.config;
+export const delayRender = () => 0;
+export const continueRender = () => {};
+export const staticFile = (f) => '/static/' + f;
+import { createElement as __ce } from 'react';
+export const Img = ({ maxRetries, onError, ...p }) => __ce('img', p);
+`);
+  const entry = path.join(work, 'entry.tsx');
+  fs.writeFileSync(entry, `
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+export * from ${JSON.stringify(path.join(SRC, 'index.ts'))};
+export { React, renderToString };
+`);
+  const out = path.join(work, 'bundle.mjs');
+  await esbuild.build({
+    entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, jsx: 'automatic',
+    nodePaths: [NM],
+    alias: { '@remotion/layout-utils': path.join(LIB, 'vendor', '@remotion', 'layout-utils') },
+    plugins: [{ name: 'remotion-context-shim', setup(b) { b.onResolve({ filter: /^remotion$/ }, () => ({ path: shim })); } }],
+    logLevel: 'error',
+    banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+  });
+  const lib = await import(pathToFileURL(out).href);
+  const render = (C, shot, frame) => {
+    globalThis.__STORY_SMOKE__ = { frame, config: { width: env.width, height: env.height, fps: env.fps, durationInFrames: Math.round(shot.duration_s * env.fps), id: 'story-smoke' } };
+    return lib.renderToString(lib.React.createElement(C, { shot }));
+  };
+  check('both templates are registered in TEMPLATES', lib.TEMPLATES.DossierCastGrid === lib.DossierCastGrid && lib.TEMPLATES.PrimaryArtifactCard === lib.PrimaryArtifactCard);
+  // Highlight sweep across the wrapped phrase.
+  const words = PHRASE.split(' ');
+  const sizesOf = (html) => [...html.matchAll(/<span data-hl-word="(\d+)" style="([^"]*)"/g)].map((m) => [Number(m[1]), (/background-size:([^;%]+)%/.exec(m[2]) ?? [])[1]]);
+  let h0 = ''; let hMid = ''; let hEnd = ''; let hEnd2 = '';
+  try {
+    h0 = render(lib.PrimaryArtifactCard, FILING, 20);
+    hMid = render(lib.PrimaryArtifactCard, FILING, 45);
+    hEnd = render(lib.PrimaryArtifactCard, FILING, 90);
+    hEnd2 = render(lib.PrimaryArtifactCard, FILING, 90);
+  } catch (e) { check('PrimaryArtifactCard renders', false, `${e?.name}: ${e?.message}`); }
+  if (hEnd) {
+    const s0 = sizesOf(h0); const sm = sizesOf(hMid); const se = sizesOf(hEnd);
+    check('markup: every phrase word is a marked span', se.length === words.length && se.map(([i]) => i).join() === words.map((_, i) => i).join(), JSON.stringify(se));
+    check('markup: before the highlight starts no word is marked', s0.every(([, v]) => Number(v) === 0));
+    check('markup: mid-sweep the first word is marked and the last is not', Number(sm[0][1]) === 100 && Number(sm[sm.length - 1][1]) === 0, JSON.stringify(sm));
+    check('markup: after the sweep every word is fully marked', se.every(([, v]) => Number(v) === 100));
+    const lineDivs = hEnd.split('<div style="height:52px">').filter((x) => x.includes('data-hl-word'));
+    check('markup: the marked words sit on two painted lines', lineDivs.length === 2, String(lineDivs.length));
+    check('markup: crimson marker is the channel token', hEnd.includes(`linear-gradient(${lib_crimson()}, ${lib_crimson()})`));
+    check('markup: two renders of one frame are byte-identical', hEnd === hEnd2);
+    check('markup: no hard-coded non-theme font family', !/Inter|Source Serif|Helvetica|Arial|Plex Mono/.test(hEnd));
+  }
+  // Spotlight before / during / after the cue at frame 80.
+  const cast = CAST(null);
+  const opa = (html) => [...html.matchAll(/<div data-cast-card="\d+" style="position:absolute;inset:0;opacity:([0-9.]+);/g)].map((m) => Number(m[1]));
+  let c79 = ''; let c86 = ''; let c130 = ''; let c130b = '';
+  try {
+    c79 = render(lib.DossierCastGrid, cast, 79);
+    c86 = render(lib.DossierCastGrid, cast, 86);
+    c130 = render(lib.DossierCastGrid, cast, 130);
+    c130b = render(lib.DossierCastGrid, cast, 130);
+  } catch (e) { check('DossierCastGrid renders', false, `${e?.name}: ${e?.message}`); }
+  if (c130) {
+    const o79 = opa(c79); const o86 = opa(c86); const o130 = opa(c130);
+    check('markup: one card per member', o130.length === cast.props.members.length, JSON.stringify(o130));
+    check('markup: before the cue every card is at full opacity', o79.every((v) => v > 0.99), JSON.stringify(o79));
+    check('markup: during the cue the others are dimming', o86[0] > 0.99 && o86[1] < 0.99 && o86[1] > 0.45, JSON.stringify(o86));
+    check('markup: after the cue the others are dimmed and the spotlit card is full', o130[0] > 0.99 && o130.slice(1).every((v) => v < 0.5), JSON.stringify(o130));
+    const monos = [...c130.matchAll(/data-monogram="([^"]+)"/g)].map((m) => m[1]);
+    check('markup: omitted portraits paint the deterministic monogram', monos.join() === cast.props.members.map((m) => SG.initialsOf(m.name)).join(), JSON.stringify(monos));
+    check('markup: cast renders are byte-identical', c130 === c130b);
+    const withPhoto = render(lib.DossierCastGrid, CAST('portrait.jpg'), 130);
+    check('markup: a portrait src renders an <img> through staticFile img/', withPhoto.includes('src="/static/img/portrait.jpg"'));
+  }
+}
+
+// ---------------------------------------------------------- 3. pixels
+if (PIXELS) {
+  if (!fs.existsSync(path.join(NM, '@remotion', 'bundler')) || !fs.existsSync(path.join(NM, '@remotion', 'renderer'))) {
+    console.error(`CANNOT RUN pixel stage: no @remotion/bundler|renderer under ${NM}`);
+    process.exit(3);
+  }
+  const proj = path.join(work, 'proj');
+  fs.mkdirSync(path.join(proj, 'src'), { recursive: true });
+  fs.mkdirSync(path.join(proj, 'public', 'img'), { recursive: true });
+  fs.symlinkSync(NM, path.join(proj, 'node_modules'), 'dir');
+  fs.cpSync(SRC, path.join(proj, 'src', 'frozen'), { recursive: true });
+  const broken = CAST('missing-portrait-404.jpg');
+  fs.writeFileSync(path.join(proj, 'src', 'index.tsx'), `
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/700.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/900.css';
+import React from 'react';
+import { Composition, registerRoot } from 'remotion';
+// @ts-ignore
+import { FrozenShot } from './frozen/templates';
+const CAST: any = ${JSON.stringify(broken)};
+const FILING: any = ${JSON.stringify(FILING)};
+const Root: React.FC = () => (
+  <>
+    <Composition id="Cast" component={() => <FrozenShot shot={CAST} />} durationInFrames={${Math.round(broken.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="Filing" component={() => <FrozenShot shot={FILING} />} durationInFrames={180} fps={30} width={1920} height={1080} />
+  </>
+);
+registerRoot(Root);
+`);
+  const preq = createRequire(path.join(proj, 'noop.js'));
+  const { bundle } = preq('@remotion/bundler');
+  const { renderStill, selectComposition, ensureBrowser } = preq('@remotion/renderer');
+  try {
+    await ensureBrowser();
+    const serveUrl = await bundle({
+      entryPoint: path.join(proj, 'src', 'index.tsx'),
+      publicDir: path.join(proj, 'public'),
+      webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), '@remotion/layout-utils': path.join(LIB, 'vendor', '@remotion', 'layout-utils') } } }),
+    });
+    const still = async (id, frame, tag) => {
+      const comp = await selectComposition({ serveUrl, id });
+      const file = path.join(work, `${tag}.png`);
+      const t0 = Date.now();
+      await renderStill({ composition: comp, serveUrl, frame, output: file, timeoutInMilliseconds: 60000, chromiumOptions: { gl: 'swangle' } });
+      return { file, ms: Date.now() - t0, sha: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') };
+    };
+    const decode = await pngDecoder();
+    // Determinism: byte-identical PNGs, or — Chrome's glyph rasteriser
+    // under a fractional scale transform (the spotlit card's 1.03) can
+    // differ by one anti-aliasing level on a few edge pixels between
+    // two launches — at most 2 levels on at most 200 pixels. Anything
+    // more (a moved box, a different portrait state) fails.
+    const diffOf = (x, y) => {
+      const A = decode(fs.readFileSync(x.file)); const B = decode(fs.readFileSync(y.file));
+      let n = 0; let mx = 0;
+      for (let i = 0; i < A.data.length; i++) { const d = Math.abs(A.data[i] - B.data[i]); if (d) { mx = Math.max(mx, d); if (i % 4 === 0 || d) n++; } }
+      return { n, mx };
+    };
+    const same = (x, y) => { if (x.sha === y.sha) return true; const d = diffOf(x, y); return d.mx <= 2 && d.n <= 200; };
+    const jitter = (x, y) => (x.sha === y.sha ? '' : JSON.stringify(diffOf(x, y)));
+    // Cast with a broken portrait (member 0) and omitted portraits.
+    const a = await still('Cast', 75, 'cast-a');
+    const b = await still('Cast', 75, 'cast-b');
+    check('pixels: a broken portrait still renders (no hang, no cancelRender)', fs.existsSync(a.file) && a.ms < 60000, `${a.ms} ms`);
+    check('pixels: cast still is deterministic across two renders', same(a, b), jitter(a, b));
+    const lg = LAY.layoutShot(broken, env).elements.find((e) => e.kind === 'story').geometry;
+    const img = decode(fs.readFileSync(a.file));
+    const gold = hexRgb('#c9aa73');
+    const mono0 = lg.grid.cards[0].monogram;
+    // The monogram initials are GOLD at 0.75-1.0 opacity over the dark
+    // disc: count warm, bright pixels (gold family) in the label box.
+    void gold;
+    const goldIn = (box) => countWarm(img, box);
+    const discBox = { x: mono0.label.x, y: mono0.label.y, w: mono0.label.w, h: mono0.label.h };
+    check('pixels: the broken portrait paints the gold monogram initials', goldIn(discBox) > 40, String(goldIn(discBox)));
+    const mono1 = lg.grid.cards[1].monogram.label;
+    check('pixels: an omitted portrait paints the gold monogram initials', goldIn({ x: mono1.x, y: mono1.y, w: mono1.w, h: mono1.h }) > 40);
+    // Mid-spotlight frame (cue at 80, card 0 spotlit): deterministic too.
+    const s1 = await still('Cast', 130, 'cast-130a');
+    const s2 = await still('Cast', 130, 'cast-130b');
+    check('pixels: spotlit cast still is deterministic across two renders', same(s1, s2), jitter(s1, s2));
+    // Court filing highlight wrapping two lines.
+    const f1 = await still('Filing', 120, 'filing-a');
+    const f2 = await still('Filing', 120, 'filing-b');
+    check('pixels: filing still is deterministic across two renders', same(f1, f2), jitter(f1, f2));
+    const fg = LAY.layoutShot(FILING, env).elements.find((e) => e.kind === 'story').geometry;
+    const body = fg.parts.find((p) => p.role === 'body');
+    const fimg = decode(fs.readFileSync(f1.file));
+    const crimson = hexRgb(lib_crimson());
+    const bands = body.lines.map((ln, i) => {
+      const o = body.offsets[i];
+      const on = fg.range[0] < o + ln.length && fg.range[1] > o;
+      return { on, n: countNear(fimg, { x: fg.card.x - 80, y: body.y + i * body.lineHeight + 8, w: fg.card.w + 160, h: body.lineHeight - 16 }, crimson, 70) };
+    });
+    check('pixels: the crimson marker paints on both highlighted line bands', bands.filter((b) => b.on).length === 2 && bands.filter((b) => b.on).every((b) => b.n > 800), JSON.stringify(bands));
+    check('pixels: lines outside the phrase carry no marker', bands.filter((b) => !b.on).every((b) => b.n < 200), JSON.stringify(bands));
+  } catch (e) {
+    check('pixels: stills render', false, `${e?.name}: ${e?.message}`);
+  }
+}
+
+if (process.argv.includes('--keep')) console.log(`kept ${work}`); else fs.rmSync(work, { recursive: true, force: true });
+console.log(`\nstorytelling_templates_smoke: ${fails.length ? 'FAILED ' + fails.length + ' ' + JSON.stringify(fails) : 'ALL PASS'} (${ran} checks)`);
+process.exit(fails.length ? 1 : 0);
+
+// ------------------------------------------------------------ helpers
+function lib_crimson() {
+  const t = fs.readFileSync(path.join(SRC, 'templates', 'storytelling', 'story-palette.ts'), 'utf8');
+  const name = /export const STORY_CRIMSON = (\w+);/.exec(t)[1];
+  const theme = fs.readFileSync(path.join(SRC, 'theme.ts'), 'utf8');
+  return new RegExp(`export const ${name} = '(#[0-9a-fA-F]{6})'`).exec(theme)[1];
+}
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function countWarm(img, box) {
+  let n = 0;
+  const x0 = Math.max(0, Math.floor(box.x)); const y0 = Math.max(0, Math.floor(box.y));
+  const x1 = Math.min(img.width, Math.ceil(box.x + box.w)); const y1 = Math.min(img.height, Math.ceil(box.y + box.h));
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = (y * img.width + x) * 4;
+      const r = img.data[i]; const g = img.data[i + 1]; const b = img.data[i + 2];
+      if (r > 120 && r - b > 35 && r >= g && g >= b) n++;
+    }
+  }
+  return n;
+}
+function countNear(img, box, rgb, tol) {
+  let n = 0;
+  const x0 = Math.max(0, Math.floor(box.x)); const y0 = Math.max(0, Math.floor(box.y));
+  const x1 = Math.min(img.width, Math.ceil(box.x + box.w)); const y1 = Math.min(img.height, Math.ceil(box.y + box.h));
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = (y * img.width + x) * 4;
+      if (Math.abs(img.data[i] - rgb[0]) + Math.abs(img.data[i + 1] - rgb[1]) + Math.abs(img.data[i + 2] - rgb[2]) <= tol) n++;
+    }
+  }
+  return n;
+}
+// Minimal PNG decoder (8-bit RGB/RGBA, non-interlaced: what Remotion
+// writes) on node:zlib — no new dependency.
+async function pngDecoder() {
+  const zlib = await import('node:zlib');
+  return (buf) => {
+    let p = 8; let width = 0; let height = 0; let ct = 0; const idat = [];
+    while (p < buf.length) {
+      const len = buf.readUInt32BE(p); const type = buf.toString('ascii', p + 4, p + 8);
+      const d = buf.subarray(p + 8, p + 8 + len);
+      if (type === 'IHDR') { width = d.readUInt32BE(0); height = d.readUInt32BE(4); ct = d[9]; if (d[8] !== 8 || d[12] !== 0) throw new Error('unsupported PNG'); }
+      if (type === 'IDAT') idat.push(d);
+      p += 12 + len;
+    }
+    const bpp = ct === 6 ? 4 : ct === 2 ? 3 : (() => { throw new Error(`PNG colour type ${ct}`); })();
+    const raw = zlib.inflateSync(Buffer.concat(idat));
+    const stride = width * bpp; const out = Buffer.alloc(width * height * 4); const prev = Buffer.alloc(stride); const cur = Buffer.alloc(stride);
+    for (let y = 0; y < height; y++) {
+      const f = raw[y * (stride + 1)];
+      raw.copy(cur, 0, y * (stride + 1) + 1, (y + 1) * (stride + 1));
+      for (let i = 0; i < stride; i++) {
+        const a = i >= bpp ? cur[i - bpp] : 0; const b = prev[i]; const c = i >= bpp ? prev[i - bpp] : 0;
+        let v = cur[i];
+        if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+        else if (f === 4) { const pp = a + b - c; const pa = Math.abs(pp - a); const pb = Math.abs(pp - b); const pc = Math.abs(pp - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+        cur[i] = v & 255;
+      }
+      for (let x = 0; x < width; x++) {
+        out[(y * width + x) * 4] = cur[x * bpp]; out[(y * width + x) * 4 + 1] = cur[x * bpp + 1]; out[(y * width + x) * 4 + 2] = cur[x * bpp + 2]; out[(y * width + x) * 4 + 3] = bpp === 4 ? cur[x * bpp + 3] : 255;
+      }
+      cur.copy(prev);
+    }
+    return { width, height, data: out };
+  };
+}

@@ -580,7 +580,8 @@ def build(packet, scenes, spec_path, bspec, kit):
                                          "DualLineChart", "AnimatedLineChart",
                                          "MoneyFlow2", "DualLineChart2", "TimelineChart2",
                                          "ShareDonut2", "UnitGrid2", "SlopeChart2",
-                                         "TimeBreakdown2", "WaterfallChart2", "HeroObject"):
+                                         "TimeBreakdown2", "WaterfallChart2", "HeroObject",
+                                         "DossierCastGrid", "PrimaryArtifactCard"):
                 shot["credit"] = pool_src[built["asset"]]["credit"]
             used_assets.append(built["asset"])
             # Protected eye/mouth zones (E21 round 2): the

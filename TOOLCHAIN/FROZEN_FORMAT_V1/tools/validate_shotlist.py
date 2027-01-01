@@ -159,6 +159,18 @@ CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLine
                    "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                    "AnimatedLineChart", "HeroObject"}
 
+# Storytelling shot templates (owner order 2027-01-01): self-painting
+# structured graphics (src/templates/storytelling/) — DossierCastGrid
+# for a people / cast breakdown, PrimaryArtifactCard for a tweet,
+# email, headline or court / engineering filing shown verbatim. No shot
+# asset, no free-text credit (the attribution line renders from
+# props.source); check_story_template mirrors layout.mjs
+# layoutStoryShot + story-geometry.mjs. Non-photo graphics: an archival
+# portrait / avatar is optional (monogram / initials fallback), so the
+# visual allowlist types them non-photo. Only shots that name these
+# templates are judged, so no sealed or in-flight episode is affected.
+STORY_TEMPLATES = frozenset({"DossierCastGrid", "PrimaryArtifactCard"})
+
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
 REAL_BACKING_REQUIRED = {"KineticStatement"} | NUMBERCARD_TEMPLATES
@@ -1932,7 +1944,7 @@ PHOTO_SHARE_CAP_PCT_LEGACY = 70.0
 #: are kept animated chart templates in the same registry and
 #: count too.
 ANIMATED_TEMPLATES = frozenset({
-    "HeroObject",
+    "HeroObject", "DossierCastGrid", "PrimaryArtifactCard",
     "BarChart", "LineChart", "DualLineChart2", "AnimatedLineChart",
     "WaterfallChart2", "SlopeChart2", "AreaCompare", "ShareDonut2",
     "UnitGrid2", "TimeBreakdown2", "MoneyFlow2", "MapShot",
@@ -2197,6 +2209,7 @@ VISUAL_PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull",
                                     "PhotoSplit"})
 VISUAL_NONPHOTO_TEMPLATES = frozenset(
     set(CHART_TEMPLATES) | set(NUMBERCARD_TEMPLATES)
+    | set(STORY_TEMPLATES)
     | {"MapShot", "EndCard", "KineticStatement", "QuoteCard",
        "StatCallout"})
 #: Never judged as photos: DocPage (refused outright by
@@ -2336,7 +2349,7 @@ OPENING_WINDOW_S = 5.0
 #: and may open a film without an extra event beat (the animated
 #: set minus the document/quote cards and the banned BarChart).
 OPENING_ANIMATED_TEMPLATES = ANIMATED_TEMPLATES - frozenset(
-    {"DocPage", "QuoteCard", "BarChart"})
+    {"DocPage", "QuoteCard", "BarChart", "PrimaryArtifactCard"})
 HERO_MIN_WIDTH_PX = 1200
 HERO_MIN_HEIGHT_PX = 540
 HERO_MIN_GRAY_LEVELS = 32
@@ -8834,6 +8847,292 @@ def check_band_derived(v: Violations, shot_id: str,
               f"authored or adjusted (v2.11, Class I)", check_id='validator.docpage_band_derivation')
 
 
+# ---- Storytelling shot templates (owner order 2027-01-01) ----
+# Validator mirror of src/layout.mjs layoutStoryShot and
+# src/templates/storytelling/story-geometry.mjs (strict grammar, caps,
+# frame cues, the never-guessed highlight). The measured fit (phone
+# floors, wrap, card height) is judged by layout at render time and by
+# tools/storytelling_templates_smoke.mjs + edge_grid.mjs.
+STORY_FPS = 30
+STORY_TONES = ("crimson", "gold", "neutral", "cream")
+STORY_VARIANTS = ("tweet", "email", "headline", "court_filing")
+_STORY_KEYS = {
+    "DossierCastGrid": {"kicker", "title", "members", "layout",
+                        "activeIndex", "spotlight", "holdFrames",
+                        "revealDelay", "staggerFrames",
+                        "grainOpacity", "source"},
+    "PrimaryArtifactCard": {
+        "variant", "text", "highlightPhrase", "highlightOccurrence",
+        "highlightColor", "highlightStartFrame",
+        "highlightDurationFrames", "authorName", "authorHandle",
+        "avatarSrc", "verified", "metrics", "timestamp",
+        "exhibitLabel", "from", "to", "cc", "subject", "publication",
+        "section", "dek", "byline", "court", "caseCaption",
+        "caseNumber", "documentTitle", "filedDate", "pageLabel",
+        "source", "driftIntensity", "grainOpacity"},
+}
+_STORY_FIELDS = ("authorName", "authorHandle", "timestamp",
+                 "exhibitLabel", "from", "to", "cc", "subject",
+                 "publication", "section", "dek", "byline", "court",
+                 "caseCaption", "caseNumber", "documentTitle",
+                 "filedDate", "pageLabel")
+
+
+def normalize_artifact_text(text):
+    """story-geometry.mjs normalizeArtifactText: paragraphs split
+    on newlines, whitespace runs collapsed, blank lines kept."""
+    return "\n".join(" ".join(p.split())
+                     for p in re.split(r"\r?\n", str(text or "")))
+
+
+def find_phrase_range(text, phrase, occurrence=0):
+    """story-geometry.mjs findPhraseRange: [start, end) of the
+    occurrence-th exact match, else a case-insensitive match (when
+    lower-casing keeps the length), else None."""
+    if not phrase:
+        return None
+    occ = occurrence if isinstance(occurrence, int) \
+        and not isinstance(occurrence, bool) and occurrence >= 0 else 0
+
+    def search(hay, needle):
+        frm, idx = 0, -1
+        for _ in range(occ + 1):
+            idx = hay.find(needle, frm)
+            if idx < 0:
+                return -1
+            frm = idx + len(needle)
+        return idx
+    idx = search(text, phrase)
+    if idx < 0:
+        low, plow = text.lower(), phrase.lower()
+        if len(low) == len(text) and len(plow) == len(phrase):
+            idx = search(low, plow)
+    return None if idx < 0 else (idx, idx + len(phrase))
+
+
+def _story_file_ok(v, sid, value, label, assets_dir):
+    cid = 'validator.template_caps_totals'
+    if not isinstance(value, str) or not value.strip():
+        v.add(f"{sid}: {label} must be a pool file name", check_id=cid)
+        return
+    if "://" in value or "/" in value or "\\" in value:
+        v.add(f"{sid}: {label} {value!r} must be a bare pool file name "
+              f"under img/ (no URL, no path) — renders never fetch",
+              check_id=cid)
+        return
+    if assets_dir and not (Path(assets_dir) / value).exists():
+        v.add(f"{sid}: {label} file missing on disk: "
+              f"{Path(assets_dir) / value} — a missing portrait would "
+              f"silently fall back to the monogram",
+              check_id='validator.asset_existence')
+
+
+def check_story_template(v, sid, shot, tpl, props, dur, L,
+                         assets_dir=None):
+    """DossierCastGrid / PrimaryArtifactCard strict grammar."""
+    cid = 'validator.template_caps_totals'
+    nframes = int(round(dur * STORY_FPS)) \
+        if isinstance(dur, (int, float)) else 0
+
+    def _int(x):
+        return isinstance(x, int) and not isinstance(x, bool)
+
+    def frame(val, what):
+        if val is None:
+            return
+        if not _int(val) or not 0 <= val < nframes:
+            v.add(f"{sid}: {tpl} {what}={val!r} must be an integer "
+                  f"frame inside the shot [0, {nframes}) at "
+                  f"{STORY_FPS} fps", check_id=cid)
+
+    for k in props:
+        if k not in _STORY_KEYS[tpl]:
+            v.add(f"{sid}: {tpl} undeclared prop {k!r} — strict "
+                  f"grammar", check_id=cid)
+    if shot.get("asset") or shot.get("asset_id"):
+        v.add(f"{sid}: {tpl} takes no shot asset — it paints its own "
+              f"backdrop; portraits/avatars are props",
+              check_id='validator.template_contracts')
+    if shot.get("credit"):
+        v.add(f"{sid}: {tpl} carries no free-text credit — its "
+              f"attribution line renders from props.source",
+              check_id='validator.credit_checks')
+    src = props.get("source")
+    if not isinstance(src, str) or not src.strip():
+        v.add(f"{sid}: {tpl} requires props.source — the on-screen "
+              f"attribution line", check_id='validator.credit_checks')
+    else:
+        if len(src) > L["source_max_chars"]:
+            v.add(f"{sid}: {tpl} source over {L['source_max_chars']} "
+                  f"chars", check_id=cid)
+        if "generated in-house" in src.lower() \
+                or "fact-check" in src.lower():
+            v.add(f"{sid}: {tpl} source {src!r} names no source "
+                  f"(production note)", check_id='validator.credit_checks')
+    if isinstance(dur, (int, float)) and dur < L["min_duration_s"] - 1e-6:
+        v.add(f"{sid}: {tpl} holds {dur}s < {L['min_duration_s']}s — "
+              f"the card must be readable", check_id=cid)
+    g = props.get("grainOpacity")
+    if g is not None and (not isinstance(g, (int, float))
+                          or isinstance(g, bool) or not 0 <= g <= 1):
+        v.add(f"{sid}: {tpl} grainOpacity must be in [0, 1]",
+              check_id=cid)
+
+    if tpl == "DossierCastGrid":
+        _str_check(v, sid, props.get("title"), L["title_max_chars"],
+                   "DossierCastGrid title")
+        if props.get("kicker") is not None:
+            _str_check(v, sid, props.get("kicker"),
+                       L["kicker_max_chars"], "DossierCastGrid kicker")
+        if props.get("layout", "grid") not in ("grid", "sequential"):
+            v.add(f"{sid}: DossierCastGrid layout must be grid | "
+                  f"sequential", check_id=cid)
+        members = props.get("members")
+        if not isinstance(members, list) or not (
+                L["min_members"] <= len(members) <= L["max_members"]):
+            v.add(f"{sid}: DossierCastGrid needs "
+                  f"{L['min_members']}..{L['max_members']} members",
+                  check_id=cid)
+            members = members if isinstance(members, list) else []
+        for i, m in enumerate(members):
+            if not isinstance(m, dict):
+                v.add(f"{sid}: DossierCastGrid member {i} must be an "
+                      f"object", check_id=cid)
+                continue
+            for k in m:
+                if k not in ("name", "role", "keyFact", "photoSrc",
+                             "status"):
+                    v.add(f"{sid}: DossierCastGrid member {i} "
+                          f"undeclared key {k!r} — strict grammar",
+                          check_id=cid)
+            _str_check(v, sid, m.get("name"), L["name_max_chars"],
+                       f"member {i} name")
+            for k, cap in (("role", "role_max_chars"),
+                           ("keyFact", "fact_max_chars")):
+                if not isinstance(m.get(k), str):
+                    v.add(f"{sid}: member {i} {k} must be a string",
+                          check_id=cid)
+                elif len(m[k]) > L[cap]:
+                    v.add(f"{sid}: member {i} {k} over {L[cap]} "
+                          f"chars", check_id=cid)
+            if m.get("photoSrc") is not None:
+                _story_file_ok(v, sid, m["photoSrc"],
+                               f"member {i} photoSrc", assets_dir)
+            st = m.get("status")
+            if st is not None:
+                if not isinstance(st, dict) \
+                        or set(st) - {"label", "tone"}:
+                    v.add(f"{sid}: member {i} status must be "
+                          f"{{label, tone}}", check_id=cid)
+                else:
+                    _str_check(v, sid, st.get("label"),
+                               L["status_max_chars"],
+                               f"member {i} status label")
+                    if st.get("tone") not in STORY_TONES:
+                        v.add(f"{sid}: member {i} status tone must be "
+                              f"crimson | gold | neutral | cream",
+                              check_id=cid)
+        n = len(members)
+        ai = props.get("activeIndex")
+        if ai is not None and (not _int(ai) or not 0 <= ai < n):
+            v.add(f"{sid}: DossierCastGrid activeIndex {ai!r} is not a "
+                  f"member index", check_id=cid)
+        cues = props.get("spotlight")
+        if cues is not None:
+            if not isinstance(cues, list):
+                v.add(f"{sid}: DossierCastGrid spotlight must be a "
+                      f"list of cues", check_id=cid)
+                cues = []
+            prev = -1
+            for i, c in enumerate(cues):
+                if not isinstance(c, dict) \
+                        or set(c) != {"fromFrame", "index"}:
+                    v.add(f"{sid}: spotlight[{i}] must be {{fromFrame, "
+                          f"index}}", check_id=cid)
+                    continue
+                frame(c["fromFrame"], f"spotlight[{i}].fromFrame")
+                if _int(c["fromFrame"]):
+                    if c["fromFrame"] <= prev:
+                        v.add(f"{sid}: DossierCastGrid spotlight cues "
+                              f"must run in strictly increasing "
+                              f"fromFrame order", check_id=cid)
+                    prev = c["fromFrame"]
+                ix = c["index"]
+                if ix is not None and (not _int(ix) or not 0 <= ix < n):
+                    v.add(f"{sid}: spotlight[{i}].index {ix!r} is not a "
+                          f"member index (null = nobody)", check_id=cid)
+        for k in ("revealDelay", "staggerFrames"):
+            frame(props.get(k), k)
+        hf = props.get("holdFrames")
+        if hf is not None and (not _int(hf) or hf <= 0):
+            v.add(f"{sid}: DossierCastGrid holdFrames must be a "
+                  f"positive integer", check_id=cid)
+        return
+
+    # PrimaryArtifactCard
+    if props.get("variant") not in STORY_VARIANTS:
+        v.add(f"{sid}: PrimaryArtifactCard variant must be tweet | "
+              f"email | headline | court_filing", check_id=cid)
+    text = props.get("text")
+    _str_check(v, sid, text, L["text_max_chars"],
+               "PrimaryArtifactCard text")
+    for k in _STORY_FIELDS:
+        if props.get(k) is not None:
+            _str_check(v, sid, props[k], L["field_max_chars"],
+                       f"PrimaryArtifactCard {k}")
+    if props.get("avatarSrc") is not None:
+        _story_file_ok(v, sid, props["avatarSrc"], "avatarSrc",
+                       assets_dir)
+    if props.get("verified") is not None \
+            and not isinstance(props["verified"], bool):
+        v.add(f"{sid}: PrimaryArtifactCard verified must be a boolean",
+              check_id=cid)
+    mt = props.get("metrics")
+    if mt is not None and (not isinstance(mt, dict)
+                           or set(mt) - {"replies", "reposts", "likes"}
+                           or not all(isinstance(x, str)
+                                      for x in mt.values())):
+        v.add(f"{sid}: PrimaryArtifactCard metrics must be "
+              f"{{replies?, reposts?, likes?}} strings", check_id=cid)
+    di = props.get("driftIntensity")
+    if di is not None and (not isinstance(di, (int, float))
+                           or isinstance(di, bool) or not 0 <= di <= 2):
+        v.add(f"{sid}: PrimaryArtifactCard driftIntensity must be in "
+              f"[0, 2]", check_id=cid)
+    if props.get("highlightColor", "gold") not in ("gold", "crimson"):
+        v.add(f"{sid}: PrimaryArtifactCard highlightColor must be gold "
+              f"| crimson", check_id=cid)
+    frame(props.get("highlightStartFrame"), "highlightStartFrame")
+    hd = props.get("highlightDurationFrames")
+    if hd is not None and (not _int(hd) or hd <= 0):
+        v.add(f"{sid}: PrimaryArtifactCard highlightDurationFrames "
+              f"must be a positive integer", check_id=cid)
+    occ = props.get("highlightOccurrence")
+    if occ is not None and (not _int(occ) or occ < 0):
+        v.add(f"{sid}: PrimaryArtifactCard highlightOccurrence must be "
+              f"an integer >= 0", check_id=cid)
+    ph = props.get("highlightPhrase")
+    if ph is not None:
+        if not isinstance(ph, str) or not ph.strip() \
+                or len(ph) > L["phrase_max_chars"]:
+            v.add(f"{sid}: PrimaryArtifactCard highlightPhrase must be "
+                  f"1..{L['phrase_max_chars']} chars", check_id=cid)
+        elif isinstance(text, str) and find_phrase_range(
+                normalize_artifact_text(text),
+                normalize_artifact_text(ph),
+                occ if _int(occ) else 0) is None:
+            v.add(f"{sid}: PrimaryArtifactCard highlightPhrase {ph!r} "
+                  f"(occurrence {occ or 0}) is not in the artifact text "
+                  f"— a highlight is never guessed",
+                  check_id='validator.text_fidelity')
+        hs = props.get("highlightStartFrame", 36)
+        hd2 = hd if _int(hd) else 30
+        if _int(hs) and hs + hd2 > nframes:
+            v.add(f"{sid}: PrimaryArtifactCard highlight ends at frame "
+                  f"{hs + hd2}, after the shot ({nframes} frames)",
+                  check_id=cid)
+
+
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
     if not isinstance(value, str) or not value.strip():
         v.add(f"{shot_id}: {label} missing text", check_id='validator.template_caps_totals')
@@ -10465,6 +10764,10 @@ def _main_inner(v: Violations) -> int:
                 v.add(f"{sid}: EndCard is not the last shot", check_id='validator.endcard_position')
             with v.check('validator.template_caps_totals'):
                 check_endcard_design(v, sid, props, dur, L, lim_g)
+        elif tpl in STORY_TEMPLATES:
+            with v.check('validator.template_caps_totals'):
+                check_story_template(v, sid, s, tpl, props, dur, L,
+                                     assets_dir=args.assets_dir)
         elif tpl in CHART_TEMPLATES:
             # Format v1.4 chart family: mirror of the layout engine's
             # rules, including the totals invariants (a chart whose
@@ -10955,6 +11258,9 @@ def _main_inner(v: Violations) -> int:
                 firsts.append(min(g["at"] for g in st["groups"]))
             elif st.get("reveal"):
                 firsts.append(st["reveal"][0])
+            if tpl in STORY_TEMPLATES:
+                # The storytelling header / card paints from frame 0.
+                firsts.append(0.0)
             max_off = first_reveal_max_off
             if not firsts:
                 v.add(f"{sid}: no real-image backing and no text element — empty shot", check_id='validator.first_reveal_offset')

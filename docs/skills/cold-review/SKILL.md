@@ -218,6 +218,11 @@ below has been checked on the file itself:
       vanishes at its final value instead of holding it to be read.
 - [ ] **Documents:** no document that starts unreadably small, and no document cut
       before it can be read.
+- [ ] **Cast and artifact cards (DossierCastGrid / PrimaryArtifactCard):** the
+      highlighted words on an artifact card are the spoken phrase, verbatim, on
+      the artifact's own text; the spotlit person is the one the line names; a
+      monogram is correct only where the shotlist names no `photoSrc` — a
+      monogram where a portrait was named is a missing asset (defect).
 - [ ] **Fresh-eyes factual pass:** the fresh-eyes factual viewer pass (above)
       has run on this file by an agent that did not build the episode, and
       every mismatch it reported is triaged.

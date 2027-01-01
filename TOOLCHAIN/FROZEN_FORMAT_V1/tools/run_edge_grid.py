@@ -78,6 +78,20 @@ def build_grid(work: Path):
     for case in grid["cases"]:
         shot = dict(case["shot"])
         cid = case["case_id"]
+        if not shot.get("asset"):
+            # Asset-less template (storytelling DossierCastGrid /
+            # PrimaryArtifactCard, 2027-01-01): no synthetic page,
+            # no asset_id, no pool entry — the case is its own
+            # structured graphic.
+            dur = float(shot.get("duration_s") or 6.0)
+            line = f"grid case {cid} narration"
+            shot.update({"start": t, "end": t + dur,
+                         "narration": {"cue_id": f"C-{cid}"}})
+            shots.append(shot)
+            spans.append({"id": f"C-{cid}", "span_start": t,
+                          "span_end": t + dur, "text": line})
+            t += dur
+            continue
         fname = shot["asset"]["file"]
         wpx = 1600
         hpx = max(40, round(wpx / case["asset_aspect"]))
@@ -254,7 +268,8 @@ def build_grid(work: Path):
         (d / "shotlist.json").write_bytes(json.dumps(
             {"shots": [one]}, indent=1).encode("utf-8"))
         (d / "pool.json").write_bytes(json.dumps(
-            {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]},
+            {"assets": ({f"A-{cid}": pool_assets[f"A-{cid}"]}
+                        if f"A-{cid}" in pool_assets else {}),
              "synthetic": True},
             indent=1).encode("utf-8"))
         _p = (shot.get("props") or {})
@@ -411,8 +426,9 @@ def tier2(host: Path, grid, work: Path, stills_out: Path):
     for case in renderable:
         shot = {k: v for k, v in case["shot"].items()}
         goldens.append({"id": case["case_id"], "shot": shot})
-        shutil.copy(work / "assets" / shot["asset"]["file"],
-                    img_dir / shot["asset"]["file"])
+        if shot.get("asset"):
+            shutil.copy(work / "assets" / shot["asset"]["file"],
+                        img_dir / shot["asset"]["file"])
     (proj / "src" / "data.json").write_bytes(json.dumps(
         {"fps": 30, "goldens": goldens, "segments": []}, indent=1).encode("utf-8"))
     (proj / "render-grid.mjs").write_bytes((RENDER_GRID_MJS).encode("utf-8"))
