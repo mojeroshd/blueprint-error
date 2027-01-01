@@ -403,7 +403,10 @@ def dispatch(work, spec, part, take, key_label='unknown',
     _log(work, {'part': part, 'take': take, 'key': key_label,
                 'status': 'OK', 'bytes': len(data),
                 'sha256': sha(data),
-                'duration_s': round(dur, 2)})
+                'duration_s': round(dur, 2),
+                # the OK row carries its sampling session too, so the
+                # seam gate binds a part hash to its seed/temperature
+                **session})
     return {'status': 'OK', 'part': part, 'take': take,
             'bytes': len(data), 'sha256': sha(data),
             'duration_s': round(dur, 2), 'file': str(out)}

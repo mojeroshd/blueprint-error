@@ -193,6 +193,7 @@ jobs:
             broadcast_standard_tests \
             e10_delta_fixes_tests \
             storytelling_render3_tests \
+            vo_seam_tests \
             storytelling_templates_tests \
             chart_admission_negative_tests \
             hero_object_tests \

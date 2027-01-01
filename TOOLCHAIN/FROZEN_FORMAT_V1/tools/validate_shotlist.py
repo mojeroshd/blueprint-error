@@ -3815,6 +3815,33 @@ def check_delta_fixes(v, shots, ep_num, pool_assets=None):
 #                check_single_chart_centered).
 # ---------------------------------------------------------------------------
 RENDER3_FIXES_FROM_EPISODE = 11
+
+
+#: Two-part seam continuity (port from Time And Ledger, owner 2027-01-01,
+#: after E11 Pass 2 still reported a voice shift with the seed locked):
+#: from this episode the packet carries build/vo-seam.json, a PASS
+#: voice_hygiene seam record whose two part hashes are journal OK rows of
+#: one sampling session (same seed, same temperature). E10 and earlier
+#: are sealed and never newly fail.
+VOICE_SEAM_FROM_EPISODE = 11
+
+
+def _voice_hygiene():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]
+                           / "SYSTEM" / "scripts" / "python"))
+    import voice_hygiene as _vh
+    return _vh
+
+
+def check_voice_seam(v, ep_num, voice_rows, seam_record=None,
+                     seam_seen=False):
+    """From VOICE_SEAM_FROM_EPISODE: the measured, session-bound
+    two-part seam (voice_hygiene.seam_record_problems)."""
+    if ep_num is None or ep_num < VOICE_SEAM_FROM_EPISODE:
+        return
+    for p in _voice_hygiene().seam_record_problems(
+            seam_record if seam_seen else None, voice_rows or []):
+        v.add("voice seam: " + p + " (packet build/vo-seam.json)")
 QUANT_CHART_TEMPLATES = frozenset({
     "BarChart", "LineChart", "AnimatedLineChart", "DualLineChart",
     "DualLineChart2", "SlopeChart", "SlopeChart2", "AreaCompare",
@@ -10495,6 +10522,20 @@ def _main_inner(v: Violations) -> int:
         check_direction(v, shots, _ep_num, _director,
                             voice_rows=_voice_rows,
                             pool=pool)
+        _vo_seam = None
+        _seam_seen = False
+        for _cand in (Path(args.shotlist).parent / "build"
+                      / "vo-seam.json",
+                      Path(args.shotlist).parent / "vo-seam.json"):
+            if _cand.exists():
+                _seam_seen = True
+                try:
+                    _vo_seam = json.loads(
+                        _cand.read_text(encoding="utf-8"))
+                except ValueError:
+                    _vo_seam = None
+                break
+        check_voice_seam(v, _ep_num, _voice_rows, _vo_seam, _seam_seen)
         # Alignment for the owner-viewing sync gates:
         # explicit --alignment wins; else the packet's
         # narration-alignment.json beside the shotlist.
