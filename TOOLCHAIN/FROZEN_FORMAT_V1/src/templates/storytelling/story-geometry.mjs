@@ -1386,7 +1386,7 @@ export function createStoryGeometry({ measureText, wrapText, FONT_METRICS, Limit
     const measured = rows.map((r, i) => {
       const w = r.text ? measureText(r.text, 'garamond400', FS) : 0;
       const ip = r.indent * IND;
-      if (ip + w > codeW + 0.5) throw new LimitError(`CodeSpecTerminal line ${first + i} (${Math.round((ip + w) / s)}px@1080) is wider than the ${Math.round(codeW / s)}px code column at ${Math.round(FS / s)}px — excerpt a shorter line (never clipped)`);
+      if (ip + w > codeW + 0.5) throw new LimitError(`CodeSpecTerminal line ${first + i} (${Math.round((ip + w) / s)}px@1080) is wider than the ${Math.round(codeW / s)}px code column — it does not fit at ${Math.round(FS / s)}px; excerpt a shorter line (never clipped)`);
       return { w, ip };
     });
     const fitRows = Math.floor((avail / 1.02 - TB - 2 * PADY) / LH);
