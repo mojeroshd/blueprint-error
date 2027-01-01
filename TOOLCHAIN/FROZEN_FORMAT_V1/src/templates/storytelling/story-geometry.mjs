@@ -213,7 +213,11 @@ export function qTangent(p0, c, p2, t) {
 
 // --- FlowNetworkDiagram -------------------------------------------
 
-/** Edge start frames and node appear frames (the owner file's timing). */
+/** Edge start frames and node appear frames (the owner file's timing).
+ * `edgeStarts` (optional, one integer frame per edge, strictly
+ * increasing — e.g. beat-timed from word-level VO cues by
+ * ./schemas/vo-cues.ts) overrides the even startFrame + k * stepFrames
+ * cadence; without it the timing is unchanged. */
 export function flowTimeline(props) {
   const nodes = props.nodes ?? [];
   const edges = props.edges ?? [];
@@ -221,7 +225,8 @@ export function flowTimeline(props) {
   const stepFrames = props.stepFrames ?? 40;
   const drawFrames = props.drawFrames ?? 26;
   const reveal = props.revealNodes ?? 'progressive';
-  const edgeStart = edges.map((_, k) => startFrame + k * stepFrames);
+  const custom = Array.isArray(props.edgeStarts) && props.edgeStarts.length === edges.length && edges.length > 0;
+  const edgeStart = edges.map((_, k) => (custom ? props.edgeStarts[k] : startFrame + k * stepFrames));
   const appear = {};
   for (const nd of nodes) appear[nd.id] = reveal === 'all' ? startFrame - 10 : Number.POSITIVE_INFINITY;
   if (reveal !== 'all') {
@@ -274,21 +279,60 @@ export function formatLatLon(lat, lon) {
   return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
 }
 
-/** Travel / arrive / hold frames per stop. */
+/** Travel / arrive / hold frames per stop. `arriveFrames` (optional,
+ * one integer frame per stop, strictly increasing — e.g. beat-timed from
+ * word-level VO cues by ./schemas/vo-cues.ts) pins the frame the camera
+ * lands on each stop: its flight starts travelFrames earlier and the
+ * previous stop holds until that flight starts (the last stop keeps its
+ * own hold). Without it the timing is unchanged. Each seg carries its
+ * own `travel`. */
 export function mapTimeline(props) {
   const stops = props.stops ?? [];
   const intro = props.introFrames ?? 24;
   const travel = props.travelFrames ?? 60;
   const hold = props.holdFrames ?? 75;
+  const pinned = Array.isArray(props.arriveFrames) && props.arriveFrames.length === stops.length && stops.length > 0;
   let t = intro;
-  const segs = stops.map((s) => {
-    const travelStart = t;
+  const segs = stops.map((s, i) => {
+    const travelStart = pinned ? props.arriveFrames[i] - travel : t;
     const arrive = travelStart + travel;
-    const holdEnd = arrive + (s.holdFrames ?? hold);
+    const holdEnd = pinned && i < stops.length - 1 ? props.arriveFrames[i + 1] - travel : arrive + (s.holdFrames ?? hold);
     t = holdEnd;
-    return { travelStart, arrive, holdEnd };
+    return { travelStart, arrive, holdEnd, travel };
   });
-  return { intro, travel, hold, segs, end: t };
+  return { intro, travel, hold, segs, end: t, pinned };
+}
+
+/** Why a pinned `arriveFrames` cannot drive this map, or null when it
+ * can (or is absent): one integer per stop, the first flight starting at
+ * or after frame 0, and every stop held at least `minHold` frames before
+ * the next flight starts. */
+export function mapArriveFramesError(props, minHold = 18) {
+  const a = props.arriveFrames;
+  if (a === undefined || a === null) return null;
+  const stops = props.stops ?? [];
+  const travel = props.travelFrames ?? 60;
+  if (!Array.isArray(a) || a.length !== stops.length) return `arriveFrames needs one frame per stop (${stops.length})`;
+  for (let i = 0; i < a.length; i++) {
+    if (!Number.isInteger(a[i])) return `arriveFrames[${i}] must be an integer frame`;
+    if (i === 0 && a[0] - travel < 0) return `arriveFrames[0]=${a[0]} leaves the first ${travel}-frame flight starting before frame 0`;
+    if (i > 0 && a[i] - travel - a[i - 1] < minHold) return `arriveFrames[${i}]=${a[i]} leaves stop ${i - 1} held ${a[i] - travel - a[i - 1]} frames (< ${minHold}) before the next ${travel}-frame flight`;
+  }
+  return null;
+}
+
+/** Why a given `edgeStarts` cannot drive this flow, or null when it can
+ * (or is absent): one integer frame >= 0 per edge, strictly increasing. */
+export function flowEdgeStartsError(props) {
+  const a = props.edgeStarts;
+  if (a === undefined || a === null) return null;
+  const edges = props.edges ?? [];
+  if (!Array.isArray(a) || a.length !== edges.length) return `edgeStarts needs one frame per edge (${edges.length})`;
+  for (let i = 0; i < a.length; i++) {
+    if (!Number.isInteger(a[i]) || a[i] < 0) return `edgeStarts[${i}] must be an integer frame >= 0`;
+    if (i > 0 && a[i] <= a[i - 1]) return 'edgeStarts must be strictly increasing';
+  }
+  return null;
 }
 
 const mapBase = (env) => env.width / 1000;
@@ -334,7 +378,7 @@ export function mapCameraAt(props, frame, env) {
     const sg = tl.segs[i];
     if (frame >= sg.travelStart) {
       const from = i === 0 ? overview : stopCams[i - 1];
-      cam = mapFlyCamera(from, stopCams[i], Math.min(1, (frame - sg.travelStart) / tl.travel), env);
+      cam = mapFlyCamera(from, stopCams[i], Math.min(1, (frame - sg.travelStart) / sg.travel), env);
       current = frame >= sg.arrive ? i : -1;
     }
   }
@@ -352,6 +396,23 @@ export function mapToScreen(p, cam, env) {
 }
 
 // --- CodeSpecTerminal ---------------------------------------------
+
+/** The stagger spread cap in frames (motion.ts STAGGER.max): the i-th
+ * staggered element starts min(i * step, STORY_STAGGER_MAX) frames late. */
+export const STORY_STAGGER_MAX = 24;
+
+/** Minimum hold between beat-pinned map arrivals, and the minimum gap
+ * between spotlight cues (18 frames = 0.6 s at 30 fps). */
+export const STORY_MIN_HOLD_FRAMES = 18;
+
+/** Stagger offset of the i-th element: min(i * step, STORY_STAGGER_MAX). */
+export function storyStagger(i, step) {
+  return Math.min(Math.max(0, i) * Math.max(0, step), STORY_STAGGER_MAX);
+}
+
+/** The font key of CodeSpecTerminal's code rows and line numbers: the
+ * bundled IBM Plex Mono 400 (src/fonts.json face plexmono400). */
+export const CODE_FONT = 'plexmono400';
 
 export const CODE_LANGUAGES = ['rust', 'python', 'typescript', 'c', 'json', 'sql', 'yaml', 'spec', 'shell', 'plain'];
 const CODE_KEYWORDS = {
@@ -455,7 +516,7 @@ export function splitCodeTokens(toks, start, end) {
 
 /** Rows of an excerpt: CRLF normalised, one trailing newline dropped,
  * tabs = 4 columns; `indent` counts the leading columns, `text` is the
- * rest (painted proportional, the indent as a column stop). */
+ * rest (painted in the mono CODE_FONT, the indent as a column stop). */
 export function codeRows(code) {
   return String(code ?? '').replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n').map((raw) => {
     const expanded = raw.replace(/\t/g, '    ');
@@ -1379,12 +1440,15 @@ export function createStoryGeometry({ measureText, wrapText, FONT_METRICS, Limit
     const bh = badge.h + 8 * s;
     const wt = fit('windowTitle', props.windowTitle, { font: 'garamond400', start: ess, maxW: winW - 2 * tbPad - leadW - bw - 36 * s });
     const TB = Math.max(64 * s, Math.max(wt.h, bh, lead ? lead.h : 0) + 20 * s);
+    // Code rows and line numbers are set in the bundled IBM Plex Mono
+    // 400 (CODE_FONT, owner order 2027-01-01 07:36 EST) and measured with
+    // its hash-pinned metrics; an indent column is one mono space.
     const maxNum = String(first + n - 1);
-    const gutW = measureText(maxNum, 'garamond400', FS) + 52 * s;
+    const gutW = measureText(maxNum, CODE_FONT, FS) + 52 * s;
     const codeW = winW - gutW - 28 * s;
-    const IND = 0.42 * FS;
+    const IND = (FONT_METRICS[CODE_FONT].widths[' '] / 1000) * FS;
     const measured = rows.map((r, i) => {
-      const w = r.text ? measureText(r.text, 'garamond400', FS) : 0;
+      const w = r.text ? measureText(r.text, CODE_FONT, FS) : 0;
       const ip = r.indent * IND;
       if (ip + w > codeW + 0.5) throw new LimitError(`CodeSpecTerminal line ${first + i} (${Math.round((ip + w) / s)}px@1080) is wider than the ${Math.round(codeW / s)}px code column — it does not fit at ${Math.round(FS / s)}px; excerpt a shorter line (never clipped)`);
       return { w, ip };
@@ -1413,9 +1477,9 @@ export function createStoryGeometry({ measureText, wrapText, FONT_METRICS, Limit
     const rowsOut = rows.map((r, i) => ({ n: first + i, text: r.text, indent: r.indent, indentPx: r2(measured[i].ip), w: r2(measured[i].w) }));
     for (let i = 0; i < V; i++) {
       const num = String(first + i);
-      const nw = measureText(num, 'garamond400', FS);
-      labels.push({ role: 'line-number', ...rowLabel(num, 'garamond400', nw, wx + gutW - 26 * s - nw, bodyTop + i * LH), align: 'right', from: 0, row: i });
-      if (rows[i].text) labels.push({ role: 'code', ...rowLabel(rows[i].text, 'garamond400', measured[i].w, wx + gutW + measured[i].ip, bodyTop + i * LH), from: 0, row: i });
+      const nw = measureText(num, CODE_FONT, FS);
+      labels.push({ role: 'line-number', ...rowLabel(num, CODE_FONT, nw, wx + gutW - 26 * s - nw, bodyTop + i * LH), align: 'right', from: 0, row: i });
+      if (rows[i].text) labels.push({ role: 'code', ...rowLabel(rows[i].text, CODE_FONT, measured[i].w, wx + gutW + measured[i].ip, bodyTop + i * LH), from: 0, row: i });
     }
     const rowsOf = hls.map((h) => h.line - first);
     const items = [];

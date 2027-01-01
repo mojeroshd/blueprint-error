@@ -1,0 +1,23 @@
+{
+ "comment": "Licensed SFX bank for subtle, motivated UI/scene cues (RULES S27; docs/storytelling-recipes.md, owner order 2027-01-01 07:36 EST). Ships EMPTY: no audio asset is committed until one is cleared. Each entry: {file, sha256, bytes, licence (CC0 | a named licence with its terms URL), source_url, kind (ui | scene \u2014 never a music_bed.SFX_REFUSED_KINDS kind), note}. A cue still needs its mix-record declaration (motivation, reason, >= 12 dB under narration, >= 0.5 s from a chapter cut) checked by tools/music_bed.py check_sfx_cues.",
+ "schema_version": 1,
+ "allowed_licences": [
+  "CC0-1.0",
+  "licensed (terms URL recorded per entry)"
+ ],
+ "refused_kinds": [
+  "slap",
+  "shutter",
+  "whoosh",
+  "swoosh",
+  "impact",
+  "hit",
+  "riser",
+  "stinger",
+  "sting",
+  "horn",
+  "boom",
+  "braam"
+ ],
+ "entries": []
+}

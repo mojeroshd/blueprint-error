@@ -37,7 +37,6 @@
 import React from 'react';
 import {
   AbsoluteFill,
-  Easing,
   Img,
   interpolate,
   interpolateColors,
@@ -50,6 +49,7 @@ import {FONT_CSS} from '../../theme';
 import {artifactGeometry} from '../../layout.mjs';
 import {findPhraseRange, lineSegments} from './story-geometry.mjs';
 import {STORY_TOKENS as T, alpha} from './story-palette';
+import {EASE} from './motion';
 
 export {findPhraseRange};
 
@@ -61,7 +61,7 @@ export const ARTIFACT_THEME = {
   bg: T.CHARCOAL,
   text: T.INK,
   textMuted: T.MUTED,
-  textFaint: alpha(T.INK, 0.5),
+  textFaint: T.TEXT_FAINT,
   gold: T.GOLD,
   crimson: T.CRIMSON,
   paper: T.INK,
@@ -73,8 +73,6 @@ export const ARTIFACT_THEME = {
   body: T.SERIF_TEXT,
 } as const;
 
-const EASE_IN_OUT = Easing.bezier(0.65, 0, 0.35, 1);
-const EASE_OUT = Easing.bezier(0.33, 0, 0.2, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /* ------------------------------------------------------------------ */
@@ -366,7 +364,7 @@ export const PrimaryArtifactCard: React.FC<PrimaryArtifactCardProps> = (props) =
   // entrance
   const enter = spring({frame, fps, config: {damping: 200}, durationInFrames: 32});
   // slow continuous 3D drift + push-in over the whole shot
-  const t = interpolate(frame, [0, Math.max(1, durationInFrames - 1)], [0, 1], {...clamp, easing: EASE_OUT});
+  const t = interpolate(frame, [0, Math.max(1, durationInFrames - 1)], [0, 1], {...clamp, easing: EASE.SETTLE});
   const k = driftIntensity;
   const rotX = interpolate(t, [0, 1], [7, 1.5]) * k;
   const rotY = interpolate(t, [0, 1], [-9, 3.5]) * k;
@@ -377,7 +375,7 @@ export const PrimaryArtifactCard: React.FC<PrimaryArtifactCardProps> = (props) =
     frame,
     [highlightStartFrame, highlightStartFrame + highlightDurationFrames],
     [0, 1],
-    {...clamp, easing: EASE_IN_OUT},
+    {...clamp, easing: EASE.GLIDE},
   );
   const stamp = spring({frame: frame - 22, fps, config: {damping: 14, stiffness: 180}});
   const sourceIn = interpolate(frame, [18, 40], [0, 1], clamp);

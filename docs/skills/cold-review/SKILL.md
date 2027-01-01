@@ -230,6 +230,12 @@ below has been checked on the file itself:
       token is the spoken one on its exact line, and the excerpt's source
       line names a real file / spec (no "illustrative" or invented code —
       RULES S06). A missing or unsourced citation line is a defect.
+- [ ] **Storytelling recipes (docs/storytelling-recipes.md):** each
+      storytelling card keeps its recipe caps; at most one crimson accent
+      and one shadowed callout per frame; no Mermaid-style boxes; each
+      cued beat lands on (2 frames ahead of) the word that names it;
+      any SFX is a subtle motivated S27 cue; title / thumbnail / cold
+      open follow the three packaging rules.
 - [ ] **Fresh-eyes factual pass:** the fresh-eyes factual viewer pass (above)
       has run on this file by an agent that did not build the episode, and
       every mismatch it reported is triaged.

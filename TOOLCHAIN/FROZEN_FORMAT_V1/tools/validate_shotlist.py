@@ -8885,10 +8885,10 @@ _STORY_KEYS = {
         "source", "driftIntensity", "grainOpacity"},
     "FlowNetworkDiagram": {"kicker", "title", "nodes", "edges", "layout",
                            "startFrame", "stepFrames", "drawFrames",
-                           "revealNodes", "spotlight", "flowParticles",
+                           "edgeStarts", "revealNodes", "spotlight", "flowParticles",
                            "grainOpacity", "source"},
     "MapLocationZoom": {"kicker", "stops", "introFrames", "travelFrames",
-                        "holdFrames", "showRoutes", "showBorders",
+                        "holdFrames", "arriveFrames", "showRoutes", "showBorders",
                         "overlays", "grainOpacity", "source"},
     "CodeSpecTerminal": {"kicker", "windowTitle", "variant", "language",
                          "code", "firstLineNumber", "highlights",
@@ -9333,7 +9333,26 @@ def check_story_template_2(v, sid, tpl, props, nframes, L):
         opt_bool(props.get("flowParticles"), "flowParticles")
         sf, st, df = (props.get("startFrame", 18), props.get("stepFrames", 40),
                       props.get("drawFrames", 26))
-        if edges and all(_int(x) for x in (sf, st, df)):
+        es = props.get("edgeStarts")
+        if es is not None:
+            # Beat-timed edge starts (story-geometry flowEdgeStartsError).
+            if not isinstance(es, list) or len(es) != len(edges or []):
+                v.add(f"{sid}: FlowNetworkDiagram edgeStarts needs one "
+                      f"frame per edge ({len(edges or [])})", check_id=cid)
+                es = None
+            elif not all(_int(x) and x >= 0 for x in es) or any(
+                    b <= a for a, b in zip(es, es[1:])):
+                v.add(f"{sid}: FlowNetworkDiagram edgeStarts must be "
+                      f"strictly increasing integer frames >= 0",
+                      check_id=cid)
+                es = None
+        if es and _int(df):
+            end = es[-1] + df
+            if end >= nframes:
+                v.add(f"{sid}: FlowNetworkDiagram last edge finishes "
+                      f"drawing at frame {end}, not inside the shot "
+                      f"({nframes} frames)", check_id=cid)
+        elif edges and es is None and all(_int(x) for x in (sf, st, df)):
             end = sf + (len(edges) - 1) * st + df
             if end >= nframes:
                 v.add(f"{sid}: FlowNetworkDiagram last edge finishes "
@@ -9415,6 +9434,28 @@ def check_story_template_2(v, sid, tpl, props, nframes, L):
                   f">= 0", check_id=cid)
         pos_int(props.get("travelFrames"), "travelFrames")
         pos_int(props.get("holdFrames"), "holdFrames")
+        af = props.get("arriveFrames")
+        if af is not None:
+            # Beat-pinned arrivals (story-geometry mapArriveFramesError):
+            # one integer per stop, first flight at or after frame 0,
+            # every stop held >= 18 frames before the next flight.
+            ok = isinstance(af, list) and len(af) == len(stops) \
+                and all(_int(x) for x in af) and _int(travel)
+            if ok:
+                if af[0] - travel < 0:
+                    ok = False
+                for a, b in zip(af, af[1:]):
+                    if b - travel - a < 18:
+                        ok = False
+            if not ok:
+                v.add(f"{sid}: MapLocationZoom arriveFrames must be one "
+                      f"integer frame per stop, the first flight starting "
+                      f">= 0 and every stop held >= 18 frames before the "
+                      f"next {travel}-frame flight", check_id=cid)
+            else:
+                h = stops[-1].get("holdFrames", hold) \
+                    if isinstance(stops[-1], dict) else hold
+                end = af[-1] + (h if _int(h) else 0)
         if stops and end > nframes:
             v.add(f"{sid}: MapLocationZoom timeline ends at frame {end}, "
                   f"after the shot ({nframes} frames)", check_id=cid)
@@ -9477,7 +9518,9 @@ def check_story_template_2(v, sid, tpl, props, nframes, L):
     if rows and props.get("reveal", "lines") == "lines":
         sf, lr = props.get("startFrame", 8), props.get("lineRevealFrames", 3)
         if _int(sf) and _int(lr):
-            end = sf + (len(rows) - 1) * lr + 6
+            # Row i starts at startFrame + min(i * lr, 24) (motion.ts
+            # STAGGER.max; layout.mjs mirrors it).
+            end = sf + min((len(rows) - 1) * lr, 24) + 6
             if end >= nframes:
                 v.add(f"{sid}: CodeSpecTerminal line reveal ends at frame "
                       f"{end}, not inside the shot ({nframes} frames)",

@@ -23,6 +23,16 @@ measurement is hash-checked, so the metrics can never again drift
 from the font the browser renders. If @fontsource is ever bumped,
 re-vendor the files and re-pin the manifest in the same commit.
 
+STORYTELLING MONO FACE (owner order 2027-01-01 07:36 EST): the
+manifest's `plexmono400` face (IBM Plex Mono 400, SIL OFL 1.1) is the
+one local font CodeSpecTerminal loads for its code rows. Its file sits
+beside the component that loads it (the face's "dir", relative to the
+library root, overrides --fonts-dir), so the host bundle carries it
+with src/; it is hash-pinned and measured exactly like the @fontsource
+faces. This tool also regenerates src/templates/storytelling/fonts/
+mono-font-data.mjs — the same bytes as base64, which font-loader.ts
+hands to a local FontFace (no URL, no static-file route, no package).
+
 Run:  python3 tools/measure_fonts.py [--fonts-dir DIR]
 Defaults measure the vendored assets/fonts against src/fonts.json
 and write src/font-metrics.json (+ regenerate src/font-metrics.mjs
@@ -56,6 +66,29 @@ CHARS = ([chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©�
          + [chr(c) for c in range(0x400, 0x500)]
          + [chr(c) for c in range(0x2000, 0x2070)]
          + ["™", "−"])
+
+
+MONO_KEY = "plexmono400"
+MONO_DATA = LIB / "src" / "templates" / "storytelling" / "fonts" / "mono-font-data.mjs"
+
+
+def mono_font_module(spec) -> str:
+    """The generated base64 twin of the pinned mono face file."""
+    import base64
+    e = spec["files"][0]
+    raw = (LIB / spec["dir"] / e["file"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != e["sha256"]:
+        raise SystemExit(f"HASH MISMATCH: {e['file']} — refusing to "
+                         f"embed an unpinned font file")
+    b64 = base64.b64encode(raw).decode("ascii")
+    return ("// GENERATED from src/fonts.json face " + MONO_KEY
+            + " by tools/measure_fonts.py — do not edit by hand.\n"
+            "// IBM Plex Mono 400 (SIL OFL 1.1, ./OFL.txt), the exact bytes of\n"
+            "// ./" + e["file"] + " as base64, for the local FontFace in\n"
+            "// ../font-loader.ts (CodeSpecTerminal only).\n"
+            "export const MONO_FONT_FAMILY = " + json.dumps(spec["family"]) + ";\n"
+            "export const MONO_FONT_SHA256 = " + json.dumps(e["sha256"]) + ";\n"
+            "export const MONO_FONT_BASE64 =\n  " + json.dumps(b64) + ";\n")
 
 
 def measure_face(font_dir: Path, entries):
@@ -131,7 +164,8 @@ def main() -> int:
     manifest = json.loads(Path(args.manifest).read_text())
     out = {}
     for key, spec in manifest["fonts"].items():
-        widths, ink, line_height = measure_face(font_dir, spec["files"])
+        face_dir = LIB / spec["dir"] if spec.get("dir") else font_dir
+        widths, ink, line_height = measure_face(face_dir, spec["files"])
         if widths is None:
             return 1
         missing = [c for c in CHARS if c not in widths]
@@ -141,8 +175,9 @@ def main() -> int:
             "style": spec["style"],
             "source_files": [e["file"] for e in spec["files"]],
             "source_sha256": [e["sha256"] for e in spec["files"]],
-            "provider": (f"{manifest['provider']} "
-                         f"{manifest['package_versions']}"),
+            "provider": spec.get("provider") or (
+                f"{manifest['provider']} "
+                f"{manifest['package_versions']}"),
             "units_per_em": 1000,
             "line_height": line_height,
             "widths": {c: widths[c] for c in CHARS if c in widths},
@@ -163,6 +198,10 @@ def main() -> int:
                + json.dumps(out, indent=1, sort_keys=True) + ";\n")
         (LIB / "src" / "font-metrics.mjs").write_bytes((mjs).encode("utf-8"))
         print(f"wrote {LIB / 'src' / 'font-metrics.mjs'}")
+        if MONO_KEY in manifest["fonts"]:
+            MONO_DATA.write_bytes(mono_font_module(
+                manifest["fonts"][MONO_KEY]).encode("utf-8"))
+            print(f"wrote {MONO_DATA}")
     return 0
 
 

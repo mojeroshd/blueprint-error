@@ -390,6 +390,32 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Storytelling templates smoke (unit + markup + stills)
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_templates_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      # Storytelling guardrails (owner order 2027-01-01 07:36 EST, PR
+      # storytelling-guardrails): Remotion version consistency, the
+      # static frame-purity linter, the contrast gate, the worst-case
+      # stress matrix, the VO cue sheet resolver and the rendered
+      # frame-purity determinism test. The .test.ts files run on Node
+      # 24's own type stripping (no new dependency).
+      - name: Remotion packages on one version (npx remotion versions)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: |
+          set -o pipefail
+          npx --no-install remotion versions 2>&1 | tee remotion-versions.log
+          grep -q "All packages have the correct version." remotion-versions.log
+      - name: Remotion guardrail linter (src/templates/**) + red tests
+        run: |
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/lint-remotion.mjs
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/lint-remotion.mjs --self-test
+      - name: Storytelling contrast gate (WCAG) + red tests
+        run: |
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/contrast-check.mjs
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/contrast-check.mjs --self-test
+      - name: Storytelling stress matrix (worst-case inputs, five templates)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/stress-matrix.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Word-level VO cue sheet (schema + resolver)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/vo-cues.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Frame-purity determinism (stills last/0/mid/last; concurrency 1 vs 4 SSIM)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/determinism.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
   # DocPage motion stability (2026-12-14 wiring): the standing
   # proof for the E14/E15 document-shake defect class renders
   # one real 6 s DocPage push-in through Remotion at

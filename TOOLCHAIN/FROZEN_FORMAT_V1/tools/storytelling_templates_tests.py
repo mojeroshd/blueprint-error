@@ -34,7 +34,9 @@ tools/storytelling_templates_smoke.mjs (CI job storytelling-smoke).
 
 Usage: python3 tools/storytelling_templates_tests.py
 """
+import base64
 import copy
+import hashlib
 import json
 import re
 import subprocess
@@ -149,7 +151,13 @@ class Theme(unittest.TestCase):
     def test_palette_is_tokens_plus_alpha(self):
         pal = (ST / "story-palette.ts").read_text()
         self.assertIn("from '../../theme'", pal)
-        self.assertEqual(re.findall(r"'#[0-9a-fA-F]{3,8}'", pal), [])
+        # The one hex literal: the owner-ordered crimson TEXT token
+        # (2027-01-01 07:36 EST); every other colour is a theme token.
+        self.assertEqual(re.findall(r"'#[0-9a-fA-F]{3,8}'", pal),
+                         ["'#E08B7B'"])
+        self.assertIn("export const STORY_CRIMSON_TEXT = '#E08B7B';", pal)
+        self.assertIn("export const STORY_TEXT_FAINT = alpha(INK, 0.5);",
+                      pal)
         theme = (SRC / "theme.ts").read_text()
         crimson = re.search(r"export const STORY_CRIMSON = (\w+);", pal).group(1)
         self.assertRegex(theme, rf"export const {crimson} = '#[0-9a-fA-F]{{6}}';")
@@ -305,10 +313,13 @@ class Parity(unittest.TestCase):
         asset["asset"] = {"file": "x.jpg"}
         events = copy.deepcopy(CAST)
         events["props"]["diagram"] = {"layout": "chain"}
-        res = node(LAYOUT_JS, str(SRC / "layout.mjs"), json.dumps([bad_phrase, asset, events]))
+        blank = copy.deepcopy(CAST)
+        blank["props"]["members"][0]["name"] = "  "
+        res = node(LAYOUT_JS, str(SRC / "layout.mjs"), json.dumps([bad_phrase, asset, events, blank]))
         self.assertIn("never guessed", res[0]["error"])
         self.assertIn("takes no shot asset", res[1]["error"])
         self.assertIn("event layer", res[2]["error"])
+        self.assertIn("member 0 name missing text", res[3]["error"])
 
     def test_spec_parity_judges_story_labels(self):
         import spec_parity_check as spc
@@ -453,11 +464,60 @@ class SecondSetTheme(unittest.TestCase):
         self.assertIn("export function storyTone(", pal)
         self.assertIn("if (tone === 'teal') return MUTED;", pal)
 
-    def test_code_font_is_eb_garamond(self):
+    def test_code_font_is_bundled_mono(self):
+        # Owner order 2027-01-01 07:36 EST: CodeSpecTerminal's code rows
+        # and line numbers are the bundled IBM Plex Mono 400 (OFL),
+        # hash-pinned, measured, loaded as a local FontFace.
         fonts = json.loads((SRC / "fonts.json").read_text())
-        self.assertFalse(re.search(r"mono", json.dumps(fonts), re.I))
+        face = fonts["fonts"]["plexmono400"]
+        self.assertEqual(face["family"], "IBM Plex Mono")
+        self.assertEqual(face["dir"], "src/templates/storytelling/fonts")
+        self.assertEqual(len(face["files"]), 1)
+        woff = ST / "fonts" / face["files"][0]["file"]
+        raw = woff.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         face["files"][0]["sha256"])
+        lic = (ST / "fonts" / "OFL.txt").read_text()
+        self.assertIn("SIL OPEN FONT LICENSE Version 1.1", lic)
+        data = (ST / "fonts" / "mono-font-data.mjs").read_text()
+        b64 = re.search(r'MONO_FONT_BASE64 =\s*"([A-Za-z0-9+/=]+)"',
+                        data).group(1)
+        self.assertEqual(base64.b64decode(b64), raw)
+        metrics = json.loads((SRC / "font-metrics.json").read_text())
+        self.assertEqual(metrics["plexmono400"]["source_sha256"],
+                         [face["files"][0]["sha256"]])
+        self.assertEqual(metrics["plexmono400"]["widths"]["a"], 600.0)
+        self.assertEqual(set(k for k in fonts["fonts"]
+                             if "mono" in k.lower()), {"plexmono400"})
         geo = (ST / "story-geometry.mjs").read_text()
-        self.assertIn("measureText(r.text, 'garamond400', FS)", geo)
+        self.assertIn("export const CODE_FONT = 'plexmono400';", geo)
+        self.assertIn("measureText(r.text, CODE_FONT, FS)", geo)
+        self.assertNotIn("measureText(r.text, 'garamond400', FS)", geo)
+        cst = (ST / "CodeSpecTerminal.tsx").read_text()
+        self.assertIn("useMonoFont();", cst)
+        self.assertNotIn("FONT_CSS.garamond400", cst)
+        loader = (ST / "font-loader.ts").read_text()
+        for need in ("delayRender(", "continueRender(", "new FontFace(",
+                     "document.fonts.add(", "document.fonts.load("):
+            self.assertIn(need, loader)
+        pkg = json.loads((FF / "bootstrap" / "package.json").read_text())
+        self.assertNotIn("@remotion/google-fonts", pkg["dependencies"])
+        for n in NAMES2 + NAMES:
+            src = (ST / f"{n}.tsx").read_text()
+            self.assertNotIn("@fontsource", src)
+            self.assertNotIn("google-fonts", src)
+
+    def test_heartbleed_fixture_is_verbatim(self):
+        # OpenSSL 1.0.1f ssl/t1_lib.c lines 2562-2564 (tag
+        # OpenSSL_1_0_1f), verified against the raw upstream file.
+        g = G2["CodeSpecTerminal"]["props"]
+        self.assertEqual(g["code"],
+                         "\thbtype = *p++;\n\tn2s(p, payload);\n\tpl = p;")
+        self.assertEqual(g["firstLineNumber"], 2562)
+        self.assertEqual([h["line"] for h in g["highlights"]],
+                         [2563, 2564])
+        self.assertIn("ssl/t1_lib.c lines 2562", g["source"])
+        self.assertIn("CVE-2014-0160", g["source"])
 
 
 def story2(shot):
@@ -601,6 +661,106 @@ class SecondSetParity(unittest.TestCase):
                                                 if lb.get("role") != "caption"]
         div, _ = spc.check(doc, drop)
         self.assertTrue(any("caption" in d and "never draws" in d for d in div), div)
+
+
+class GuardrailsValidator(unittest.TestCase):
+    """PR storytelling-guardrails (owner 2027-01-01 07:36 EST): the
+    validator mirrors the beat-timed props (FlowNetworkDiagram
+    edgeStarts, MapLocationZoom arriveFrames) and the STAGGER cap of
+    the code line reveal; layout refuses the same shapes."""
+
+    def lay(self, shot):
+        r = subprocess.run(
+            ["node", "--input-type=module", "-e",
+             "import { layoutShot } from '" + (SRC / "layout.mjs").as_uri()
+             + "'; const s = JSON.parse(process.argv[1]); try { layoutShot(s,"
+             " {width:1920,height:1080,fps:30}); console.log('OK'); } catch"
+             " (e) { console.log(e.message); }", json.dumps(shot)],
+            capture_output=True, text=True)
+        return r.stdout + r.stderr[-400:]
+
+    def test_edge_starts(self):
+        s = copy.deepcopy(G2["FlowNetworkDiagram"])
+        m = len(s["props"]["edges"])
+        s["props"]["edgeStarts"] = [20 + 30 * k for k in range(m)]
+        self.assertEqual(story2(s), [])
+        self.assertEqual(self.lay(s).strip(), "OK")
+        bad = copy.deepcopy(s)
+        bad["props"]["edgeStarts"] = [30] * m
+        self.assertTrue(any("edgeStarts" in f for f in story2(bad)))
+        self.assertIn("strictly increasing", self.lay(bad))
+        short = copy.deepcopy(s)
+        short["props"]["edgeStarts"] = [10]
+        self.assertTrue(any("one frame per edge" in f for f in story2(short)))
+        late = copy.deepcopy(s)
+        late["props"]["edgeStarts"] = [20 + k for k in range(m - 1)] + [
+            s["duration_s"] * 30 - 5]
+        self.assertTrue(any("not inside the shot" in f for f in story2(late)))
+        self.assertIn("not inside the shot", self.lay(late))
+
+    def test_arrive_frames(self):
+        s = copy.deepcopy(G2["MapLocationZoom"])
+        s["props"]["arriveFrames"] = [90, 231, 372]
+        self.assertEqual(story2(s), [])
+        self.assertEqual(self.lay(s).strip(), "OK")
+        tight = copy.deepcopy(s)
+        tight["props"]["arriveFrames"] = [90, 170, 372]
+        self.assertTrue(any("arriveFrames" in f for f in story2(tight)))
+        self.assertIn("held", self.lay(tight))
+        early = copy.deepcopy(s)
+        early["props"]["arriveFrames"] = [30, 231, 372]
+        self.assertTrue(any("arriveFrames" in f for f in story2(early)))
+        self.assertIn("before frame 0", self.lay(early))
+        over = copy.deepcopy(s)
+        over["props"]["arriveFrames"] = [90, 231, 420]
+        self.assertTrue(any("after the shot" in f for f in story2(over)))
+
+    def test_code_reveal_stagger_cap_mirrors_layout(self):
+        s = copy.deepcopy(G2["CodeSpecTerminal"])
+        s["duration_s"] = 4
+        s["props"]["code"] = "\n".join(f"v{i};" for i in range(30))
+        s["props"]["firstLineNumber"] = 1
+        s["props"]["highlights"] = []
+        s["props"]["lineRevealFrames"] = 3
+        # 60 + min(29 * 3, 24) + 6 = 90 < 120 frames: admitted by both
+        # (uncapped it would end at 153).
+        s["props"]["startFrame"] = 60
+        self.assertEqual(story2(s), [])
+        self.assertEqual(self.lay(s).strip(), "OK")
+        s["props"]["startFrame"] = 90
+        self.assertTrue(any("line reveal ends at frame 120" in f
+                            for f in story2(s)), story2(s))
+        self.assertIn("line reveal ends at frame 120", self.lay(s))
+
+
+class GuardrailsDocs(unittest.TestCase):
+    def test_tools_and_ci(self):
+        for f in ("lint-remotion.mjs", "contrast-check.mjs",
+                  "determinism.test.ts", "stress-matrix.test.ts",
+                  "vo-cues.test.ts", "story_test_harness.mjs"):
+            self.assertTrue((HERE / f).is_file(), f)
+        ci = (REPO / ".github" / "workflows" / "ci.yml").read_text()
+        missing = []
+        for step in ("lint-remotion.mjs --self-test",
+                     "contrast-check.mjs --self-test",
+                     "determinism.test.ts", "stress-matrix.test.ts",
+                     "vo-cues.test.ts", "npx remotion versions"):
+            if step not in ci:
+                missing.append(step)
+        self.assertEqual(missing, [])
+        recipes = (REPO / "docs" / "storytelling-recipes.md").read_text()
+        for t in NAMES + NAMES2:
+            self.assertIn(f"### {t}", recipes)
+        self.assertIn("SHADOW_CALLOUT", recipes)
+        self.assertIn("sfx-manifest.json", recipes)
+        man = json.loads((FF / "assets" / "sfx" / "sfx-manifest.json")
+                         .read_text())
+        self.assertEqual(man["entries"], [])
+        import music_bed
+        self.assertEqual(tuple(man["refused_kinds"]),
+                         music_bed.SFX_REFUSED_KINDS)
+        self.assertEqual(music_bed.SFX_MIN_UNDER_NARRATION_DB, 12)
+
 
 if __name__ == "__main__":
     r = unittest.main(exit=False, verbosity=1).result

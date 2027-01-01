@@ -1799,10 +1799,11 @@
     "windowTitle": "ssl/t1_lib.c, tls1_process_heartbeat",
     "variant": "editor",
     "language": "c",
-    "code": "\t/* Read type and payload length first */\n\thbtype = *p++;\n\tn2s(p, payload);\n\tpl = p;",
+    "code": "\thbtype = *p++;\n\tn2s(p, payload);\n\tpl = p;",
+    "firstLineNumber": 2562,
     "highlights": [
      {
-      "line": 3,
+      "line": 2563,
       "fromFrame": 60,
       "toFrame": 150,
       "match": "payload",
@@ -1814,21 +1815,21 @@
       }
      },
      {
-      "line": 4,
+      "line": 2564,
       "fromFrame": 150,
       "match": "pl = p;",
       "tone": "crimson",
       "annotation": {
-       "label": "Copy",
+       "label": "Pointer",
        "title": "Never checked",
-       "body": "Nothing compares it with the real record length."
+       "body": "memcpy later copies payload bytes from here."
       }
      }
     ],
     "reveal": "lines",
     "startFrame": 10,
     "lineRevealFrames": 3,
-    "source": "Source: OpenSSL 1.0.1f, ssl/t1_lib.c (CVE-2014-0160)"
+    "source": "Source: OpenSSL 1.0.1f, ssl/t1_lib.c lines 2562–2564 (CVE-2014-0160)"
    }
   }
  ]

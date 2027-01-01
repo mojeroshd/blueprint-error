@@ -42,7 +42,6 @@
 import React from 'react';
 import {
   AbsoluteFill,
-  Easing,
   Img,
   interpolate,
   spring,
@@ -54,6 +53,7 @@ import {FONT_CSS} from '../../theme';
 import {dossierGeometry} from '../../layout.mjs';
 import {cueEmphasis, effectiveCues, resolveCue} from './story-geometry.mjs';
 import {STORY_TOKENS as T, alpha} from './story-palette';
+import {EASE, stagger} from './motion';
 
 /* ------------------------------------------------------------------ */
 /* Theme (WARM UNIFIED tokens)                                          */
@@ -64,7 +64,7 @@ export const DOSSIER_THEME = {
   raised: alpha(T.INK, 0.05),
   text: T.INK,
   textMuted: T.MUTED,
-  textFaint: alpha(T.INK, 0.5),
+  textFaint: T.TEXT_FAINT,
   gold: T.GOLD,
   crimson: T.CRIMSON,
   hairline: alpha(T.INK, 0.16),
@@ -75,7 +75,6 @@ export const DOSSIER_THEME = {
   monogramShades: [alpha(T.GOLD, 0.1), alpha(T.INK, 0.07), alpha(T.MUTED, 0.1), alpha(T.GOLD, 0.16)],
 } as const;
 
-const EASE_IN_OUT = Easing.bezier(0.65, 0, 0.35, 1);
 
 /* ------------------------------------------------------------------ */
 /* Props                                                               */
@@ -348,14 +347,14 @@ export const DossierCastGrid: React.FC<DossierCastGridProps> = (props) => {
   const cueT = spring({frame: frame - cue.since, fps, config: {damping: 200}, durationInFrames: 18});
 
   const head = spring({frame, fps, config: {damping: 200}, durationInFrames: 24});
-  const ruleP = interpolate(frame, [6, 40], [0, 1], {...clamp, easing: EASE_IN_OUT});
-  const sourceIn = interpolate(frame, [revealDelay + n * staggerFrames + 10, revealDelay + n * staggerFrames + 30], [0, 1], clamp);
+  const ruleP = interpolate(frame, [6, 40], [0, 1], {...clamp, easing: EASE.GLIDE});
+  const sourceIn = interpolate(frame, [revealDelay + stagger(n, staggerFrames) + 10, revealDelay + stagger(n, staggerFrames) + 30], [0, 1], clamp);
 
   let stage: React.ReactNode;
   if (layout === 'grid' && g.grid) {
     stage = g.grid.cards.map((c: any, i: number) => {
       const m = members[i];
-      const delay = revealDelay + i * staggerFrames;
+      const delay = revealDelay + stagger(i, staggerFrames);
       const reveal = spring({frame: frame - delay, fps, config: {damping: 200, mass: 0.9}, durationInFrames: 26});
       const badge = spring({frame: frame - delay - 16, fps, config: {damping: 16, stiffness: 160}});
       const emphasis = cueEmphasis(cue, i, cueT);

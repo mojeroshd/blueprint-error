@@ -155,6 +155,21 @@
      "bytes": 5712
     }
    ]
+  },
+  "plexmono400": {
+   "family": "IBM Plex Mono",
+   "weight": 400,
+   "style": "normal",
+   "dir": "src/templates/storytelling/fonts",
+   "provider": "IBM Plex (github.com/IBM/plex, commit 63f350c122ddcf6d36be39d1a363bb623e45533a, packages/plex-mono/fonts/complete/woff2; IBM Plex Mono v2.005, SIL OFL 1.1 — license text in src/templates/storytelling/fonts/OFL.txt)",
+   "scope": "CodeSpecTerminal only (owner 2027-01-01 07:36 EST): code rows and line numbers. Loaded by src/templates/storytelling/font-loader.ts as a local FontFace held by delayRender — never @fontsource or @remotion/google-fonts.",
+   "files": [
+    {
+     "file": "IBMPlexMono-Regular.woff2",
+     "sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+     "bytes": 49248
+    }
+   ]
   }
  }
 }

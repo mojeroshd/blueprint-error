@@ -293,8 +293,14 @@ pill or card (fail closed — shorten the copy).
   `source` (RULES S06: never invented or "illustrative" code — the
   validator refuses a source or title that says so); `match` must be
   an exact substring of its line (never guessed); each line must fit
-  the code column at 36 px (EB Garamond — the format has no
-  monospace face), so excerpt short lines.
+  the code column at 36 px in the bundled IBM Plex Mono (the one
+  monospace face, CodeSpecTerminal only — owner 2027-01-01; about 36
+  characters beside an annotation), so excerpt short lines.
+
+Recipe cards, hero-diagram rules, the motion presets, beat-timed VO
+cues (`edgeStarts`, `arriveFrames`, cued spotlights / highlights) and
+the subtle-SFX rules for all five storytelling templates:
+docs/storytelling-recipes.md.
 
 All three count toward the distinct animated templates; none is a
 motion/data-viz shot for the director's motion quota (gates
