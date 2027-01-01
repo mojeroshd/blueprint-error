@@ -20,3 +20,9 @@ Not patched inside the episode; toolchain-level:
    flips/crops as distinct). No motif-repetition cap in the gates.
 6. CARD-by-cue authoring in the episode builder silently overwrote duplicate
    dict keys, giving consecutive identical card titles; no duplicate-copy gate.
+
+## R3 (owner-authorized surgical)
+- HeroObject cross_section is inherently a beam on supports; compartmentation replaced with KineticStatement chain, ACM/cavity heroes remain beam-shaped (validator requires 2-3 HeroObject sections).
+- Gemini TTS accepts `seed` but ignores it: two identical seeded whole-narration requests differed (527.262s vs 527.592s).
+- Validator derive_seam assumes a 2-part split; single-take narration needs the closing-breath seam declaration.
+- Face detector false-positive on Grenfell fire photo (06-fire-wider-view) despite no_face adjudication; cropped backing passes.

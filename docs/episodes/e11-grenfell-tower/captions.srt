@@ -1,604 +1,604 @@
 1
-00:00:00,000 --> 00:00:03,340
+00:00:00,000 --> 00:00:02,780
 A small kitchen fire should have stayed in one flat.
 
 2
-00:00:03,680 --> 00:00:06,800
+00:00:03,080 --> 00:00:05,780
 Fifteen minutes later, the entire tower was engulfed.
 
 3
-00:00:07,600 --> 00:00:10,220
+00:00:06,340 --> 00:00:08,880
 The reason was already bolted to its walls.
 
 4
-00:00:10,840 --> 00:00:14,740
+00:00:09,720 --> 00:00:13,460
 At twelve fifty-four in the morning on June fourteenth, two thousand seventeen,
 
 5
-00:00:14,980 --> 00:00:18,580
+00:00:13,580 --> 00:00:16,680
 a resident of flat sixteen, on the fourth floor of Grenfell Tower
 
 6
-00:00:18,580 --> 00:00:21,680
+00:00:16,680 --> 00:00:19,640
 in North Kensington, London, called nine nine nine.
 
 7
-00:00:22,380 --> 00:00:25,800
+00:00:20,040 --> 00:00:23,340
 A large fridge-freezer in his kitchen was on fire, most likely from
 
 8
-00:00:25,800 --> 00:00:29,760
+00:00:23,340 --> 00:00:27,380
 an electrical fault. The inquiry later cleared him of blame: he raised
 
 9
-00:00:29,760 --> 00:00:33,600
+00:00:27,380 --> 00:00:31,340
 the alarm and left. Firefighters arrived five minutes later.
 
 10
-00:00:34,380 --> 00:00:37,260
+00:00:31,700 --> 00:00:34,200
 By about one oh nine, flames had escaped through the kitchen window
 
 11
-00:00:37,260 --> 00:00:41,580
+00:00:34,200 --> 00:00:38,220
 into the cladding outside. By about one twenty-seven, fire had reached the
 
 12
-00:00:41,580 --> 00:00:43,700
+00:00:38,220 --> 00:00:40,120
 roof and begun spreading sideways.
 
 13
-00:00:44,280 --> 00:00:47,040
+00:00:40,460 --> 00:00:43,340
 Seventy-two people died, including eighteen children.
 
 14
-00:00:48,420 --> 00:00:50,700
+00:00:43,700 --> 00:00:45,560
 That speed is the central fact.
 
 15
-00:00:50,920 --> 00:00:54,180
+00:00:45,720 --> 00:00:48,640
 An ordinary kitchen fire had found a second building wrapped around the
 
 16
-00:00:54,180 --> 00:00:56,640
+00:00:48,640 --> 00:00:51,400
 first, and that second building could burn.
 
 17
-00:00:57,860 --> 00:01:02,900
+00:00:52,160 --> 00:00:56,920
 Grenfell Tower was a twenty-four-storey concrete block, about sixty-seven metres tall, completed
 
 18
-00:01:02,900 --> 00:01:06,080
+00:00:56,920 --> 00:01:00,100
 in nineteen seventy-four on the Lancaster West Estate.
 
 19
-00:01:06,300 --> 00:01:07,860
+00:01:00,100 --> 00:01:01,720
 It contained one hundred twenty-nine flats.
 
 20
-00:01:08,940 --> 00:01:11,280
+00:01:02,680 --> 00:01:05,320
 Its fire strategy rested on compartmentation.
 
 21
-00:01:12,120 --> 00:01:15,260
+00:01:05,320 --> 00:01:08,080
 Thick concrete walls and floors and fire doors were meant to hold
 
 22
-00:01:15,260 --> 00:01:19,020
+00:01:08,080 --> 00:01:11,000
 a fire inside the flat where it started, long enough for firefighters
 
 23
-00:01:19,020 --> 00:01:22,380
+00:01:11,000 --> 00:01:14,460
 to put it out. Only that household needed to leave.
 
 24
-00:01:22,580 --> 00:01:24,400
+00:01:14,460 --> 00:01:16,620
 Everyone else was told to stay put.
 
 25
-00:01:25,000 --> 00:01:28,520
+00:01:16,620 --> 00:01:19,680
 Because a full evacuation was assumed to be unnecessary, the tower had
 
 26
-00:01:28,520 --> 00:01:32,560
+00:01:19,680 --> 00:01:23,440
 one central staircase and no centrally activated fire alarm.
 
 27
-00:01:33,100 --> 00:01:35,940
+00:01:23,440 --> 00:01:25,580
 That design was not irrational on its own terms.
 
 28
-00:01:36,160 --> 00:01:40,400
+00:01:25,580 --> 00:01:30,020
 But it depended on one condition holding forever: fire must not travel
 
 29
-00:01:40,400 --> 00:01:43,580
+00:01:30,020 --> 00:01:33,060
 from flat to flat, or around the outside of the building.
 
 30
-00:01:43,820 --> 00:01:48,360
+00:01:33,060 --> 00:01:36,960
 Between two thousand twelve and two thousand sixteen, the tower was refurbished.
 
 31
-00:01:48,520 --> 00:01:50,720
+00:01:36,960 --> 00:01:39,860
 The Royal Borough of Kensington and Chelsea owned it.
 
 32
-00:01:51,400 --> 00:01:55,740
+00:01:39,860 --> 00:01:44,180
 Its housing was managed by the Kensington and Chelsea Tenant Management Organisation,
 
 33
-00:01:55,740 --> 00:01:57,860
+00:01:44,180 --> 00:01:46,700
 known as the K C T M O.
 
 34
-00:01:58,140 --> 00:01:59,882
+00:01:46,650 --> 00:01:48,220
 Studio E were the architects.
 
 35
-00:02:00,122 --> 00:02:04,382
+00:01:48,220 --> 00:01:52,100
 Rydon became the main contractor, and Harley Facades handled the cladding.
 
 36
-00:02:04,382 --> 00:02:08,162
+00:01:52,740 --> 00:01:55,780
 The work added new windows, heating, and a new external skin to
 
 37
-00:02:08,162 --> 00:02:13,242
+00:01:55,780 --> 00:02:00,060
 improve insulation and appearance. Done safely, that skin should have protected the
 
 38
-00:02:13,242 --> 00:02:17,842
+00:02:00,060 --> 00:02:04,680
 concrete tower behind it. Instead, the refurbishment connected every flat to a
 
 39
-00:02:17,842 --> 00:02:20,302
+00:02:04,680 --> 00:02:07,860
 continuous combustible layer outside its windows.
 
 40
-00:02:21,262 --> 00:02:23,602
+00:02:08,180 --> 00:02:10,300
 Compartmentation still existed on paper.
 
 41
-00:02:23,762 --> 00:02:26,702
+00:02:09,480 --> 00:02:15,241
 In physical terms, the building had been given a way around it.
 
 42
-00:02:27,862 --> 00:02:30,862
+00:02:15,241 --> 00:02:18,081
 The original design used zinc rainscreen panels.
 
 43
-00:02:31,062 --> 00:02:35,282
+00:02:18,081 --> 00:02:22,201
 Then cost took over. The first contractor, Leadbitter, priced the work at
 
 44
-00:02:35,282 --> 00:02:38,222
+00:02:22,201 --> 00:02:25,041
 about eleven point two million pounds, well above budget.
 
 45
-00:02:39,042 --> 00:02:41,982
+00:02:25,701 --> 00:02:28,401
 Rydon won with a bid of about nine point two million, and
 
 46
-00:02:41,982 --> 00:02:45,122
+00:02:28,401 --> 00:02:31,201
 still about eight hundred thousand pounds had to be found.
 
 47
-00:02:45,542 --> 00:02:50,522
+00:02:31,321 --> 00:02:36,021
 In a value-engineering exercise, zinc was replaced with aluminium composite material, in
 
 48
-00:02:50,522 --> 00:02:56,972
+00:02:36,021 --> 00:02:42,021
 cassette form. The saving presented to the K C T M O
 
 49
-00:02:56,972 --> 00:02:57,372
+00:02:42,021 --> 00:02:42,841
 was two hundred ninety-three thousand, three hundred sixty-eight pounds.
 
 50
-00:02:57,322 --> 00:03:02,622
+00:02:43,021 --> 00:02:47,161
 The inquiry heard that Harley had quoted a larger saving, about four
 
 51
-00:03:01,362 --> 00:03:05,282
+00:02:46,021 --> 00:02:49,641
 hundred nineteen thousand pounds for cassettes, and that Rydon kept part of
 
 52
-00:03:05,182 --> 00:03:09,062
+00:02:49,641 --> 00:02:53,241
 the difference. A cheaper panel was not a minor finish change.
 
 53
-00:03:09,062 --> 00:03:12,922
+00:02:53,241 --> 00:02:56,361
 It changed what the outside of a high-rise home was made of.
 
 54
-00:03:12,922 --> 00:03:14,542
+00:02:56,701 --> 00:02:58,961
 The new wall was a ventilated rainscreen.
 
 55
-00:03:15,282 --> 00:03:19,862
+00:03:00,081 --> 00:03:05,601
 Outside were Reynobond fifty-five P E panels, made by Arconic: two thin
 
 56
-00:03:19,862 --> 00:03:23,102
+00:03:05,601 --> 00:03:08,721
 aluminium sheets bonded to a polyethylene core.
 
 57
-00:03:23,102 --> 00:03:27,822
+00:03:09,141 --> 00:03:12,961
 Polyethylene is plastic, and it burns fiercely, melts, and drips.
 
 58
-00:03:27,822 --> 00:03:31,732
+00:03:13,981 --> 00:03:17,771
 Behind the panels was a cavity, then mostly Celotex R S five
 
 59
-00:03:31,732 --> 00:03:36,302
+00:03:17,771 --> 00:03:23,141
 thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen
 
 60
-00:03:36,302 --> 00:03:40,862
+00:03:23,141 --> 00:03:28,421
 phenolic foam. The Phase One inquiry found that the polyethylene-core panels were
 
 61
-00:03:40,862 --> 00:03:44,542
+00:03:28,421 --> 00:03:32,761
 the principal reason flames spread so rapidly up, around, and down the
 
 62
-00:03:44,542 --> 00:03:47,902
+00:03:32,761 --> 00:03:35,981
 tower, with the combustible insulation contributing.
 
 63
-00:03:47,902 --> 00:03:50,962
+00:03:36,561 --> 00:03:40,581
 Once fire entered that cavity, it was no longer inside one flat.
 
 64
-00:03:50,962 --> 00:03:54,842
+00:03:40,581 --> 00:03:44,181
 It was in a vertical system running past window after window, able
 
 65
-00:03:54,842 --> 00:03:57,322
+00:03:44,181 --> 00:03:46,601
 to break back inside far from where it began.
 
 66
-00:03:58,762 --> 00:04:02,142
+00:03:47,761 --> 00:03:50,061
 Arconic knew the danger of the form used at Grenfell.
 
 67
-00:04:02,642 --> 00:04:06,262
+00:03:50,901 --> 00:03:54,201
 Reynobond P E could be fixed flat with rivets or folded into
 
 68
-00:04:06,262 --> 00:04:11,202
+00:03:54,201 --> 00:03:59,441
 three-dimensional cassettes. The inquiry found that from two thousand five, Arconic knew
 
 69
-00:04:11,202 --> 00:04:14,902
+00:03:59,441 --> 00:04:02,901
 the cassette form reacted to fire in a very dangerous way and
 
 70
-00:04:14,902 --> 00:04:19,682
+00:04:02,901 --> 00:04:07,121
 could not be properly classified, yet deliberately concealed the true extent of
 
 71
-00:04:19,682 --> 00:04:23,782
+00:04:07,121 --> 00:04:11,141
 that danger from the market, particularly for high-rise buildings, until after the
 
 72
-00:04:23,782 --> 00:04:27,682
+00:04:11,141 --> 00:04:14,881
 fire. That matters because the panel on the tower was not simply
 
 73
-00:04:27,682 --> 00:04:29,802
+00:04:14,881 --> 00:04:17,141
 a product that surprised its maker.
 
 74
-00:04:30,002 --> 00:04:34,042
+00:04:17,421 --> 00:04:21,481
 Its most dangerous configuration was the one installed, while the information that
 
 75
-00:04:34,042 --> 00:04:36,722
+00:04:21,481 --> 00:04:25,022
 might have stopped specifiers choosing it was withheld.
 
 76
-00:04:37,762 --> 00:04:42,162
+00:04:25,022 --> 00:04:30,342
 The inquiry called the manufacturers' conduct, taken together, systematic dishonesty.
 
 77
-00:04:43,242 --> 00:04:47,282
+00:04:30,342 --> 00:04:34,602
 Celotex and Kingspan supplied the insulation behind the panels, and their claims
 
 78
-00:04:47,282 --> 00:04:52,742
+00:04:34,602 --> 00:04:39,522
 were also false. Celotex marketed R S five thousand as acceptable above
 
 79
-00:04:52,742 --> 00:04:57,202
+00:04:39,522 --> 00:04:44,262
 eighteen metres after a large-scale B S eighty-four fourteen test in two
 
 80
-00:04:57,202 --> 00:05:01,562
+00:04:44,262 --> 00:04:48,742
 thousand fourteen. The inquiry found that test had been manipulated, with fire-resistant
 
 81
-00:05:01,562 --> 00:05:05,962
+00:04:48,742 --> 00:04:53,342
 magnesium oxide boards placed in critical positions to help it pass, and
 
 82
-00:05:05,962 --> 00:05:08,462
+00:04:53,342 --> 00:04:55,582
 that the boards were not disclosed in the report.
 
 83
-00:05:08,822 --> 00:05:12,862
+00:04:56,022 --> 00:04:59,782
 Kingspan, for years, claimed K fifteen had been successfully tested as part
 
 84
-00:05:12,862 --> 00:05:15,630
+00:04:59,782 --> 00:05:02,282
 of a system suitable for buildings over eighteen metres.
 
 85
-00:05:15,910 --> 00:05:19,810
+00:05:03,102 --> 00:05:07,022
 The inquiry found it knowingly created a false market, relying on tests
 
 86
-00:05:19,810 --> 00:05:22,830
+00:05:07,022 --> 00:05:09,522
 of different or unrepresentative systems.
 
 87
-00:05:22,830 --> 00:05:25,590
+00:05:09,842 --> 00:05:12,542
 Neither product had honestly earned the confidence placed in it.
 
 88
-00:05:26,430 --> 00:05:29,110
+00:05:13,342 --> 00:05:15,502
 A weak rule let these products through.
 
 89
-00:05:29,110 --> 00:05:33,270
+00:05:15,382 --> 00:05:19,342
 For years, national Class zero, a small-scale test of surface spread of
 
 90
-00:05:33,270 --> 00:05:37,130
+00:05:19,342 --> 00:05:22,942
 flame, was treated as a route to compliance for external walls.
 
 91
-00:05:37,390 --> 00:05:39,930
+00:05:23,162 --> 00:05:26,062
 It could rate the surface of a panel without exposing the plastic
 
 92
-00:05:39,930 --> 00:05:42,170
+00:05:26,062 --> 00:05:28,062
 core behind the aluminium skin.
 
 93
-00:05:42,610 --> 00:05:45,930
+00:05:28,402 --> 00:05:31,682
 A B S eighty-four fourteen test was different: it tested a whole
 
 94
-00:05:45,930 --> 00:05:49,370
+00:05:31,682 --> 00:05:35,542
 wall system as built. But a pass for one exact system was
 
 95
-00:05:49,370 --> 00:05:52,650
+00:05:35,542 --> 00:05:38,762
 repeatedly blurred into a claim that a single product was safe in
 
 96
-00:05:52,650 --> 00:05:56,970
+00:05:38,762 --> 00:05:42,862
 almost any wall. The inquiry found government had been warned repeatedly that
 
 97
-00:05:56,970 --> 00:06:01,350
+00:05:42,862 --> 00:05:47,122
 Class zero was inappropriate, and that certification and testing bodies, including the
 
 98
-00:06:01,350 --> 00:06:05,330
+00:05:47,122 --> 00:05:51,102
 British Board of Agrément, Local Authority Building Control, and the Building Research
 
 99
-00:06:05,330 --> 00:06:08,230
+00:05:51,102 --> 00:05:53,862
 Establishment, failed to stop misleading claims.
 
 100
-00:06:08,650 --> 00:06:11,750
+00:05:54,222 --> 00:05:57,242
 Nobody tested the Grenfell wall as it was actually built.
 
 101
-00:06:12,110 --> 00:06:14,690
+00:05:57,522 --> 00:06:00,622
 Residents warned that fire safety was being neglected.
 
 102
-00:06:15,070 --> 00:06:18,690
+00:06:00,882 --> 00:06:04,382
 The Grenfell Action Group campaigned for years about the K C T
 
 103
-00:06:18,690 --> 00:06:20,710
+00:06:04,382 --> 00:06:06,862
 M O, repairs, and the lack of clear fire instructions.
 
 104
-00:06:22,330 --> 00:06:26,580
+00:06:07,802 --> 00:06:12,232
 On November twentieth, two thousand sixteen, under the heading, quote, K C
 
 105
-00:06:26,580 --> 00:06:29,450
+00:06:12,232 --> 00:06:14,942
 T M O, playing with fire, it wrote that only a catastrophic
 
 106
-00:06:29,450 --> 00:06:33,419
+00:06:14,942 --> 00:06:18,782
 event would expose the landlord's ineptitude, and that a serious fire was
 
 107
-00:06:33,419 --> 00:06:36,119
+00:06:18,782 --> 00:06:21,022
 the most likely way those in power would be found out.
 
 108
-00:06:36,659 --> 00:06:39,599
+00:06:21,742 --> 00:06:24,962
 The inquiry later found serious failures in how the tower was managed
 
 109
-00:06:39,599 --> 00:06:41,839
+00:06:24,582 --> 00:06:27,402
 and how residents' complaints were handled.
 
 110
-00:06:42,619 --> 00:06:45,159
+00:06:27,662 --> 00:06:30,742
 The people with the least power in the project were not silent.
 
 111
-00:06:45,939 --> 00:06:48,679
+00:06:30,942 --> 00:06:33,882
 They were treated as a nuisance, while companies and officials who held
 
 112
-00:06:48,679 --> 00:06:50,999
+00:06:33,882 --> 00:06:36,723
 the technical information failed to act on what they knew.
 
 113
-00:06:51,619 --> 00:06:54,739
+00:06:37,043 --> 00:06:39,923
 On the night, stay put outlived the building it depended on.
 
 114
-00:06:55,699 --> 00:07:00,059
+00:06:40,503 --> 00:06:44,423
 As fire spread outside and smoke entered lobbies and flats, residents calling
 
 115
-00:07:00,059 --> 00:07:03,059
+00:06:44,423 --> 00:06:47,063
 nine nine nine were still told to remain where they were.
 
 116
-00:07:03,559 --> 00:07:07,119
+00:06:47,303 --> 00:06:50,583
 The Phase One inquiry found the decision to organise an evacuation could
 
 117
-00:07:07,119 --> 00:07:10,139
+00:06:50,583 --> 00:06:53,423
 and should have been made between one thirty and one fifty.
 
 118
-00:07:11,159 --> 00:07:14,679
+00:06:54,183 --> 00:06:57,483
 The control room changed its advice at two thirty-five, and the incident
 
 119
-00:07:14,679 --> 00:07:16,839
+00:06:57,483 --> 00:07:00,083
 commander revoked stay put at two forty-seven.
 
 120
-00:07:18,019 --> 00:07:21,419
+00:07:00,343 --> 00:07:03,443
 By then, the single staircase was filling with smoke, and there was
 
 121
-00:07:21,419 --> 00:07:24,619
+00:07:03,443 --> 00:07:06,523
 no building-wide alarm with which to warn everyone at once.
 
 122
-00:07:25,059 --> 00:07:29,099
+00:07:06,823 --> 00:07:10,743
 The inquiry also recognised the bravery of firefighters and the impossible conditions
 
 123
-00:07:29,099 --> 00:07:33,259
+00:07:10,743 --> 00:07:14,363
 they faced. But a strategy built for a contained flat fire was
 
 124
-00:07:33,259 --> 00:07:36,179
+00:07:14,363 --> 00:07:17,283
 held long after containment had visibly failed.
 
 125
-00:07:36,439 --> 00:07:38,339
+00:07:17,463 --> 00:07:19,663
 The public inquiry reported in two phases.
 
 126
-00:07:39,179 --> 00:07:43,499
+00:07:20,423 --> 00:07:24,723
 Phase One, in October two thousand nineteen, reconstructed the night, the origin
 
 127
-00:07:43,499 --> 00:07:47,539
+00:07:24,723 --> 00:07:28,543
 in flat sixteen, the rapid external spread, and the failure of stay
 
 128
-00:07:47,539 --> 00:07:51,987
+00:07:28,543 --> 00:07:32,323
 put. Phase Two, on September fourth, two thousand twenty-four, traced how the
 
 129
-00:07:51,987 --> 00:07:54,567
+00:07:32,323 --> 00:07:35,123
 tower came to be wrapped in combustible materials.
 
 130
-00:07:54,887 --> 00:07:58,307
+00:07:35,323 --> 00:07:38,763
 It called the fire the culmination of decades of failure by central
 
 131
-00:07:58,307 --> 00:08:02,267
+00:07:38,763 --> 00:07:43,083
 government and other bodies in positions of responsibility in the construction industry.
 
 132
-00:08:03,547 --> 00:08:08,137
+00:07:43,263 --> 00:07:47,693
 It found the deaths were avoidable, criticised the council, the K C
 
 133
-00:08:08,137 --> 00:08:12,007
+00:07:47,693 --> 00:07:51,283
 T M O, the design and construction team, building control, certifiers, and
 
 134
-00:08:12,007 --> 00:08:14,387
+00:07:51,283 --> 00:07:53,603
 manufacturers, and made fifty-eight recommendations.
 
 135
-00:08:15,627 --> 00:08:19,467
+00:07:54,603 --> 00:07:58,883
 These are inquiry findings, not criminal convictions, and they leave no single
 
 136
-00:08:19,467 --> 00:08:20,907
+00:07:58,883 --> 00:08:00,483
 villain carrying the whole story.
 
 137
-00:08:21,747 --> 00:08:23,207
+00:08:01,523 --> 00:08:03,363
 So the ledger is long.
 
 138
-00:08:23,627 --> 00:08:27,207
+00:08:03,603 --> 00:08:07,203
 A fridge-freezer fault started the fire, but it did not cause seventy-two
 
 139
-00:08:27,207 --> 00:08:31,887
+00:08:07,203 --> 00:08:11,983
 deaths by itself. Value engineering swapped zinc for a plastic-core panel to
 
 140
-00:08:31,887 --> 00:08:33,427
+00:08:11,983 --> 00:08:14,323
 save two hundred ninety-three thousand pounds.
 
 141
-00:08:34,467 --> 00:08:36,967
+00:08:14,583 --> 00:08:17,823
 Arconic concealed how dangerous that panel was in cassette form.
 
 142
-00:08:37,887 --> 00:08:42,067
+00:08:17,963 --> 00:08:22,303
 Celotex and Kingspan sold insulation on manipulated or false test claims.
 
 143
-00:08:41,587 --> 00:08:45,027
+00:08:22,443 --> 00:08:25,323
 A surface test called Class zero was allowed to stand in for
 
 144
-00:08:45,027 --> 00:08:46,667
+00:08:25,323 --> 00:08:27,063
 the safety of a whole wall.
 
 145
-00:08:47,387 --> 00:08:51,727
+00:08:27,523 --> 00:08:32,883
 Designers, contractor, cladding specialist, client, and building control each assumed someone else
 
 146
-00:08:51,727 --> 00:08:55,147
+00:08:32,883 --> 00:08:36,243
 had checked. Residents warned, and were ignored.
 
 147
-00:08:56,147 --> 00:08:58,447
+00:08:36,603 --> 00:08:39,263
 Then stay put was kept after the fire had escaped the flat
 
 148
-00:08:58,447 --> 00:08:59,667
+00:08:39,263 --> 00:08:40,523
 it was meant to contain.
 
 149
-00:09:00,327 --> 00:09:02,047
+00:08:40,903 --> 00:08:42,943
 The kitchen fire was ordinary.
 
 150
-00:09:02,447 --> 00:09:05,727
+00:08:43,323 --> 00:08:46,883
 The tower around it had been made extraordinary, one decision at a
 
 151
-00:09:05,727 --> 00:09:06,387
+00:08:46,883 --> 00:08:47,123
 time.
 

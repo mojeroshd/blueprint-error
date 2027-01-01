@@ -1,8 +1,8 @@
 {
  "episode": "E11",
  "title": "One Fridge Fire. A Whole Tower Lost",
- "version": "stage2-shotlist-pass2-2027-01-01",
- "total_s": 552.113,
+ "version": "stage2-shotlist-r3-2027-01-01",
+ "total_s": 534.001,
  "orientation": {
   "left": "INSIDE",
   "right": "OUTSIDE"
@@ -133,21 +133,16 @@
    }
   ],
   "seam": {
-   "shot_id": "E11_066",
+   "shot_id": "E11_150",
    "hold_s": 1.6
-  },
-  "audio_seam": {
-   "shot_id": "E11_066",
-   "start_s": 237.062,
-   "end_s": 238.662
   }
  },
  "shots": [
   {
    "shot_id": "E11_001",
    "start": 0.0,
-   "end": 7.6,
-   "duration_s": 7.6,
+   "end": 6.34,
+   "duration_s": 6.34,
    "template": "KineticStatement",
    "chapter": "cold-open",
    "line": "A small kitchen fire should have stayed in one flat. Fifteen minutes later, the entire tower was engulfed.",
@@ -187,25 +182,25 @@
      "groups": [
       {
        "text": "FIFTEEN",
-       "at": 3.68
+       "at": 3.07
       },
       {
        "text": "MINUTES.",
-       "at": 3.98
+       "at": 3.32
       }
      ],
      "reveal": [
-      3.68,
-      4.24
+      3.07,
+      3.537
      ],
-     "out": 7.15,
+     "out": 5.965,
      "zone": "center"
     },
     "diagram": {
      "layout": "chain",
      "purpose": "flow",
      "title": "ONE FLAT TO A TOWER",
-     "titleAt": 0.1,
+     "titleAt": 0.083,
      "nodes": [
       {
        "text": "KITCHEN FIRE",
@@ -224,43 +219,43 @@
       {
        "from": 0,
        "to": 1,
-       "at": 3.68
+       "at": 3.07
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.1
+       "at": 4.254
       }
      ],
      "steps": [
-      0.44,
-      3.68,
-      5.1
+      0.367,
+      3.07,
+      4.254
      ],
      "step_anchors": [
       {
        "word": "kitchen",
-       "onset_s": 0.44
+       "onset_s": 0.367
       },
       {
        "word": "fifteen",
-       "onset_s": 3.68
+       "onset_s": 3.07
       },
       {
        "word": "entire",
-       "onset_s": 5.1
+       "onset_s": 4.254
       }
      ],
-     "out": 7.15
+     "out": 5.965
     },
     "band_none": "statement carries the mechanism; no document passage"
    }
   },
   {
    "shot_id": "E11_003",
-   "start": 7.6,
-   "end": 10.84,
-   "duration_s": 3.24,
+   "start": 6.34,
+   "end": 9.72,
+   "duration_s": 3.38,
    "template": "PhotoCard",
    "chapter": "cold-open",
    "line": "The reason was already bolted to its walls.",
@@ -300,19 +295,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.32,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.62,
+       "at": 1.69,
        "scale": 1.24,
        "x": 0,
        "y": 3.0
       },
       {
-       "at": 3.14,
+       "at": 3.276,
        "scale": 1.16,
        "x": 0,
        "y": 6
@@ -326,16 +321,16 @@
       0.05,
       0.2
      ],
-     "out": 3.19
+     "out": 3.36
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_004",
-   "start": 10.84,
-   "end": 13.46,
-   "duration_s": 2.62,
+   "start": 9.72,
+   "end": 12.12,
+   "duration_s": 2.4,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "At twelve fifty-four in the morning on June fourteenth, two thousand seventeen, a resident of flat sixteen, on the fourth floor of Grenfell Tower in North Kensington, London, called nine nine nine.",
@@ -376,28 +371,28 @@
      "text": "two thousand seventeen,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.57,
+     "out": 2.38,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.57
+     "out": 2.38
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_005",
-   "start": 13.46,
-   "end": 16.86,
-   "duration_s": 3.4,
+   "start": 12.12,
+   "end": 15.3,
+   "duration_s": 3.18,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "At twelve fifty-four in the morning on June fourteenth, two thousand seventeen, a resident of flat sixteen, on the fourth floor of Grenfell Tower in North Kensington, London, called nine nine nine.",
@@ -437,27 +432,27 @@
      "text": "a resident of flat sixteen,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.35,
+     "out": 3.16,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.35
+     "out": 3.16
     }
    }
   },
   {
    "shot_id": "E11_006",
-   "start": 16.86,
-   "end": 22.38,
-   "duration_s": 5.52,
+   "start": 15.3,
+   "end": 20.04,
+   "duration_s": 4.74,
    "template": "MapLocationZoom",
    "chapter": "cold-open",
    "line": "At twelve fifty-four in the morning on June fourteenth, two thousand seventeen, a resident of flat sixteen, on the fourth floor of Grenfell Tower in North Kensington, London, called nine nine nine.",
@@ -497,17 +492,17 @@
       "pinTone": "crimson"
      }
     ],
-    "introFrames": 10,
-    "travelFrames": 35,
-    "holdFrames": 35,
+    "introFrames": 8,
+    "travelFrames": 30,
+    "holdFrames": 30,
     "source": "Source: Grenfell Tower Inquiry Phase 1, 2019"
    }
   },
   {
    "shot_id": "E11_007",
-   "start": 22.38,
-   "end": 27.38,
-   "duration_s": 5.0,
+   "start": 20.04,
+   "end": 24.78,
+   "duration_s": 4.74,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "A large fridge-freezer in his kitchen was on fire, most likely from an electrical fault. The inquiry later cleared him of blame: he raised the alarm and left.",
@@ -547,27 +542,27 @@
      "text": "most likely from an electrical fault.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.95,
+     "out": 4.72,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.95
+     "out": 4.72
     }
    }
   },
   {
    "shot_id": "E11_008",
-   "start": 27.38,
-   "end": 32.02,
-   "duration_s": 4.64,
+   "start": 24.78,
+   "end": 29.24,
+   "duration_s": 4.46,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "A large fridge-freezer in his kitchen was on fire, most likely from an electrical fault. The inquiry later cleared him of blame: he raised the alarm and left.",
@@ -608,28 +603,28 @@
      "text": "The inquiry later cleared him of blame:",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.59,
+     "out": 4.44,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.59
+     "out": 4.44
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_009",
-   "start": 32.02,
-   "end": 35.02,
-   "duration_s": 3.0,
+   "start": 29.24,
+   "end": 32.68,
+   "duration_s": 3.44,
    "template": "PhotoCard",
    "chapter": "cold-open",
    "line": "Firefighters arrived five minutes later. By about one oh nine, flames had escaped through the kitchen window into the cladding outside.",
@@ -669,19 +664,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.5,
+       "at": 1.72,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.9,
+       "at": 3.325,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -695,16 +690,16 @@
       0.05,
       0.2
      ],
-     "out": 2.95
+     "out": 3.42
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_010",
-   "start": 35.02,
-   "end": 39.2,
-   "duration_s": 4.18,
+   "start": 32.68,
+   "end": 36.1,
+   "duration_s": 3.42,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "Firefighters arrived five minutes later. By about one oh nine, flames had escaped through the kitchen window into the cladding outside.",
@@ -744,19 +739,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.09,
+       "at": 1.71,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.08,
+       "at": 3.338,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -767,28 +762,28 @@
      "text": "By about one oh nine,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.13,
+     "out": 3.4,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.13
+     "out": 3.4
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_011",
-   "start": 39.2,
-   "end": 43.81,
-   "duration_s": 4.609999999999999,
+   "start": 36.1,
+   "end": 40.075,
+   "duration_s": 3.975,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "By about one twenty-seven, fire had reached the roof and begun spreading sideways. Seventy-two people died, including eighteen children.",
@@ -829,28 +824,28 @@
      "text": "By about one twenty-seven,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.56,
+     "out": 3.955,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.56
+     "out": 3.955
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_012",
-   "start": 43.81,
-   "end": 48.42,
-   "duration_s": 4.609999999999999,
+   "start": 40.075,
+   "end": 43.7,
+   "duration_s": 3.625,
    "template": "NumberCard2",
    "chapter": "cold-open",
    "line": "By about one twenty-seven, fire had reached the roof and begun spreading sideways. Seventy-two people died, including eighteen children.",
@@ -889,33 +884,33 @@
      "unit": "PEOPLE",
      "count": true,
      "reveal": [
-      0.47,
-      1.67
+      0.3,
+      1.5
      ],
-     "out": 4.56,
+     "out": 3.586,
      "claim": "C03",
      "sync": {
       "word": "Seventy-two",
       "cue": "E11_S006",
-      "onset_s": 0.47
+      "onset_s": 0.37
      }
     },
     "label": {
      "text": "PEOPLE DIED, INCLUDING 18 CHILDREN",
      "reveal": [
-      0.97,
-      1.07
+      0.763,
+      0.841
      ],
-     "out": 4.56
+     "out": 3.586
     },
     "band_none": "number plate; no document passage"
    }
   },
   {
    "shot_id": "E11_013",
-   "start": 48.42,
-   "end": 51.72,
-   "duration_s": 3.3,
+   "start": 43.7,
+   "end": 46.6,
+   "duration_s": 2.9,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "That speed is the central fact. An ordinary kitchen fire had found a second building wrapped around the first, and that second building could burn.",
@@ -955,19 +950,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.65,
+       "at": 1.45,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.2,
+       "at": 2.812,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -978,28 +973,28 @@
      "text": "That speed is the central fact.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.25,
+     "out": 2.88,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.25
+     "out": 2.88
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_014",
-   "start": 51.72,
-   "end": 54.79,
-   "duration_s": 3.0700000000000003,
+   "start": 46.6,
+   "end": 49.138,
+   "duration_s": 2.538,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "That speed is the central fact. An ordinary kitchen fire had found a second building wrapped around the first, and that second building could burn.",
@@ -1040,10 +1035,10 @@
      "text": "ordinary",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.02,
+     "out": 2.518,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -1051,9 +1046,9 @@
   },
   {
    "shot_id": "E11_015",
-   "start": 54.79,
-   "end": 57.86,
-   "duration_s": 3.0700000000000003,
+   "start": 49.138,
+   "end": 52.16,
+   "duration_s": 3.022,
    "template": "QuoteCard",
    "chapter": "cold-open",
    "line": "That speed is the central fact. An ordinary kitchen fire had found a second building wrapped around the first, and that second building could burn.",
@@ -1091,28 +1086,28 @@
      "text": "and that second building could burn.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.02,
+     "out": 3.002,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.02
+     "out": 3.002
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_016",
-   "start": 57.86,
-   "end": 61.84,
-   "duration_s": 3.98,
+   "start": 52.16,
+   "end": 55.94,
+   "duration_s": 3.78,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Grenfell Tower was a twenty-four-storey concrete block, about sixty-seven metres tall, completed in nineteen seventy-four on the Lancaster West Estate.",
@@ -1152,19 +1147,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.99,
+       "at": 1.89,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.88,
+       "at": 3.685,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -1178,7 +1173,7 @@
       0.8,
       0.95
      ],
-     "out": 3.93
+     "out": 3.76
     },
     "band_none": "shown whole; no passage highlight applies"
    },
@@ -1189,9 +1184,9 @@
   },
   {
    "shot_id": "E11_017",
-   "start": 61.84,
-   "end": 66.3,
-   "duration_s": 4.46,
+   "start": 55.94,
+   "end": 60.1,
+   "duration_s": 4.16,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Grenfell Tower was a twenty-four-storey concrete block, about sixty-seven metres tall, completed in nineteen seventy-four on the Lancaster West Estate.",
@@ -1231,19 +1226,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.23,
+       "at": 2.08,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.36,
+       "at": 4.067,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1254,28 +1249,28 @@
      "text": "completed in nineteen seventy-four on the Lancaster West Estate.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.41,
+     "out": 4.14,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.41
+     "out": 4.14
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_018",
-   "start": 66.3,
-   "end": 72.12,
-   "duration_s": 5.82,
+   "start": 60.1,
+   "end": 65.32,
+   "duration_s": 5.22,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "It contained one hundred twenty-nine flats. Its fire strategy rested on compartmentation. Thick concrete walls and floors and fire doors were meant to hold a fire inside the flat where it started, long enough for firefighters to put it out.",
@@ -1315,19 +1310,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.91,
+       "at": 2.61,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.72,
+       "at": 5.13,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1338,28 +1333,28 @@
      "text": "Its fire strategy rested on compartmentation.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.77,
+     "out": 5.2,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.77
+     "out": 5.2
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_019",
-   "start": 72.12,
-   "end": 76.9,
-   "duration_s": 4.78,
+   "start": 65.32,
+   "end": 68.94,
+   "duration_s": 3.62,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "It contained one hundred twenty-nine flats. Its fire strategy rested on compartmentation. Thick concrete walls and floors and fire doors were meant to hold a fire inside the flat where it started, long enough for firefighters to put it out.",
@@ -1377,10 +1372,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-013-capacity-v0.jpg",
+    "file": "e11-coded-concrete-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-013-capacity-v0.jpg",
+   "asset_id": "e11-coded-concrete-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
@@ -1399,19 +1394,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.31,
+       "at": 1.102,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.52,
+       "at": 2.119,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1419,32 +1414,24 @@
      ]
     },
     "quote": {
-     "text": "long enough for firefighters to put it out.",
+     "text": "concrete",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.73,
+     "out": 3.6,
      "zone": "lower"
-    },
-    "attribution": {
-     "text": "GRENFELL INQUIRY",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 4.73
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_020",
-   "start": 76.9,
-   "end": 80.3,
-   "duration_s": 3.4,
-   "template": "HeroObject",
+   "start": 68.94,
+   "end": 72.36,
+   "duration_s": 3.42,
+   "template": "KineticStatement",
    "chapter": "1-the-wall",
    "line": "It contained one hundred twenty-nine flats. Its fire strategy rested on compartmentation. Thick concrete walls and floors and fire doors were meant to hold a fire inside the flat where it started, long enough for firefighters to put it out.",
    "narration": {
@@ -1464,55 +1451,92 @@
    "asset_id": null,
    "credit": null,
    "props": {
-    "source": "Grenfell Inquiry Phase 1/2",
-    "title": {
-     "text": "COMPARTMENTATION",
-     "reveal": [
-      0.05,
-      0.3
-     ],
-     "out": 3.35
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "chart": {
-     "kind": "cross_section",
-     "reveal": [
-      0.2,
-      1.4
-     ],
-     "out": 3.35,
-     "member": {
-      "label": "COMPARTMENTATION",
-      "profile": "slab",
-      "source": "Grenfell Inquiry Phase 1/2"
-     },
-     "orientation": {
-      "left": "INSIDE",
-      "right": "OUTSIDE"
-     },
-     "crack_at": 0.62,
-     "section_id": "compartmentation",
-     "stage": 1,
-     "stages": [
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "COMPARTMENTATION",
+     "headline": true,
+     "groups": [
       {
-       "phase": "load",
-       "label": "CONCRETE WALLS",
-       "at": 0.3
+       "text": "COMPARTMENTATION",
+       "at": 0.1
+      }
+     ],
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.4,
+     "zone": "center"
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "flow",
+     "title": "HELD INSIDE",
+     "titleAt": 0.1,
+     "nodes": [
+      {
+       "text": "STARTED"
       },
       {
-       "phase": "stress",
-       "label": "FIRE DOORS",
-       "at": 1.1
+       "text": "LONG ENOUGH"
+      },
+      {
+       "text": "FIREFIGHTERS"
       }
-     ]
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.24
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.68
+      }
+     ],
+     "steps": [
+      0.48,
+      1.24,
+      1.68
+     ],
+     "step_anchors": [
+      {
+       "word": "started",
+       "onset_s": 0.48
+      },
+      {
+       "word": "long",
+       "onset_s": 1.24
+      },
+      {
+       "word": "firefighters",
+       "onset_s": 1.68
+      }
+     ],
+     "out": 3.4
     },
-    "band_none": "coded cross-section; no document passage"
+    "band_none": "statement carries the mechanism; no document passage"
    }
   },
   {
    "shot_id": "E11_021",
-   "start": 80.3,
-   "end": 85.0,
-   "duration_s": 4.7,
+   "start": 72.36,
+   "end": 76.62,
+   "duration_s": 4.26,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Only that household needed to leave. Everyone else was told to stay put. Because a full evacuation was assumed to be unnecessary, the tower had one central staircase and no centrally activated fire alarm.",
@@ -1553,28 +1577,28 @@
      "text": "Everyone else was told to stay put.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.65,
+     "out": 3.84,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.65
+     "out": 3.84
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_022",
-   "start": 85.0,
-   "end": 88.08,
-   "duration_s": 3.08,
+   "start": 76.62,
+   "end": 79.18,
+   "duration_s": 2.56,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Only that household needed to leave. Everyone else was told to stay put. Because a full evacuation was assumed to be unnecessary, the tower had one central staircase and no centrally activated fire alarm.",
@@ -1614,19 +1638,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.54,
+       "at": 1.28,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.98,
+       "at": 2.477,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1637,10 +1661,10 @@
      "text": "evacuation",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.03,
+     "out": 2.54,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -1648,9 +1672,9 @@
   },
   {
    "shot_id": "E11_023",
-   "start": 88.08,
-   "end": 93.1,
-   "duration_s": 5.02,
+   "start": 79.18,
+   "end": 83.44,
+   "duration_s": 4.26,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Only that household needed to leave. Everyone else was told to stay put. Because a full evacuation was assumed to be unnecessary, the tower had one central staircase and no centrally activated fire alarm.",
@@ -1691,28 +1715,28 @@
      "text": "Because a full evacuation was assumed to be unnecessary,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.97,
+     "out": 4.24,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.97
+     "out": 4.24
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_024",
-   "start": 93.1,
-   "end": 96.16,
-   "duration_s": 3.06,
+   "start": 83.44,
+   "end": 85.58,
+   "duration_s": 2.14,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "That design was not irrational on its own terms. But it depended on one condition holding forever: fire must not travel from flat to flat, or around the outside of the building.",
@@ -1752,19 +1776,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.53,
+       "at": 1.07,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.96,
+       "at": 2.07,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1778,16 +1802,16 @@
       0.05,
       0.2
      ],
-     "out": 3.01
+     "out": 2.12
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_025",
-   "start": 96.16,
-   "end": 99.46,
-   "duration_s": 3.3,
+   "start": 85.58,
+   "end": 89.2,
+   "duration_s": 3.62,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "That design was not irrational on its own terms. But it depended on one condition holding forever: fire must not travel from flat to flat, or around the outside of the building.",
@@ -1828,10 +1852,10 @@
      "text": "condition",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.25,
+     "out": 3.6,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -1839,9 +1863,9 @@
   },
   {
    "shot_id": "E11_026",
-   "start": 99.46,
-   "end": 103.82,
-   "duration_s": 4.36,
+   "start": 89.2,
+   "end": 93.06,
+   "duration_s": 3.86,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "That design was not irrational on its own terms. But it depended on one condition holding forever: fire must not travel from flat to flat, or around the outside of the building.",
@@ -1881,19 +1905,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.18,
+       "at": 1.93,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.26,
+       "at": 3.771,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1904,28 +1928,28 @@
      "text": "or around the outside of the building.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.31,
+     "out": 3.84,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.31
+     "out": 3.84
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_027",
-   "start": 103.82,
-   "end": 108.52,
-   "duration_s": 4.7,
+   "start": 93.06,
+   "end": 96.96,
+   "duration_s": 3.9,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Between two thousand twelve and two thousand sixteen, the tower was refurbished. The Royal Borough of Kensington and Chelsea owned it.",
@@ -1964,19 +1988,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.35,
+       "at": 1.95,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.6,
+       "at": 3.817,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -1990,16 +2014,16 @@
       0.05,
       0.2
      ],
-     "out": 4.65
+     "out": 3.88
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_028",
-   "start": 108.52,
-   "end": 111.4,
-   "duration_s": 2.88,
+   "start": 96.96,
+   "end": 99.86,
+   "duration_s": 2.9,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Between two thousand twelve and two thousand sixteen, the tower was refurbished. The Royal Borough of Kensington and Chelsea owned it.",
@@ -2039,19 +2063,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.44,
+       "at": 1.45,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.78,
+       "at": 2.799,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2062,28 +2086,28 @@
      "text": "the tower was refurbished.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.83,
+     "out": 2.88,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.83
+     "out": 2.88
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_029",
-   "start": 111.4,
-   "end": 113.6,
-   "duration_s": 2.2,
+   "start": 99.86,
+   "end": 102.2,
+   "duration_s": 2.34,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Its housing was managed by the Kensington and Chelsea Tenant Management Organisation, known as the K C T M O.",
@@ -2123,19 +2147,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.1,
+       "at": 1.17,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.1,
+       "at": 2.234,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2146,28 +2170,28 @@
      "text": "Organisation,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.15,
+     "out": 2.32,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.15
+     "out": 2.32
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_030",
-   "start": 113.6,
-   "end": 118.14,
-   "duration_s": 4.54,
+   "start": 102.2,
+   "end": 106.65,
+   "duration_s": 4.45,
    "template": "DossierCastGrid",
    "chapter": "1-the-wall",
    "line": "Its housing was managed by the Kensington and Chelsea Tenant Management Organisation, known as the K C T M O.",
@@ -2190,7 +2214,7 @@
    "props": {
     "kicker": "The refurbishment",
     "title": "Who held the wall",
-    "layout": "sequential",
+    "layout": "grid",
     "members": [
      {
       "name": "RBKC",
@@ -2238,24 +2262,14 @@
       }
      }
     ],
-    "spotlight": [
-     {
-      "fromFrame": 0,
-      "index": null
-     },
-     {
-      "fromFrame": 60,
-      "index": 1
-     }
-    ],
     "source": "Source: Grenfell Tower Inquiry Phase 2, 2024"
    }
   },
   {
    "shot_id": "E11_031",
-   "start": 118.14,
-   "end": 121.261,
-   "duration_s": 3.121000000000002,
+   "start": 106.65,
+   "end": 109.641,
+   "duration_s": 2.991,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Studio E were the architects. Rydon became the main contractor, and Harley Facades handled the cladding. The work added new windows, heating, and a new external skin to improve insulation and appearance.",
@@ -2295,19 +2309,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.02,
+       "at": 2.894,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.02,
+       "at": 2.894,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -2321,7 +2335,7 @@
       0.8,
       0.95
      ],
-     "out": 2.822
+     "out": 2.62
     },
     "band_none": "shown whole; no passage highlight applies"
    },
@@ -2332,9 +2346,9 @@
   },
   {
    "shot_id": "E11_032",
-   "start": 121.261,
-   "end": 124.382,
-   "duration_s": 3.121000000000002,
+   "start": 109.641,
+   "end": 112.74,
+   "duration_s": 3.099,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Studio E were the architects. Rydon became the main contractor, and Harley Facades handled the cladding. The work added new windows, heating, and a new external skin to improve insulation and appearance.",
@@ -2374,19 +2388,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.02,
+       "at": 2.999,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.02,
+       "at": 2.999,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -2400,7 +2414,7 @@
       0.8,
       0.95
      ],
-     "out": 3.071
+     "out": 3.079
     },
     "band_none": "shown whole; no passage highlight applies"
    },
@@ -2411,9 +2425,9 @@
   },
   {
    "shot_id": "E11_033",
-   "start": 124.382,
-   "end": 127.702,
-   "duration_s": 3.319999999999993,
+   "start": 112.74,
+   "end": 115.342,
+   "duration_s": 2.602,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Studio E were the architects. Rydon became the main contractor, and Harley Facades handled the cladding. The work added new windows, heating, and a new external skin to improve insulation and appearance.",
@@ -2453,19 +2467,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 3.22,
+       "at": 2.524,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.22,
+       "at": 2.524,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2476,28 +2490,28 @@
      "text": "The work added new windows,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.27,
+     "out": 2.582,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.27
+     "out": 2.582
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_034",
-   "start": 127.702,
-   "end": 131.022,
-   "duration_s": 3.319999999999993,
+   "start": 115.342,
+   "end": 117.88,
+   "duration_s": 2.538,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Studio E were the architects. Rydon became the main contractor, and Harley Facades handled the cladding. The work added new windows, heating, and a new external skin to improve insulation and appearance.",
@@ -2535,10 +2549,10 @@
      "text": "insulation",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.27,
+     "out": 2.518,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -2546,9 +2560,9 @@
   },
   {
    "shot_id": "E11_035",
-   "start": 131.022,
-   "end": 134.362,
-   "duration_s": 3.34,
+   "start": 117.88,
+   "end": 122.06,
+   "duration_s": 4.18,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Done safely, that skin should have protected the concrete tower behind it. Instead, the refurbishment connected every flat to a continuous combustible layer outside its windows.",
@@ -2588,19 +2602,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.67,
+       "at": 2.09,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.24,
+       "at": 4.055,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2614,16 +2628,16 @@
       0.05,
       0.2
      ],
-     "out": 3.29
+     "out": 4.16
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_036",
-   "start": 134.362,
-   "end": 137.812,
-   "duration_s": 3.450000000000003,
+   "start": 122.06,
+   "end": 124.654,
+   "duration_s": 2.594,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Done safely, that skin should have protected the concrete tower behind it. Instead, the refurbishment connected every flat to a continuous combustible layer outside its windows.",
@@ -2664,28 +2678,28 @@
      "text": "refurbishment",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4,
+     "out": 2.574,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4
+     "out": 2.574
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_037",
-   "start": 137.812,
-   "end": 141.262,
-   "duration_s": 3.450000000000003,
+   "start": 124.654,
+   "end": 128.18,
+   "duration_s": 3.526,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Done safely, that skin should have protected the concrete tower behind it. Instead, the refurbishment connected every flat to a continuous combustible layer outside its windows.",
@@ -2723,28 +2737,28 @@
      "text": "refurbishment",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4,
+     "out": 3.506,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4
+     "out": 3.506
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_038",
-   "start": 141.262,
-   "end": 145.002,
-   "duration_s": 3.74,
+   "start": 128.18,
+   "end": 131.56,
+   "duration_s": 3.38,
    "template": "PhotoCard",
    "chapter": "1-the-wall",
    "line": "Compartmentation still existed on paper. In physical terms, the building had been given a way around it.",
@@ -2783,19 +2797,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.87,
+       "at": 1.69,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.64,
+       "at": 3.29,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2809,16 +2823,16 @@
       0.05,
       0.2
      ],
-     "out": 3.69
+     "out": 3.36
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_039",
-   "start": 145.002,
-   "end": 147.862,
-   "duration_s": 2.86,
+   "start": 131.56,
+   "end": 135.241,
+   "duration_s": 3.681,
    "template": "QuoteCard",
    "chapter": "1-the-wall",
    "line": "Compartmentation still existed on paper. In physical terms, the building had been given a way around it.",
@@ -2858,19 +2872,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.43,
+       "at": 1.841,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.76,
+       "at": 3.552,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2881,28 +2895,28 @@
      "text": "In physical terms,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.81,
+     "out": 3.661,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.81
+     "out": 3.661
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_040",
-   "start": 147.862,
-   "end": 152.962,
-   "duration_s": 5.1,
+   "start": 135.241,
+   "end": 139.761,
+   "duration_s": 4.52,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The original design used zinc rainscreen panels. Then cost took over. The first contractor, Leadbitter, priced the work at about eleven point two million pounds, well above budget.",
@@ -2941,19 +2955,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.55,
+       "at": 2.26,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.0,
+       "at": 4.431,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -2967,16 +2981,16 @@
       0.05,
       0.2
      ],
-     "out": 5.05
+     "out": 4.5
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_041",
-   "start": 152.962,
-   "end": 155.482,
-   "duration_s": 2.52,
+   "start": 139.761,
+   "end": 142.421,
+   "duration_s": 2.66,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The original design used zinc rainscreen panels. Then cost took over. The first contractor, Leadbitter, priced the work at about eleven point two million pounds, well above budget.",
@@ -3016,19 +3030,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.26,
+       "at": 1.33,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.42,
+       "at": 2.554,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3039,28 +3053,28 @@
      "text": "Then cost took over.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.47,
+     "out": 2.64,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.47
+     "out": 2.64
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_042",
-   "start": 155.482,
-   "end": 159.042,
-   "duration_s": 3.56,
+   "start": 142.421,
+   "end": 145.701,
+   "duration_s": 3.28,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The original design used zinc rainscreen panels. Then cost took over. The first contractor, Leadbitter, priced the work at about eleven point two million pounds, well above budget.",
@@ -3100,19 +3114,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.78,
+       "at": 1.64,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.46,
+       "at": 3.188,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3123,28 +3137,28 @@
      "text": "well above budget.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.51,
+     "out": 3.26,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.51
+     "out": 3.26
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_043",
-   "start": 159.042,
-   "end": 161.082,
-   "duration_s": 2.04,
+   "start": 145.701,
+   "end": 147.321,
+   "duration_s": 1.62,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "Rydon won with a bid of about nine point two million, and still about eight hundred thousand pounds had to be found.",
@@ -3184,19 +3198,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.02,
+       "at": 0.93,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.94,
+       "at": 1.45,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3204,22 +3218,22 @@
      ]
     },
     "card": {
-     "title": "THE WINNING BID",
-     "subline": "RYDON",
+     "title": "RYDON",
+     "subline": "WINNING BID",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.1
      ],
-     "out": 1.99
+     "out": 1.6
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_044",
-   "start": 161.082,
-   "end": 165.542,
-   "duration_s": 4.46,
+   "start": 147.321,
+   "end": 151.321,
+   "duration_s": 4.0,
    "template": "FlowNetworkDiagram",
    "chapter": "2-the-decisions",
    "line": "Rydon won with a bid of about nine point two million, and still about eight hundred thousand pounds had to be found.",
@@ -3284,23 +3298,21 @@
      {
       "from": "harley",
       "to": "arconic",
-      "label": "ACM cassettes",
-      "broken": true,
-      "warning": "Combustible PE core"
+      "label": "ACM cassettes, PE core"
      }
     ],
     "layout": "auto",
-    "startFrame": 12,
-    "stepFrames": 30,
-    "drawFrames": 24,
+    "startFrame": 10,
+    "stepFrames": 25,
+    "drawFrames": 20,
     "source": "Source: Grenfell Tower Inquiry Phase 2, 2024"
    }
   },
   {
    "shot_id": "E11_045",
-   "start": 165.542,
-   "end": 168.832,
-   "duration_s": 3.2900000000000063,
+   "start": 151.321,
+   "end": 154.518,
+   "duration_s": 3.197,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "In a value-engineering exercise, zinc was replaced with aluminium composite material, in cassette form. The saving presented to the K C T M O was two hundred ninety-three thousand, three hundred sixty-eight pounds.",
@@ -3340,19 +3352,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 3.19,
+       "at": 3.1,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.19,
+       "at": 3.1,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3363,28 +3375,28 @@
      "text": "In a value-engineering exercise,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.24,
+     "out": 3.177,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.24
+     "out": 3.177
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_046",
-   "start": 168.832,
-   "end": 172.122,
-   "duration_s": 3.2900000000000063,
+   "start": 154.518,
+   "end": 157.181,
+   "duration_s": 2.663,
    "template": "HeroObject",
    "chapter": "2-the-decisions",
    "line": "In a value-engineering exercise, zinc was replaced with aluminium composite material, in cassette form. The saving presented to the K C T M O was two hundred ninety-three thousand, three hundred sixty-eight pounds.",
@@ -3409,18 +3421,18 @@
     "title": {
      "text": "ACM PE CORE",
      "reveal": [
-      0.05,
-      0.3
+      0.04,
+      0.243
      ],
-     "out": 3.24
+     "out": 2.623
     },
     "chart": {
      "kind": "cross_section",
      "reveal": [
-      0.2,
-      1.4
+      0.15,
+      1.1
      ],
-     "out": 3.24,
+     "out": 2.623,
      "member": {
       "label": "ACM PE CORE",
       "profile": "slab",
@@ -3437,12 +3449,12 @@
       {
        "phase": "load",
        "label": "ALUMINUM SKIN",
-       "at": 0.3
+       "at": 0.17
       },
       {
        "phase": "stress",
        "label": "POLYETHYLENE CORE",
-       "at": 1.1
+       "at": 0.623
       }
      ]
     },
@@ -3451,9 +3463,9 @@
   },
   {
    "shot_id": "E11_047",
-   "start": 172.122,
-   "end": 177.322,
-   "duration_s": 5.2,
+   "start": 157.181,
+   "end": 163.021,
+   "duration_s": 5.84,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "In a value-engineering exercise, zinc was replaced with aluminium composite material, in cassette form. The saving presented to the K C T M O was two hundred ninety-three thousand, three hundred sixty-eight pounds.",
@@ -3494,29 +3506,29 @@
      "text": "three hundred sixty-eight pounds.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.15,
+     "out": 5.82,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.15
+     "out": 5.82
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_048",
-   "start": 177.322,
-   "end": 180.402,
-   "duration_s": 3.08,
-   "template": "QuoteCard",
+   "start": 163.021,
+   "end": 166.381,
+   "duration_s": 3.36,
+   "template": "NumberCard2",
    "chapter": "2-the-decisions",
    "line": "The inquiry heard that Harley had quoted a larger saving, about four hundred nineteen thousand pounds for cassettes, and that Rydon kept part of the difference.",
    "narration": {
@@ -3533,11 +3545,11 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "06-fire-wider-view.jpg",
    "asset": {
-    "file": "e10-coded-009-road-v0.jpg",
+    "file": "06-fire-wider-view-crop.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-009-road-v0.jpg",
-   "credit": "Blueprint Error",
+   "asset_id": "06-fire-wider-view-crop.jpg",
+   "credit": "Natalie Oxford",
    "props": {
     "camera": {
      "name": "slow-push-in",
@@ -3552,24 +3564,39 @@
      "x": 0.5,
      "y": 0.45
     },
-    "quote": {
-     "text": "nineteen",
-     "origin": "authored",
+    "value": {
+     "text": "\u00a3419,627",
+     "valueText": "419627",
+     "unit": "SAVING",
+     "count": false,
      "reveal": [
-      0.05,
-      0.2
+      0.6,
+      1.1
      ],
-     "out": 3.03,
-     "zone": "lower"
+     "out": 2.949,
+     "claim": "C08",
+     "sync": {
+      "word": "Harley",
+      "cue": "E11_S020",
+      "onset_s": 0.84
+     }
     },
-    "band_none": "coded scene backing; typed quote is the evidence"
+    "label": {
+     "text": "HARLEY QUOTED SAVING",
+     "reveal": [
+      0.6,
+      0.8
+     ],
+     "out": 2.949
+    },
+    "band_none": "number plate; no document passage"
    }
   },
   {
    "shot_id": "E11_049",
-   "start": 180.402,
-   "end": 183.582,
-   "duration_s": 3.18,
+   "start": 166.381,
+   "end": 168.541,
+   "duration_s": 2.16,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry heard that Harley had quoted a larger saving, about four hundred nineteen thousand pounds for cassettes, and that Rydon kept part of the difference.",
@@ -3609,19 +3636,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.59,
+       "at": 1.73,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.08,
+       "at": 2.11,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3632,10 +3659,10 @@
      "text": "cassettes,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.13,
+     "out": 2.14,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -3643,9 +3670,9 @@
   },
   {
    "shot_id": "E11_050",
-   "start": 183.582,
-   "end": 186.622,
-   "duration_s": 3.04,
+   "start": 168.541,
+   "end": 170.681,
+   "duration_s": 2.14,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry heard that Harley had quoted a larger saving, about four hundred nineteen thousand pounds for cassettes, and that Rydon kept part of the difference.",
@@ -3685,19 +3712,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.52,
+       "at": 1.07,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.94,
+       "at": 2.07,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3711,16 +3738,16 @@
       0.05,
       0.2
      ],
-     "out": 2.99
+     "out": 2.12
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_051",
-   "start": 186.622,
-   "end": 189.062,
-   "duration_s": 2.44,
+   "start": 170.681,
+   "end": 173.241,
+   "duration_s": 2.56,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "A cheaper panel was not a minor finish change. It changed what the outside of a high-rise home was made of.",
@@ -3760,19 +3787,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.22,
+       "at": 1.28,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.34,
+       "at": 2.455,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3783,10 +3810,10 @@
      "text": "outside",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.39,
+     "out": 2.54,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -3794,9 +3821,9 @@
   },
   {
    "shot_id": "E11_052",
-   "start": 189.062,
-   "end": 192.922,
-   "duration_s": 3.86,
+   "start": 173.241,
+   "end": 176.701,
+   "duration_s": 3.46,
    "template": "HeroObject",
    "chapter": "2-the-decisions",
    "line": "A cheaper panel was not a minor finish change. It changed what the outside of a high-rise home was made of.",
@@ -3821,18 +3848,18 @@
     "title": {
      "text": "VENTILATED CAVITY",
      "reveal": [
-      0.05,
-      0.3
+      0.045,
+      0.269
      ],
-     "out": 3.81
+     "out": 3.415
     },
     "chart": {
      "kind": "cross_section",
      "reveal": [
-      0.2,
-      1.4
+      0.15,
+      1.1
      ],
-     "out": 3.81,
+     "out": 3.415,
      "member": {
       "label": "VENTILATED CAVITY",
       "profile": "slab",
@@ -3849,12 +3876,12 @@
       {
        "phase": "load",
        "label": "VENTILATED CAVITY",
-       "at": 0.3
+       "at": 0.188
       },
       {
        "phase": "stress",
        "label": "FIRE TRAVELS UP",
-       "at": 1.1
+       "at": 0.69
       }
      ]
     },
@@ -3863,9 +3890,9 @@
   },
   {
    "shot_id": "E11_053",
-   "start": 192.922,
-   "end": 195.802,
-   "duration_s": 2.88,
+   "start": 176.701,
+   "end": 180.801,
+   "duration_s": 4.1,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The new wall was a ventilated rainscreen. Outside were Reynobond fifty-five P E panels, made by Arconic: two thin aluminium sheets bonded to a polyethylene core.",
@@ -3905,19 +3932,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.44,
+       "at": 2.05,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.78,
+       "at": 3.958,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -3928,10 +3955,10 @@
      "text": "ventilated",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.83,
+     "out": 4.08,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -3939,9 +3966,9 @@
   },
   {
    "shot_id": "E11_054",
-   "start": 195.802,
-   "end": 199.562,
-   "duration_s": 3.76,
+   "start": 180.801,
+   "end": 185.261,
+   "duration_s": 4.46,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The new wall was a ventilated rainscreen. Outside were Reynobond fifty-five P E panels, made by Arconic: two thin aluminium sheets bonded to a polyethylene core.",
@@ -3981,19 +4008,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.88,
+       "at": 2.23,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.66,
+       "at": 4.341,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4004,28 +4031,28 @@
      "text": "Outside were Reynobond fifty-five P E panels,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.71,
+     "out": 4.44,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.71
+     "out": 4.44
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_055",
-   "start": 199.562,
-   "end": 203.102,
-   "duration_s": 3.54,
+   "start": 185.261,
+   "end": 189.141,
+   "duration_s": 3.88,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The new wall was a ventilated rainscreen. Outside were Reynobond fifty-five P E panels, made by Arconic: two thin aluminium sheets bonded to a polyethylene core.",
@@ -4064,19 +4091,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.77,
+       "at": 2.14,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.44,
+       "at": 3.83,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4090,16 +4117,16 @@
       0.05,
       0.2
      ],
-     "out": 3.49
+     "out": 3.86
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_056",
-   "start": 203.102,
-   "end": 207.822,
-   "duration_s": 4.72,
+   "start": 189.141,
+   "end": 193.981,
+   "duration_s": 4.84,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Polyethylene is plastic, and it burns fiercely, melts, and drips. Behind the panels was a cavity, then mostly Celotex R S five thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen phenolic foam.",
@@ -4139,19 +4166,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.36,
+       "at": 2.22,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.62,
+       "at": 4.346,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4162,28 +4189,28 @@
      "text": "and it burns fiercely,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.67,
+     "out": 4.82,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.67
+     "out": 4.82
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_057",
-   "start": 207.822,
-   "end": 210.802,
-   "duration_s": 2.98,
+   "start": 193.981,
+   "end": 196.861,
+   "duration_s": 2.88,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "Polyethylene is plastic, and it burns fiercely, melts, and drips. Behind the panels was a cavity, then mostly Celotex R S five thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen phenolic foam.",
@@ -4222,19 +4249,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.49,
+       "at": 1.44,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.88,
+       "at": 2.783,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4248,16 +4275,16 @@
       0.05,
       0.2
      ],
-     "out": 2.93
+     "out": 2.86
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_058",
-   "start": 210.802,
-   "end": 214.522,
-   "duration_s": 3.72,
+   "start": 196.861,
+   "end": 200.901,
+   "duration_s": 4.04,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Polyethylene is plastic, and it burns fiercely, melts, and drips. Behind the panels was a cavity, then mostly Celotex R S five thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen phenolic foam.",
@@ -4297,19 +4324,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.86,
+       "at": 2.02,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.62,
+       "at": 3.931,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4320,28 +4347,28 @@
      "text": "Behind the panels was a cavity,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.67,
+     "out": 4.02,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.67
+     "out": 4.02
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_059",
-   "start": 214.522,
-   "end": 217.502,
-   "duration_s": 2.98,
+   "start": 200.901,
+   "end": 205.021,
+   "duration_s": 4.12,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Polyethylene is plastic, and it burns fiercely, melts, and drips. Behind the panels was a cavity, then mostly Celotex R S five thousand polyisocyanurate foam insulation, with a smaller amount of Kingspan K fifteen phenolic foam.",
@@ -4381,19 +4408,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.49,
+       "at": 2.06,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.88,
+       "at": 3.982,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4404,28 +4431,28 @@
      "text": "polyisocyanurate",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.93,
+     "out": 4.1,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.93
+     "out": 4.1
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_060",
-   "start": 217.502,
-   "end": 220.702,
-   "duration_s": 3.2,
+   "start": 205.021,
+   "end": 207.941,
+   "duration_s": 2.92,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The Phase One inquiry found that the polyethylene-core panels were the principal reason flames spread so rapidly up, around, and down the tower, with the combustible insulation contributing.",
@@ -4464,19 +4491,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.6,
+       "at": 1.46,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.1,
+       "at": 2.829,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4490,16 +4517,16 @@
       0.05,
       0.2
      ],
-     "out": 3.15
+     "out": 2.9
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_061",
-   "start": 220.702,
-   "end": 223.382,
-   "duration_s": 2.68,
+   "start": 207.941,
+   "end": 211.381,
+   "duration_s": 3.44,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The Phase One inquiry found that the polyethylene-core panels were the principal reason flames spread so rapidly up, around, and down the tower, with the combustible insulation contributing.",
@@ -4539,19 +4566,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.34,
+       "at": 1.72,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.58,
+       "at": 3.312,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4562,28 +4589,28 @@
      "text": "and down the tower,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.63,
+     "out": 3.42,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.63
+     "out": 3.42
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_062",
-   "start": 223.382,
-   "end": 227.902,
-   "duration_s": 4.52,
+   "start": 211.381,
+   "end": 216.561,
+   "duration_s": 5.18,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The Phase One inquiry found that the polyethylene-core panels were the principal reason flames spread so rapidly up, around, and down the tower, with the combustible insulation contributing.",
@@ -4623,19 +4650,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.26,
+       "at": 2.59,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.42,
+       "at": 5.065,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4646,28 +4673,28 @@
      "text": "with the combustible insulation contributing.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.47,
+     "out": 5.16,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.47
+     "out": 5.16
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_063",
-   "start": 227.902,
-   "end": 230.962,
-   "duration_s": 3.06,
+   "start": 216.561,
+   "end": 220.581,
+   "duration_s": 4.02,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "Once fire entered that cavity, it was no longer inside one flat. It was in a vertical system running past window after window, able to break back inside far from where it began.",
@@ -4707,19 +4734,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.53,
+       "at": 2.01,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.96,
+       "at": 3.889,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4733,16 +4760,16 @@
       0.05,
       0.2
      ],
-     "out": 3.01
+     "out": 4.0
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_064",
-   "start": 230.962,
-   "end": 233.382,
-   "duration_s": 2.42,
+   "start": 220.581,
+   "end": 222.821,
+   "duration_s": 2.24,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Once fire entered that cavity, it was no longer inside one flat. It was in a vertical system running past window after window, able to break back inside far from where it began.",
@@ -4783,10 +4810,10 @@
      "text": "vertical",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.37,
+     "out": 2.22,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -4794,9 +4821,9 @@
   },
   {
    "shot_id": "E11_065",
-   "start": 233.382,
-   "end": 237.062,
-   "duration_s": 3.68,
+   "start": 222.821,
+   "end": 227.761,
+   "duration_s": 4.94,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Once fire entered that cavity, it was no longer inside one flat. It was in a vertical system running past window after window, able to break back inside far from where it began.",
@@ -4836,19 +4863,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.84,
+       "at": 1.898,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.58,
+       "at": 3.693,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -4859,10 +4886,10 @@
      "text": "window,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.63,
+     "out": 4.92,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -4870,9 +4897,9 @@
   },
   {
    "shot_id": "E11_066",
-   "start": 237.062,
-   "end": 238.662,
-   "duration_s": 1.6,
+   "start": 227.761,
+   "end": 229.35,
+   "duration_s": 1.589,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "Arconic knew the danger of the form used at Grenfell. Reynobond P E could be fixed flat with rivets or folded into three-dimensional cassettes.",
@@ -4888,7 +4915,7 @@
    },
    "visual_kind": "photo",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "narration seam beat (part 1 -> part 2 breath)",
+   "notes": "chapter beat photo",
    "asset": {
     "file": "07-smouldering-morning.jpg",
     "line": "Arconic knew the danger of"
@@ -4912,19 +4939,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 0.8,
+       "at": 0.539,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.5,
+       "at": 1.01,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -4932,22 +4959,22 @@
      ]
     },
     "card": {
-     "title": "THE MORNING AFTER",
+     "title": "MORNING AFTER",
      "subline": "JUNE 14, 2017",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.1
      ],
-     "out": 1.55
+     "out": 1.429
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_066B",
-   "start": 238.662,
-   "end": 242.642,
-   "duration_s": 3.98,
+   "start": 229.35,
+   "end": 230.901,
+   "duration_s": 1.551,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Arconic knew the danger of the form used at Grenfell. Reynobond P E could be fixed flat with rivets or folded into three-dimensional cassettes.",
@@ -4985,10 +5012,10 @@
      "text": "Reynobond",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.93,
+     "out": 1.531,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -4996,9 +5023,9 @@
   },
   {
    "shot_id": "E11_067",
-   "start": 242.642,
-   "end": 248.162,
-   "duration_s": 5.52,
+   "start": 230.901,
+   "end": 236.381,
+   "duration_s": 5.48,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "Arconic knew the danger of the form used at Grenfell. Reynobond P E could be fixed flat with rivets or folded into three-dimensional cassettes.",
@@ -5039,10 +5066,10 @@
      "text": "cassettes.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.47,
+     "out": 5.46,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -5050,9 +5077,9 @@
   },
   {
    "shot_id": "E11_068",
-   "start": 248.162,
-   "end": 250.902,
-   "duration_s": 2.74,
+   "start": 236.381,
+   "end": 239.201,
+   "duration_s": 2.82,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
@@ -5092,19 +5119,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.37,
+       "at": 1.41,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.64,
+       "at": 2.717,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5115,10 +5142,10 @@
      "text": "thousand",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.69,
+     "out": 2.8,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -5126,9 +5153,9 @@
   },
   {
    "shot_id": "E11_069",
-   "start": 250.902,
-   "end": 253.182,
-   "duration_s": 2.28,
+   "start": 239.201,
+   "end": 241.221,
+   "duration_s": 2.02,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
@@ -5167,19 +5194,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.14,
+       "at": 1.01,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.18,
+       "at": 1.931,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5193,16 +5220,16 @@
       0.05,
       0.2
      ],
-     "out": 2.23
+     "out": 2.0
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_070",
-   "start": 253.182,
-   "end": 257.282,
-   "duration_s": 4.1,
+   "start": 241.221,
+   "end": 244.981,
+   "duration_s": 3.76,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
@@ -5242,19 +5269,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.05,
+       "at": 1.88,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.0,
+       "at": 3.668,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5268,16 +5295,16 @@
       0.05,
       0.2
      ],
-     "out": 4.05
+     "out": 3.74
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_071",
-   "start": 257.282,
-   "end": 260.102,
-   "duration_s": 2.82,
+   "start": 244.981,
+   "end": 247.561,
+   "duration_s": 2.58,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
@@ -5317,19 +5344,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.41,
+       "at": 1.29,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.72,
+       "at": 2.489,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5340,28 +5367,28 @@
      "text": "particularly for high-rise buildings,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.77,
+     "out": 2.56,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.77
+     "out": 2.56
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_072",
-   "start": 260.102,
-   "end": 265.082,
-   "duration_s": 4.98,
+   "start": 247.561,
+   "end": 252.481,
+   "duration_s": 4.92,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry found that from two thousand five, Arconic knew the cassette form reacted to fire in a very dangerous way and could not be properly classified, yet deliberately concealed the true extent of that danger from the market, particularly for high-rise buildings, until after the fire.",
@@ -5401,19 +5428,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.49,
+       "at": 2.46,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.88,
+       "at": 4.821,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5424,28 +5451,28 @@
      "text": "until after the fire.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.93,
+     "out": 4.9,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.93
+     "out": 4.9
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_073",
-   "start": 265.082,
-   "end": 267.162,
-   "duration_s": 2.08,
+   "start": 252.481,
+   "end": 254.361,
+   "duration_s": 1.88,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "That matters because the panel on the tower was not simply a product that surprised its maker. Its most dangerous configuration was the one installed, while the information that might have stopped specifiers choosing it was withheld.",
@@ -5484,19 +5511,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.04,
+       "at": 0.94,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.98,
+       "at": 1.79,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5510,16 +5537,16 @@
       0.05,
       0.2
      ],
-     "out": 2.03
+     "out": 1.86
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_074",
-   "start": 267.162,
-   "end": 270.002,
-   "duration_s": 2.84,
+   "start": 254.361,
+   "end": 257.421,
+   "duration_s": 3.06,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "That matters because the panel on the tower was not simply a product that surprised its maker. Its most dangerous configuration was the one installed, while the information that might have stopped specifiers choosing it was withheld.",
@@ -5559,19 +5586,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.42,
+       "at": 1.53,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.74,
+       "at": 2.952,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5585,16 +5612,16 @@
       0.05,
       0.2
      ],
-     "out": 2.79
+     "out": 3.04
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_075",
-   "start": 270.002,
-   "end": 273.202,
-   "duration_s": 3.2,
+   "start": 257.421,
+   "end": 260.761,
+   "duration_s": 3.34,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "That matters because the panel on the tower was not simply a product that surprised its maker. Its most dangerous configuration was the one installed, while the information that might have stopped specifiers choosing it was withheld.",
@@ -5634,19 +5661,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.6,
+       "at": 1.67,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.1,
+       "at": 3.236,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5657,28 +5684,28 @@
      "text": "configuration",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.15,
+     "out": 3.32,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.15
+     "out": 3.32
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_076",
-   "start": 273.202,
-   "end": 277.762,
-   "duration_s": 4.56,
+   "start": 260.761,
+   "end": 265.022,
+   "duration_s": 4.261,
    "template": "PhotoCard",
    "chapter": "2-the-decisions",
    "line": "That matters because the panel on the tower was not simply a product that surprised its maker. Its most dangerous configuration was the one installed, while the information that might have stopped specifiers choosing it was withheld.",
@@ -5718,19 +5745,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.28,
+       "at": 2.13,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.46,
+       "at": 4.168,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5744,16 +5771,16 @@
       0.05,
       0.2
      ],
-     "out": 4.51
+     "out": 4.241
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_077",
-   "start": 277.762,
-   "end": 283.242,
-   "duration_s": 5.48,
+   "start": 265.022,
+   "end": 270.342,
+   "duration_s": 5.32,
    "template": "QuoteCard",
    "chapter": "2-the-decisions",
    "line": "The inquiry called the manufacturers' conduct, taken together, systematic dishonesty.",
@@ -5794,10 +5821,10 @@
      "text": "systematic dishonesty.",
      "origin": "document",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.43,
+     "out": 5.3,
      "zone": "lower",
      "source_ref": "Grenfell Tower Inquiry Phase 2, Vol.1 overview",
      "sync": {
@@ -5808,19 +5835,19 @@
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.43
+     "out": 5.3
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_078",
-   "start": 283.242,
-   "end": 288.622,
-   "duration_s": 5.38,
+   "start": 270.342,
+   "end": 276.322,
+   "duration_s": 5.98,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "Celotex and Kingspan supplied the insulation behind the panels, and their claims were also false. Celotex marketed R S five thousand as acceptable above eighteen metres after a large-scale B S eighty-four fourteen test in two thousand fourteen.",
@@ -5860,19 +5887,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.69,
+       "at": 2.99,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.28,
+       "at": 5.869,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5883,28 +5910,28 @@
      "text": "Celotex and Kingspan supplied the insulation behind the panels,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.33,
+     "out": 5.96,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.33
+     "out": 5.96
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_079",
-   "start": 288.622,
-   "end": 292.742,
-   "duration_s": 4.12,
+   "start": 276.322,
+   "end": 279.522,
+   "duration_s": 3.2,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "Celotex and Kingspan supplied the insulation behind the panels, and their claims were also false. Celotex marketed R S five thousand as acceptable above eighteen metres after a large-scale B S eighty-four fourteen test in two thousand fourteen.",
@@ -5944,19 +5971,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.06,
+       "at": 1.6,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.02,
+       "at": 3.122,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -5967,28 +5994,28 @@
      "text": "and their claims were also false.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.07,
+     "out": 3.18,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.07
+     "out": 3.18
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_080",
-   "start": 292.742,
-   "end": 298.262,
-   "duration_s": 5.52,
+   "start": 279.522,
+   "end": 284.312,
+   "duration_s": 4.79,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "Celotex and Kingspan supplied the insulation behind the panels, and their claims were also false. Celotex marketed R S five thousand as acceptable above eighteen metres after a large-scale B S eighty-four fourteen test in two thousand fourteen.",
@@ -6027,19 +6054,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.76,
+       "at": 2.395,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.42,
+       "at": 4.703,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6053,16 +6080,16 @@
       0.05,
       0.2
      ],
-     "out": 5.47
+     "out": 4.77
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_081",
-   "start": 298.262,
-   "end": 300.842,
-   "duration_s": 2.58,
+   "start": 284.312,
+   "end": 288.002,
+   "duration_s": 3.69,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found that test had been manipulated, with fire-resistant magnesium oxide boards placed in critical positions to help it pass, and that the boards were not disclosed in the report.",
@@ -6103,28 +6130,28 @@
      "text": "manipulated,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.53,
+     "out": 3.67,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.53
+     "out": 3.67
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_082",
-   "start": 300.842,
-   "end": 304.602,
-   "duration_s": 3.76,
+   "start": 288.002,
+   "end": 291.922,
+   "duration_s": 3.92,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found that test had been manipulated, with fire-resistant magnesium oxide boards placed in critical positions to help it pass, and that the boards were not disclosed in the report.",
@@ -6162,31 +6189,31 @@
      "y": 0.45
     },
     "quote": {
-     "text": "The inquiry found that test had been manipulated,",
+     "text": "manipulated,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.71,
+     "out": 3.9,
      "zone": "lower"
     },
     "attribution": {
-     "text": "GRENFELL INQUIRY",
+     "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.71
+     "out": 3.9
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_083",
-   "start": 304.602,
-   "end": 308.822,
-   "duration_s": 4.22,
+   "start": 291.922,
+   "end": 296.022,
+   "duration_s": 4.1,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found that test had been manipulated, with fire-resistant magnesium oxide boards placed in critical positions to help it pass, and that the boards were not disclosed in the report.",
@@ -6226,19 +6253,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.11,
+       "at": 2.05,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.12,
+       "at": 4.003,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6249,10 +6276,10 @@
      "text": "positions",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.17,
+     "out": 4.08,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -6260,9 +6287,9 @@
   },
   {
    "shot_id": "E11_084",
-   "start": 308.822,
-   "end": 311.982,
-   "duration_s": 3.16,
+   "start": 296.022,
+   "end": 298.902,
+   "duration_s": 2.88,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "Kingspan, for years, claimed K fifteen had been successfully tested as part of a system suitable for buildings over eighteen metres.",
@@ -6302,19 +6329,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.58,
+       "at": 1.44,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.06,
+       "at": 2.789,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -6328,7 +6355,7 @@
       0.8,
       0.95
      ],
-     "out": 3.11
+     "out": 2.86
     },
     "band_none": "shown whole; no passage highlight applies"
    },
@@ -6339,9 +6366,9 @@
   },
   {
    "shot_id": "E11_085",
-   "start": 311.982,
-   "end": 315.91,
-   "duration_s": 3.928,
+   "start": 298.902,
+   "end": 303.102,
+   "duration_s": 4.2,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "Kingspan, for years, claimed K fifteen had been successfully tested as part of a system suitable for buildings over eighteen metres.",
@@ -6381,19 +6408,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.96,
+       "at": 2.096,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.83,
+       "at": 4.095,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6404,28 +6431,28 @@
      "text": "successfully",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.878,
+     "out": 4.18,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.878
+     "out": 4.18
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_086",
-   "start": 315.91,
-   "end": 319.03,
-   "duration_s": 3.12,
+   "start": 303.102,
+   "end": 306.302,
+   "duration_s": 3.2,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found it knowingly created a false market, relying on tests of different or unrepresentative systems. Neither product had honestly earned the confidence placed in it.",
@@ -6465,19 +6492,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.56,
+       "at": 1.6,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.02,
+       "at": 3.097,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6488,28 +6515,28 @@
      "text": "unrepresentative",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.07,
+     "out": 3.18,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.07
+     "out": 3.18
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_087",
-   "start": 319.03,
-   "end": 322.83,
-   "duration_s": 3.8,
+   "start": 306.302,
+   "end": 309.842,
+   "duration_s": 3.54,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found it knowingly created a false market, relying on tests of different or unrepresentative systems. Neither product had honestly earned the confidence placed in it.",
@@ -6549,19 +6576,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.9,
+       "at": 1.77,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.7,
+       "at": 3.447,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6572,10 +6599,10 @@
      "text": "systems.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.75,
+     "out": 3.52,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -6583,9 +6610,9 @@
   },
   {
    "shot_id": "E11_088",
-   "start": 322.83,
-   "end": 326.43,
-   "duration_s": 3.6,
+   "start": 309.842,
+   "end": 313.342,
+   "duration_s": 3.5,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found it knowingly created a false market, relying on tests of different or unrepresentative systems. Neither product had honestly earned the confidence placed in it.",
@@ -6625,19 +6652,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.8,
+       "at": 1.75,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.5,
+       "at": 3.403,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6651,16 +6678,16 @@
       0.05,
       0.2
      ],
-     "out": 3.55
+     "out": 3.48
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_089",
-   "start": 326.43,
-   "end": 329.69,
-   "duration_s": 3.26,
+   "start": 313.342,
+   "end": 316.382,
+   "duration_s": 3.04,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "A weak rule let these products through. For years, national Class zero, a small-scale test of surface spread of flame, was treated as a route to compliance for external walls.",
@@ -6700,19 +6727,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.63,
+       "at": 1.52,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.16,
+       "at": 2.947,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6723,28 +6750,28 @@
      "text": "A weak rule let these products through.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.21,
+     "out": 3.02,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.21
+     "out": 3.02
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_090",
-   "start": 329.69,
-   "end": 333.15,
-   "duration_s": 3.46,
+   "start": 316.382,
+   "end": 319.182,
+   "duration_s": 2.8,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "A weak rule let these products through. For years, national Class zero, a small-scale test of surface spread of flame, was treated as a route to compliance for external walls.",
@@ -6784,19 +6811,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.73,
+       "at": 1.4,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.36,
+       "at": 2.719,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6807,28 +6834,28 @@
      "text": "national Class zero,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.41,
+     "out": 2.78,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.41
+     "out": 2.78
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_091",
-   "start": 333.15,
-   "end": 337.39,
-   "duration_s": 4.24,
+   "start": 319.182,
+   "end": 323.162,
+   "duration_s": 3.98,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "A weak rule let these products through. For years, national Class zero, a small-scale test of surface spread of flame, was treated as a route to compliance for external walls.",
@@ -6866,28 +6893,28 @@
      "text": "compliance",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.94,
+     "out": 3.96,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.94
+     "out": 3.96
     },
     "band_none": "typed quote is the evidence; no invented spec excerpt"
    }
   },
   {
    "shot_id": "E11_092",
-   "start": 337.39,
-   "end": 338.93,
-   "duration_s": 1.54,
+   "start": 323.162,
+   "end": 324.962,
+   "duration_s": 1.8,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "It could rate the surface of a panel without exposing the plastic core behind the aluminium skin. A B S eighty-four fourteen test was different: it tested a whole wall system as built.",
@@ -6927,19 +6954,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 0.77,
+       "at": 0.9,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.44,
+       "at": 1.683,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -6953,16 +6980,16 @@
       0.05,
       0.2
      ],
-     "out": 1.49
+     "out": 1.78
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_093",
-   "start": 338.93,
-   "end": 342.61,
-   "duration_s": 3.68,
+   "start": 324.962,
+   "end": 328.402,
+   "duration_s": 3.44,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "It could rate the surface of a panel without exposing the plastic core behind the aluminium skin. A B S eighty-four fourteen test was different: it tested a whole wall system as built.",
@@ -7003,28 +7030,28 @@
      "text": "A B S eighty-four fourteen test was different:",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.63,
+     "out": 3.42,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.63
+     "out": 3.42
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_094",
-   "start": 342.61,
-   "end": 347.77,
-   "duration_s": 5.16,
+   "start": 328.402,
+   "end": 333.642,
+   "duration_s": 5.24,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "It could rate the surface of a panel without exposing the plastic core behind the aluminium skin. A B S eighty-four fourteen test was different: it tested a whole wall system as built.",
@@ -7064,19 +7091,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.58,
+       "at": 2.62,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.06,
+       "at": 5.138,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7087,28 +7114,28 @@
      "text": "it tested a whole wall system as built.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.11,
+     "out": 5.22,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.11
+     "out": 5.22
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_095",
-   "start": 347.77,
-   "end": 349.85,
-   "duration_s": 2.08,
+   "start": 333.642,
+   "end": 336.002,
+   "duration_s": 2.36,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "But a pass for one exact system was repeatedly blurred into a claim that a single product was safe in almost any wall.",
@@ -7147,19 +7174,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.04,
+       "at": 1.18,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.98,
+       "at": 2.247,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7173,16 +7200,16 @@
       0.05,
       0.2
      ],
-     "out": 2.03
+     "out": 2.34
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_096",
-   "start": 349.85,
-   "end": 354.41,
-   "duration_s": 4.56,
+   "start": 336.002,
+   "end": 340.382,
+   "duration_s": 4.38,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "But a pass for one exact system was repeatedly blurred into a claim that a single product was safe in almost any wall.",
@@ -7222,19 +7249,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.28,
+       "at": 2.19,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.46,
+       "at": 4.284,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7245,10 +7272,10 @@
      "text": "product",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.51,
+     "out": 4.36,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -7256,9 +7283,9 @@
   },
   {
    "shot_id": "E11_097",
-   "start": 354.41,
-   "end": 356.97,
-   "duration_s": 2.56,
+   "start": 340.382,
+   "end": 342.862,
+   "duration_s": 2.48,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found government had been warned repeatedly that Class zero was inappropriate, and that certification and testing bodies, including the British Board of Agr\u00e9ment, Local Authority Building Control, and the Building Research Establishment, failed to stop misleading claims.",
@@ -7298,19 +7325,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.28,
+       "at": 1.24,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.46,
+       "at": 2.383,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7321,28 +7348,28 @@
      "text": "inappropriate,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.51,
+     "out": 2.46,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.51
+     "out": 2.46
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_098",
-   "start": 356.97,
-   "end": 360.19,
-   "duration_s": 3.22,
+   "start": 342.862,
+   "end": 346.002,
+   "duration_s": 3.14,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found government had been warned repeatedly that Class zero was inappropriate, and that certification and testing bodies, including the British Board of Agr\u00e9ment, Local Authority Building Control, and the Building Research Establishment, failed to stop misleading claims.",
@@ -7382,19 +7409,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.61,
+       "at": 1.57,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.12,
+       "at": 3.042,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7408,16 +7435,16 @@
       0.05,
       0.2
      ],
-     "out": 3.17
+     "out": 3.12
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_099",
-   "start": 360.19,
-   "end": 363.51,
-   "duration_s": 3.32,
+   "start": 346.002,
+   "end": 349.262,
+   "duration_s": 3.26,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found government had been warned repeatedly that Class zero was inappropriate, and that certification and testing bodies, including the British Board of Agr\u00e9ment, Local Authority Building Control, and the Building Research Establishment, failed to stop misleading claims.",
@@ -7458,28 +7485,28 @@
      "text": "including the British Board of Agr\u00e9ment,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.27,
+     "out": 3.24,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.27
+     "out": 3.24
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_100",
-   "start": 363.51,
-   "end": 368.65,
-   "duration_s": 5.14,
+   "start": 349.262,
+   "end": 354.222,
+   "duration_s": 4.96,
    "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "The inquiry found government had been warned repeatedly that Class zero was inappropriate, and that certification and testing bodies, including the British Board of Agr\u00e9ment, Local Authority Building Control, and the Building Research Establishment, failed to stop misleading claims.",
@@ -7520,28 +7547,28 @@
      "text": "failed to stop misleading claims.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.09,
+     "out": 4.94,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.09
+     "out": 4.94
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_101",
-   "start": 368.65,
-   "end": 372.11,
-   "duration_s": 3.46,
+   "start": 354.222,
+   "end": 357.522,
+   "duration_s": 3.3,
    "template": "PhotoCard",
    "chapter": "3-the-tests",
    "line": "Nobody tested the Grenfell wall as it was actually built.",
@@ -7581,19 +7608,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.73,
+       "at": 1.65,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 3.36,
+       "at": 3.205,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -7607,16 +7634,16 @@
       0.05,
       0.2
      ],
-     "out": 3.41
+     "out": 3.28
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_102",
-   "start": 372.11,
-   "end": 375.15,
-   "duration_s": 3.04,
+   "start": 357.522,
+   "end": 360.962,
+   "duration_s": 3.44,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "Residents warned that fire safety was being neglected. The Grenfell Action Group campaigned for years about the K C T M O, repairs, and the lack of clear fire instructions.",
@@ -7656,19 +7683,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.52,
+       "at": 1.72,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.94,
+       "at": 3.327,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7679,10 +7706,10 @@
      "text": "campaigned",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.99,
+     "out": 3.42,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -7690,9 +7717,9 @@
   },
   {
    "shot_id": "E11_103",
-   "start": 375.15,
-   "end": 378.59,
-   "duration_s": 3.44,
+   "start": 360.962,
+   "end": 364.282,
+   "duration_s": 3.32,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "Residents warned that fire safety was being neglected. The Grenfell Action Group campaigned for years about the K C T M O, repairs, and the lack of clear fire instructions.",
@@ -7733,10 +7760,10 @@
      "text": "Grenfell",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.39,
+     "out": 3.3,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -7744,9 +7771,9 @@
   },
   {
    "shot_id": "E11_104",
-   "start": 378.59,
-   "end": 382.33,
-   "duration_s": 3.74,
+   "start": 364.282,
+   "end": 367.802,
+   "duration_s": 3.52,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "Residents warned that fire safety was being neglected. The Grenfell Action Group campaigned for years about the K C T M O, repairs, and the lack of clear fire instructions.",
@@ -7786,19 +7813,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.87,
+       "at": 1.76,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.64,
+       "at": 3.426,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -7809,27 +7836,27 @@
      "text": "and the lack of clear fire instructions.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.69,
+     "out": 3.5,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.69
+     "out": 3.5
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_105",
-   "start": 382.33,
-   "end": 385.11,
+   "start": 367.802,
+   "end": 370.582,
    "duration_s": 2.78,
    "template": "PhotoCard",
    "chapter": "4-warnings",
@@ -7869,7 +7896,7 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
@@ -7895,16 +7922,16 @@
       0.05,
       0.2
      ],
-     "out": 2.73
+     "out": 2.76
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_106",
-   "start": 385.11,
-   "end": 390.53,
-   "duration_s": 5.42,
+   "start": 370.582,
+   "end": 376.042,
+   "duration_s": 5.46,
    "template": "PrimaryArtifactCard",
    "chapter": "4-warnings",
    "line": "On November twentieth, two thousand sixteen, under the heading, quote, K C T M O, playing with fire, it wrote that only a catastrophic event would expose the landlord's ineptitude, and that a serious fire was the most likely way those in power would be found out.",
@@ -7939,9 +7966,9 @@
   },
   {
    "shot_id": "E11_108",
-   "start": 390.53,
-   "end": 393.419,
-   "duration_s": 2.889,
+   "start": 376.042,
+   "end": 378.782,
+   "duration_s": 2.74,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "On November twentieth, two thousand sixteen, under the heading, quote, K C T M O, playing with fire, it wrote that only a catastrophic event would expose the landlord's ineptitude, and that a serious fire was the most likely way those in power would be found out.",
@@ -7981,19 +8008,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.44,
+       "at": 1.366,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.79,
+       "at": 2.646,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8004,28 +8031,28 @@
      "text": "playing with fire,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.839,
+     "out": 2.72,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.839
+     "out": 2.72
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_109",
-   "start": 393.419,
-   "end": 396.659,
-   "duration_s": 3.24,
+   "start": 378.782,
+   "end": 381.742,
+   "duration_s": 2.96,
    "template": "PhotoCard",
    "chapter": "4-warnings",
    "line": "On November twentieth, two thousand sixteen, under the heading, quote, K C T M O, playing with fire, it wrote that only a catastrophic event would expose the landlord's ineptitude, and that a serious fire was the most likely way those in power would be found out.",
@@ -8064,19 +8091,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.62,
+       "at": 1.48,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.14,
+       "at": 2.869,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8090,16 +8117,16 @@
       0.05,
       0.2
      ],
-     "out": 3.19
+     "out": 2.94
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_110",
-   "start": 396.659,
-   "end": 398.839,
-   "duration_s": 2.18,
+   "start": 381.742,
+   "end": 384.162,
+   "duration_s": 2.42,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "The inquiry later found serious failures in how the tower was managed and how residents' complaints were handled.",
@@ -8139,19 +8166,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.09,
+       "at": 1.21,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.08,
+       "at": 2.309,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8162,10 +8189,10 @@
      "text": "failures",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.13,
+     "out": 2.4,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -8173,9 +8200,9 @@
   },
   {
    "shot_id": "E11_111",
-   "start": 398.839,
-   "end": 402.619,
-   "duration_s": 3.78,
+   "start": 384.162,
+   "end": 387.662,
+   "duration_s": 3.5,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "The inquiry later found serious failures in how the tower was managed and how residents' complaints were handled.",
@@ -8215,19 +8242,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.89,
+       "at": 1.75,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.68,
+       "at": 3.407,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8238,10 +8265,10 @@
      "text": "complaints",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.73,
+     "out": 3.48,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -8249,9 +8276,9 @@
   },
   {
    "shot_id": "E11_112",
-   "start": 402.619,
-   "end": 407.939,
-   "duration_s": 5.32,
+   "start": 387.662,
+   "end": 393.122,
+   "duration_s": 5.46,
    "template": "QuoteCard",
    "chapter": "4-warnings",
    "line": "The people with the least power in the project were not silent. They were treated as a nuisance, while companies and officials who held the technical information failed to act on what they knew.",
@@ -8291,19 +8318,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.66,
+       "at": 1.704,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.22,
+       "at": 3.305,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8314,28 +8341,28 @@
      "text": "The people with the least power in the project were not silent.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.27,
+     "out": 5.44,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.27
+     "out": 5.44
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_113",
-   "start": 407.939,
-   "end": 411.619,
-   "duration_s": 3.68,
+   "start": 393.122,
+   "end": 397.043,
+   "duration_s": 3.921,
    "template": "PhotoCard",
    "chapter": "4-warnings",
    "line": "The people with the least power in the project were not silent. They were treated as a nuisance, while companies and officials who held the technical information failed to act on what they knew.",
@@ -8374,19 +8401,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.84,
+       "at": 1.96,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.58,
+       "at": 3.814,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8400,16 +8427,16 @@
       0.05,
       0.2
      ],
-     "out": 3.63
+     "out": 3.901
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_114",
-   "start": 411.619,
-   "end": 415.699,
-   "duration_s": 4.08,
+   "start": 397.043,
+   "end": 400.503,
+   "duration_s": 3.46,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "On the night, stay put outlived the building it depended on. As fire spread outside and smoke entered lobbies and flats, residents calling nine nine nine were still told to remain where they were.",
@@ -8449,19 +8476,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.04,
+       "at": 1.73,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.98,
+       "at": 3.375,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8472,28 +8499,28 @@
      "text": "stay put outlived the building it depended on.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.03,
+     "out": 3.44,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.03
+     "out": 3.44
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_115",
-   "start": 415.699,
-   "end": 418.239,
-   "duration_s": 2.54,
+   "start": 400.503,
+   "end": 403.003,
+   "duration_s": 2.5,
    "template": "PhotoCard",
    "chapter": "5-stay-put",
    "line": "On the night, stay put outlived the building it depended on. As fire spread outside and smoke entered lobbies and flats, residents calling nine nine nine were still told to remain where they were.",
@@ -8532,19 +8559,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.27,
+       "at": 1.25,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.44,
+       "at": 2.402,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8558,16 +8585,16 @@
       0.05,
       0.2
      ],
-     "out": 2.49
+     "out": 2.48
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_116",
-   "start": 418.239,
-   "end": 423.559,
-   "duration_s": 5.32,
+   "start": 403.003,
+   "end": 407.303,
+   "duration_s": 4.3,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "On the night, stay put outlived the building it depended on. As fire spread outside and smoke entered lobbies and flats, residents calling nine nine nine were still told to remain where they were.",
@@ -8607,19 +8634,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.66,
+       "at": 2.15,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.22,
+       "at": 4.219,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8630,28 +8657,28 @@
      "text": "As fire spread outside and smoke entered lobbies and flats,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.27,
+     "out": 4.28,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.27
+     "out": 4.28
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_117",
-   "start": 423.559,
-   "end": 425.879,
-   "duration_s": 2.32,
+   "start": 407.303,
+   "end": 409.523,
+   "duration_s": 2.22,
    "template": "PhotoCard",
    "chapter": "5-stay-put",
    "line": "The Phase One inquiry found the decision to organise an evacuation could and should have been made between one thirty and one fifty.",
@@ -8691,19 +8718,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.16,
+       "at": 1.11,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 2.22,
+       "at": 2.124,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -8717,16 +8744,16 @@
       0.05,
       0.2
      ],
-     "out": 2.27
+     "out": 2.2
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_118",
-   "start": 425.879,
-   "end": 431.159,
-   "duration_s": 5.28,
+   "start": 409.523,
+   "end": 414.183,
+   "duration_s": 4.66,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "The Phase One inquiry found the decision to organise an evacuation could and should have been made between one thirty and one fifty.",
@@ -8766,19 +8793,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.64,
+       "at": 2.33,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.18,
+       "at": 4.572,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8789,10 +8816,10 @@
      "text": "evacuation",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.23,
+     "out": 4.64,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -8800,9 +8827,9 @@
   },
   {
    "shot_id": "E11_119",
-   "start": 431.159,
-   "end": 434.159,
-   "duration_s": 3.0,
+   "start": 414.183,
+   "end": 416.463,
+   "duration_s": 2.28,
    "template": "PhotoCard",
    "chapter": "5-stay-put",
    "line": "The control room changed its advice at two thirty-five, and the incident commander revoked stay put at two forty-seven.",
@@ -8841,19 +8868,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.5,
+       "at": 1.14,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.9,
+       "at": 2.204,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8867,16 +8894,16 @@
       0.05,
       0.2
      ],
-     "out": 2.95
+     "out": 2.26
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_120",
-   "start": 434.159,
-   "end": 438.019,
-   "duration_s": 3.86,
+   "start": 416.463,
+   "end": 420.343,
+   "duration_s": 3.88,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "The control room changed its advice at two thirty-five, and the incident commander revoked stay put at two forty-seven.",
@@ -8916,19 +8943,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.93,
+       "at": 1.94,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.76,
+       "at": 3.779,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -8939,10 +8966,10 @@
      "text": "commander",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.81,
+     "out": 3.86,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -8950,9 +8977,9 @@
   },
   {
    "shot_id": "E11_121",
-   "start": 438.019,
-   "end": 441.119,
-   "duration_s": 3.1,
+   "start": 420.343,
+   "end": 423.273,
+   "duration_s": 2.93,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "By then, the single staircase was filling with smoke, and there was no building-wide alarm with which to warn everyone at once.",
@@ -8992,19 +9019,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.55,
+       "at": 1.39,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.0,
+       "at": 2.69,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9015,28 +9042,28 @@
      "text": "the single staircase was filling with smoke,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.05
      ],
-     "out": 3.05,
+     "out": 2.91,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.05
      ],
-     "out": 3.05
+     "out": 2.91
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_122",
-   "start": 441.119,
-   "end": 445.059,
-   "duration_s": 3.94,
+   "start": 423.273,
+   "end": 426.823,
+   "duration_s": 3.55,
    "template": "PhotoCard",
    "chapter": "5-stay-put",
    "line": "By then, the single staircase was filling with smoke, and there was no building-wide alarm with which to warn everyone at once.",
@@ -9076,19 +9103,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.97,
+       "at": 1.85,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.84,
+       "at": 3.5,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9102,16 +9129,16 @@
       0.05,
       0.2
      ],
-     "out": 3.89
+     "out": 3.53
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_123",
-   "start": 445.059,
-   "end": 450.419,
-   "duration_s": 5.36,
+   "start": 426.823,
+   "end": 431.823,
+   "duration_s": 5.0,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "The inquiry also recognised the bravery of firefighters and the impossible conditions they faced. But a strategy built for a contained flat fire was held long after containment had visibly failed.",
@@ -9129,10 +9156,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-110-parties-v2.jpg",
+    "file": "e11-coded-bravery-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-110-parties-v2.jpg",
+   "asset_id": "e11-coded-bravery-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
@@ -9152,28 +9179,28 @@
      "text": "firefighters",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.31,
+     "out": 4.98,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.31
+     "out": 4.98
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_124",
-   "start": 450.419,
-   "end": 452.619,
-   "duration_s": 2.2,
+   "start": 431.823,
+   "end": 433.843,
+   "duration_s": 2.02,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "The inquiry also recognised the bravery of firefighters and the impossible conditions they faced. But a strategy built for a contained flat fire was held long after containment had visibly failed.",
@@ -9214,10 +9241,10 @@
      "text": "contained",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.15,
+     "out": 2.0,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -9225,9 +9252,9 @@
   },
   {
    "shot_id": "E11_125",
-   "start": 452.619,
-   "end": 456.439,
-   "duration_s": 3.82,
+   "start": 433.843,
+   "end": 437.463,
+   "duration_s": 3.62,
    "template": "QuoteCard",
    "chapter": "5-stay-put",
    "line": "The inquiry also recognised the bravery of firefighters and the impossible conditions they faced. But a strategy built for a contained flat fire was held long after containment had visibly failed.",
@@ -9267,19 +9294,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.91,
+       "at": 1.81,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.72,
+       "at": 3.525,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9290,10 +9317,10 @@
      "text": "containment",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.77,
+     "out": 3.6,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -9301,9 +9328,9 @@
   },
   {
    "shot_id": "E11_126",
-   "start": 456.439,
-   "end": 459.539,
-   "duration_s": 3.1,
+   "start": 437.463,
+   "end": 440.743,
+   "duration_s": 3.28,
    "template": "PhotoCard",
    "chapter": "6-decades",
    "line": "The public inquiry reported in two phases. Phase One, in October two thousand nineteen, reconstructed the night, the origin in flat sixteen, the rapid external spread, and the failure of stay put.",
@@ -9342,19 +9369,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.55,
+       "at": 1.64,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.0,
+       "at": 3.174,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9368,16 +9395,16 @@
       0.05,
       0.2
      ],
-     "out": 3.05
+     "out": 3.26
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_127",
-   "start": 459.539,
-   "end": 463.119,
-   "duration_s": 3.58,
+   "start": 440.743,
+   "end": 444.263,
+   "duration_s": 3.52,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "The public inquiry reported in two phases. Phase One, in October two thousand nineteen, reconstructed the night, the origin in flat sixteen, the rapid external spread, and the failure of stay put.",
@@ -9417,19 +9444,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.79,
+       "at": 1.76,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.48,
+       "at": 3.422,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9440,28 +9467,28 @@
      "text": "in October two thousand nineteen,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.53,
+     "out": 3.5,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.53
+     "out": 3.5
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_128",
-   "start": 463.119,
-   "end": 468.719,
-   "duration_s": 5.6,
+   "start": 444.263,
+   "end": 449.403,
+   "duration_s": 5.14,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "The public inquiry reported in two phases. Phase One, in October two thousand nineteen, reconstructed the night, the origin in flat sixteen, the rapid external spread, and the failure of stay put.",
@@ -9501,19 +9528,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.8,
+       "at": 2.57,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.5,
+       "at": 5.048,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9524,28 +9551,28 @@
      "text": "and the failure of stay put.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.55,
+     "out": 5.12,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 5.55
+     "out": 5.12
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_129",
-   "start": 468.719,
-   "end": 471.577,
-   "duration_s": 2.858,
+   "start": 449.403,
+   "end": 451.993,
+   "duration_s": 2.59,
    "template": "PhotoCard",
    "chapter": "6-decades",
    "line": "Phase Two, on September fourth, two thousand twenty-four, traced how the tower came to be wrapped in combustible materials.",
@@ -9585,19 +9612,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.43,
+       "at": 1.296,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.76,
+       "at": 2.501,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9611,16 +9638,16 @@
       0.05,
       0.2
      ],
-     "out": 2.808
+     "out": 2.57
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_130",
-   "start": 471.577,
-   "end": 474.887,
-   "duration_s": 3.31,
+   "start": 451.993,
+   "end": 455.323,
+   "duration_s": 3.33,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "Phase Two, on September fourth, two thousand twenty-four, traced how the tower came to be wrapped in combustible materials.",
@@ -9661,28 +9688,28 @@
      "text": "two thousand twenty-four,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.26,
+     "out": 3.31,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.26
+     "out": 3.31
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_131",
-   "start": 474.887,
-   "end": 477.167,
-   "duration_s": 2.28,
+   "start": 455.323,
+   "end": 457.823,
+   "duration_s": 2.5,
    "template": "PhotoCard",
    "chapter": "6-decades",
    "line": "It called the fire the culmination of decades of failure by central government and other bodies in positions of responsibility in the construction industry.",
@@ -9722,19 +9749,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 1.14,
+       "at": 1.25,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 2.18,
+       "at": 2.39,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -9748,16 +9775,16 @@
       0.05,
       0.2
      ],
-     "out": 2.23
+     "out": 2.48
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_132",
-   "start": 477.167,
-   "end": 480.35699999999997,
-   "duration_s": 3.190000000000026,
+   "start": 457.823,
+   "end": 460.632,
+   "duration_s": 2.809,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "It called the fire the culmination of decades of failure by central government and other bodies in positions of responsibility in the construction industry.",
@@ -9797,19 +9824,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 3.09,
+       "at": 2.721,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.09,
+       "at": 2.721,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9820,28 +9847,28 @@
      "text": "responsibility",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.14,
+     "out": 2.789,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.14
+     "out": 2.789
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_133",
-   "start": 480.35699999999997,
-   "end": 483.547,
-   "duration_s": 3.190000000000026,
+   "start": 460.632,
+   "end": 463.263,
+   "duration_s": 2.631,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "It called the fire the culmination of decades of failure by central government and other bodies in positions of responsibility in the construction industry.",
@@ -9879,28 +9906,28 @@
      "text": "construction",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.14,
+     "out": 2.611,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.14
+     "out": 2.611
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_134",
-   "start": 483.547,
-   "end": 488.727,
-   "duration_s": 5.18,
+   "start": 463.263,
+   "end": 468.223,
+   "duration_s": 4.96,
    "template": "PhotoCard",
    "chapter": "6-decades",
    "line": "It found the deaths were avoidable, criticised the council, the K C T M O, the design and construction team, building control, certifiers, and manufacturers, and made fifty-eight recommendations.",
@@ -9940,19 +9967,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.59,
+       "at": 2.48,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.08,
+       "at": 4.864,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -9966,16 +9993,16 @@
       0.05,
       0.2
      ],
-     "out": 5.13
+     "out": 4.94
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_135",
-   "start": 488.727,
-   "end": 492.177,
-   "duration_s": 3.450000000000017,
+   "start": 468.223,
+   "end": 471.605,
+   "duration_s": 3.382,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "It found the deaths were avoidable, criticised the council, the K C T M O, the design and construction team, building control, certifiers, and manufacturers, and made fifty-eight recommendations.",
@@ -10016,28 +10043,28 @@
      "text": "the design and construction team,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.32,
+     "out": 3.007,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.32
+     "out": 3.007
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_136",
-   "start": 492.177,
-   "end": 495.627,
-   "duration_s": 3.450000000000017,
+   "start": 471.605,
+   "end": 474.603,
+   "duration_s": 2.998,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "It found the deaths were avoidable, criticised the council, the K C T M O, the design and construction team, building control, certifiers, and manufacturers, and made fifty-eight recommendations.",
@@ -10078,28 +10105,28 @@
      "text": "and made fifty-eight recommendations.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4,
+     "out": 2.978,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.4
+     "out": 2.978
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_137",
-   "start": 495.627,
-   "end": 498.747,
-   "duration_s": 3.12,
+   "start": 474.603,
+   "end": 477.943,
+   "duration_s": 3.34,
    "template": "PhotoCard",
    "chapter": "6-decades",
    "line": "These are inquiry findings, not criminal convictions, and they leave no single villain carrying the whole story.",
@@ -10138,19 +10165,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.56,
+       "at": 1.67,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.02,
+       "at": 3.233,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10164,16 +10191,16 @@
       0.05,
       0.2
      ],
-     "out": 3.07
+     "out": 3.32
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_138",
-   "start": 498.747,
-   "end": 501.747,
-   "duration_s": 3.0,
+   "start": 477.943,
+   "end": 481.523,
+   "duration_s": 3.58,
    "template": "QuoteCard",
    "chapter": "6-decades",
    "line": "These are inquiry findings, not criminal convictions, and they leave no single villain carrying the whole story.",
@@ -10213,19 +10240,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.5,
+       "at": 1.79,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.9,
+       "at": 3.461,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10236,28 +10263,28 @@
      "text": "not criminal convictions,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.95,
+     "out": 3.56,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.95
+     "out": 3.56
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_139",
-   "start": 501.747,
-   "end": 504.927,
-   "duration_s": 3.18,
+   "start": 481.523,
+   "end": 485.023,
+   "duration_s": 3.5,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "So the ledger is long. A fridge-freezer fault started the fire, but it did not cause seventy-two deaths by itself.",
@@ -10297,19 +10324,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.59,
+       "at": 1.75,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.08,
+       "at": 3.39,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10320,28 +10347,28 @@
      "text": "So the ledger is long.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.13,
+     "out": 3.48,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.13
+     "out": 3.48
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_140",
-   "start": 504.927,
-   "end": 509.147,
-   "duration_s": 4.22,
+   "start": 485.023,
+   "end": 488.883,
+   "duration_s": 3.86,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "So the ledger is long. A fridge-freezer fault started the fire, but it did not cause seventy-two deaths by itself.",
@@ -10381,19 +10408,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.11,
+       "at": 1.93,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.12,
+       "at": 3.769,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10404,28 +10431,28 @@
      "text": "but it did not cause seventy-two deaths by itself.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.17,
+     "out": 3.84,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.17
+     "out": 3.84
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_141",
-   "start": 509.147,
-   "end": 514.467,
-   "duration_s": 5.32,
+   "start": 488.883,
+   "end": 494.583,
+   "duration_s": 5.7,
    "template": "PhotoCard",
    "chapter": "ending-ledger",
    "line": "Value engineering swapped zinc for a plastic-core panel to save two hundred ninety-three thousand pounds. Arconic concealed how dangerous that panel was in cassette form.",
@@ -10465,19 +10492,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.66,
+       "at": 2.85,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 5.22,
+       "at": 5.593,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10491,16 +10518,16 @@
       0.05,
       0.2
      ],
-     "out": 5.27
+     "out": 5.68
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_142",
-   "start": 514.467,
-   "end": 517.887,
-   "duration_s": 3.42,
+   "start": 494.583,
+   "end": 497.963,
+   "duration_s": 3.38,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Value engineering swapped zinc for a plastic-core panel to save two hundred ninety-three thousand pounds. Arconic concealed how dangerous that panel was in cassette form.",
@@ -10540,19 +10567,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.71,
+       "at": 1.69,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.32,
+       "at": 3.281,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10563,10 +10590,10 @@
      "text": "dangerous",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.37,
+     "out": 3.36,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -10574,9 +10601,9 @@
   },
   {
    "shot_id": "E11_143",
-   "start": 517.887,
-   "end": 521.587,
-   "duration_s": 3.7,
+   "start": 497.963,
+   "end": 502.443,
+   "duration_s": 4.48,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Celotex and Kingspan sold insulation on manipulated or false test claims. A surface test called Class zero was allowed to stand in for the safety of a whole wall.",
@@ -10616,19 +10643,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.85,
+       "at": 2.24,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 3.6,
+       "at": 4.359,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10639,10 +10666,10 @@
      "text": "manipulated",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 3.42,
+     "out": 4.46,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -10650,9 +10677,9 @@
   },
   {
    "shot_id": "E11_144",
-   "start": 521.587,
-   "end": 524.487,
-   "duration_s": 2.9,
+   "start": 502.443,
+   "end": 504.723,
+   "duration_s": 2.28,
    "template": "PhotoCard",
    "chapter": "ending-ledger",
    "line": "Celotex and Kingspan sold insulation on manipulated or false test claims. A surface test called Class zero was allowed to stand in for the safety of a whole wall.",
@@ -10691,19 +10718,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.45,
+       "at": 1.14,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.8,
+       "at": 2.201,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10717,16 +10744,16 @@
       0.05,
       0.2
      ],
-     "out": 2.85
+     "out": 2.26
     },
     "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
    "shot_id": "E11_145",
-   "start": 524.487,
-   "end": 527.387,
-   "duration_s": 2.9,
+   "start": 504.723,
+   "end": 507.523,
+   "duration_s": 2.8,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Celotex and Kingspan sold insulation on manipulated or false test claims. A surface test called Class zero was allowed to stand in for the safety of a whole wall.",
@@ -10766,19 +10793,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 1.45,
+       "at": 1.4,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 2.8,
+       "at": 2.703,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10789,10 +10816,10 @@
      "text": "allowed",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 2.85,
+     "out": 2.78,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -10800,9 +10827,9 @@
   },
   {
    "shot_id": "E11_146",
-   "start": 527.387,
-   "end": 531.767,
-   "duration_s": 4.380000000000052,
+   "start": 507.523,
+   "end": 512.93,
+   "duration_s": 5.407,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Designers, contractor, cladding specialist, client, and building control each assumed someone else had checked. Residents warned, and were ignored.",
@@ -10840,28 +10867,28 @@
      "text": "cladding specialist,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.33,
+     "out": 5.387,
      "zone": "lower"
     },
     "attribution": {
      "text": "INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.33
+     "out": 5.387
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_147",
-   "start": 531.767,
-   "end": 536.147,
-   "duration_s": 4.380000000000052,
+   "start": 512.93,
+   "end": 516.603,
+   "duration_s": 3.673,
    "template": "PhotoCard",
    "chapter": "ending-ledger",
    "line": "Designers, contractor, cladding specialist, client, and building control each assumed someone else had checked. Residents warned, and were ignored.",
@@ -10901,19 +10928,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.16,
        "x": 0,
        "y": 0
       },
       {
-       "at": 2.19,
+       "at": 1.837,
        "scale": 1.08,
        "x": 0,
        "y": 0
       },
       {
-       "at": 4.28,
+       "at": 3.589,
        "scale": 1.0,
        "x": 0,
        "y": 0
@@ -10927,16 +10954,16 @@
       0.05,
       0.2
      ],
-     "out": 4.33
+     "out": 3.653
     },
     "band_none": "shown whole; no passage highlight applies"
    }
   },
   {
    "shot_id": "E11_148",
-   "start": 536.147,
-   "end": 537.887,
-   "duration_s": 1.74,
+   "start": 516.603,
+   "end": 518.523,
+   "duration_s": 1.92,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Then stay put was kept after the fire had escaped the flat it was meant to contain. The kitchen fire was ordinary.",
@@ -10976,19 +11003,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 0.87,
+       "at": 0.96,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 1.64,
+       "at": 1.81,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -10999,10 +11026,10 @@
      "text": "escaped",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 1.69,
+     "out": 1.9,
      "zone": "lower"
     },
     "band_none": "coded scene backing; typed quote is the evidence"
@@ -11010,9 +11037,9 @@
   },
   {
    "shot_id": "E11_149",
-   "start": 537.887,
-   "end": 542.447,
-   "duration_s": 4.56,
+   "start": 518.523,
+   "end": 523.323,
+   "duration_s": 4.8,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "Then stay put was kept after the fire had escaped the flat it was meant to contain. The kitchen fire was ordinary.",
@@ -11052,19 +11079,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.28,
+       "at": 2.4,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.46,
+       "at": 4.695,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -11075,28 +11102,28 @@
      "text": "The kitchen fire was ordinary.",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.51,
+     "out": 4.78,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.51
+     "out": 4.78
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_150",
-   "start": 542.447,
-   "end": 547.387,
-   "duration_s": 4.94,
+   "start": 523.323,
+   "end": 528.862,
+   "duration_s": 5.539,
    "template": "QuoteCard",
    "chapter": "ending-ledger",
    "line": "The tower around it had been made extraordinary, one decision at a time.",
@@ -11136,19 +11163,19 @@
     "camera_path": {
      "keys": [
       {
-       "at": 0,
+       "at": 0.0,
        "scale": 1.02,
        "x": -1,
        "y": 0
       },
       {
-       "at": 2.47,
+       "at": 2.4,
        "scale": 1.12,
        "x": 2,
        "y": 1
       },
       {
-       "at": 4.84,
+       "at": 4.703,
        "scale": 1.2,
        "x": 4,
        "y": 0
@@ -11159,28 +11186,28 @@
      "text": "The tower around it had been made extraordinary,",
      "origin": "authored",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.89,
+     "out": 5.519,
      "zone": "lower"
     },
     "attribution": {
      "text": "GRENFELL INQUIRY",
      "reveal": [
-      0.05,
-      0.2
+      0.02,
+      0.12
      ],
-     "out": 4.89
+     "out": 5.519
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E11_END",
-   "start": 547.387,
-   "end": 552.113,
-   "duration_s": 4.726,
+   "start": 528.862,
+   "end": 534.001,
+   "duration_s": 5.139,
    "template": "EndCard",
    "chapter": "ending-ledger",
    "line": "",
@@ -11204,10 +11231,10 @@
      "title": "CHERNOBYL",
      "subline": "Next on Blueprint Error",
      "reveal": [
-      0.35,
-      0.75
+      0.05,
+      0.2
      ],
-     "out": 4.28
+     "out": 5.119
     }
    }
   }
