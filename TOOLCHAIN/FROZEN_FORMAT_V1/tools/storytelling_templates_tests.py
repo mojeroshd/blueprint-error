@@ -313,10 +313,13 @@ class Parity(unittest.TestCase):
         asset["asset"] = {"file": "x.jpg"}
         events = copy.deepcopy(CAST)
         events["props"]["diagram"] = {"layout": "chain"}
-        res = node(LAYOUT_JS, str(SRC / "layout.mjs"), json.dumps([bad_phrase, asset, events]))
+        blank = copy.deepcopy(CAST)
+        blank["props"]["members"][0]["name"] = "  "
+        res = node(LAYOUT_JS, str(SRC / "layout.mjs"), json.dumps([bad_phrase, asset, events, blank]))
         self.assertIn("never guessed", res[0]["error"])
         self.assertIn("takes no shot asset", res[1]["error"])
         self.assertIn("event layer", res[2]["error"])
+        self.assertIn("member 0 name missing text", res[3]["error"])
 
     def test_spec_parity_judges_story_labels(self):
         import spec_parity_check as spc

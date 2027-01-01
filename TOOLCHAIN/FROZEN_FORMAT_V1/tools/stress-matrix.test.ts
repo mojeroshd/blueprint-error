@@ -48,13 +48,14 @@ fs.writeFileSync(entry, `
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 export * from ${JSON.stringify(path.join(SRC, 'index.ts'))};
-export * as story from ${JSON.stringify(path.join(ST, 'index.ts'))};
+${STORY_TEMPLATES.map((t) => `export * as ${t} from ${JSON.stringify(path.join(ST, t + '.tsx'))};`).join('\n')}
+export * as motion from ${JSON.stringify(path.join(ST, 'motion.ts'))};
 export { React, renderToString };
 `);
 const { mod: lib0 } = await importTs(NM, entry, { shims: { remotion: shim } });
 // Template painters (TEMPLATES) from the library entry; schemas, default
-// props and motion presets from the storytelling registry.
-const lib: any = { ...lib0.story, TEMPLATES: lib0.TEMPLATES, React: lib0.React, renderToString: lib0.renderToString };
+// props from each template file, motion presets from ./motion.ts.
+const lib: any = { ...Object.assign({}, ...STORY_TEMPLATES.map((t) => lib0[t])), ...lib0.motion, TEMPLATES: lib0.TEMPLATES, React: lib0.React, renderToString: lib0.renderToString };
 const SCHEMA: Record<string, any> = {
   DossierCastGrid: lib.dossierCastGridSchema, PrimaryArtifactCard: lib.primaryArtifactCardSchema,
   FlowNetworkDiagram: lib.flowNetworkDiagramSchema, MapLocationZoom: lib.mapLocationZoomSchema, CodeSpecTerminal: lib.codeSpecTerminalSchema,

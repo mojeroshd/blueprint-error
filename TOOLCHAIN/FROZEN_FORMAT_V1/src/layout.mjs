@@ -5122,6 +5122,11 @@ function layoutStoryShot(shot, ctx, elements, L, credit) {
   if (tpl === 'DossierCastGrid') {
     if (!p.title) throw new LimitError(`${sid}: DossierCastGrid requires props.title`);
     if (!p.source) throw new LimitError(`${sid}: DossierCastGrid requires props.source (the attribution line; portrait credits go here)`);
+    // A blank member name refuses here as it does in the schema and the
+    // validator (never a nameless card with a guessed monogram).
+    (Array.isArray(p.members) ? p.members : []).forEach((m, i) => {
+      if (typeof m?.name !== 'string' || !m.name.trim()) throw new LimitError(`${sid}: DossierCastGrid member ${i} name missing text`);
+    });
     geometry = STORY_GEOMETRY.dossierGeometry(p, env, L);
     const n = p.members.length;
     for (const k of ['revealDelay', 'staggerFrames']) frameCue(p[k], k);
