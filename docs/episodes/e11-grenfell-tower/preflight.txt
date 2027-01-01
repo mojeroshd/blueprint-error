@@ -1,5 +1,3 @@
-[ WARN:0@49.135] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@49.680] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 81abd6f2c6d8…)
 preflight: face stage enumerated 133 backing asset(s) before layout (6 face(s) recorded)
 preflight: validator PASS
@@ -56,17 +54,12 @@ preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified a
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=pass, first_reveal=pass)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
-preflight: spec-parity ADVISORY FAIL: 1 divergence(s) (episode 11 >= 2):
-  - E11_106 (PrimaryArtifactCard): manifest element (kind 'story-label', role 'publication') carries text 'The Publication' that no carried display field declares — rendered but undeclared (spec parity, programme item (h))
-preflight: continuing — the spec-parity findings are recorded in the preflight record as advisory, not blocking
-preflight: spec-parity FINDINGS (1 divergence(s) on a pre-2 packet — recorded, not a refusal):
-  - E11_106 (PrimaryArtifactCard): manifest element (kind 'story-label', role 'publication') carries text 'The Publication' that no carried display field declares — rendered but undeclared (spec parity, programme item (h))
+preflight: spec-parity PASS (929 field(s)/element(s) judged, no divergence)
 preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 0.0%)
 preflight: stills pack PASS
-preflight: face-overlap PASS (139 backed shot(s), 5 protected face(s), 0 adjudicated, 43 review record(s), 0 glance record(s))
+preflight: face-overlap PASS (140 backed shot(s), 5 protected face(s), 0 adjudicated, 43 review record(s), 0 glance record(s))
 preflight: zoom-framing PASS (0 engaged shot(s), 133 photo carrier(s) recorded)
 preflight: endcard ADVISORY INCOMPLETE: None
 preflight: endcard INCOMPLETE (state INCOMPLETE, 45 titled card(s))
-preflight: audio-denylist PASS (8 audio file(s) hashed, 0 banned)
-preflight record -> stage2/preflight-record.json (150 probes bound; shotlist 85dfd3d41b4c…)
-preflight: ADVISORY layers recorded: spec_parity=FAIL (1 finding(s)) — reported, not blocking
+preflight: audio-denylist PASS (7 audio file(s) hashed, 0 banned)
+preflight record -> /home/hatch/workspace/blueprint-error-work/e11-grenfell-tower/stage2/preflight-record.json (150 probes bound; shotlist 968eb987335f…)

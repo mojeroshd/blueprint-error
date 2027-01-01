@@ -1,7 +1,7 @@
 {
  "episode": "E11",
  "title": "One Fridge Fire. A Whole Tower Lost",
- "version": "stage2-shotlist-pass1-validator-fix-2027-01-01",
+ "version": "stage2-shotlist-pass2-2027-01-01",
  "total_s": 552.113,
  "orientation": {
   "left": "INSIDE",
@@ -492,7 +492,7 @@
       "lon": -0.214,
       "lat": 51.514,
       "zoom": 16,
-      "date": "14 June 2017",
+      "date": "June 14, 2017",
       "caption": "Grenfell Tower.",
       "pinTone": "crimson"
      }
@@ -901,7 +901,7 @@
      }
     },
     "label": {
-     "text": "PEOPLE DIED",
+     "text": "PEOPLE DIED, INCLUDING 18 CHILDREN",
      "reveal": [
       0.97,
       1.07
@@ -1464,7 +1464,7 @@
    "asset_id": null,
    "credit": null,
    "props": {
-    "source": "Grenfell Tower Inquiry",
+    "source": "Grenfell Inquiry Phase 1/2",
     "title": {
      "text": "COMPARTMENTATION",
      "reveal": [
@@ -1483,7 +1483,7 @@
      "member": {
       "label": "COMPARTMENTATION",
       "profile": "slab",
-      "source": "Grenfell Tower Inquiry Phase 1/2 wall build-up"
+      "source": "Grenfell Inquiry Phase 1/2"
      },
      "orientation": {
       "left": "INSIDE",
@@ -1634,7 +1634,7 @@
      ]
     },
     "quote": {
-     "text": "Everyone else was told to stay put.",
+     "text": "evacuation",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -1642,14 +1642,6 @@
      ],
      "out": 3.03,
      "zone": "lower"
-    },
-    "attribution": {
-     "text": "GRENFELL INQUIRY",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 3.03
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
@@ -2198,7 +2190,7 @@
    "props": {
     "kicker": "The refurbishment",
     "title": "Who held the wall",
-    "layout": "grid",
+    "layout": "sequential",
     "members": [
      {
       "name": "RBKC",
@@ -2219,6 +2211,15 @@
       }
      },
      {
+      "name": "Studio E",
+      "role": "Architects",
+      "keyFact": "Designed the refurbishment",
+      "status": {
+       "label": "Design",
+       "tone": "neutral"
+      }
+     },
+     {
       "name": "Rydon",
       "role": "Main contractor",
       "keyFact": "Won with lower bid",
@@ -2228,11 +2229,11 @@
       }
      },
      {
-      "name": "Arconic",
-      "role": "Panel maker",
-      "keyFact": "Reynobond PE panels",
+      "name": "Harley",
+      "role": "Facade subcontractor",
+      "keyFact": "Handled the cladding",
       "status": {
-       "label": "Supplier",
+       "label": "Cladding",
        "tone": "crimson"
       }
      }
@@ -2531,7 +2532,7 @@
      "y": 0.45
     },
     "quote": {
-     "text": "The work added new windows,",
+     "text": "insulation",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -2539,14 +2540,6 @@
      ],
      "out": 3.27,
      "zone": "lower"
-    },
-    "attribution": {
-     "text": "INQUIRY",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 3.27
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
@@ -3293,7 +3286,7 @@
       "to": "arconic",
       "label": "ACM cassettes",
       "broken": true,
-      "warning": "Cheaper combustible core"
+      "warning": "Combustible PE core"
      }
     ],
     "layout": "auto",
@@ -3412,7 +3405,7 @@
    "asset_id": null,
    "credit": null,
    "props": {
-    "source": "Grenfell Tower Inquiry",
+    "source": "Grenfell Inquiry Phase 1/2",
     "title": {
      "text": "ACM PE CORE",
      "reveal": [
@@ -3431,7 +3424,7 @@
      "member": {
       "label": "ACM PE CORE",
       "profile": "slab",
-      "source": "Grenfell Tower Inquiry Phase 1/2 wall build-up"
+      "source": "Grenfell Inquiry Phase 1/2"
      },
      "orientation": {
       "left": "INSIDE",
@@ -3443,7 +3436,7 @@
      "stages": [
       {
        "phase": "load",
-       "label": "ALUMINIUM SKIN",
+       "label": "ALUMINUM SKIN",
        "at": 0.3
       },
       {
@@ -3824,7 +3817,7 @@
    "asset_id": null,
    "credit": null,
    "props": {
-    "source": "Grenfell Tower Inquiry",
+    "source": "Grenfell Inquiry Phase 1/2",
     "title": {
      "text": "VENTILATED CAVITY",
      "reveal": [
@@ -3843,7 +3836,7 @@
      "member": {
       "label": "VENTILATED CAVITY",
       "profile": "slab",
-      "source": "Grenfell Tower Inquiry Phase 1/2 wall build-up"
+      "source": "Grenfell Inquiry Phase 1/2"
      },
      "orientation": {
       "left": "INSIDE",
@@ -4092,7 +4085,7 @@
     },
     "card": {
      "title": "REYNOBOND 55 PE",
-     "subline": "ALUMINIUM AND POLYETHYLENE",
+     "subline": "ALUMINUM AND POLYETHYLENE",
      "reveal": [
       0.05,
       0.2
@@ -4863,7 +4856,7 @@
      ]
     },
     "quote": {
-     "text": "vertical",
+     "text": "window,",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -4940,7 +4933,7 @@
     },
     "card": {
      "title": "THE MORNING AFTER",
-     "subline": "14 JUNE 2017",
+     "subline": "JUNE 14, 2017",
      "reveal": [
       0.05,
       0.2
@@ -5270,7 +5263,7 @@
     },
     "card": {
      "title": "KNOWN SINCE 2005",
-     "subline": "CASSETTE FORM",
+     "subline": "GRENFELL INQUIRY",
      "reveal": [
       0.05,
       0.2
@@ -5587,7 +5580,7 @@
     },
     "card": {
      "title": "WITHHELD FROM SPECIFIERS",
-     "subline": "ARCONIC",
+     "subline": "GRENFELL INQUIRY",
      "reveal": [
       0.05,
       0.2
@@ -5745,7 +5738,7 @@
      ]
     },
     "card": {
-     "title": "WITHHELD FROM SPECIFIERS",
+     "title": "THE INFORMATION WITHHELD",
      "subline": "ARCONIC",
      "reveal": [
       0.05,
@@ -6576,7 +6569,7 @@
      ]
     },
     "quote": {
-     "text": "unrepresentative",
+     "text": "systems.",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -6584,14 +6577,6 @@
      ],
      "out": 3.75,
      "zone": "lower"
-    },
-    "attribution": {
-     "text": "INQUIRY",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 3.75
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
@@ -6844,7 +6829,7 @@
    "start": 333.15,
    "end": 337.39,
    "duration_s": 4.24,
-   "template": "CodeSpecTerminal",
+   "template": "QuoteCard",
    "chapter": "3-the-tests",
    "line": "A weak rule let these products through. For years, national Class zero, a small-scale test of surface spread of flame, was treated as a route to compliance for external walls.",
    "narration": {
@@ -6857,35 +6842,45 @@
      "E11_S034"
     ]
    },
-   "visual_kind": "document",
+   "visual_kind": "generated-card",
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": null,
    "asset_id": null,
    "credit": null,
    "props": {
-    "kicker": "The test that mattered",
-    "windowTitle": "BS 8414 / Class 0",
-    "variant": "spec",
-    "language": "spec",
-    "code": "Class 0: surface spread\nBS 8414: whole system\nAs-built wall: not tested",
-    "highlights": [
-     {
-      "line": 3,
-      "fromFrame": 60,
-      "match": "not tested",
-      "tone": "crimson",
-      "annotation": {
-       "label": "Gap",
-       "title": "Not tested",
-       "body": "No BS 8414 pass."
-      }
-     }
-    ],
-    "reveal": "lines",
-    "startFrame": 8,
-    "lineRevealFrames": 8,
-    "source": "Source: Grenfell Tower Inquiry Phase 2, 2024"
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "compliance",
+     "origin": "authored",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 3.94,
+     "zone": "lower"
+    },
+    "attribution": {
+     "text": "INQUIRY",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 3.94
+    },
+    "band_none": "typed quote is the evidence; no invented spec excerpt"
    }
   },
   {
@@ -7089,7 +7084,7 @@
      ]
     },
     "quote": {
-     "text": "A B S eighty-four fourteen test was different:",
+     "text": "it tested a whole wall system as built.",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -7735,7 +7730,7 @@
      "y": 0.45
     },
     "quote": {
-     "text": "campaigned",
+     "text": "Grenfell",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -7894,7 +7889,7 @@
      ]
     },
     "card": {
-     "title": "20 NOVEMBER 2016",
+     "title": "NOVEMBER 20, 2016",
      "subline": "THE WARNING",
      "reveal": [
       0.05,
@@ -7937,8 +7932,9 @@
     "highlightColor": "crimson",
     "highlightStartFrame": 45,
     "highlightDurationFrames": 60,
-    "timestamp": "20 Nov 2016",
-    "source": "Source: Grenfell Action Group, 20 Nov 2016; Inquiry Phase 2"
+    "timestamp": "Nov 20, 2016",
+    "source": "Source: Grenfell Action Group, Nov 20, 2016; Inquiry Phase 2",
+    "publication": "Grenfell Action Group"
    }
   },
   {
@@ -8088,7 +8084,7 @@
      ]
     },
     "card": {
-     "title": "20 NOVEMBER 2016",
+     "title": "ONLY A CATASTROPHE",
      "subline": "THE WARNING",
      "reveal": [
       0.05,
@@ -9215,7 +9211,7 @@
      "y": 0.45
     },
     "quote": {
-     "text": "firefighters",
+     "text": "contained",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -9223,14 +9219,6 @@
      ],
      "out": 2.15,
      "zone": "lower"
-    },
-    "attribution": {
-     "text": "INQUIRY",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 2.15
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
@@ -9888,7 +9876,7 @@
      "y": 0.45
     },
     "quote": {
-     "text": "responsibility",
+     "text": "construction",
      "origin": "authored",
      "reveal": [
       0.05,
