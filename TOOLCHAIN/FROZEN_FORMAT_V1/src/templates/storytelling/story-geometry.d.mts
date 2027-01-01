@@ -1,4 +1,5 @@
-// Types for story-geometry.mjs (storytelling shot templates, 2027-01-01).
+// Types for story-geometry.mjs (storytelling shot templates, 2027-01-01;
+// second set FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal).
 export const STORY_FPS: number;
 export type SpotlightCueLike = { fromFrame: number; index: number | null };
 export type CueState = { current: number | null; previous: number | null; since: number; hasCue: boolean };
@@ -14,4 +15,37 @@ export function targetEmphasis(active: number | null | undefined, i: number): nu
 export function cueEmphasis(state: CueState, i: number, t: number): number;
 export function effectiveCues(props: { spotlight?: SpotlightCueLike[]; activeIndex?: number | null }, memberCount: number): SpotlightCueLike[];
 export function lineSegments(lineText: string, lineStart: number, range: [number, number] | null): { text: string; start: number; end: number; hl: boolean }[];
-export function createStoryGeometry(deps: any): { dossierGeometry: (props: any, env: { width: number; height: number }, L?: any) => any; artifactGeometry: (props: any, env: { width: number; height: number }, L?: any) => any };
+// Second storytelling set (owner 2027-01-01).
+export type Pt = { x: number; y: number };
+export function cubicBezier(x1: number, y1: number, x2: number, y2: number): (x: number) => number;
+export const STORY_EASE: (x: number) => number;
+export function qAt(p0: Pt, c: Pt, p2: Pt, t: number): Pt;
+export function qTangent(p0: Pt, c: Pt, p2: Pt, t: number): Pt;
+export function flowTimeline(props: any): { startFrame: number; stepFrames: number; drawFrames: number; reveal: string; edgeStart: number[]; appear: Record<string, number>; end: number };
+export function flowActiveNode(props: any, tl: any, frame: number): string | null;
+export function mercator(lon: number, lat: number): Pt;
+export function unprojectLat(y: number): number;
+export function formatLatLon(lat: number, lon: number): string;
+export function mapTimeline(props: any): { intro: number; travel: number; hold: number; segs: { travelStart: number; arrive: number; holdEnd: number }[]; end: number };
+export function mapOverviewCamera(stops: any[], env: { width: number; height: number }): { c: Pt; zoom: number };
+export function mapFlyCamera(a: { c: Pt; zoom: number }, b: { c: Pt; zoom: number }, t: number, env: { width: number; height: number }): { c: Pt; zoom: number };
+export function mapCameraAt(props: any, frame: number, env: { width: number; height: number }): { c: Pt; zoom: number; current: number };
+export function mapToScreen(p: Pt, cam: { c: Pt; zoom: number }, env: { width: number; height: number }): Pt;
+export const CODE_LANGUAGES: string[];
+export type CodeTok = { text: string; kind: string };
+export function tokenizeCode(src: string, lang: string): CodeTok[];
+export function tokenizeCodeLine(line: string, lang: string, variant: string): CodeTok[];
+export function splitCodeTokens(toks: CodeTok[], start: number, end: number): (CodeTok & { inMatch: boolean })[];
+export function codeRows(code: string): { raw: string; indent: number; text: string }[];
+export function findCodeMatch(text: string, match: string | undefined): [number, number] | null;
+export function codeHighlightState(highlights: { fromFrame: number; toFrame?: number | null }[], frame: number): { active: number; last: number };
+export function codeScrollFor(row: number, n: number, visible: number): number;
+export function codeScrollAt(rowsOf: number[], n: number, visible: number, state: { active: number; last: number }, t: number): number;
+export function boxesIntersect(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }, tol?: number): boolean;
+export function createStoryGeometry(deps: any): {
+  dossierGeometry: (props: any, env: { width: number; height: number }, L?: any) => any;
+  artifactGeometry: (props: any, env: { width: number; height: number }, L?: any) => any;
+  flowGeometry: (props: any, env: { width: number; height: number }, L?: any) => any;
+  mapGeometry: (props: any, env: { width: number; height: number }, L?: any) => any;
+  codeGeometry: (props: any, env: { width: number; height: number }, L?: any) => any;
+};
