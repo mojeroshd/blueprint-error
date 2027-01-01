@@ -5356,9 +5356,23 @@ class D6StalenessWaiver(unittest.TestCase):
                  'is stale')]
 
     def waive_blocked(self, blocked):
-        return E._d6_waive_staleness(
-            blocked, self.entry, {'receipt': self.receipt},
-            self.record_path, 'fx-ep')
+        # Pin the clock: the fixture row expires on
+        # self.EXPIRES, so judging it against the wall clock
+        # made these tests fail once real time passed that
+        # date. The waiver path is judged as of the fixture
+        # day, same as waive().
+        import datetime
+        from unittest import mock
+        real = E._d6_register_waiver
+
+        def pinned(*a, **kw):
+            kw.setdefault('today', datetime.date(2026, 12, 3))
+            return real(*a, **kw)
+
+        with mock.patch.object(E, '_d6_register_waiver', pinned):
+            return E._d6_waive_staleness(
+                blocked, self.entry, {'receipt': self.receipt},
+                self.record_path, 'fx-ep')
 
     # -- positive ---------------------------------------------------
     def test_full_binding_waives(self):
