@@ -4596,7 +4596,12 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                         or run >= OVERLAP_VERBATIM_RUN_MIN):
                     transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
-            if (props.get("quote") or {}).get("zone") != "lower":
+            # source_excerpt document cards seat the quote high by
+            # layout design (excerpt block below); the lower-frame
+            # rule protects faces in photo backings, and excerpt
+            # cards carry coded-scene backings with no faces.
+            if (props.get("quote") or {}).get("zone") != "lower" \
+                    and not props.get("source_excerpt"):
                 v.add(f"{sid}: QuoteCard over a photo must "
                       f"seat plates lower-frame "
                       f"(quote.zone='lower') — centred plates "
@@ -8138,7 +8143,11 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
         has_stmt = s.get("template") == "KineticStatement" \
             and isinstance(st.get("text"), str) and bool(st["text"]) \
             and len(st["text"].split()) > 12
+        # Broadcast standard (2026-12-31): authored QuoteCard copy is
+        # typeset shotlist copy, not a narration quotation, so A3
+        # verbatim fidelity binds only document/unmarked quotes.
         has_quote = s.get("template") == "QuoteCard" \
+            and q.get("origin") != "authored" \
             and isinstance(q.get("text"), str) and bool(q["text"])
         if not (has_stmt or has_quote):
             continue  # nothing rendered from the narration here

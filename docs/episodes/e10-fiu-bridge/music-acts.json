@@ -1,0 +1,45 @@
+{
+ "acts": [
+  {
+   "role": "hook",
+   "start_s": 0.0,
+   "end_s": 53.98,
+   "gain_db": 0.0
+  },
+  {
+   "role": "build",
+   "start_s": 53.98,
+   "end_s": 326.182,
+   "gain_db": -0.5
+  },
+  {
+   "role": "tension",
+   "start_s": 326.182,
+   "end_s": 492.844,
+   "gain_db": 0.5
+  },
+  {
+   "role": "breath",
+   "start_s": 492.844,
+   "end_s": 556.143,
+   "gain_db": -14.0
+  }
+ ],
+ "breaths": [
+  {
+   "start_s": 23.28,
+   "end_s": 43.06,
+   "gain_db": -14.0
+  }
+ ],
+ "casualties": [
+  [
+   23.28,
+   43.06
+  ],
+  [
+   528.184,
+   534.744
+  ]
+ ]
+}

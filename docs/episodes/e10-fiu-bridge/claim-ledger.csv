@@ -9,7 +9,7 @@ C07,"Nonredundant single load path; FIGG used redundancy factor 1.00, AASHTO rec
 C08,"Parties: FIU owner/LAP local agency, FDOT oversight, MCM design-build, FIGG designer/EOR, Bolton Perez CEI, Louis Berger peer reviewer",confirmed,s1.3.1 pp.6-7; s1.5,
 C09,"FIGG design models used <1000 kips interface shear demand at 11/12; its longitudinal completed-bridge model about 2000 kips, not used, no rationale",confirmed,"s2.3.3.1 pp.76-78, Fig.27",1000;2000;11;12
 C10,FHWA postcollapse demand at 11/12 about 1806-1846 kips across 4 models (narration approx 1835); FIGG underestimated by about 850 kips / 46 percent; demand nearly twice design,confirmed,Table 6 p.77; s2.3.3.2 p.78; Exec Summary p.xv,1835;850;46
-C11,"Capacity overestimate: Pc used 1.25 upper-bound factor instead of lower-bound investigation (0.90 recommended, FHWA check 1.0) and counted transient pedestrian load as permanent; capacity overestimated about 25 percent",confirmed,s1.8.1.2 pp.45-46; s2.3.2.2 pp.73-74; Finding 7 p.100,1.25;0.90;25
+C11,"Capacity overestimate: Pc used 1.25 upper-bound factor instead of lower-bound investigation (0.90 recommended, FHWA check 1.0) and counted transient pedestrian load as permanent; capacity overestimated about 25 percent (index real 100 vs credited 125)",confirmed,s1.8.1.2 pp.45-46; s2.3.2.2 pp.73-74; Finding 7 p.100,1.25;0.90;25;100;125
 C12,Only 8 size-7 rebars / 4.8 sq in across 11/12 interface; corrected example needed about 13 additional sq in,confirmed,s2.3.3.2 pp.79-80,8;7;4.8;13
 C13,Node contained 4 hollow vertical pipe sleeves + horizontal drain pipe voids weakening it,confirmed,s1.6.3 p.23; Finding 14 p.101,4
 C14,"Even roughened to 0.25 in amplitude cold joint, node 11/12 lacked sufficient capacity; plans inconsistently specified roughening",confirmed,Findings 5-6 p.100; s1.6.2.2 p.22,0.25
@@ -23,7 +23,7 @@ C21,Concrete and steel materials not a factor; jack operating as expected,confir
 C22,"Mar 10 SPMT move finished 12:30 p.m., road fully closed for move; members 2 and 11 detensioned after placement, cracking grew significantly",confirmed,s1.6.4-1.6.5 pp.28-32; s1.7.2 pp.34-35; s2.6.1 p.92,10;2;11
 C23,"Mar 12 4:51 p.m. MCM emailed FIGG 16 photos incl 2 of node 11/12, some cracks rather large and of concern, asked advice",confirmed,s1.7.2 p.35,12;16;2
 C24,Mar 13 9:45 a.m. FIGG: We do not see this as a safety issue; 4:13 p.m. EOR voicemail to FDOT no issue/not concerned; 5:18 p.m. confirmed not a safety issue,confirmed,Table 2 p.36; s1.7.2 p.35,13
-C25,"Acceptable crack width about 0.016 in; FIU structural cracks more than 40 times larger, indicating severe yielding / possible fracture",confirmed,s1.7 p.33; s2.6.1 pp.92-93; s2.6.3 p.97,0.016;40
+C25,"Acceptable crack width about 0.016 in; FIU structural cracks more than 40 times larger (>0.64 in), indicating severe yielding / possible fracture",confirmed,s1.7 p.33; s2.6.1 pp.92-93; s2.6.3 p.97,0.016;40;0.64
 C26,"Mar 15 about 8 a.m. EOR viewed cracks, said more significant in person than photographs (Bolton Perez minutes); 9 a.m. meeting FIGG: no safety concern re cracks/minor spalls",confirmed,s1.7.3 pp.36-37; Table 2 p.36,15;8;9
 C27,"Retensioning member 11: two PT rods to 280 kips each in 50-kip increments, 560000 lb total",confirmed,s1.7.4 pp.38-39,11;280;50;560000
 C28,"EOR said retensioning returns to pre-existing condition, not design change, so no independent peer review; NTSB: it was design change requiring peer review + sign/seal",confirmed,s1.7.4 p.39; s2.6.2.1 pp.94-95; Finding 21 p.101,

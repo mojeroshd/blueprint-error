@@ -1,0 +1,11 @@
+{
+ "schema": "timeledger.voice-hygiene.v1",
+ "check": "voice-lock",
+ "verdict": "PASS",
+ "lock": {
+  "voice": "Charon",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Investigative, conversational"
+ },
+ "problems": []
+}

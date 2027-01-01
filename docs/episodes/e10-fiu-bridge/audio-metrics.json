@@ -1,18 +1,18 @@
 {
- "film_seconds": 581.741,
+ "film_seconds": 556.143,
  "narration_words": 1514,
  "voice": "Charon",
  "model": "gemini-3.8-flash-tts",
  "seam": [
-  245.239,
-  246.839
+  272.802,
+  274.402
  ],
  "music_track": "EBB-Density-and-Time",
  "music_rel_db": -21.0,
- "shots": 143,
+ "music_acts": 4,
+ "sfx_cues": 0,
+ "vo_chain": "vo-chain@1 whole-vo",
+ "shots": 153,
  "cues": 61,
- "assets": 131,
- "master_lufs": -14.5,
- "master_true_peak_dbtp": -2.21,
- "audio_fix": "2026-12-30 para4 + para7-8 regenerated Charon segments spliced; Feb13/Feb24 wording clarified"
+ "assets": 144
 }

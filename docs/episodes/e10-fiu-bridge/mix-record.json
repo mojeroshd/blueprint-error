@@ -1,0 +1,89 @@
+{
+ "sfx_cues": [],
+ "sfx_note": "no slap/shutter/chapter-cut SFX; narration + acts bed only",
+ "vo_chain": {
+  "schema": "timeledger.voice-hygiene.v1",
+  "check": "vo-chain",
+  "chain": "vo-chain@1",
+  "applied_to": "whole-vo",
+  "filter": "[0:a]highpass=f=80,equalizer=f=200:t=q:w=1.0:g=-2.0,equalizer=f=3000:t=q:w=1.2:g=2.0[vo];[1:a]volume=-62.0dB[rt];[vo][rt]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.5:LRA=11[out]",
+  "highpass_hz": 80,
+  "eq": [
+   [
+    200,
+    1.0,
+    -2.0
+   ],
+   [
+    3000,
+    1.2,
+    2.0
+   ]
+  ],
+  "room_tone_dbfs": -62.0,
+  "loudness_lufs": -16.0,
+  "input_sha256": "0c37b42e66cf7ecb3cc5ac00054fcd383f4d970f7884993c6b768c53b5836840",
+  "output_sha256": "abea9b2809ec4ef27bd0647806f409c3bb82f41e065be4a876e9c998269a9337"
+ },
+ "voice_lock": {
+  "schema": "timeledger.voice-hygiene.v1",
+  "check": "voice-lock",
+  "verdict": "PASS",
+  "lock": {
+   "voice": "Charon",
+   "model": "gemini-3.8-flash-tts",
+   "style": "Investigative, conversational"
+  },
+  "problems": []
+ },
+ "music_acts": {
+  "acts": [
+   {
+    "role": "hook",
+    "start_s": 0.0,
+    "end_s": 53.98,
+    "gain_db": 0.0
+   },
+   {
+    "role": "build",
+    "start_s": 53.98,
+    "end_s": 326.182,
+    "gain_db": -0.5
+   },
+   {
+    "role": "tension",
+    "start_s": 326.182,
+    "end_s": 492.844,
+    "gain_db": 0.5
+   },
+   {
+    "role": "breath",
+    "start_s": 492.844,
+    "end_s": 556.143,
+    "gain_db": -14.0
+   }
+  ],
+  "breaths": [
+   {
+    "start_s": 23.28,
+    "end_s": 43.06,
+    "gain_db": -14.0
+   }
+  ],
+  "casualties": [
+   [
+    23.28,
+    43.06
+   ],
+   [
+    528.184,
+    534.744
+   ]
+  ]
+ },
+ "bed_record": "audio/bed-record.json",
+ "rel_db": -21.0,
+ "audio_master_sha256": "86a9f113dfc39ad2fbdbee1d923f14a9f5ccc3d1d3e4ca6a9f047910fad6ccdf",
+ "master_lufs": -14.5,
+ "mix": "PRE 6.6 limiter 0.55 POST 1.1"
+}

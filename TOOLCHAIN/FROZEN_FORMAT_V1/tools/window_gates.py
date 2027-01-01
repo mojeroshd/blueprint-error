@@ -232,6 +232,21 @@ def _prop_windows(shot):
                 out.append({"texts": [t for _k, t, _c in entries],
                             "entries": entries, "reveal": rev,
                             "out": float(d["out"])})
+    # Document source_excerpt (S23 typed-quote + source chip):
+    # each excerpt line and the citation ride the excerpt's own
+    # {reveal, out} window, judged by the same hold rule.
+    ex = (shot.get("props") or {}).get("source_excerpt") or {}
+    if ex.get("lines"):
+        rev = ex.get("reveal") or [0.35, 0.65]
+        entries = [("lines", t, {"excerpt"}) for t in ex["lines"]
+                   if isinstance(t, str) and t.strip()]
+        if ex.get("citation"):
+            entries.append(("citation", ex["citation"],
+                            {"excerpt-citation"}))
+        if entries and isinstance(ex.get("out"), (int, float)):
+            out.append({"texts": [t for _k, t, _c in entries],
+                        "entries": entries, "reveal": rev,
+                        "out": float(ex["out"])})
     # Hero diagram node text (scene-as-event): each node's
     # window is its step beat to the diagram out; title rides
     # the first step. Judged by the same hold rule.

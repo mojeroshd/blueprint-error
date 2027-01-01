@@ -1,0 +1,24 @@
+{
+ "schema": "timeledger.voice-hygiene.v1",
+ "check": "vo-chain",
+ "chain": "vo-chain@1",
+ "applied_to": "whole-vo",
+ "filter": "[0:a]highpass=f=80,equalizer=f=200:t=q:w=1.0:g=-2.0,equalizer=f=3000:t=q:w=1.2:g=2.0[vo];[1:a]volume=-62.0dB[rt];[vo][rt]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16.0:TP=-1.5:LRA=11[out]",
+ "highpass_hz": 80,
+ "eq": [
+  [
+   200,
+   1.0,
+   -2.0
+  ],
+  [
+   3000,
+   1.2,
+   2.0
+  ]
+ ],
+ "room_tone_dbfs": -62.0,
+ "loudness_lufs": -16.0,
+ "input_sha256": "0c37b42e66cf7ecb3cc5ac00054fcd383f4d970f7884993c6b768c53b5836840",
+ "output_sha256": "abea9b2809ec4ef27bd0647806f409c3bb82f41e065be4a876e9c998269a9337"
+}

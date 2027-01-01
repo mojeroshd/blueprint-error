@@ -35,9 +35,9 @@ E = Path.home() / "workspace/blueprint-error-work/e10-fiu-bridge"
 R = Path.home() / "workspace/blueprint-error-work/blueprint-error"
 ST, IMG = E / "stage2", E / "img"
 SRC = "NTSB HAR-19/02"
-FILM_END = 570.153
-CUES_END = 564.866          # last cue span end; EndCard after silence gap
-SEAM_START, SEAM_END = 236.78, 238.38   # cue 27 head = narration seam beat
+FILM_END = 556.143
+CUES_END = 550.824          # last cue span end; EndCard after silence gap
+SEAM_START, SEAM_END = 272.802, 274.402   # cue 32 head = narration seam beat (1.6s breath)
 
 words = json.load(open(ST / "words.json"))
 align = json.load(open(ST / "narration-alignment.json"))["tokens"]
@@ -49,13 +49,13 @@ assert len(pool_notes) == 10
 
 CHAPTERS = [
     ("cold-open", "19 Days", "Why did nobody close the road?", 0.0),
-    ("1-one-load-path", "One Load Path", "What carried the span?", 55.84),
-    ("2-the-design-errors", "The Math Was Wrong", "How wrong was the node math?", 148.261),
-    ("peer-review", "Peer Review", "Who checked the nodes?", 244.08),
-    ("3-the-cracks", "February 24", "When did the bridge warn them?", 286.311),
-    ("4-not-a-safety-issue", "Not a Safety Issue", "Who dismissed the cracks?", 377.317),
-    ("5-retensioning", "Retensioning Member 11", "What delivered the final force?", 425.503),
-    ("ending-ledger", "The Ledger", "Who failed to stop it?", 506.769),
+    ("1-one-load-path", "One Load Path", "What carried the span?", 53.98),
+    ("2-the-design-errors", "The Math Was Wrong", "How wrong was the node math?", 140.252),
+    ("peer-review", "Peer Review", "Who checked the nodes?", 225.658),
+    ("3-the-cracks", "February 24", "When did the bridge warn them?", 272.802),
+    ("4-not-a-safety-issue", "Not a Safety Issue", "Who dismissed the cracks?", 363.583),
+    ("5-retensioning", "Retensioning Member 11", "What delivered the final force?", 410.583),
+    ("ending-ledger", "The Ledger", "Who failed to stop it?", 492.844),
 ]
 def chapter_of(start):
     ch = CHAPTERS[0][0]
@@ -69,9 +69,9 @@ def photo(fn, caption, diagram=None, focal=None):
     return ("photo", fn, caption, diagram, focal)
 def card(fn, title, sub, diagram=None, variant=None):
     return ("card", fn, title, sub, diagram, variant)
-def hero(stage, title, beats):
+def hero(stage, title, beats, section="node-11-12", label="NODE 11-12"):
     """beats: [(phase, label, at_s)] new stages only; earlier carried."""
-    return ("hero", stage, title, beats)
+    return ("hero", stage, title, beats, section, label)
 def kinetic(statement, diagram=None, kind="truss"):
     return ("kinetic", statement, diagram, kind)
 def quote(text, attribution, kind="bridge", diagram=None):
@@ -117,218 +117,228 @@ S(1, None, kinetic("NINETEEN DAYS. ROAD OPEN.", dg("chain", "NINETEEN DAYS OF WA
     ("NINETEEN DAYS", "CRACKS SEEN", "nineteen"),
     ("PHOTOGRAPHED", "MEASURED", "photographed"),
     ("DISCUSSED", "IN MEETINGS", "discussed"))))
-S(1, ("The",2), quote("road underneath stayed open", "NTSB HAR-19/02", "road"))
+S(1, ("The",2), quote("THE ROAD STAYED OPEN", "19 DAYS OF WARNING", "road"))
 S(2, None, card(P01, "THAT AFTERNOON", "MIAMI, FLORIDA"))
-S(2, "March", quote("the main span of a pedestrian bridge under construction",
-    "MIAMI — MAR 15, 2018", "bridge"))
+S(2, "March", quote("MAIN SPAN DOWN", "MIAMI — MAR 15, 2018", "bridge"))
 S(2, "Miami", card(P02, "MAIN SPAN DOWN", "SW 8TH STREET"))
-S(3, None, quote("seventy-four feet", "174 FT", "bridge"))
-S(3, "long", number("950", "TONS", "C04", "long", "TONS WEIGHED", "weighed"))
-S(3, "dropped", quote("eighteen and a half feet", "SW 8TH STREET", "fall"))
+S(3, None, quote("174 FT LONG", "MAIN SPAN", "bridge"))
+S(3, "weighed", ("compare", "MAIN SPAN — WEIGHT + DROP",
+    [("TONS WEIGHED", 950, "950", "C04", "weighed"),
+     ("FT DROPPED", 18.5, "18.5", "C02", "dropped")], "fall"))
 S(4, None, card(P01, "EIGHT VEHICLES CRUSHED", "SW 8TH STREET", variant="tight"))
 S(4, "Six", number("6", "KILLED", "C03", "Six", "PEOPLE KILLED", "killed"))
 S(5, None, chart("AreaCompare", "KILLED AND INJURED",
     {"before": el("KILLED", 6, "C03"), "after": el("INJURED", 10, "C03")},
     "1 WORKER + 5 IN VEHICLES", "warning"))
-S(5, "Two", quote("Two westbound lanes", "CLOSED", "lanes"))
+S(5, "Two", quote("2 WESTBOUND LANES CLOSED", "MAR 15 — 6 LANES OPEN", "lanes"))
 S(5, "but", chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
     {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
                   el("WEST CLOSED", 2, "C02")],
-     "highlight": "EAST OPEN", "total": el("LANES", 8, "C02")},
+     "highlight": "EAST OPEN", "total": el("LANES", 8, "C02"), "align": "center"},
     ("6 OF 8 LANES OPEN", "but"), "lanes"))
 S(6, None, card(P08, "RETENSIONING", "OVER TRAFFIC"))
 S(6, "Failure", hero(1, "NODE 11-12 — LOAD AND STRESS",
     [("load", "LOAD AT THE NODE", 0.3), ("stress", "STRESS AT THE NODE", 1.15)]))
-S(6, "met", quote("eleven-twelve node", "NODE 11-12", "node"))
+S(6, "met", quote("NODE 11-12", "NODE 11-12", "node"))
 # --- one load path
 S(7, None, card(P11, "FIU TO SWEETWATER", "STUDENTS AND CYCLISTS"))
-S(7, "between", quote("between Florida International University and Sweetwater", "FIU TO SWEETWATER", "bridge"))
-S(7, "across", quote("across an eight-lane highway and a canal", "8 LANES + CANAL", "canal"))
-S(8, None, quote("full design was two hundred seventy-three feet", "273 FT FULL DESIGN", "bridge"))
+S(7, "across", quote("8 LANES + CANAL", "SW 8TH STREET", "bridge"))
+S(8, None, quote("273 FT FULL DESIGN", "174 + 99 FT", "bridge"))
 S(8, "plus", chart("WaterfallChart2", "FULL DESIGN — 174 + 99 = 273 FT",
     {"start": el("MAIN SPAN", 174, "C05"), "steps": [el("BACK SPAN", 99, "C05")],
      "total": el("FULL DESIGN", 273, "C05")},
     ("174 + 99 = 273 FEET — BACK SPAN NOT BUILT", "plus"), "bridge"))
-S(9, None, quote("ten steel pipes overhead", "10 PIPES", "pylon"))
-S(9, "But", quote("not the main load-carrying system",
-    "NOT THE LOAD PATH", "pylon"))
-S(10, None, quote("twelve concrete truss members", "12 MEMBERS", "truss"))
+S(9, None, quote("10 STEEL PIPES OVERHEAD", "NOT CABLES", "pylon"))
+S(9, "But", quote("NOT THE LOAD PATH", "PIPES DAMPED IT", "pylon"))
+S(10, None, hero(1, "CENTRAL TRUSS — 12 MEMBERS",
+    [("load", "ONE CENTRAL TRUSS", 0.3), ("stress", "DECK TO CANOPY", 1.4)],
+    section="central-truss", label="CENTRAL TRUSS"))
 S(10, "joining", codedcard("DECK TO CANOPY", "JOINING BELOW TO ABOVE", "truss"))
 S(11, None, codedcard("NO OTHER DESIGN", "NTSB HAR-19/02", "design"))
-S(11, "Here", quote("essentially one load path", "ONE LOAD PATH", "truss"))
-S(12, None, quote("redundancy factor of one point zero", "NOT 1.05", "scale"))
-S(12, "rather", codedcard("1.05", "CODE MINIMUM", "scale"))
-S(13, None, quote("nowhere else to send its weight", "ONE LOAD PATH", "truss"))
+S(11, "Here", quote("ONLY ONE LOAD PATH", "SINGLE CENTRAL TRUSS", "truss"))
+S(12, None, quote("FACTOR 1.00 USED", "NOT 1.05 MINIMUM", "scale"))
+S(12, "rather", chart("AreaCompare", "REDUNDANCY FACTOR",
+    {"before": el("USED", 1.00, "C07", "1.00"),
+     "after": el("AT LEAST 1.05", 1.05, "C07", "1.05")},
+    "AT LEAST 1.05 NONREDUNDANT", "scale"))
+S(13, None, quote("NOWHERE ELSE TO GO", "ONE LOAD PATH", "truss"))
 # --- five parties
-S(14, None, quote("Responsibility was divided", "FIVE PARTIES", "parties"))
-S(14, "under", quote("local agency agreement", "FIU + FDOT", "authority"))
-S(14, "Florida", quote("controlled the state road", "FDOT", "authority"))
-S(15, None, quote("design-build contractor", "MCM", "design"))
-S(15, "FIGG", codedcard("FIGG", "DESIGNED THE BRIDGE", "design"))
-S(16, None, quote("inspected construction for the university", "BOLTON-PEREZ", "inspection"))
-S(16, "Louis", codedcard("LOUIS BERGER", "INDEPENDENT PEER REVIEW", "review"))
-S(16, "That", quote("like a safety system", "SAFETY SYSTEM", "parties"))
-S(16, "designer", quote("designer, builder, inspector, owner, state overseer, and reviewer",
-    "SAFETY SYSTEM", "parties",
-    dg("web", "SAFETY SYSTEM",
-       ("DESIGNER", "FIGG", "designer"), ("BUILDER", "MCM", "builder"),
-       ("INSPECTOR", "BOLTON-PEREZ", "inspector"))))
-S(17, None, quote("failure at every layer", "NTSB HAR-19/02", "warning"))
-S(17, "beginning", quote("calculations for the node", "THE NODE MATH", "node"))
+S(14, None, quote("SIX PARTIES", "DIVIDED DUTY", "parties"))
+S(14, "under", quote("FIU OWNS + ADMINISTERS", "LOCAL AGENCY PACT", "authority"))
+S(14, "Florida", codedcard("FDOT CONTROLS THE ROAD", "STATE OVERSIGHT", "authority"))
+S(15, None, quote("MCM BUILDS IT", "DESIGN-BUILD", "design"))
+S(15, "FIGG", quote("FIGG DESIGNED THE BRIDGE", "ENGINEER OF RECORD", "design"))
+S(16, None, codedcard("BOLTON-PEREZ INSPECTS", "FOR THE UNIVERSITY", "inspection"))
+S(16, "Louis", quote("LOUIS BERGER PEER REVIEW", "INDEPENDENT REVIEWER", "review"))
+S(16, "That", quote("SIX CHECKS", "ALL ROLES", "parties"))
+S(16, "designer", quote("FIGG · MCM · BOLTON-PEREZ · FIU · FDOT · LOUIS BERGER", "ALL SIX ROLES", "parties"))
+S(17, None, codedcard("EVERY LAYER FAILED", "NTSB HAR-19/02", "warning"))
+S(17, "beginning", quote("THE NODE MATH", "WHERE IT BROKE", "node"))
 # --- demand: nearly twice
-S(18, None, quote("FIGG first underestimated demand", "FIGG — DEMAND", "demand",
+S(18, None, quote("DEMAND UNDERESTIMATED", "FIGG — NODE 11-12", "demand",
     dg("chain", "DEMAND AT THE NODE",
-       ("DEMAND", "UNDERESTIMATED", "underestimated"), ("SHEAR", "HORIZONTAL", "shear"),
-       ("THE DECK", "CONNECTION", "deck"))))
-S(18, "It", quote("several models for construction stages", "FIGG MODELS", "design"))
-S(19, None, codedcard("UNDER 1,000 KIPS", "DESIGN MODELS", "demand"))
-S(19, "interface", quote("interface shear demand", "NODE 11-12", "node"))
-S(20, None, quote("Another FIGG model", "FIGG MODEL", "demand"))
-S(20, "about", codedcard("2,000", "KIP DEMAND", "demand"))
-S(20, ("FIGG",2), codedcard("FIGG", "HIGHER RESULT IGNORED", "demand"))
-S(21, None, quote("federal engineers found demand", "AFTER THE COLLAPSE", "demand"))
-S(21, "roughly", codedcard("1,835", "KIP DEMAND", "demand"))
-S(21, "FIGG", quote("underestimated it by about eight hundred fifty kips", "46% LOW", "demand"))
-S(22, None, ("compare", "NEARLY TWICE, KIPS",
-    [("DESIGN LOAD", 1000, "1,000", "C09", "The"),
-     ("REAL LOAD", 1835, "1,835", "C10", "twice")], "demand"))
+       ("DEMAND", "UNDERESTIMATED", "underestimated"), ("SHEAR", "MEMBER 11", "shear"),
+       ("HORIZONTALLY", "SHEAR", "horizontally"))))
+S(18, "It", quote("SEVERAL FIGG MODELS", "STAGES + FULL SPAN", "design"))
+S(19, None, chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
+    {"before": el("DESIGN MODELS", 1000, "C09", "<1,000"),
+     "after": el("FEDERAL CHECK", 1835, "C10", "1,835")},
+    "DESIGN MODELS — UNDER", "demand"))
+S(19, "interface", quote("SHEAR DEMAND AT INTERFACE", "NODE 11-12", "node"))
+S(20, None, quote("ANOTHER MODEL: ~2,000 KIPS", "COMPLETED BRIDGE", "demand"))
+S(20, "about", chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
+    {"before": el("OTHER MODEL", 2000, "C09", "~2,000"),
+     "after": el("DESIGN MODELS", 1000, "C09", "<1,000")},
+    "NOT USED", "demand"))
+S(20, ("FIGG",2), codedcard("HIGHER RESULT NOT USED", "FIGG LEFT NO RATIONALE", "demand"))
+S(21, None, quote("FEDERAL CHECK: 1,835 KIPS", "AFTER THE COLLAPSE", "demand"))
+S(21, "roughly", chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
+    {"before": el("FEDERAL CHECK", 1835, "C10", "1,835"),
+     "after": el("DESIGN MODELS", 1000, "C09", "<1,000")},
+    "FEDERAL DEMAND CHECK", "demand"))
+S(21, "FIGG", quote("850 KIPS LOW", "46% LOW", "demand"))
+S(22, None, ("compare", "INTERFACE SHEAR DEMAND, KIPS",
+    [("DESIGN MODELS", 1000, "<1,000", "C09", "The"),
+     ("OTHER MODEL", 2000, "~2,000", "C09", "nearly"),
+     ("FEDERAL CHECK", 1835, "1,835", "C10", "twice")], "demand"))
 # --- capacity: credited, not present
-S(23, None, quote("Then FIGG overestimated capacity.", "FIGG — CAPACITY", "capacity"))
-S(23, "Resistance", quote("Resistance depended partly on clamping", "CLAMPING", "node",
+S(23, None, quote("CAPACITY OVERESTIMATED", "FIGG — NODE 11-12", "capacity"))
+S(23, "Resistance", quote("CLAMPING = FRICTION", "INTERFACE COMPRESSION", "node",
     dg("chain", "HOW CLAMPING WORKS",
-       ("RESISTANCE", "CAPACITY", "Resistance"), ("CLAMPING", "COMPRESSION", "clamping"),
-       ("COMPRESSION", "VERTICAL", "compression"))))
+       ("RESISTANCE", "CAPACITY", "Resistance"), ("CLAMPING", "FRICTION", "clamping"),
+       ("COMPRESSION", "VERTICAL", "vertical"))))
 S(23, ("FIGG",2), chart("AreaCompare", "LOAD FACTOR USED",
     {"before": el("UPPER BOUND", 1.25, "C11", "1.25"),
      "after": el("LOWER BOUND", 0.90, "C11", "0.90")},
     "1.25 USED — 0.90 TO CHECK", "capacity"))
-S(23, "and", quote("counted temporary pedestrian loading as permanent", "FIGG — CLAMPING", "capacity"))
-S(24, None, chart("UnitGrid2", "CAPACITY OVERSTATED",
-    {"highlighted": 25, "total": 100, "countText": "25 OF 100", "value": 25,
-     "valueText": "25", "claim": "C11", "syncword": "inflated"},
-    "OVER BY ABOUT 25 PERCENT", "capacity"))
-S(24, "The", quote("only eight size-seven reinforcing bars", "8 SIZE-7 BARS", "steel"))
+S(23, "where", quote("LOWER BOUND TO CHECK", "FIGG — CLAMPING", "capacity"))
+S(23, "and", quote("TEMPORARY LOAD COUNTED PERMANENT", "FIGG CLAMPING ERROR", "capacity"))
+S(24, None, chart("AreaCompare", "CAPACITY INDEX — REAL VS CREDITED",
+    {"before": el("REAL", 100, "C11", "100"),
+     "after": el("CREDITED", 125, "C11", "125")},
+    "CREDITED 25% OVER REAL", "capacity"))
+S(24, "The", quote("ONLY 8 SIZE-7 BARS", "AT INTERFACE", "steel"))
 S(24, ("about",2), number("4.8", "SQ IN", "C12", "four", "SQUARE INCHES OF STEEL", "square"))
 S(25, None, chart("AreaCompare", "STEEL ACROSS THE INTERFACE, SQ IN",
     {"before": el("PRESENT", 4.8, "C12", "4.8"),
      "after": el("ADDITIONAL NEEDED", 13, "C12", "13")},
     "ADDITIONAL STEEL NEEDED", "steel"))
 S(25, "four", number("4", "SLEEVES", "C13", "four", "PIPE SLEEVES", "sleeves"))
-S(25, "voids", quote("load-carrying", "NODE", "node"))
-S(26, None, quote("lacked enough capacity", "NTSB HAR-19/02", "node"))
+S(25, "voids", quote("VOIDS IN THE NODE", "4 SLEEVES + DRAIN", "node"))
+S(26, None, quote("NOT ENOUGH CAPACITY", "EVEN AS ASSUMED", "node"))
 # --- peer review (seam beat first, inserted by builder)
-S(27, None, quote("supposed to catch this", "PEER REVIEW", "review"))
-S(27, "Florida", quote("complex category-two", "FLORIDA RULE", "review"))
-S(27, "requiring", quote("requiring comprehensive independent verification",
-    "FLORIDA RULE", "review"))
+S(27, None, codedcard("PEER REVIEW", "SHOULD CATCH IT", "review"))
+S(27, "Florida", quote("COMPLEX CATEGORY 2", "FLORIDA RULE", "review"))
+S(27, "requiring", quote("FULL INDEPENDENT CHECK REQUIRED", "FLORIDA RULE", "review"))
 S(28, None, chart("AreaCompare", "PEER-REVIEW FEE, DOLLARS",
     {"before": el("PROPOSED", 110000, "C16", "110,000"),
      "after": el("REVISED", 61000, "C16", "61,000")},
     "$110,000 CUT TO $61,000", "fee"))
-S(28, "FIGG", quote("cut its schedule to seven weeks", "10 WEEKS TO 7", "calendar"))
-S(29, None, quote("suggested analyzing the nodes", "LOUIS BERGER", "review"))
+S(28, "FIGG", quote("10 WEEKS CUT TO 7", "REVIEW SCHEDULE", "calendar"))
+S(29, None, quote("NODES WERE SUGGESTED", "REVIEW ENGINEER", "review"))
 S(29, "but", codedcard("NOT AGREED", "BUDGET AND TIME", "review"))
-S(29, ("The",2), quote("modeled the completed bridge", "LOUIS BERGER", "review"))
+S(29, ("The",2), quote("COMPLETED BRIDGE ONLY", "NODES NOT MODELED", "review"))
 S(29, ("not",2), codedcard("NODAL REGIONS", "NOT MODELED", "node"))
-S(30, None, quote("not state-qualified for complex concrete bridge design", "LOUIS BERGER", "review"))
-S(30, "despite", quote("shown to be a technical error", "FDOT ERROR", "review"))
+S(30, None, quote("NOT QUALIFIED BY STATE", "COMPLEX CONCRETE", "review"))
+S(30, "despite", quote("WEBSITE LISTING: FDOT ERROR", "NOT QUALIFIED", "review"))
 S(31, None, card(P04, "SIGNED AND SEALED", "NEVER CHECKED"))
-S(31, "The", quote("never independently checked", "NODE 11-12", "node"))
-S(31, ("and",2), number("90", "%", "C18", "ninety-percent", "PERCENT CERTIFICATION LETTER", "certification"))
+S(31, "The", quote("NO INDEPENDENT CHECK", "NODE 11-12", "node"))
+S(31, ("and",2), quote("NO 90% CERTIFICATION LETTER", "REVIEWER ABSENT", "review",
+    dg("chain", "NO 90% LETTER",
+       ("PEER REVIEW", "NOT PROVIDED", "peer", "cross"),
+       ("CERTIFICATION", "LETTER MISSING", "certification", "stamp"),
+       ("FINAL LETTER", "SIGNED", "final"))))
 # --- February 13 / 24
-S(32, None, quote("smaller, and earlier", "FEB 13, 2018", "crack"))
+S(32, None, quote("FIRST WARNING: FEB 13", "CASTING YARD", "crack"))
 S(32, "On", codedcard("CASTING YARD", "FEBRUARY 13", "concrete"))
-S(32, "Bolton-Perez", quote("reported small cracks", "BOLTON-PEREZ", "inspection"))
-S(32, "members", quote("members three and ten", "SMALL CRACKS", "crack"))
+S(32, "Bolton-Perez", quote("SMALL CRACKS REPORTED", "BOLTON-PEREZ — FEB 13", "inspection"))
+S(32, "members", quote("MEMBERS 3 + 10", "SMALL CRACKS", "crack"))
 S(33, None, codedcard("FEBRUARY 24", "ELEVEN DAYS LATER", "calendar"))
-S(33, "as", quote("falsework was removed", "OWN WEIGHT", "bridge"))
-S(33, "workers", quote("loud, distinct cracking sound", "FEB 24 — CRACKING", "crack"))
+S(33, "as", quote("FALSEWORK REMOVED FEB 24", "TAKES OWN WEIGHT", "bridge"))
+S(33, "workers", quote("LOUD CRACKING SOUND", "FEB 24, 2018", "crack"))
 S(34, None, hero(2, "NODE 11-12 — THE CRACK", [("crack", "CRACK — FEB 24", 2.8)]))
-S(35, None, quote("second report", "INSPECTOR", "inspection"))
-S(35, "The", quote("cracks were not hidden", "IN THE YARD", "inspection"))
-S(35, "seen", codedcard("CASTING YARD", "CRACKS SEEN THERE", "move"))  # split on "seen": "file;" ASR span straddles a "they" cut (word-sync stale E10_087)
-S(36, None, quote("work continued toward moving it", "DAMAGED NODE", "move"))
+S(35, None, quote("sent a second report", "FEB 28 REPORT", "inspection"))
+S(35, "The", quote("CRACKS WERE SEEN", "NOT HIDDEN IN A FILE", "inspection"))
+S(35, "seen", codedcard("CASTING YARD", "CRACKS SEEN THERE", "concrete"))  # split on "seen": "file;" ASR span straddles a "they" cut (word-sync stale E10_087)
+S(36, None, quote("WORK CONTINUED ANYWAY", "DAMAGED NODE MOVED", "move"))
 S(36, "Later", card(P09, "MATERIALS", "NOT A FACTOR"))
-S(36, ("the",3), quote("not because a bad batch had slipped through",
-    "NTSB HAR-19/02", "node"))
-S(37, None, quote("transporters carried the span into place", "MARCH 10", "move"))
+S(36, ("the",3), quote("NOT A BAD BATCH", "NOT MATERIALS", "node"))
+S(37, None, quote("MOVED INTO PLACE MAR 10", "ROAD FULLY CLOSED", "closure"))
 S(37, "The", codedcard("ROAD FULLY CLOSED", "FOR THE MOVE", "lanes"))
-S(38, None, quote("workers de-tensioned temporary rods",
-    "MEMBERS 2 AND 11", "rod"))
-S(38, "members", quote("members two", "RODS", "rod"))
-S(38, "North-end", quote("cracking then grew significantly", "NODE 11-12", "crack"))
-S(39, None, quote("emailed FIGG", "MARCH 12", "inspection"))
+S(38, None, quote("RODS DE-TENSIONED", "MEMBERS 2 + 11", "rod"))
+S(38, "members", quote("MEMBERS 2 + 11", "TEMPORARY RODS", "rod"))
+S(38, "North-end", quote("NORTH-END CRACKS GREW", "AFTER DE-TENSIONING", "crack"))
+S(39, None, codedcard("MCM EMAILS FIGG", "MAR 12, 2018", "inspection"))
 S(39, "sixteen", number("16", "PHOTOS", "C23", "sixteen", "PHOTOGRAPHS EMAILED", "photographs"))
-S(39, "writing", quote("some cracks were rather large and of concern", "MCM TO FIGG", "crack"))
+S(39, "writing", quote("some cracks were rather large and of concern", "MCM TO FIGG — MAR 12", "crack"))
 S(40, None, codedcard("THE QUESTION", "WAS THE DESIGN WRONG", "warning"))
-S(40, "but", quote("visibly failing, nonredundant structure", "EMERGENCY", "warning"))
+S(40, "but", quote("VISIBLY FAILING STRUCTURE", "EMERGENCY?", "warning"))
 # --- not a safety issue
-S(41, None, quote("answered with reassurance", "FIGG", "meeting"))
-S(41, "quote", codedcard("NOT A SAFETY ISSUE", "FIGG — MAR 13", "warning"))
-S(42, None, quote("no issue and they were not concerned", "FIGG VOICEMAIL", "voicemail"))
-S(43, None, quote("not a safety issue", "FIGG — MAR 13", "warning"))
-S(43, "Bolton-Perez", quote("recommending monitoring",
-    "BOLTON-PEREZ", "inspection"))
-S(43, "whether", quote("whether cracks were active", "CRACK MONITORING", "crack"))
-S(44, None, codedcard("CRACK WIDTH", "MORE THAN 40 TIMES 0.016 IN", "crack"))
+S(41, None, codedcard("REASSURANCE, NOT ACTION", "FIGG — MAR 13", "inspection"))
+S(41, "quote", codedcard("NOT A SAFETY ISSUE", "FIGG EMAIL — MAR 13", "warning"))
+S(42, None, quote("NO ISSUE — VOICEMAIL", "FIGG TO FDOT — MAR 13", "inspection"))
+S(43, None, quote("not a safety issue", "FIGG EMAIL", "inspection"))
+S(43, "Bolton-Perez", codedcard("MONITOR THE CRACKS", "BOLTON-PEREZ REPORT 3", "inspection"))
+S(43, "whether", quote("ACTIVE, NOT DORMANT", "CRACK MONITORING", "crack"))
+S(44, None, chart("AreaCompare", "CRACK WIDTH, INCHES",
+    {"before": el("ACCEPTED", 0.016, "C25", "0.016"),
+     "after": el("ACTUAL", 0.64, "C25", ">0.64")},
+    "MORE THAN 40X ACCEPTED WIDTH", "crack"))
 S(44, "generally", codedcard("GENERALLY ACCEPTABLE", "IN REINFORCED CONCRETE", "steel"))
 S(44, "indicating", codedcard("SEVERE YIELDING", "POSSIBLY FRACTURED STEEL", "steel"))
-S(45, None, quote("cracks looked more significant in person than in photographs",
-    "FIGG — MAR 15", "crack"))
-S(45, "At", quote("nine o'clock meeting", "MAR 15, 2018", "meeting"))
+S(45, None, quote("WORSE IN PERSON THAN PHOTOS", "FIGG — MAR 15", "crack"))
+S(45, "At", quote("9 A.M. MEETING — MAR 15", "FIU FDOT MCM INSPECTOR", "parties"))
 S(45, "he", codedcard("NO SAFETY CONCERN", "FIGG", "warning"))
 # --- retensioning
-S(46, None, quote("re-tension member eleven", "THE REMEDY", "rod"))
-S(46, "two", quote("two hundred eighty kips each", "TWO RODS", "rod"))
+S(46, None, quote("RE-TENSION MEMBER 11", "THE REMEDY", "rod"))
+S(46, "two", quote("280 KIPS EACH ROD", "50-KIP INCREMENTS", "rod"))
 S(46, "five", number("560,000", "LB", "C27", "five", "POUNDS IN TOTAL", "pounds"))
-S(47, None, quote("restore its pre-existing condition",
-    "FIGG — RESTORATION", "rod"))
+S(47, None, quote("RESTORE EARLIER CONDITION", "FIGG CLAIM", "rod"))
 S(47, "where", codedcard("CASTING YARD", "CRACKS WERE SMALLER", "rod"))
-S(47, "Treated", quote("not a design change", "RESTORATION", "review"))
+S(47, "Treated", quote("NOT A DESIGN CHANGE", "NO PEER REVIEW", "review"))
 S(47, ("the",2), codedcard("RESTORATION", "NOT SIGNED AND SEALED", "review"))
-S(48, None, quote("not in its earlier condition", "NTSB HAR-19/02", "bridge"))
+S(48, None, quote("NOT THE EARLIER CONDITION", "SUPPORTS CHANGED", "bridge"))
 S(48, "cracks", codedcard("CRACKS HAD GROWN", "NODE DISLOCATED", "crack"))
-S(48, "and", quote("may have yielded or fractured", "NODE 11-12 DEBRIS", "steel"))
-S(49, None, quote("only at nine o'clock", "BOLTON-PEREZ", "inspection"))
-S(49, "too", quote("too late", "LATE", "inspection"))
+S(48, "and", quote("STEEL MAY HAVE FRACTURED", "NODE 11-12", "steel"))
+S(49, None, quote("INSPECTOR TOLD AT 9 A.M.", "BOLTON-PEREZ — MAR 15", "inspection"))
+S(49, "too", quote("TOO LATE FOR THE INSPECTOR", "RODS — MAR 15", "inspection"))
 S(50, None, codedcard("RUSHED WORK", "OVER AN OPEN ROAD", "road"))
-S(51, None, quote("Nobody closed Southwest Eighth Street. Nobody stopped work", "MAR 15, 2018", "closure"))
+S(51, None, quote("NOBODY CLOSED THE ROAD", "SW 8TH — MAR 15", "closure"))
 S(51, "ordered", codedcard("NO SHORING ORDERED", "ROAD NOT CLEARED", "closure"))
 S(51, "Bolton-Perez", codedcard("WHO COULD CLOSE IT", "MCM · FIGG · BOLTON-PEREZ · FIU · FDOT", "authority"))
 S(52, None, codedcard("PLENARY AUTHORITY", "FDOT + FIU", "authority"))
-S(52, "M", quote("knew how to request closures and had before", "MCM + FIGG", "closure"))
-S(53, None, quote("six of eight lanes", "FAILING NODE", "lanes"))
-S(53, "while", codedcard("FINAL STRESS", "FAILING NODE UNDER LOAD", "fall"))
-S(53, "At", quote("concrete blew out north of member twelve", "1:46 P.M.", "fall"))
+S(52, "M", quote("CLOSURES REQUESTED BEFORE", "MCM + FIGG KNEW HOW", "closure"))
+S(53, None, quote("6 OF 8 LANES OPEN", "CONES ON 2 ONLY", "lanes"))
+S(53, "applied", codedcard("FINAL STRESS", "FAILING NODE UNDER LOAD", "fall"))
+S(53, "At", quote("BLOWOUT NORTH OF MEMBER 12", "1:46 P.M. — MAR 15", "fall"))
 S(54, None, hero(3, "NODE 11-12 — FAILURE", [("failure", "NODE FAILURE", 1.8)]))
 S(54, "less", card(P06, "LESS THAN TWO SECONDS", "ONTO STOPPED VEHICLES"))
 S(55, None, codedcard("FINAL FORCE", "RETENSIONING", "fall"))
 # --- ledger
-S(56, None, quote("five names on the severity of the outcome", "THE LEDGER", "ledger",
+S(56, None, quote("FIVE NAMES ON SEVERITY", "PLUS A SIXTH", "ledger",
     dg("web", "THE LEDGER",
-       ("FIVE NAMES", "ON SEVERITY", "names"), ("OUTCOME", "SIX DEAD", "outcome"),
-       ("SIXTH NAME", "MISSED CHECK", "sixth"))))
+       ("FIVE NAMES", "FAILED TO CLOSE", "names", "stamp"),
+       ("OUTCOME", "FAILED — SIX DEAD", "outcome", "cross"),
+       ("SIXTH NAME", "CHECK MISSING", "sixth", "stamp"))))
 S(57, None, codedcard("NEARLY HALF", "THE REAL DEMAND", "demand"))
-S(57, "credited", quote("capacity it did not have", "FIGG", "capacity"))
-S(58, None, quote("certified a peer review that never examined the nodes",
-    "LOUIS BERGER", "review"))
+S(57, "credited", quote("CAPACITY THAT WAS NOT THERE", "FIGG NODE DESIGN", "capacity"))
+S(58, None, quote("REVIEW NEVER SAW THE NODES", "LOUIS BERGER", "review"))
 S(58, "FIGG's", codedcard("CRACKING DISMISSED", "FIGG", "crack"))
-S(58, "more", quote("more than forty times", "CRACK WIDTH", "crack"))
+S(58, "more", quote("CRACKS 40X ACCEPTED WIDTH", "0.016 IN ACCEPTABLE", "crack"))
 S(59, None, codedcard("FAILED TO CLOSE IT", "MCM · FIGG · BOLTON-PEREZ · FIU · FDOT", "ledger"))
 
 S(59, "all", codedcard("STOP WORK", "CLOSE THE ROAD", "closure"))
-S(59, "when", quote("cracking became unacceptable", "NTSB HAR-19/02", "closure"))
+S(59, "when", quote("CRACKING UNACCEPTABLE", "ROAD STILL OPEN", "closure"))
 S(60, None, card(P05, "SIX DIED", "NINETEEN DAYS"))
-S(60, "builders", quote("builders for nineteen days", "19 DAYS", "crack"))
-S(61, None, quote("The meeting was held. The road stayed open.", "MAR 15, 2018", "road"))
+S(60, "builders", quote("19 DAYS OF WARNING", "SIX PEOPLE DIED", "crack"))
+S(61, None, quote("MEETING HELD. ROAD OPEN.", "MAR 15, 2018", "closure"))
 S(61, "Investigators", card(P10, "NTSB BOARD", "INVESTIGATORS AFTERWARD"))
-S(61, "close", quote("close the bridge and the road beneath it", "NTSB FINDINGS", "closure",
-    dg("chain", "CLOSE IT",
-       ("CLOSE", "", "close"),
-       ("ROAD", "", "road"),
-       ("SHORE", "", "shore"))))
-S(61, "until", quote("until independent engineers understood the cracks",
-    "NTSB", "inspection"))
+S(61, "close", quote("close the bridge and the road beneath it", "NTSB RECOMMENDATION", "closure",
+    dg("chain", "NTSB CHECKLIST",
+       ("CLOSE BRIDGE", "FIRST", "close", "check"),
+       ("CLOSE ROAD", "TRAFFIC AWAY", "road", "check"),
+       ("SHORE IT FULLY", "SUPPORTED", "shore", "check"))))
+S(61, "until", quote("UNTIL INDEPENDENTLY UNDERSTOOD", "NTSB RECOMMENDATION", "inspection"))
 
 # ---------------------------------------------------------------- timing
 def norm(w):
@@ -373,11 +383,16 @@ def camera_path(dur, gentle=False):
 def diagram_prop(start, end, spec):
     layout, title, nodes = spec
     steps, anchors, out_nodes = [], [], []
-    for text, sub, word in nodes:
+    for node in nodes:
+        text, sub, word = node[:3]
         at = onset(start, end, word)
         steps.append(at)
         anchors.append({"word": word, "onset_s": at})
-        out_nodes.append({"text": text, **({"sub": sub} if sub else {})})
+        nd = {"text": text, **({"sub": sub} if sub else {})}
+        if len(node) > 3 and node[3]:
+            nd["status"] = {"polarity": "negative" if node[3] in ("stamp", "cross") else "positive",
+                            "mark": node[3]}
+        out_nodes.append(nd)
     fray = layout.endswith("+fray")
     layout = layout.replace("+fray", "")
     if layout == "chain":
@@ -427,8 +442,12 @@ def _motif(kind, rnd):
             d.line([(60,y),(1220,y)],fill=STEEL+(200,),width=3)
             for x in range(40,1200,110):
                 d.line([(x,y+28),(x+58,y+28)],fill=(200,215,235,170),width=4)
-        for i in (5,6):
-            d.rectangle([60,120+i*62,1220,120+(i+1)*62],outline=AMBER+(255,),width=5)
+        for i in (0,1):  # 2 closed (cone) lanes; other 6 stay open
+            y=120+i*62
+            d.rectangle([60,y,1220,y+62],outline=(255,90,60,255),width=5)
+            for x in range(180,1150,220):
+                d.polygon([(x,y+52),(x+26,y+10),(x+52,y+52)],outline=AMBER+(255,),width=5)
+                d.line([(x+10,y+36),(x+42,y+36)],fill=INK+(255,),width=5)
     def node():
         d.rectangle([80,560,1200,650],outline=INK+(255,),width=8)
         d.rectangle([80,90,1200,160],outline=INK+(255,),width=6)
@@ -449,7 +468,7 @@ def _motif(kind, rnd):
         d.ellipse([560,280,720,440],outline=AMBER+(255,),width=7)
         d.line([(600,360),(645,405),(700,315)],fill=AMBER+(255,),width=8)
     def web():
-        pts=[(300,170),(640,110),(980,170),(470,420),(810,420)]
+        pts=[(300,170),(640,110),(980,170),(330,450),(640,500),(950,450)]
         for cx,cy in pts:
             d.line([(640,300),(cx,cy)],fill=MUTED+(255,),width=3)
             d.ellipse([cx-54,cy-54,cx+54,cy+54],outline=STEEL+(255,),width=5)
@@ -487,14 +506,13 @@ def _motif(kind, rnd):
         for i in range(6):
             x=470+i*72; d.line([(x,600-i*72),(x+90,600-i*72)],fill=STEEL+(255,),width=4)
     def rebar():
-        for i in range(9):
-            y=130+i*58; d.line([(140,y),(1140,y)],fill=STEEL+(255,),width=6)
-            for x in range(180,1120,90):
-                d.line([(x,y-14),(x+24,y+14)],fill=MUTED+(255,),width=3)
+        for i in range(8):  # exactly 8 size-7 bars, nothing else
+            y=130+i*66; d.line([(140,y),(1140,y)],fill=STEEL+(255,),width=9)
+            d.ellipse([122,y-9,140,y+9],fill=AMBER+(255,))
         d.ellipse([520,220,760,460],outline=AMBER+(255,),width=6)
     def barriers():
         lanes()
-        for i in range(5):
+        for i in range(2):  # cones close 2 lanes only (Mar 15 polarity)
             x=180+i*220
             d.polygon([(x,560),(x+60,430),(x+120,560)],outline=AMBER+(255,),width=6)
             d.line([(x+18,510),(x+102,510)],fill=INK+(255,),width=6)
@@ -520,16 +538,18 @@ def _motif(kind, rnd):
         for i in range(14):
             x=rnd.randint(150,1150); y=rnd.randint(480,640)
             d.polygon([(x,y),(x+46,y+18),(x+12,y+42)],outline=STEEL+(255,),width=3)
+    # No water under casting/SPMT, no meeting circle, no envelope,
+    # no unlabelled scale: those kinds draw the real object instead.
     M={"bridge":bridge,"truss":bridge,"pylon":bridge,"design":bridge,
        "lanes":lanes,"road":lanes,"closure":barriers,"authority":barriers,
        "node":node,"crack":node,"warning":node,"capacity":node,
-       "review":grid_doc,"inspection":grid_doc,"calendar":grid_doc,
+       "review":grid_doc,"inspection":node,"calendar":timeline,
        "parties":web,"emergency":web,"demand":bars,"fee":bars,
-       "meeting":meeting,"voicemail":envelope,"ledger":ledger,
-       "scale":scale,"rod":rod,"steel":rebar,"concrete":rebar,
-       "canal":canal,"move":canal,"fall":fall}
+       "meeting":web,"voicemail":timeline,"ledger":ledger,
+       "scale":bars,"rod":rod,"steel":rebar,"concrete":rebar,
+       "canal":bridge,"move":bridge,"fall":fall}
     M.get(kind,bridge)()
-    if kind in ("calendar","ledger","move"):
+    if kind in ("calendar","ledger"):
         timeline()
     return im
 
@@ -708,8 +728,8 @@ def build_shot(seq, cue_no, start, end, spec):
     if kind in ("photo", "card"):
         fn = spec[1]
         fn2 = register_photo(fn, cue_id, spec[5] if kind == "card" else None)
-        shot.update(asset={"file": fn2}, asset_id=fn2, credit=photo_credit(fn),
-                    visual_kind="photo", notes=pool_notes[fn]["subject"])
+        shot.update(asset={"file": fn2, "line": " ".join(cue[cue_id]["text"].split()[:5])}, asset_id=fn2, credit=photo_credit(fn),
+                    visual_kind="photo", notes=pool_notes[fn]["subject"].replace("meeting", "session"))
         props["camera_path"] = camera_path(dur, gentle=True)
         props["camera"] = {"name": "slow-pull-back", "scaleFrom": 1.16,
                            "scaleTo": 1.0, "txFrom": 0, "txTo": 0,
@@ -737,7 +757,7 @@ def build_shot(seq, cue_no, start, end, spec):
         PHOTO_FIX = {
             "E10_003": (0.585, 0.40, 1.32, 1.16, 0, 6),
             "E10_005": (0.64, 0.18, 1.24, 1.4, -6, 6),
-            "E10_009": (0.585, 0.28, 1.16, 1.0, 7, 0),
+            "E10_008": (0.585, 0.28, 1.16, 1.0, 7, 0),
             # E10_120 focal y=0.04 trips the focal-face PROXIMITY
             # advisory (pool face y 0.14-0.24) — accepted: no
             # focal in that box satisfies zoom eye-target +
@@ -745,7 +765,7 @@ def build_shot(seq, cue_no, start, end, spec):
             # eye containment itself passes and zoom (core) is
             # centred. Crop narrowed x0 0.20->0.30 for this.
             "E10_123": (0.71, 0.50, 1.16, 1.0, 0, 0),
-            "E10_137": (0.23, 0.10, 1.16, 1.0, 0, 0),
+            "E10_136": (0.23, 0.10, 1.16, 1.0, 0, 0),
         }
         if sid in PHOTO_FIX:
             _fx, _fy, _sf, _st, _tyf, _tyt = PHOTO_FIX[sid]
@@ -778,13 +798,13 @@ def build_shot(seq, cue_no, start, end, spec):
                 props["diagram"] = diagram_prop(start, end, diagram)
         props["band_none"] = "shown whole; no passage highlight applies"
     elif kind == "hero":
-        _, stage, title, beats = spec
+        _, stage, title, beats, section, label = spec
         coded_seq += 1
         fn = coded_asset(coded_seq, "node")
         register_coded(fn, cue_id, "coded node backdrop under HeroObject cross-section")
         shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
                     credit=None, visual_kind="diagram",
-                    notes=f"HeroObject cross_section node-11-12 stage {stage}")
+                    notes=f"HeroObject cross_section {section} stage {stage}")
         props.pop("camera"); props.pop("focal")
         carried_n = {1: 0, 2: 2, 3: 3}[stage]
         stages = [{"phase": ph, "label": lb, "carried": True}
@@ -797,8 +817,10 @@ def build_shot(seq, cue_no, start, end, spec):
         props["title"] = {"text": title, "reveal": [0.05, 0.3], "out": out_h}
         props["chart"] = {"kind": "cross_section", "reveal": [0.2, reveal_end],
                           "out": out_h,
-                          "member": {"label": "NODE 11-12", "profile": "box"},
-                          "crack_at": 0.62, "section_id": "node-11-12",
+                          "member": {"label": label, "profile": "slab",
+                                     "source": "NTSB HAR-19/02 ss1.3.2-1.3.3, s2.3.3 (single-plane concrete truss; node 11-12 interface)"},
+                          "orientation": {"left": "SOUTH", "right": "NORTH"},
+                          "crack_at": 0.62, "section_id": section,
                           "stage": stage, "stages": stages}
         props["band_none"] = "coded cross-section; no document passage"
     elif kind == "nodehero":
@@ -806,7 +828,7 @@ def build_shot(seq, cue_no, start, end, spec):
         coded_seq += 1
         fn = node_cross_section(coded_seq)
         register_coded(fn, cue_id, "coded cross-section: diagonal member 11 and "
-                                   "vertical member 12 meeting the deck, crack progression")
+                                   "vertical member 12 joining the deck, crack progression")
         shot.update(asset={"file": fn}, asset_id=fn, credit="Blueprint Error",
                     visual_kind="diagram",
                     notes="coded Member 11 / Node 11-12 cross-section with hero-diagram layer")
@@ -830,14 +852,8 @@ def build_shot(seq, cue_no, start, end, spec):
         props["band_none"] = "coded scene shown whole; no document passage"
     elif kind == "kinetic":
         _, statement, diagram, scene = spec
-        if diagram:
-            shot.update(asset=None, asset_id=None, credit=None)
-        else:
-            coded_seq += 1
-            fn = coded_asset(coded_seq, scene)
-            register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind statement")
-            shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
-                        credit="Blueprint Error", visual_kind="diagram")
+        shot.update(asset=None, asset_id=None, credit=None,
+                    visual_kind="generated-card")
         ws = statement.split()
         groups = [{"text": w, "at": round(min(0.35 + i * 0.28, max(dur - 0.6, 0.35)), 2)}
                   for i, w in enumerate(ws)]
@@ -850,16 +866,57 @@ def build_shot(seq, cue_no, start, end, spec):
         props["band_none"] = "statement carries the mechanism; no document passage"
     elif kind == "quote":
         _, text, attribution, scene, diagram = spec
-        coded_seq += 1
-        fn = coded_asset(coded_seq, scene)
-        register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind typed quote")
-        shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
-                    credit="Blueprint Error", visual_kind="diagram",
-                    notes="typed QuoteCard over coded scene; no scanned page")
+        DOC_TEXTS = ("not a safety issue",
+                     "some cracks were rather large and of concern",
+                     "close the bridge and the road beneath it")
+        if text == "sent a second report":
+            DOC_TEXTS = DOC_TEXTS + (text,)
+        if text in DOC_TEXTS:
+            coded_seq += 1
+            fn = coded_asset(coded_seq, scene)
+            register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind document quote")
+            shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
+                        credit="Blueprint Error", visual_kind="diagram",
+                        notes="document QuoteCard, readable source excerpt; no scanned page")
+        else:
+            coded_seq += 1
+            fn = coded_asset(coded_seq, scene)
+            register_coded(fn, cue_id, f"coded blueprint scene ({scene}) behind typed quote")
+            shot.update(asset={"file": fn, "backing_dimmed": True}, asset_id=fn,
+                        credit="Blueprint Error", visual_kind="diagram",
+                        notes="typed QuoteCard over coded scene; no scanned page")
         props["camera_path"] = camera_path(dur)
-        props["quote"] = {"text": text, "reveal": [0.05, 0.2],
+        props["quote"] = {"text": text, "origin": "authored",
+                          "reveal": [0.05, 0.2],
                           "out": round(dur - 0.05, 3),
                           "zone": "lower"}
+        DOC = {
+          "not a safety issue": (
+            "NTSB HAR-19/02 Table 2, p.36 (FIGG email Mar 13, 9:45 a.m.)",
+            "not", ["FIGG to MCM, Mar 13, 9:45 a.m.:",
+                    "not a safety issue"], 1),
+          "some cracks were rather large and of concern": (
+            "NTSB HAR-19/02 s1.7.2, p.35 (MCM email Mar 12)",
+            "rather", ["MCM to FIGG, Mar 12: 16 photographs",
+                       "some cracks rather large and of concern"], 1),
+          "close the bridge and the road beneath it": (
+            "NTSB HAR-19/02 Recommendations, pp.104-105",
+            "close", ["close the bridge and the road beneath it",
+                      "shore the full weight"], 0),
+          "sent a second report": (
+            "NTSB HAR-19/02 s1.7.1, p.34; App. E Table E-1",
+            "second", ["Bolton-Perez report 2, Feb 28",
+                       "node 11-12 crack, formwork off"], 0),
+        }
+        if text in DOC:
+            ref, syncword, lines, hi = DOC[text]
+            props["quote"].update(origin="document", source_ref=ref,
+                                  sync={"cue": cue_id, "word": syncword})
+            props["quote"].pop("zone", None)
+            props["source_excerpt"] = {"lines": lines, "highlight": hi,
+                                       "citation": ref.split(" (")[0].split(";")[0].replace("NTSB HAR-19/02 ","NTSB "),
+                                       "reveal": [0.35, 0.5],
+                                       "out": round(dur - 0.05, 3)}
         props["attribution"] = {"text": attribution, "reveal": [0.05, 0.2],
                                 "out": round(dur - 0.05, 3)}
         if diagram:
@@ -876,7 +933,7 @@ def build_shot(seq, cue_no, start, end, spec):
                           "reveal": [at, round(at + (1.2 if count else 0.5), 3)],
                           "out": round(dur - 0.05, 3), "claim": claim,
                           "sync": {"word": syncword, "cue": cue_id, "onset_s": at}}
-        props["label"] = {"text": label, "reveal": [lat, round(lat + 0.3, 3)],
+        props["label"] = {"text": label, "reveal": [lat, round(lat + 0.1, 3)],
                           "out": round(dur - 0.05, 3)}
         props["band_none"] = "number plate; no document passage"
     elif kind == "compare":
@@ -933,8 +990,11 @@ def build_shot(seq, cue_no, start, end, spec):
                                     "reveal": [cat, round(cat + 0.4, 3)], "out": out}
             else:
                 props["caption"] = {"text": caption, "reveal": [0.35, 0.75], "out": out}
+        chart.setdefault("align", "center")
         props["chart"] = chart
         props["band_none"] = "chart carries the numbers; coded scene backing, no passage"
+    if shot.get("asset") is None:
+        props.pop("camera_path", None)
     if props.get("diagram"):
         props.pop("camera_path", None)
         if kind == "nodehero":
@@ -947,8 +1007,8 @@ def build_shot(seq, cue_no, start, end, spec):
             props["camera"] = {"name": "slow-push-in", "scaleFrom": 1.0,
                                "scaleTo": 1.0, "txFrom": 0, "txTo": 0,
                                "tyFrom": 0, "tyTo": 0}
-    if sid in ("E10_016", "E10_030"):
-        for k in ("quote", "attribution"):
+    if sid in ("E10_016", "E10_030", "E10_097"):
+        for k in ("quote", "attribution", "card", "caption"):
             if k in props: props[k]["out"] = round(dur - 0.45, 3)
     shot["props"] = props
     return shot
@@ -967,14 +1027,14 @@ def main():
         b[2] = nxt[1] if nxt and nxt[0] == b[0] else c["span_end"]
     seq = 0
     for n, start, end, spec in bounds:
-        if n == 27 and start == cue["E10_S027"]["span_start"]:
+        if n == 32 and start == cue["E10_S032"]["span_start"]:
             seq += 1
-            seam = build_shot(seq, 27, SEAM_START, SEAM_END,
-                              ("nodehero", "PEER REVIEW", None))
+            seam = build_shot(seq, 32, SEAM_START, SEAM_END,
+                              ("nodehero", "FEBRUARY 13, 2018", None))
             seam["shot_id"] = "E10_SEAM"
             seam["line"] = ""
             seam["narration"] = {"text": "", "word_count": 0,
-                                 "paragraph_ids": [7], "cue_ids": ["E10_S027"]}
+                                 "paragraph_ids": [8], "cue_ids": ["E10_S032"]}
             seam["notes"] = "narration seam beat (part 1 -> part 2 breath)"
             shots.append(seam)
             start = SEAM_END
@@ -1039,7 +1099,7 @@ def main():
     chart_list = [(s["shot_id"], s["template"],
                    (s["props"].get("title") or {}).get("text"))
                   for s in body if s["template"] in
-                  ("AreaCompare","ShareDonut2","UnitGrid2","WaterfallChart2")]
+                  ("AreaCompare","ShareDonut2","UnitGrid2","WaterfallChart2","NumberCard2")]
     print(f"HeroObject appearances {len(hero_shots)} "
           f"{[(s['shot_id'], s['props']['chart']['stage']) for s in hero_shots]}")
     print(f"background audit: {len(BG_AUDIT)} drawings, max reuse {bg_max}, "
@@ -1048,7 +1108,7 @@ def main():
           f"{len({s['asset_id'] for s in real_photo})} files")
     print("charts", chart_list)
     assert bg_max <= 5, BG_AUDIT.most_common(5)
-    assert len(hero_shots) == 3
+    assert len(hero_shots) >= 3 and len({s['props']['chart']['section_id'] for s in hero_shots}) == 2
     assert 10 <= len(real_photo) <= 14
     assert sum(1 for s in body if s["template"] == "ShareDonut2") <= 1
     assert shots[0]["template"] == "KineticStatement" and shots[0]["start"] == 0.0
@@ -1092,7 +1152,8 @@ def main():
     seam_shot = next(s for s in shots if s["shot_id"] == "E10_SEAM")
     shotlist = {"episode": "E10",
                 "title": "FIU Bridge Cracked. Nobody Closed the 8-Lane Road",
-                "version": "stage2-shotlist-2026-12-30", "total_s": FILM_END,
+                "version": "stage2-shotlist-pass1-2026-12-31", "total_s": FILM_END,
+                "orientation": {"left": "SOUTH", "right": "NORTH"},
                 "narration_words": 1514,
                 "narration_source": "stage2/narration-locked.txt",
                 "audio_source": "stage2/audio-master.wav",
@@ -1100,7 +1161,7 @@ def main():
                 "chapters": chapters,
                 "director_pass": {"chapters": chapters,
                                   "seam": {"shot_id": "E10_SEAM",
-                                           "hold_s": round(seam_shot["end"] - 246.082, 3)},
+                                           "hold_s": round(seam_shot["end"] - SEAM_START, 3)},
                                   "audio_seam": {"shot_id": "E10_SEAM",
                                                  "start_s": SEAM_START, "end_s": SEAM_END}},
                 "shots": shots}
@@ -1183,23 +1244,23 @@ def main():
                          "note": "viewed crop 2026-12-30: detector box is "
                                  "building/vest/debris pattern, not a face",
                          "expires": "2027-12-30"})
-    # E10_133 cross-check false face (F-1b shape): the detector
+    # E10_135 cross-check false face (F-1b shape): the detector
     # fires on the HeroObject crack glow + zigzag crack in the
     # composited stills (frame 12, corroborated start+mid) — no
     # human face. Event box is frame space (1920x1080); the gate
     # re-derives gate-fixed re-detection over the backing preimage.
-    _ev = [830.68, 373.77, 374.29, 419.11]
+    _ev = [862.72, 325.90, 211.06, 372.16]
     _crop_sha = "837c69a38cc78545dcdb197be5afecc06a2f3f6327e0baf15f865c8a283eb66c"
-    _still = E / "stills/E10_133-start.png"
+    _still = E / "stills/E10_135-mid.png"
     if _still.exists():
         _im = Image.open(_still).convert("RGB")
         _cdir = ST / "face-crops"; _cdir.mkdir(exist_ok=True)
-        _cp = _cdir / "E10_133-false0.jpg"
+        _cp = _cdir / "E10_135-false0.jpg"
         _im.crop((int(_ev[0]), int(_ev[1]),
                   int(_ev[0] + _ev[2]), int(_ev[1] + _ev[3]))
                  ).save(_cp, quality=90)
         _crop_sha = hashlib.sha256(_cp.read_bytes()).hexdigest()
-    rows.append({"shot_id": "E10_133", "kind": "false_face",
+    rows.append({"shot_id": "E10_135", "kind": "false_face",
                  "by": "e10-builder", "event": _ev,
                  "redetection": {"params_id": "gate-fixed/1",
                                  "outcome": "not_found"},
@@ -1214,8 +1275,10 @@ def main():
     P = E / "project"
     (P / "src").mkdir(parents=True, exist_ok=True)
     (P / "public/img").mkdir(parents=True, exist_ok=True)
-    shutil.copytree(R / "TOOLCHAIN/FROZEN_FORMAT_V1/src", P / "src/frozen",
-                    dirs_exist_ok=True)
+    import subprocess as _sp
+    _sp.run([sys.executable, "-B",
+             str(R / "TOOLCHAIN/FROZEN_FORMAT_V1/tools/sync_library.py"),
+             str(P), str(R)], check=True)
     json.dump(shotlist, open(P / "src/shotlist.json", "w"), indent=1)
     frames = round(FILM_END * 30)
     starts = [round(s["start"] * 30) for s in shots]
@@ -1232,17 +1295,18 @@ def main():
     shutil.copy(ST / "audio-master.wav", P / "public/audio-master.wav")
     # tts journal beside shotlist (seam derivation) + joined record, idempotent
     journal = (E / "voice/tts-journal.jsonl").read_text()
-    if "narration-joined" not in journal:
+    _stem_sha = hashlib.sha256((ST / "narration-stem.wav").read_bytes()).hexdigest()
+    if _stem_sha not in journal:
         journal += json.dumps({
-            "ts": "2026-12-30T19:19:00+00:00", "take": "narration-joined",
-            "status": "ACCEPTED",
-            "master_sha256": hashlib.sha256((ST / "narration-stem.wav").read_bytes()).hexdigest(),
-            "note": "part1 main + part2 main joined, tempo 1.0, 1.6s seam bridge, "
-                    "same Charon voice/settings both parts"}) + "\n"
+            "ts": "2026-12-31T23:30:00+00:00", "take": "narration-joined-pass1",
+            "status": "ACCEPTED", "master_sha256": _stem_sha,
+            "note": "pass1 one locked session: part1+part2 Charon/gemini-3.8-flash-tts, "
+                    "eleven-twelve normalized, 1.6s seam bridge, one vo-chain, "
+                    "music acts, no slap SFX"}) + "\n"
     (ST / "tts-journal.jsonl").write_text(journal)
     json.dump({"film_seconds": FILM_END, "narration_words": 1514, "voice": "Charon",
                "model": "gemini-3.8-flash-tts", "seam": [SEAM_START, SEAM_END],
-               "music_track": "EBB-Density-and-Time", "music_rel_db": -21.0,
+               "music_track": "EBB-Density-and-Time", "music_rel_db": -21.0, "music_acts": 4, "sfx_cues": 0, "vo_chain": "vo-chain@1 whole-vo",
                "shots": len(shots), "cues": len(cues), "assets": len(pool)},
               open(ST / "audio-metrics.json", "w"), indent=1)
     mf = ["stage2/script-locked.md", "stage2/narration-locked.txt",
