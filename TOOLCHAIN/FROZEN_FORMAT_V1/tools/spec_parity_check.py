@@ -166,6 +166,26 @@ STORY_DISPLAY = {
         "section", "dek", "byline", "court", "caseCaption",
         "caseNumber", "documentTitle", "filedDate", "pageLabel",
         "source"}},
+    # Second storytelling set (owner 2027-01-01): list items carry
+    # (display keys, data keys); a highlight's annotation is display.
+    "FlowNetworkDiagram": {"scalars": {"kicker", "title", "source"},
+                           "lists": {
+                               "nodes": ({"label", "role"},
+                                         {"id", "icon", "tone", "x", "y"}),
+                               "edges": ({"label", "value", "warning"},
+                                         {"from", "to", "broken", "curve",
+                                          "tone"})}},
+    "MapLocationZoom": {"scalars": {"kicker", "source"},
+                        "lists": {
+                            "stops": ({"name", "date", "caption"},
+                                      {"lon", "lat", "zoom", "holdFrames",
+                                       "pinTone"}),
+                            "overlays": ({"label"}, {"kind", "points"})}},
+    "CodeSpecTerminal": {"scalars": {"kicker", "windowTitle", "source"},
+                         "lists": {
+                             "highlights": (set(),
+                                            {"line", "fromFrame", "toFrame",
+                                             "match", "tone"})}},
 }
 STORY_DATA = {
     "layout": "DossierCastGrid layout enum (grid | sequential)",
@@ -188,6 +208,23 @@ STORY_DATA = {
     "metrics": "tweet metrics — painted as '<value> <Label>' "
                "metric labels from the story geometry",
     "driftIntensity": "PrimaryArtifactCard 3D drift amount",
+    "startFrame": "storytelling timing (frames)",
+    "stepFrames": "FlowNetworkDiagram edge cadence (frames)",
+    "drawFrames": "FlowNetworkDiagram edge draw time (frames)",
+    "revealNodes": "FlowNetworkDiagram node reveal enum",
+    "flowParticles": "FlowNetworkDiagram particle flag",
+    "introFrames": "MapLocationZoom timing (frames)",
+    "travelFrames": "MapLocationZoom timing (frames)",
+    "showRoutes": "MapLocationZoom route flag",
+    "showBorders": "MapLocationZoom border flag",
+    "language": "CodeSpecTerminal tokenizer enum (the badge word)",
+    "code": "CodeSpecTerminal excerpt — painted row by row from "
+            "props.code verbatim (rows scroll; each row's fit is "
+            "judged by layout)",
+    "firstLineNumber": "CodeSpecTerminal gutter start (format)",
+    "reveal": "CodeSpecTerminal reveal enum",
+    "lineRevealFrames": "CodeSpecTerminal reveal cadence (frames)",
+    "maxVisibleLines": "CodeSpecTerminal window rows",
 }
 # Storytelling labels drawn from format constants or derived from
 # a carried field rather than copied from one (emitted side only).
@@ -204,6 +241,12 @@ STORY_WAIVED_ROLES = {
              "exhibitLabel are judged on the carried side",
     "metric": "'<value> <Label>' built from props.metrics",
     "status": "the member status label, upper-cased",
+    "coords": "the stop's coordinate line, derived from lon/lat",
+    "badge": "the code window's language / tty badge (enum)",
+    "spec-label": "the 'Specification' title-bar word (format)",
+    "code": "a row of props.code (verbatim, indent as a column stop)",
+    "warning-head": "the broken edge's label, or the format's "
+                    "'Broken link'",
 }
 
 _MIN_SUBSTRING = 12
@@ -256,6 +299,29 @@ def classify_carried(shot):
                         elif sub == "photoSrc":
                             continue  # portrait pool file (image)
                         elif sub not in story["member"]:
+                            unclassified.append(f"{path}[{i}].{sub}")
+            elif key in story.get("lists", {}) and isinstance(value, list):
+                disp, data = story["lists"][key]
+                for i, it in enumerate(value):
+                    if not isinstance(it, dict):
+                        unclassified.append(f"{path}[{i}]")
+                        continue
+                    for sub, sv in it.items():
+                        if sub in disp and isinstance(sv, str):
+                            leaves.append((f"{path}[{i}].{sub}", sv))
+                        elif sub in data:
+                            continue
+                        elif sub == "annotation" and key == "highlights" \
+                                and isinstance(sv, dict):
+                            for ak, av in sv.items():
+                                if ak in ("label", "title", "body") \
+                                        and isinstance(av, str):
+                                    leaves.append(
+                                        (f"{path}[{i}].annotation.{ak}", av))
+                                else:
+                                    unclassified.append(
+                                        f"{path}[{i}].annotation.{ak}")
+                        else:
                             unclassified.append(f"{path}[{i}].{sub}")
             elif key in STORY_DATA:
                 continue

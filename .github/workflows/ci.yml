@@ -368,6 +368,9 @@ jobs:
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
   # Storytelling shot templates smoke (owner 2027-01-01): bundles
   # the real library and renders DossierCastGrid + PrimaryArtifactCard
+  # and the second set FlowNetworkDiagram + MapLocationZoom +
+  # CodeSpecTerminal (HTML byte-identical per frame, stills twice within
+  # tolerance, a one-box 1 px shift must fail the tolerance)
   # — pure helpers, markup at fixed frames (multi-line highlight sweep,
   # spotlight before/during/after a cue, monogram), then real headless-
   # Chrome stills (a 404 portrait must fall back to the monogram without

@@ -37,6 +37,11 @@ import {
   EASE, SPRING, TextLockedHighlight, progressAt,
   DossierCastGrid as DossierCastGridView, PrimaryArtifactCard as PrimaryArtifactCardView,
 } from './templates/storytelling';
+// Second storytelling set (owner 2027-01-01): imported by file, never
+// through the registry index.
+import { FlowNetworkDiagram as FlowNetworkDiagramView } from './templates/storytelling/FlowNetworkDiagram';
+import { MapLocationZoom as MapLocationZoomView } from './templates/storytelling/MapLocationZoom';
+import { CodeSpecTerminal as CodeSpecTerminalView } from './templates/storytelling/CodeSpecTerminal';
 
 export type ShotData = {
   shot_id: string;
@@ -1846,12 +1851,30 @@ export const PrimaryArtifactCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const p = shot.props ?? {};
   return <PrimaryArtifactCardView {...p} avatarSrc={storyImg(p.avatarSrc)} grainOpacity={p.grainOpacity ?? 0} geometry={el.geometry} />;
 };
+// Second storytelling set (owner 2027-01-01): self-painting, no image
+// props (the map's geography is embedded vector data).
+const storyGeometryOf = (shot: ShotData) => (useLayout(shot).elements.find((e) => e.kind === 'story') as any).geometry;
+export const FlowNetworkDiagram: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <FlowNetworkDiagramView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
+export const MapLocationZoom: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <MapLocationZoomView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
+export const CodeSpecTerminal: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <CodeSpecTerminalView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, HeroObject, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
-  DossierCastGrid, PrimaryArtifactCard,
+  DossierCastGrid, PrimaryArtifactCard, FlowNetworkDiagram, MapLocationZoom, CodeSpecTerminal,
 };
 
 /* ---------------- scene-as-event paint (motion prototype) ----------------

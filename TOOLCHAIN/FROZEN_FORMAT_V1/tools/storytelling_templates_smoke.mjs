@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 // Storytelling shot templates smoke (owner order 2027-01-01):
-// DossierCastGrid + PrimaryArtifactCard.
+// DossierCastGrid + PrimaryArtifactCard, and the second set
+// FlowNetworkDiagram + MapLocationZoom + CodeSpecTerminal (stage 1b:
+// pure helpers — easing, flow timing / spotlight, map camera / timeline,
+// code tokenizer / exact match / scroll — and their real layout and
+// refusals; stage 2: markup at fixed frames, HTML byte-identical per
+// frame; stage 3: stills rendered twice within the tolerance below, and
+// a one-box 1 px layout shift that must FAIL that tolerance).
 //
 // Three deterministic stages, one exit code:
 //   1. Unit: the pure helpers (story-geometry.mjs) — findPhraseRange
@@ -147,6 +153,94 @@ const LAY = await import(pathToFileURL(path.join(SRC, 'layout.mjs')).href);
   check('a spotlight cue outside the shot refuses', /inside the shot/.test(lay(cue).error ?? ''));
 }
 
+
+// ------------------------------------------- 1b. unit (second set)
+// FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal (owner order
+// 2027-01-01, second storytelling set): pure helpers + real layout.
+const G_FLOW = golden.shots.find((s) => s.template === 'FlowNetworkDiagram');
+const G_MAP = golden.shots.find((s) => s.template === 'MapLocationZoom');
+const G_CODE = golden.shots.find((s) => s.template === 'CodeSpecTerminal');
+check('golden props carry a FlowNetworkDiagram, a MapLocationZoom and a CodeSpecTerminal shot', !!G_FLOW && !!G_MAP && !!G_CODE);
+{
+  const lay = (shot) => { try { return LAY.layoutShot(shot, env); } catch (e) { return { error: String(e.message) }; } };
+  // easing
+  const e = SG.STORY_EASE;
+  check('ease: cubic-bezier(0.65,0,0.35,1) pins 0, 0.5, 1 and is monotone',
+    e(0) === 0 && e(1) === 1 && Math.abs(e(0.5) - 0.5) < 1e-6 && [0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9].every((x, i, a) => i === 0 || e(x) > e(a[i - 1])));
+  // flow timing + spotlight
+  const tl = SG.flowTimeline(G_FLOW.props);
+  check('flow: edge i starts at startFrame + i*stepFrames', JSON.stringify(tl.edgeStart) === '[18,58,98,138]' && tl.end === 164, JSON.stringify(tl));
+  check('flow: progressive reveal — a node appears 12 frames before its first outgoing edge, a target when its edge lands',
+    JSON.stringify(tl.appear) === '{"customers":6,"fiat":37.5,"alameda":77.5,"spend":117.5}', JSON.stringify(tl.appear));
+  check('flow spotlight: the source first, then each landed target; a broken edge spotlights its source',
+    SG.flowActiveNode(G_FLOW.props, tl, 0) === 'customers' && SG.flowActiveNode(G_FLOW.props, tl, 18 + 20) === 'fiat'
+    && SG.flowActiveNode(G_FLOW.props, tl, 98 + 20) === 'spend' && SG.flowActiveNode(G_FLOW.props, tl, 138 + 20) === 'alameda');
+  check('flow spotlight: timed cues override (null = nobody)',
+    SG.flowActiveNode({ ...G_FLOW.props, spotlight: [{ fromFrame: 0, nodeId: null }, { fromFrame: 50, nodeId: 'spend' }] }, tl, 49) === null
+    && SG.flowActiveNode({ ...G_FLOW.props, spotlight: [{ fromFrame: 0, nodeId: null }, { fromFrame: 50, nodeId: 'spend' }] }, tl, 50) === 'spend');
+  // map camera
+  const mtl = SG.mapTimeline(G_MAP.props);
+  check('map: timeline intro + (travel + hold) per stop', mtl.end === 24 + 3 * (66 + 75) && mtl.segs[1].travelStart === 24 + 66 + 75, JSON.stringify(mtl));
+  const held = SG.mapCameraAt(G_MAP.props, mtl.segs[1].arrive + 30, env);
+  const at = SG.mapToScreen(SG.mercator(G_MAP.props.stops[1].lon, G_MAP.props.stops[1].lat), held, env);
+  check('map: a held stop sits at the frame centre (its card and pin label are static boxes)',
+    held.current === 1 && Math.abs(at.x - env.width / 2) < 1e-6 && Math.abs(at.y - env.height / 2) < 1e-6, JSON.stringify(at));
+  const flying = SG.mapCameraAt(G_MAP.props, mtl.segs[1].travelStart + 30, env);
+  check('map: mid-flight no stop is held and the camera pulls back for a long flight',
+    flying.current === -1 && flying.zoom < 7, JSON.stringify(flying));
+  check('map: the camera is a pure function of the frame', JSON.stringify(SG.mapCameraAt(G_MAP.props, 200, env)) === JSON.stringify(SG.mapCameraAt(G_MAP.props, 200, env)));
+  check('map: drift zooms the hold by at most +14.4 %',
+    Math.abs(SG.mapCameraAt(G_MAP.props, mtl.segs[0].arrive + 74, env).zoom / 14 - (1 + 74 * 0.0006)) < 1e-9);
+  check('map: mercator / unprojectLat round-trip', Math.abs(SG.unprojectLat(SG.mercator(10, 51.5).y) - 51.5) < 1e-9);
+  check('map: coordinate line', SG.formatLatLon(25.0443, -77.3504) === '25.04°N 77.35°W');
+  // code
+  const line = '    if acct.flags.allow_negative { // x';
+  const toks = SG.tokenizeCode(line, 'rust');
+  check('code tokenizer: tokens concatenate back to the line', toks.map((t) => t.text).join('') === line);
+  check('code tokenizer: keyword, comment', toks.find((t) => t.text === 'if')?.kind === 'keyword' && toks[toks.length - 1].kind === 'comment');
+  check('code tokenizer: C block comment and terminal prompt',
+    SG.tokenizeCode('/* Read type */', 'c')[0].kind === 'comment'
+    && SG.tokenizeCodeLine('$ grep -r allow_negative', 'shell', 'terminal')[0].kind === 'prompt');
+  const sp = SG.splitCodeTokens(toks, 18, 32);
+  check('code: a match splits tokens exactly (text preserved, only the match marked)',
+    sp.map((t) => t.text).join('') === line && sp.filter((t) => t.inMatch).map((t) => t.text).join('') === 'allow_negative');
+  check('code: findCodeMatch is exact (no case folding — never guessed)',
+    JSON.stringify(SG.findCodeMatch('n2s(p, payload);', 'payload')) === '[7,14]' && SG.findCodeMatch('n2s(p, payload);', 'Payload') === null);
+  const rows = SG.codeRows('\tif (x)\n\t\treturn 0;\r\n');
+  check('code: rows — CRLF, trailing newline, tab = 4 columns', rows.length === 2 && rows[0].indent === 4 && rows[1].indent === 8 && rows[1].text === 'return 0;');
+  check('code: scroll centres the row and clamps at both ends',
+    SG.codeScrollFor(0, 20, 9) === 0 && SG.codeScrollFor(10, 20, 9) === 6 && SG.codeScrollFor(19, 20, 9) === 11);
+  const st = SG.codeHighlightState([{ fromFrame: 10, toFrame: 20 }, { fromFrame: 30 }], 25);
+  check('code: highlight state between a toFrame and the next start', st.active === -1 && st.last === 0);
+  // real layout of the three goldens
+  for (const gsh of [G_FLOW, G_MAP, G_CODE]) {
+    const r = lay(gsh);
+    check(`${gsh.template}: golden lays out`, !r.error, r.error);
+    const g = r.elements?.find((x) => x.kind === 'story')?.geometry;
+    check(`${gsh.template}: every painted label clears the 36 px floor (30 px source)`, g && g.labels.every((l) => l.size >= (l.attribution ? 30 : 36) - 0.01));
+    check(`${gsh.template}: registration records every painted label`, r.registration && r.registration.filter((x) => x.kind === 'story-label').length === g.labels.length);
+    check(`${gsh.template}: no theme-external font key`, g && g.labels.every((l) => /^(garamond|playfair)/.test(l.fontKey)));
+  }
+  const noSrc = (sh) => { const x = clone(sh); delete x.props.source; return x; };
+  for (const gsh of [G_FLOW, G_MAP, G_CODE]) check(`${gsh.template}: no source refuses (RULES S06 citation)`, /requires props\.source/.test(lay(noSrc(gsh)).error ?? ''));
+  const f1 = clone(G_FLOW); f1.props.edges[0].to = 'nobody';
+  check('flow: an edge to a missing node refuses', /does not exist/.test(lay(f1).error ?? ''));
+  const f2 = clone(G_FLOW); f2.props.edges[3].warning = 'The repayment path was never built, and when customers asked for their money in November 2022 the exchange had nothing left to send them.';
+  check('flow: an over-long warning refuses (fail closed, never painted over)', /does not fit|overlaps/.test(lay(f2).error ?? ''), lay(f2).error);
+  const f3 = clone(G_FLOW); f3.duration_s = 5;
+  check('flow: the last edge must finish drawing inside the shot', /not inside the shot/.test(lay(f3).error ?? ''));
+  const m1 = clone(G_MAP); m1.duration_s = 10;
+  check('map: the last hold must end inside the shot', /after the shot/.test(lay(m1).error ?? ''));
+  const m2 = clone(G_MAP); m2.props.stops.push({ name: 'Manhattan', lon: -74, lat: 40.7 });
+  check('map: more than 3 stops refuses', /1\.\.3 stops/.test(lay(m2).error ?? ''));
+  const c1 = clone(G_CODE); c1.props.code += '\n\tmemcpy(bp, pl, payload); /* copies payload bytes from the request into the response buffer */';
+  check('code: a line wider than the code column refuses (never clipped)', /wider than the/.test(lay(c1).error ?? ''), lay(c1).error);
+  const c2 = clone(G_CODE); c2.props.highlights[0].match = 'Payload';
+  check('code: a match not on its line refuses (never guessed)', /never guessed/.test(lay(c2).error ?? ''));
+  const c3 = clone(G_CODE); delete c3.props.highlights[0].toFrame; c3.props.highlights[1].fromFrame = 40;
+  check('code: highlights must run in increasing order', /strictly increasing/.test(lay(c3).error ?? ''));
+}
+
 // ---------------------------------------------------------- 2. markup
 if (!fs.existsSync(path.join(NM, 'esbuild')) || !fs.existsSync(path.join(NM, 'remotion'))) {
   console.error(`CANNOT RUN: no esbuild/remotion under ${NM} (npm ci in TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap)`);
@@ -234,6 +328,42 @@ export { React, renderToString };
     const withPhoto = render(lib.DossierCastGrid, CAST('portrait.jpg'), 130);
     check('markup: a portrait src renders an <img> through staticFile img/', withPhoto.includes('src="/static/img/portrait.jpg"'));
   }
+  // ---- second set (FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal)
+  check('second set: all three are registered in TEMPLATES',
+    lib.TEMPLATES.FlowNetworkDiagram === lib.FlowNetworkDiagram && lib.TEMPLATES.MapLocationZoom === lib.MapLocationZoom
+    && lib.TEMPLATES.CodeSpecTerminal === lib.CodeSpecTerminal);
+  const safeRender = (C, shot, frame) => { try { return render(C, shot, frame); } catch (e) { return `ERROR ${e?.name}: ${e?.message}`; } };
+  // HTML identical per frame: every fixed frame, rendered twice.
+  const FIXED = [[lib.FlowNetworkDiagram, G_FLOW, [0, 40, 120, 200]], [lib.MapLocationZoom, G_MAP, [0, 60, 120, 200, 440]], [lib.CodeSpecTerminal, G_CODE, [0, 30, 100, 200]]];
+  for (const [C, sh, frames] of FIXED) {
+    const same = frames.every((f) => { const a = safeRender(C, sh, f); return !a.startsWith('ERROR') && a === safeRender(C, sh, f); });
+    check(`markup: ${sh.template} HTML is byte-identical per frame (${frames.join(', ')})`, same, safeRender(C, sh, frames[0]).slice(0, 200));
+  }
+  const opOf = (html, attr, v) => { const m = new RegExp(`data-${attr}="${v}"[^>]*style="[^"]*opacity:([0-9.e-]+)`).exec(html); return m ? Number(m[1]) : null; };
+  // Flow: nothing drawn before the first edge; pills fade in; the broken
+  // edge's callout after it lands; the spotlight on the landed node.
+  const fl10 = safeRender(lib.FlowNetworkDiagram, G_FLOW, 10);
+  const fl200 = safeRender(lib.FlowNetworkDiagram, G_FLOW, 200);
+  check('markup: flow — before the first edge no edge is drawn and no pill shows', !/data-flow-edge=/.test(fl10) && [0, 1, 2].every((k) => (opOf(fl10, 'flow-pill', k) ?? 0) === 0), String(opOf(fl10, 'flow-pill', 0)));
+  check('markup: flow — after the sequence every pill and the warning callout are up', [0, 1, 2].every((k) => opOf(fl200, 'flow-pill', k) > 0.99) && opOf(fl200, 'flow-callout', 3) > 0.99);
+  check('markup: flow — the broken edge spotlights its source node', /data-flow-node="alameda" data-active="1"/.test(fl200));
+  check('markup: flow — no theme-external font family', !/Inter|Source Serif|Helvetica|Arial|Plex Mono|JetBrains|Menlo|Georgia/.test(fl200));
+  // Map: the held stop's card, none mid-flight.
+  const mtl = SG.mapTimeline(G_MAP.props);
+  const mHold = safeRender(lib.MapLocationZoom, G_MAP, mtl.segs[0].arrive + 40);
+  const mFly = safeRender(lib.MapLocationZoom, G_MAP, mtl.segs[1].travelStart + 30);
+  check('markup: map — the held stop shows its card', /data-map-card="0"/.test(mHold));
+  check('markup: map — mid-flight there is no card', !/data-map-card=/.test(mFly) && !mFly.startsWith('ERROR'));
+  check('markup: map — the route to the next stop is drawing mid-flight', /data-map-route="1"/.test(mFly));
+  check('markup: map — embedded geography, no tile or network URL', !/https?:\/\//.test(mHold));
+  // Code: the match marked only while its highlight is active.
+  const c20 = safeRender(lib.CodeSpecTerminal, G_CODE, 20);
+  const c100 = safeRender(lib.CodeSpecTerminal, G_CODE, 100);
+  const c200 = safeRender(lib.CodeSpecTerminal, G_CODE, 200);
+  check('markup: code — no row is active before the first highlight', !/data-active="1"/.test(c20) && !/data-code-match/.test(c20));
+  check('markup: code — highlight 1 marks "payload" on line 3 with its annotation', /data-code-row="3" data-active="1"/.test(c100) && /data-code-match="1"[^>]*>payload</.test(c100) && /data-code-annotation="0"/.test(c100));
+  check('markup: code — highlight 2 takes over on line 4', /data-code-row="4" data-active="1"/.test(c200) && /data-code-annotation="1"/.test(c200) && !/data-code-row="3" data-active="1"/.test(c200));
+  check('markup: code — set in EB Garamond (the format has no monospace face)', /font-family:EB Garamond/.test(c100) && !/monospace|Mono|Menlo|Consolas/.test(c100));
 }
 
 // ---------------------------------------------------------- 3. pixels
@@ -255,15 +385,55 @@ import '@fontsource/eb-garamond/400-italic.css';
 import '@fontsource/playfair-display/700.css';
 import '@fontsource/playfair-display/900.css';
 import React from 'react';
-import { Composition, registerRoot } from 'remotion';
+import { Composition, registerRoot, delayRender, continueRender } from 'remotion';
 // @ts-ignore
 import { FrozenShot } from './frozen/templates';
+// @ts-ignore
+import { flowGeometry, mapGeometry, codeGeometry } from './frozen/layout.mjs';
+import { FlowNetworkDiagram as FlowView } from './frozen/templates/storytelling/FlowNetworkDiagram';
+import { MapLocationZoom as MapView } from './frozen/templates/storytelling/MapLocationZoom';
+import { CodeSpecTerminal as CodeView } from './frozen/templates/storytelling/CodeSpecTerminal';
 const CAST: any = ${JSON.stringify(broken)};
 const FILING: any = ${JSON.stringify(FILING)};
+const FLOW: any = ${JSON.stringify(G_FLOW)};
+const MAP: any = ${JSON.stringify(G_MAP)};
+const CODE: any = ${JSON.stringify(G_CODE)};
+// The registered templates wait for the fonts (FrozenShot); the direct
+// renders below wait the same way so the two are comparable.
+const FontGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [h] = React.useState(() => delayRender('smoke fonts'));
+  const [ok, setOk] = React.useState(false);
+  React.useEffect(() => {
+    (async () => {
+      await document.fonts.ready;
+      await Promise.all(['700 40px "Playfair Display"', '400 40px "EB Garamond"', 'italic 400 40px "EB Garamond"', '700 40px "EB Garamond"'].map((f) => document.fonts.load(f)));
+      setOk(true);
+      continueRender(h);
+    })();
+  }, []);
+  return ok ? <>{children}</> : null;
+};
+const ENV = { width: 1920, height: 1080 };
+const shifted = (g: any, fn: (x: any) => void) => { const c = JSON.parse(JSON.stringify(g)); fn(c); return c; };
+const FLOW_G = flowGeometry(FLOW.props, ENV);
+const MAP_G = mapGeometry(MAP.props, ENV);
+const CODE_G = codeGeometry(CODE.props, ENV);
+const FLOW_S = shifted(FLOW_G, (g) => { g.nodes[1].label.x += 1; });
+const MAP_S = shifted(MAP_G, (g) => { g.cards[0].box.x += 1; g.cards[0].parts.forEach((l: any) => { l.x += 1; }); });
+const CODE_S = shifted(CODE_G, (g) => { g.kicker.x += 1; });
 const Root: React.FC = () => (
   <>
     <Composition id="Cast" component={() => <FrozenShot shot={CAST} />} durationInFrames={${Math.round(broken.duration_s * 30)}} fps={30} width={1920} height={1080} />
     <Composition id="Filing" component={() => <FrozenShot shot={FILING} />} durationInFrames={180} fps={30} width={1920} height={1080} />
+    <Composition id="Flow" component={() => <FrozenShot shot={FLOW} />} durationInFrames={${Math.round(G_FLOW.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="FlowDirect" component={() => <FontGate><FlowView {...FLOW.props} grainOpacity={0} geometry={FLOW_G} /></FontGate>} durationInFrames={${Math.round(G_FLOW.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="FlowShift" component={() => <FontGate><FlowView {...FLOW.props} grainOpacity={0} geometry={FLOW_S} /></FontGate>} durationInFrames={${Math.round(G_FLOW.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="Map" component={() => <FrozenShot shot={MAP} />} durationInFrames={${Math.round(G_MAP.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="MapDirect" component={() => <FontGate><MapView {...MAP.props} grainOpacity={0} geometry={MAP_G} /></FontGate>} durationInFrames={${Math.round(G_MAP.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="MapShift" component={() => <FontGate><MapView {...MAP.props} grainOpacity={0} geometry={MAP_S} /></FontGate>} durationInFrames={${Math.round(G_MAP.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="Code" component={() => <FrozenShot shot={CODE} />} durationInFrames={${Math.round(G_CODE.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="CodeDirect" component={() => <FontGate><CodeView {...CODE.props} grainOpacity={0} geometry={CODE_G} /></FontGate>} durationInFrames={${Math.round(G_CODE.duration_s * 30)}} fps={30} width={1920} height={1080} />
+    <Composition id="CodeShift" component={() => <FontGate><CodeView {...CODE.props} grainOpacity={0} geometry={CODE_S} /></FontGate>} durationInFrames={${Math.round(G_CODE.duration_s * 30)}} fps={30} width={1920} height={1080} />
   </>
 );
 registerRoot(Root);
@@ -360,6 +530,36 @@ registerRoot(Root);
     });
     check('pixels: the crimson marker paints on both highlighted line bands', bands.filter((b) => b.on).length === 2 && bands.filter((b) => b.on).every((b) => b.n > 800), JSON.stringify(bands));
     check('pixels: lines outside the phrase carry no marker', bands.filter((b) => !b.on).every((b) => b.n < 200), JSON.stringify(bands));
+    // ---- second set: stills, two-render determinism, and the proof that
+    // the tolerance above still FAILS a one-box 1 px layout shift.
+    const bases = {};
+    for (const [id, frame] of [['Flow', 200], ['Map', 130], ['Code', 100]]) {
+      const x = await still(id, frame, `${id}-a`);
+      const y = await still(id, frame, `${id}-b`);
+      bases[id] = x;
+      check(`pixels: ${id} still is deterministic across two renders`, same(x, y), jitter(x, y));
+      const sx = await still(`${id}Shift`, frame, `${id}-shift`);
+      const dx = await still(`${id}Direct`, frame, `${id}-direct`);
+      check(`pixels: ${id} — the direct component render equals the registered template`, same(x, dx), jitter(x, dx));
+      check(`pixels: ${id} — a 1 px shift of one box FAILS the determinism tolerance`, !same(dx, sx), jitter(dx, sx));
+    }
+    const gold2 = hexRgb('#c9aa73');
+    const flowG = LAY.layoutShot(G_FLOW, env).elements.find((e) => e.kind === 'story').geometry;
+    const fimg2 = decode(fs.readFileSync(bases.Flow.file));
+    const xm = flowG.edges[3].xmark;
+    const crimson2 = hexRgb(lib_crimson());
+    check('pixels: flow — the crimson X paints on the broken edge', countNear(fimg2, { x: xm.cx - xm.r, y: xm.cy - xm.r, w: 2 * xm.r, h: 2 * xm.r }, crimson2, 90) > 30);
+    const mapG = LAY.layoutShot(G_MAP, env).elements.find((e) => e.kind === 'story').geometry;
+    const mimg = decode(fs.readFileSync(bases.Map.file));
+    const dl = mapG.cards[0].parts.find((l) => l.role === 'date');
+    check('pixels: map — the held stop card paints its gold date line', countWarm(mimg, dl) > 40, String(countWarm(mimg, dl)));
+    const codeG = LAY.layoutShot(G_CODE, env).elements.find((e) => e.kind === 'story').geometry;
+    const cimg = decode(fs.readFileSync(bases.Code.file));
+    const w2 = codeG.window;
+    const row3 = { x: w2.x + w2.gutW, y: w2.y + w2.tb + w2.padY + 2 * w2.lh + 6, w: w2.w - w2.gutW, h: w2.lh - 12 };
+    const row1 = { x: w2.x + w2.gutW, y: w2.y + w2.tb + w2.padY + 0 * w2.lh + 6, w: w2.w - w2.gutW, h: w2.lh - 12 };
+    check('pixels: code — the gold marker paints on the highlighted row only', countNear(cimg, row3, gold2, 60) > 400 && countNear(cimg, row1, gold2, 60) < 100,
+      `${countNear(cimg, row3, gold2, 60)} / ${countNear(cimg, row1, gold2, 60)}`);
   } catch (e) {
     check('pixels: stills render', false, `${e?.name}: ${e?.message}`);
   }

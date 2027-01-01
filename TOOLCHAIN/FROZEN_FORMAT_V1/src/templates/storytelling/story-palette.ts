@@ -1,5 +1,7 @@
-// STORYTELLING REGISTRY — the palette DossierCastGrid and
-// PrimaryArtifactCard paint with (owner order 2027-01-01).
+// STORYTELLING REGISTRY — the palette the storytelling shot templates
+// paint with: DossierCastGrid and PrimaryArtifactCard, then
+// FlowNetworkDiagram, MapLocationZoom and CodeSpecTerminal (owner orders
+// 2027-01-01).
 //
 // Every colour is an existing WARM UNIFIED token from ../../theme.ts or an
 // alpha of one (the `alpha` helper) — no new hue, no grade change. This
@@ -25,3 +27,14 @@ export const STORY_TOKENS = Object.freeze({
   SERIF_DISPLAY: String(FONT_CSS.playfair700.fontFamily),
   SERIF_TEXT: String(FONT_CSS.garamond400.fontFamily),
 });
+
+/** A named tone of the owner files -> a WARM UNIFIED token (Flow / Map /
+ * Code themes). The owner files' teal has no WARM UNIFIED hue: it paints
+ * MUTED, the palette's cool-neutral secondary; neutral is an INK alpha. */
+export function storyTone(tone: string | null | undefined, fallback: string): string {
+  if (tone === 'gold') return GOLD;
+  if (tone === 'crimson') return STORY_CRIMSON;
+  if (tone === 'teal') return MUTED;
+  if (tone === 'neutral') return alpha(INK, 0.55);
+  return fallback;
+}

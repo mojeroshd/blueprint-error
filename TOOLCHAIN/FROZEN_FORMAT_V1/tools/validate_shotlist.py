@@ -169,7 +169,18 @@ CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLine
 # portrait / avatar is optional (monogram / initials fallback), so the
 # visual allowlist types them non-photo. Only shots that name these
 # templates are judged, so no sealed or in-flight episode is affected.
-STORY_TEMPLATES = frozenset({"DossierCastGrid", "PrimaryArtifactCard"})
+STORY_TEMPLATES = frozenset({"DossierCastGrid", "PrimaryArtifactCard",
+                             "FlowNetworkDiagram", "MapLocationZoom",
+                             "CodeSpecTerminal"})
+# Second storytelling set (owner order 2027-01-01): FlowNetworkDiagram
+# (money / decision / load-path flows between 3..6 named entities),
+# MapLocationZoom (the canonical locator / zoom map of the storytelling
+# family; MapShot stays registered for sealed episodes) and
+# CodeSpecTerminal (a real, cited code / spec / standard / log excerpt).
+# Same contract: no shot asset, no free-text credit, props.source
+# required (RULES S06 citation), strict grammar (check_story_template_2).
+STORY_TEMPLATES_2 = frozenset({"FlowNetworkDiagram", "MapLocationZoom",
+                               "CodeSpecTerminal"})
 
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
@@ -1945,6 +1956,7 @@ PHOTO_SHARE_CAP_PCT_LEGACY = 70.0
 #: count too.
 ANIMATED_TEMPLATES = frozenset({
     "HeroObject", "DossierCastGrid", "PrimaryArtifactCard",
+    "FlowNetworkDiagram", "MapLocationZoom", "CodeSpecTerminal",
     "BarChart", "LineChart", "DualLineChart2", "AnimatedLineChart",
     "WaterfallChart2", "SlopeChart2", "AreaCompare", "ShareDonut2",
     "UnitGrid2", "TimeBreakdown2", "MoneyFlow2", "MapShot",
@@ -2349,7 +2361,8 @@ OPENING_WINDOW_S = 5.0
 #: and may open a film without an extra event beat (the animated
 #: set minus the document/quote cards and the banned BarChart).
 OPENING_ANIMATED_TEMPLATES = ANIMATED_TEMPLATES - frozenset(
-    {"DocPage", "QuoteCard", "BarChart", "PrimaryArtifactCard"})
+    {"DocPage", "QuoteCard", "BarChart", "PrimaryArtifactCard",
+     "CodeSpecTerminal"})
 HERO_MIN_WIDTH_PX = 1200
 HERO_MIN_HEIGHT_PX = 540
 HERO_MIN_GRAY_LEVELS = 32
@@ -8870,6 +8883,17 @@ _STORY_KEYS = {
         "section", "dek", "byline", "court", "caseCaption",
         "caseNumber", "documentTitle", "filedDate", "pageLabel",
         "source", "driftIntensity", "grainOpacity"},
+    "FlowNetworkDiagram": {"kicker", "title", "nodes", "edges", "layout",
+                           "startFrame", "stepFrames", "drawFrames",
+                           "revealNodes", "spotlight", "flowParticles",
+                           "grainOpacity", "source"},
+    "MapLocationZoom": {"kicker", "stops", "introFrames", "travelFrames",
+                        "holdFrames", "showRoutes", "showBorders",
+                        "overlays", "grainOpacity", "source"},
+    "CodeSpecTerminal": {"kicker", "windowTitle", "variant", "language",
+                         "code", "firstLineNumber", "highlights",
+                         "reveal", "startFrame", "lineRevealFrames",
+                         "maxVisibleLines", "grainOpacity", "source"},
 }
 _STORY_FIELDS = ("authorName", "authorHandle", "timestamp",
                  "exhibitLabel", "from", "to", "cc", "subject",
@@ -8929,7 +8953,8 @@ def _story_file_ok(v, sid, value, label, assets_dir):
 
 def check_story_template(v, sid, shot, tpl, props, dur, L,
                          assets_dir=None):
-    """DossierCastGrid / PrimaryArtifactCard strict grammar."""
+    """DossierCastGrid / PrimaryArtifactCard strict grammar (and the
+    shared half of the second set, check_story_template_2)."""
     cid = 'validator.template_caps_totals'
     nframes = int(round(dur * STORY_FPS)) \
         if isinstance(dur, (int, float)) else 0
@@ -8977,6 +9002,10 @@ def check_story_template(v, sid, shot, tpl, props, dur, L,
                           or isinstance(g, bool) or not 0 <= g <= 1):
         v.add(f"{sid}: {tpl} grainOpacity must be in [0, 1]",
               check_id=cid)
+
+    if tpl in STORY_TEMPLATES_2:
+        check_story_template_2(v, sid, tpl, props, nframes, L)
+        return
 
     if tpl == "DossierCastGrid":
         _str_check(v, sid, props.get("title"), L["title_max_chars"],
@@ -9131,6 +9160,405 @@ def check_story_template(v, sid, shot, tpl, props, dur, L,
             v.add(f"{sid}: PrimaryArtifactCard highlight ends at frame "
                   f"{hs + hd2}, after the shot ({nframes} frames)",
                   check_id=cid)
+
+
+# ---- Second storytelling set (owner order 2027-01-01) ----
+# FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal: validator
+# mirror of src/layout.mjs layoutStoryShot + story-geometry.mjs (strict
+# grammar, caps, frame cues inside the shot, the never-guessed code
+# match, RULES S06 citation). The measured fit (36 px floor, overlap,
+# code line width, card height) is judged by layout at render time and
+# by tools/storytelling_templates_smoke.mjs + edge_grid.mjs.
+FLOW_ICONS = ("person", "people", "bank", "building", "server",
+              "document", "coins", "chart", "shield", "hardhat",
+              "wrench", "clipboard", "exchange")
+FLOW_TONES = ("neutral", "gold", "teal", "crimson")
+CODE_LANGUAGES = ("rust", "python", "typescript", "c", "json", "sql",
+                  "yaml", "spec", "shell", "plain")
+#: RULES S06 (owner 2027-01-01): a CodeSpecTerminal shows a real, cited
+#: excerpt — a source or window title that declares the code invented
+#: ("illustrative", "reconstruction", "mock", ...) is refused.
+CODE_INVENTED_MARKERS = ("illustrative", "reconstruction", "reconstructed",
+                         "hypothetical", "mock", "mockup", "fictional",
+                         "invented", "pseudo-code", "pseudocode",
+                         "simulated")
+
+
+def _code_rows(code):
+    """story-geometry.mjs codeRows: CRLF, one trailing newline dropped,
+    tabs = 4 columns; (indent, text) per row."""
+    rows = []
+    for raw in str(code or "").replace("\r\n", "\n").removesuffix(
+            "\n").split("\n"):
+        exp = raw.replace("\t", "    ")
+        text = exp.lstrip(" ")
+        rows.append((len(exp) - len(text), text.rstrip()))
+    return rows
+
+
+def check_story_template_2(v, sid, tpl, props, nframes, L):
+    """FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal strict
+    grammar (the shared asset / credit / source / duration checks ran in
+    check_story_template)."""
+    cid = 'validator.template_caps_totals'
+
+    def _int(x):
+        return isinstance(x, int) and not isinstance(x, bool)
+
+    def _num(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+    def frame(val, what, upto=None):
+        if val is None:
+            return
+        hi = nframes if upto is None else upto
+        if not _int(val) or not 0 <= val < hi:
+            v.add(f"{sid}: {tpl} {what}={val!r} must be an integer "
+                  f"frame inside the shot [0, {hi}) at {STORY_FPS} fps",
+                  check_id=cid)
+
+    def pos_int(val, what):
+        if val is not None and (not _int(val) or val <= 0):
+            v.add(f"{sid}: {tpl} {what} must be a positive integer",
+                  check_id=cid)
+
+    def opt_str(val, cap, what):
+        if val is not None:
+            _str_check(v, sid, val, L[cap], f"{tpl} {what}")
+
+    def opt_bool(val, what):
+        if val is not None and not isinstance(val, bool):
+            v.add(f"{sid}: {tpl} {what} must be a boolean", check_id=cid)
+
+    opt_str(props.get("kicker"), "kicker_max_chars", "kicker")
+
+    if tpl == "FlowNetworkDiagram":
+        opt_str(props.get("title"), "title_max_chars", "title")
+        nodes = props.get("nodes")
+        if not isinstance(nodes, list) or not (
+                L["min_nodes"] <= len(nodes) <= L["max_nodes"]):
+            v.add(f"{sid}: FlowNetworkDiagram needs "
+                  f"{L['min_nodes']}..{L['max_nodes']} nodes",
+                  check_id=cid)
+            nodes = nodes if isinstance(nodes, list) else []
+        manual = props.get("layout", "auto") == "manual"
+        if props.get("layout", "auto") not in ("auto", "manual"):
+            v.add(f"{sid}: FlowNetworkDiagram layout must be auto | "
+                  f"manual", check_id=cid)
+        ids = set()
+        for i, nd in enumerate(nodes):
+            if not isinstance(nd, dict):
+                v.add(f"{sid}: FlowNetworkDiagram node {i} must be an "
+                      f"object", check_id=cid)
+                continue
+            for k in nd:
+                if k not in ("id", "label", "role", "icon", "tone", "x",
+                             "y"):
+                    v.add(f"{sid}: FlowNetworkDiagram node {i} "
+                          f"undeclared key {k!r} — strict grammar",
+                          check_id=cid)
+            nid = nd.get("id")
+            if not isinstance(nid, str) or not nid:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} needs an id",
+                      check_id=cid)
+            elif nid in ids:
+                v.add(f"{sid}: FlowNetworkDiagram node id {nid!r} is not "
+                      f"unique", check_id=cid)
+            else:
+                ids.add(nid)
+            _str_check(v, sid, nd.get("label"), L["label_max_chars"],
+                       f"FlowNetworkDiagram node {i} label")
+            opt_str(nd.get("role"), "role_max_chars", f"node {i} role")
+            if nd.get("icon") is not None and nd["icon"] not in FLOW_ICONS:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} icon "
+                      f"{nd['icon']!r} is not one of the drawn icons",
+                      check_id=cid)
+            if nd.get("tone") is not None and nd["tone"] not in FLOW_TONES:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} tone must be "
+                      f"neutral | gold | teal | crimson", check_id=cid)
+            for k in ("x", "y"):
+                val = nd.get(k)
+                if val is not None and (not _num(val) or not 0 <= val <= 1):
+                    v.add(f"{sid}: FlowNetworkDiagram node {i} {k} must be "
+                          f"in [0, 1]", check_id=cid)
+                if manual and val is None:
+                    v.add(f"{sid}: FlowNetworkDiagram manual layout needs "
+                          f"{k} on node {i}", check_id=cid)
+        edges = props.get("edges")
+        if not isinstance(edges, list) or not (
+                1 <= len(edges) <= L["max_edges"]):
+            v.add(f"{sid}: FlowNetworkDiagram needs 1..{L['max_edges']} "
+                  f"edges", check_id=cid)
+            edges = edges if isinstance(edges, list) else []
+        for k, e in enumerate(edges):
+            if not isinstance(e, dict):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} must be an "
+                      f"object", check_id=cid)
+                continue
+            for key in e:
+                if key not in ("from", "to", "label", "value", "broken",
+                               "warning", "curve", "tone"):
+                    v.add(f"{sid}: FlowNetworkDiagram edge {k} undeclared "
+                          f"key {key!r} — strict grammar", check_id=cid)
+            if e.get("from") not in ids or e.get("to") not in ids:
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} "
+                      f"{e.get('from')!r} -> {e.get('to')!r} names a node "
+                      f"that does not exist", check_id=cid)
+            elif e.get("from") == e.get("to"):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} loops on "
+                      f"{e.get('from')!r}", check_id=cid)
+            opt_str(e.get("label"), "edge_label_max_chars",
+                    f"edge {k} label")
+            opt_str(e.get("value"), "value_max_chars", f"edge {k} value")
+            opt_str(e.get("warning"), "warning_max_chars",
+                    f"edge {k} warning")
+            opt_bool(e.get("broken"), f"edge {k} broken")
+            if e.get("warning") is not None and not e.get("broken"):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} carries a "
+                      f"warning but is not broken", check_id=cid)
+            c = e.get("curve")
+            if c is not None and (not _num(c) or not -1.5 <= c <= 1.5):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} curve must be "
+                      f"in [-1.5, 1.5]", check_id=cid)
+            if e.get("tone") is not None and e["tone"] not in FLOW_TONES:
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} tone must be "
+                      f"neutral | gold | teal | crimson", check_id=cid)
+        frame(props.get("startFrame"), "startFrame")
+        pos_int(props.get("stepFrames"), "stepFrames")
+        pos_int(props.get("drawFrames"), "drawFrames")
+        if props.get("revealNodes", "progressive") not in ("progressive",
+                                                           "all"):
+            v.add(f"{sid}: FlowNetworkDiagram revealNodes must be "
+                  f"progressive | all", check_id=cid)
+        opt_bool(props.get("flowParticles"), "flowParticles")
+        sf, st, df = (props.get("startFrame", 18), props.get("stepFrames", 40),
+                      props.get("drawFrames", 26))
+        if edges and all(_int(x) for x in (sf, st, df)):
+            end = sf + (len(edges) - 1) * st + df
+            if end >= nframes:
+                v.add(f"{sid}: FlowNetworkDiagram last edge finishes "
+                      f"drawing at frame {end}, not inside the shot "
+                      f"({nframes} frames)", check_id=cid)
+        cues = props.get("spotlight")
+        if cues is not None:
+            if not isinstance(cues, list):
+                v.add(f"{sid}: FlowNetworkDiagram spotlight must be a list "
+                      f"of cues", check_id=cid)
+                cues = []
+            prev = -1
+            for i, c in enumerate(cues):
+                if not isinstance(c, dict) or set(c) != {"fromFrame",
+                                                         "nodeId"}:
+                    v.add(f"{sid}: spotlight[{i}] must be {{fromFrame, "
+                          f"nodeId}}", check_id=cid)
+                    continue
+                frame(c["fromFrame"], f"spotlight[{i}].fromFrame")
+                if _int(c["fromFrame"]):
+                    if c["fromFrame"] <= prev:
+                        v.add(f"{sid}: FlowNetworkDiagram spotlight cues "
+                              f"must run in strictly increasing fromFrame "
+                              f"order", check_id=cid)
+                    prev = c["fromFrame"]
+                if c["nodeId"] is not None and c["nodeId"] not in ids:
+                    v.add(f"{sid}: spotlight[{i}].nodeId {c['nodeId']!r} "
+                          f"is not a node (null = nobody)", check_id=cid)
+        return
+
+    if tpl == "MapLocationZoom":
+        stops = props.get("stops")
+        if not isinstance(stops, list) or not (
+                L["min_stops"] <= len(stops) <= L["max_stops"]):
+            v.add(f"{sid}: MapLocationZoom needs "
+                  f"{L['min_stops']}..{L['max_stops']} stops",
+                  check_id=cid)
+            stops = stops if isinstance(stops, list) else []
+        hold = props.get("holdFrames", 75)
+        travel = props.get("travelFrames", 60)
+        intro = props.get("introFrames", 24)
+        end = intro if _int(intro) else 0
+        for i, st in enumerate(stops):
+            if not isinstance(st, dict):
+                v.add(f"{sid}: MapLocationZoom stop {i} must be an object",
+                      check_id=cid)
+                continue
+            for k in st:
+                if k not in ("name", "lon", "lat", "zoom", "date",
+                             "caption", "holdFrames", "pinTone"):
+                    v.add(f"{sid}: MapLocationZoom stop {i} undeclared key "
+                          f"{k!r} — strict grammar", check_id=cid)
+            _str_check(v, sid, st.get("name"), L["name_max_chars"],
+                       f"MapLocationZoom stop {i} name")
+            lon, lat = st.get("lon"), st.get("lat")
+            if not _num(lon) or not -180 <= lon <= 180:
+                v.add(f"{sid}: MapLocationZoom stop {i} lon must be "
+                      f"-180..180", check_id=cid)
+            if not _num(lat) or not -84 <= lat <= 84:
+                v.add(f"{sid}: MapLocationZoom stop {i} lat must be -84..84 "
+                      f"(Mercator)", check_id=cid)
+            z = st.get("zoom")
+            if z is not None and (not _num(z) or not 0 < z <= L["max_zoom"]):
+                v.add(f"{sid}: MapLocationZoom stop {i} zoom must be in "
+                      f"(0, {L['max_zoom']}]", check_id=cid)
+            opt_str(st.get("date"), "date_max_chars", f"stop {i} date")
+            opt_str(st.get("caption"), "caption_max_chars",
+                    f"stop {i} caption")
+            pos_int(st.get("holdFrames"), f"stops[{i}].holdFrames")
+            if st.get("pinTone") is not None and st["pinTone"] not in (
+                    "gold", "teal", "crimson"):
+                v.add(f"{sid}: MapLocationZoom stop {i} pinTone must be "
+                      f"gold | teal | crimson", check_id=cid)
+            h = st.get("holdFrames", hold)
+            if _int(travel) and _int(h):
+                end += travel + h
+        if intro is not None and (not _int(intro) or intro < 0):
+            v.add(f"{sid}: MapLocationZoom introFrames must be an integer "
+                  f">= 0", check_id=cid)
+        pos_int(props.get("travelFrames"), "travelFrames")
+        pos_int(props.get("holdFrames"), "holdFrames")
+        if stops and end > nframes:
+            v.add(f"{sid}: MapLocationZoom timeline ends at frame {end}, "
+                  f"after the shot ({nframes} frames)", check_id=cid)
+        opt_bool(props.get("showRoutes"), "showRoutes")
+        opt_bool(props.get("showBorders"), "showBorders")
+        ovs = props.get("overlays")
+        if ovs is not None:
+            if not isinstance(ovs, list) or len(ovs) > L["max_overlays"]:
+                v.add(f"{sid}: MapLocationZoom overlays must be a list of "
+                      f"at most {L['max_overlays']}", check_id=cid)
+                ovs = []
+            for i, o in enumerate(ovs):
+                if not isinstance(o, dict) or set(o) - {"kind", "points",
+                                                        "label"}:
+                    v.add(f"{sid}: MapLocationZoom overlay {i} must be "
+                          f"{{kind, points, label?}}", check_id=cid)
+                    continue
+                if o.get("kind") not in ("road", "river", "border", "area"):
+                    v.add(f"{sid}: MapLocationZoom overlay {i} kind must be "
+                          f"road | river | border | area", check_id=cid)
+                pts = o.get("points")
+                if not isinstance(pts, list) or len(pts) < 2 or not all(
+                        isinstance(p, list) and len(p) == 2
+                        and all(_num(x) for x in p) for p in pts):
+                    v.add(f"{sid}: MapLocationZoom overlay {i} needs >= 2 "
+                          f"[lon, lat] points", check_id=cid)
+                opt_str(o.get("label"), "overlay_label_max_chars",
+                        f"overlay {i} label")
+        return
+
+    # CodeSpecTerminal
+    _str_check(v, sid, props.get("windowTitle"),
+               L["window_title_max_chars"], "CodeSpecTerminal windowTitle")
+    if props.get("language") not in CODE_LANGUAGES:
+        v.add(f"{sid}: CodeSpecTerminal language must be "
+              f"{' | '.join(CODE_LANGUAGES)}", check_id=cid)
+    if props.get("variant", "editor") not in ("editor", "terminal", "spec"):
+        v.add(f"{sid}: CodeSpecTerminal variant must be editor | terminal "
+              f"| spec", check_id=cid)
+    code = props.get("code")
+    rows = _code_rows(code) if isinstance(code, str) else []
+    if not isinstance(code, str) or not any(t for _, t in rows) \
+            or len(rows) > L["max_lines"]:
+        v.add(f"{sid}: CodeSpecTerminal code needs 1..{L['max_lines']} "
+              f"lines", check_id=cid)
+    first = props.get("firstLineNumber", 1)
+    if not _int(first) or first < 0:
+        v.add(f"{sid}: CodeSpecTerminal firstLineNumber must be an integer "
+              f">= 0", check_id=cid)
+        first = 1
+    if props.get("reveal", "lines") not in ("all", "lines"):
+        v.add(f"{sid}: CodeSpecTerminal reveal must be all | lines",
+              check_id=cid)
+    frame(props.get("startFrame"), "startFrame")
+    pos_int(props.get("lineRevealFrames"), "lineRevealFrames")
+    mv = props.get("maxVisibleLines")
+    if mv is not None and (not _int(mv) or not 4 <= mv <= 18):
+        v.add(f"{sid}: CodeSpecTerminal maxVisibleLines must be 4..18",
+              check_id=cid)
+    if rows and props.get("reveal", "lines") == "lines":
+        sf, lr = props.get("startFrame", 8), props.get("lineRevealFrames", 3)
+        if _int(sf) and _int(lr):
+            end = sf + (len(rows) - 1) * lr + 6
+            if end >= nframes:
+                v.add(f"{sid}: CodeSpecTerminal line reveal ends at frame "
+                      f"{end}, not inside the shot ({nframes} frames)",
+                      check_id=cid)
+    for what in ("source", "windowTitle"):
+        val = props.get(what)
+        if isinstance(val, str) and any(
+                re.search(rf"\b{re.escape(m)}\b", val.lower())
+                for m in CODE_INVENTED_MARKERS):
+            v.add(f"{sid}: CodeSpecTerminal {what} {val!r} declares the "
+                  f"excerpt invented — RULES S06: only a real, cited code / "
+                  f"spec / log excerpt is shown as the record",
+                  check_id='validator.credit_checks')
+    hls = props.get("highlights")
+    if hls is None:
+        return
+    if not isinstance(hls, list) or len(hls) > L["max_highlights"]:
+        v.add(f"{sid}: CodeSpecTerminal highlights must be a list of at "
+              f"most {L['max_highlights']}", check_id=cid)
+        return
+    prev = -1
+    for k, h in enumerate(hls):
+        if not isinstance(h, dict):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} must be an "
+                  f"object", check_id=cid)
+            continue
+        for key in h:
+            if key not in ("line", "fromFrame", "toFrame", "match", "tone",
+                           "annotation"):
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} undeclared "
+                      f"key {key!r} — strict grammar", check_id=cid)
+        ln = h.get("line")
+        if not _int(ln) or not first <= ln < first + len(rows):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} line {ln!r} is "
+                  f"not a displayed line ({first}..{first + len(rows) - 1})",
+                  check_id=cid)
+            ln = None
+        fr = h.get("fromFrame")
+        frame(fr, f"highlights[{k}].fromFrame")
+        if _int(fr):
+            if fr <= prev:
+                v.add(f"{sid}: CodeSpecTerminal highlights must run in "
+                      f"strictly increasing fromFrame order", check_id=cid)
+            prev = fr
+        to = h.get("toFrame")
+        if to is not None:
+            if not _int(to) or not _int(fr) or to <= fr or to > nframes:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} toFrame "
+                      f"{to!r} must be after its fromFrame and inside the "
+                      f"shot", check_id=cid)
+            nxt = hls[k + 1] if k + 1 < len(hls) else None
+            if isinstance(nxt, dict) and _int(nxt.get("fromFrame")) \
+                    and _int(to) and to > nxt["fromFrame"]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} ends after "
+                      f"highlight {k + 1} starts", check_id=cid)
+        m = h.get("match")
+        if m is not None:
+            if not isinstance(m, str) or not m or len(m) > L["match_max_chars"]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} match must be "
+                      f"1..{L['match_max_chars']} chars", check_id=cid)
+            elif ln is not None and m not in rows[ln - first][1]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} match {m!r} is "
+                      f"not on line {ln} — a highlight is never guessed",
+                      check_id='validator.text_fidelity')
+        if h.get("tone") is not None and h["tone"] not in ("gold", "teal",
+                                                           "crimson"):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} tone must be gold "
+                  f"| teal | crimson", check_id=cid)
+        a = h.get("annotation")
+        if a is not None:
+            if not isinstance(a, dict) or set(a) - {"label", "title", "body"}:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} annotation "
+                      f"must be {{label?, title, body?}}", check_id=cid)
+                continue
+            _str_check(v, sid, a.get("title"),
+                       L["annotation_title_max_chars"],
+                       f"CodeSpecTerminal highlight {k} annotation title")
+            opt_str(a.get("label"), "annotation_label_max_chars",
+                    f"highlight {k} annotation label")
+            opt_str(a.get("body"), "annotation_body_max_chars",
+                    f"highlight {k} annotation body")
 
 
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):

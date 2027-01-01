@@ -207,7 +207,8 @@ the music balance (REL −21.0 dB ±1.0).
   template (PhotoCard / PhotoFull / PhotoSplit, each binding a
   raster) or an explicit non-photo component (charts, HeroObject,
   NumberCard, KineticStatement, QuoteCard, MapShot, EndCard,
-  DossierCastGrid, PrimaryArtifactCard).
+  DossierCastGrid, PrimaryArtifactCard, FlowNetworkDiagram,
+  MapLocationZoom, CodeSpecTerminal).
   DocPage is in neither list: the positive visual spec's document
   format (1) below refuses it from Episode 10. Photo quality and
   pacing are NOT judged here (owner dedupe 2026-12-30): the unified
@@ -299,7 +300,9 @@ Data-to-template map — which data goes to which template:
 | verbatim words are the evidence | QuoteCard |
 | a tweet/post, an email, a newspaper headline or a court / engineering filing is the evidence | PrimaryArtifactCard (the artifact's exact words, spoken phrase highlighted — never guessed) |
 | a people / cast breakdown (2–5 named people, role, key fact, status) | DossierCastGrid (portrait optional: monogram fallback; spotlight on the spoken beat) |
-| geography, a route or a region | MapShot |
+| geography, a route or a region | MapLocationZoom (the canonical locator / zoom map; MapShot remains only for sealed episodes' raster maps) |
+| who passed what to whom: a money / decision / load-path chain between 3–6 named parties, one link broken | FlowNetworkDiagram (MoneyFlow2 when the amounts are proportional shares) |
+| a code line, config flag, database record, spec / standard clause or terminal log is the evidence | CodeSpecTerminal (the real excerpt, cited; the spoken token marked on its exact line — never guessed) |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (30% cap from Episode 10; 55% E08–E09; 70% before) |
 | the next episode's question | EndCard (silent, last) |

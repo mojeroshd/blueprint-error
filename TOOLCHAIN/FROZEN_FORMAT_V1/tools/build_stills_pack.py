@@ -304,6 +304,51 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
                 "expected": {"variant": props.get("variant", ""),
                              "highlight": props.get("highlightPhrase", ""),
                              "source": props.get("source", "")}})
+        elif template == "FlowNetworkDiagram":
+            # Second storytelling set (2027-01-01): the props are the
+            # data of record (the diagram paints them verbatim).
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The flow diagram is complete. Which parties does it "
+                    "connect, in what order, and which link is broken?"),
+                "expected": {
+                    "nodes": [n.get("label", "") for n in
+                              props.get("nodes") or [] if isinstance(n, dict)],
+                    "broken": [e.get("label", "") for e in
+                               props.get("edges") or []
+                               if isinstance(e, dict) and e.get("broken")],
+                    "source": props.get("source", "")}})
+        elif template == "MapLocationZoom":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The map has landed. Which place is pinned, and what "
+                    "date and caption does its card show?"),
+                "expected": {"stops": [
+                    {"name": st.get("name", ""), "date": st.get("date", ""),
+                     "caption": st.get("caption", "")}
+                    for st in props.get("stops") or []
+                    if isinstance(st, dict)]}})
+        elif template == "CodeSpecTerminal":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The code window is complete. Which file or document "
+                    "is it, and which token on which line is marked?"),
+                "expected": {"windowTitle": props.get("windowTitle", ""),
+                             "marks": [
+                                 {"line": h.get("line"),
+                                  "match": h.get("match", "")}
+                                 for h in props.get("highlights") or []
+                                 if isinstance(h, dict)],
+                             "source": props.get("source", "")}})
     return questions
 
 

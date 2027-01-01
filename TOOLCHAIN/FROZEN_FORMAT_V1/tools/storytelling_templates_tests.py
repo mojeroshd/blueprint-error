@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """FROZEN FORMAT — storytelling shot templates DossierCastGrid and
-PrimaryArtifactCard (owner order 2027-01-01).
+PrimaryArtifactCard (owner order 2027-01-01), and the second set
+FlowNetworkDiagram, MapLocationZoom, CodeSpecTerminal (second owner
+order 2027-01-01; the SecondSet* classes: registry, theme / no new
+dependency / EB Garamond code face, strict validator incl. the RULES
+S06 citation and the never-guessed code match, JS/Python codeRows
+parity, golden layout + registration, spec parity).
 
   registry   both names are registered everywhere a template is
              enumerated: contracts.json/.mjs, limits.json/.mjs,
@@ -349,6 +354,253 @@ class Parity(unittest.TestCase):
         div, _ = spc.check(doc, drop)
         self.assertTrue(any("props.subject" in d and "never draws" in d for d in div), div)
 
+
+# ---------------------------------------------------------------------
+# Second storytelling set (owner order 2027-01-01): FlowNetworkDiagram,
+# MapLocationZoom, CodeSpecTerminal — same route, same proofs.
+# ---------------------------------------------------------------------
+NAMES2 = ("FlowNetworkDiagram", "MapLocationZoom", "CodeSpecTerminal")
+THEMES2 = {"FlowNetworkDiagram": "FLOW_THEME", "MapLocationZoom": "MAP_THEME",
+           "CodeSpecTerminal": "CODE_THEME"}
+G2 = {n: next(s for s in GOLDEN["shots"] if s["template"] == n) for n in NAMES2}
+
+
+class SecondSetRegistry(unittest.TestCase):
+    def test_every_enumeration_names_all_three(self):
+        contracts = json.loads((SRC / "contracts.json").read_text())["templates"]
+        tsx = (SRC / "templates.tsx").read_text()
+        m = re.search(r"export const TEMPLATES[^=]*=\s*\{(.*?)\};", tsx, re.S)
+        layout = (SRC / "layout.mjs").read_text()
+        doc = (REPO / "docs" / "SCENE-AS-EVENT.md").read_text()
+        grid = (HERE / "edge_grid.mjs").read_text()
+        stage = (REPO / "docs" / "STAGE_RULES.md").read_text()
+        for n in NAMES2:
+            self.assertIn(n, contracts)
+            self.assertIn(n, LIM)
+            self.assertIn(n, m.group(1))
+            self.assertIn(f"case '{n}':", layout)
+            self.assertTrue(re.search(rf"^\| {n} \| kept-unused \|", doc, re.M), n)
+            self.assertIn(f"add('{n}',", grid)
+            self.assertTrue((ST / f"{n}.tsx").is_file())
+            # Imported by file, never through the registry index.
+            self.assertIn(f"from './templates/storytelling/{n}';", tsx)
+            self.assertIn(n, stage)
+            self.assertIn("source", contracts[n]["required_props"])
+
+    def test_validator_classification(self):
+        for n in NAMES2:
+            self.assertIn(n, vs.STORY_TEMPLATES)
+            self.assertIn(n, vs.STORY_TEMPLATES_2)
+            self.assertIn(n, vs.VISUAL_NONPHOTO_TEMPLATES)
+            self.assertNotIn(n, vs.VISUAL_PHOTO_TEMPLATES)
+            self.assertNotIn(n, vs.CHART_TEMPLATES)
+            self.assertIn(n, vs.ANIMATED_TEMPLATES)
+            # Gates unchanged: not a motion/data-viz template.
+            self.assertNotIn(n, vs.MOTION_TEMPLATES)
+
+    def test_visual_allowlist_admits_all_three_without_a_photo(self):
+        shots = [{"shot_id": f"S{i}", "template": n, "start": 5.0 * i,
+                  "end": 5.0 * i + 5.0, "props": {}}
+                 for i, n in enumerate(NAMES2)]
+        v = vs.Violations()
+        vs.check_visual_allowlist(v, shots, vs.VISUAL_ALLOWLIST_FROM_EPISODE,
+                                  pool_assets={})
+        self.assertEqual(v.findings, [])
+
+    def test_mapshot_untouched_locatormap_absent(self):
+        # MapShot stays registered (sealed episodes); MapLocationZoom is
+        # the storytelling family's one map; no LocatorMap anywhere in
+        # the library.
+        contracts = json.loads((SRC / "contracts.json").read_text())["templates"]
+        self.assertIn("MapShot", contracts)
+        self.assertIn("MapShot", vs.VISUAL_NONPHOTO_TEMPLATES)
+        self.assertFalse((ST / "LocatorMap.tsx").exists())
+        for p in ST.iterdir():
+            if p.is_file():
+                self.assertNotIn("LocatorMap'", p.read_text(), p.name)
+        self.assertNotIn("LocatorMap", (SRC / "templates.tsx").read_text())
+
+
+class SecondSetTheme(unittest.TestCase):
+    def test_components_use_theme_tokens_only(self):
+        for n in NAMES2:
+            src = (ST / f"{n}.tsx").read_text()
+            body = src.split("*/", 1)[1]
+            self.assertIn("from './story-palette'", body)
+            self.assertIn("from '../../theme'", body)
+            self.assertEqual(re.findall(r"#[0-9a-fA-F]{3,8}\b", body), [], n)
+            self.assertEqual(re.findall(r"rgba?\(", body), [], n)
+            for fam in ("Inter", "Source Serif", "Helvetica", "Arial",
+                        "Georgia", "Menlo", "Plex", "JetBrains",
+                        "Consolas", "monospace", "sans-serif"):
+                self.assertNotIn(fam, body, f"{n}: {fam}")
+            self.assertIn(f"export const {THEMES2[n]} = {{", body)
+            self.assertNotIn("Math.random", body)
+            self.assertNotIn("Date.now", body)
+
+    def test_no_new_dependency(self):
+        allowed = {"react", "remotion", "zod"}
+        for n in NAMES2:
+            src = (ST / f"{n}.tsx").read_text()
+            pkgs = {m for m in re.findall(r"from '([^'.][^']*)'", src)}
+            self.assertLessEqual(pkgs, allowed, n)
+        mz = (ST / "MapLocationZoom.tsx").read_text()
+        for dep in ("d3-geo", "topojson-client", "world-atlas"):
+            self.assertNotIn(f"from '{dep}", mz)
+
+    def test_palette_tone_helper(self):
+        pal = (ST / "story-palette.ts").read_text()
+        self.assertIn("export function storyTone(", pal)
+        self.assertIn("if (tone === 'teal') return MUTED;", pal)
+
+    def test_code_font_is_eb_garamond(self):
+        fonts = json.loads((SRC / "fonts.json").read_text())
+        self.assertFalse(re.search(r"mono", json.dumps(fonts), re.I))
+        geo = (ST / "story-geometry.mjs").read_text()
+        self.assertIn("measureText(r.text, 'garamond400', FS)", geo)
+
+
+def story2(shot):
+    return story(shot)
+
+
+class SecondSetValidator(unittest.TestCase):
+    def test_goldens_pass(self):
+        for n in NAMES2:
+            self.assertEqual(story2(copy.deepcopy(G2[n])), [], n)
+
+    def test_source_is_mandatory(self):
+        for n in NAMES2:
+            s = copy.deepcopy(G2[n])
+            s["props"]["source"] = "  "
+            self.assertTrue(any("requires props.source" in x for x in story2(s)), n)
+
+    def test_flow_grammar(self):
+        s = copy.deepcopy(G2["FlowNetworkDiagram"])
+        s["props"]["nodes"][0]["weight"] = 3
+        s["props"]["edges"][0]["to"] = "nobody"
+        s["props"]["edges"][1]["warning"] = "x"
+        s["props"]["spotlight"] = [{"fromFrame": 10, "nodeId": "fiat"},
+                                   {"fromFrame": 10, "nodeId": "ghost"}]
+        out = story2(s)
+        self.assertTrue(any("undeclared key 'weight'" in x for x in out))
+        self.assertTrue(any("does not exist" in x for x in out))
+        self.assertTrue(any("warning but is not broken" in x for x in out))
+        self.assertTrue(any("strictly increasing" in x for x in out))
+        self.assertTrue(any("'ghost' is not a node" in x for x in out))
+        s = copy.deepcopy(G2["FlowNetworkDiagram"])
+        s["duration_s"] = 5
+        self.assertTrue(any("not inside the shot" in x for x in story2(s)))
+
+    def test_map_grammar(self):
+        s = copy.deepcopy(G2["MapLocationZoom"])
+        s["props"]["stops"][0]["lat"] = 89
+        s["props"]["stops"][1]["zoom"] = 0
+        s["props"]["overlays"] = [{"kind": "canal", "points": [[0, 0]]}]
+        out = story2(s)
+        self.assertTrue(any("lat must be -84..84" in x for x in out))
+        self.assertTrue(any("zoom must be in" in x for x in out))
+        self.assertTrue(any("kind must be road" in x for x in out))
+        self.assertTrue(any(">= 2 [lon, lat] points" in x for x in out))
+        s = copy.deepcopy(G2["MapLocationZoom"])
+        s["duration_s"] = 10
+        self.assertTrue(any("after the shot" in x for x in story2(s)))
+
+    def test_code_never_guessed_and_s06(self):
+        s = copy.deepcopy(G2["CodeSpecTerminal"])
+        s["props"]["highlights"][0]["match"] = "Payload"
+        self.assertTrue(any("never guessed" in x for x in story2(s)))
+        s = copy.deepcopy(G2["CodeSpecTerminal"])
+        s["props"]["source"] = "Source: trial testimony (illustrative code)"
+        self.assertTrue(any("declares the excerpt invented" in x for x in story2(s)))
+        s = copy.deepcopy(G2["CodeSpecTerminal"])
+        s["props"]["windowTitle"] = "risk/margin.rs (reconstruction)"
+        self.assertTrue(any("declares the excerpt invented" in x for x in story2(s)))
+        s = copy.deepcopy(G2["CodeSpecTerminal"])
+        s["props"]["highlights"][0]["line"] = 9
+        s["props"]["highlights"][1]["fromFrame"] = 10
+        out = story2(s)
+        self.assertTrue(any("is not a displayed line" in x for x in out))
+        self.assertTrue(any("strictly increasing" in x for x in out))
+
+    def test_asset_and_credit_refused(self):
+        for n in NAMES2:
+            s = copy.deepcopy(G2[n])
+            s["asset"] = {"file": "x.jpg"}
+            s["credit"] = "Someone"
+            out = story2(s)
+            self.assertTrue(any("takes no shot asset" in x for x in out), n)
+            self.assertTrue(any("no free-text credit" in x for x in out), n)
+
+
+CODE_JS = r"""
+const m = await import(process.argv[1]);
+const cases = JSON.parse(process.argv[2]);
+process.stdout.write(JSON.stringify(cases.map((c) => m.codeRows(c).map((r) => [r.indent, r.text]))));
+"""
+
+
+class SecondSetParity(unittest.TestCase):
+    def test_code_rows_twins(self):
+        cases = ["\tif (x)\n\t\treturn 0;\r\n", "a  b\n\n  c   ", "x\n"]
+        js = node(CODE_JS, str(ST / "story-geometry.mjs"), json.dumps(cases))
+        py = [[list(r) for r in vs._code_rows(c)] for c in cases]
+        self.assertEqual(js, py)
+
+    def test_goldens_lay_out_and_register(self):
+        res = node(LAYOUT_JS, str(SRC / "layout.mjs"),
+                   json.dumps([G2[n] for n in NAMES2]))
+        for n, r in zip(NAMES2, res):
+            self.assertTrue(r["ok"], (n, r))
+            self.assertEqual(r["labels"], r["regLabels"], n)
+            self.assertGreaterEqual(r["minSize"], 36, n)
+            self.assertTrue(all(a >= 30 for a in r["attr"]), n)
+
+    def test_layout_refusals(self):
+        nosrc = copy.deepcopy(G2["MapLocationZoom"])
+        del nosrc["props"]["source"]
+        wide = copy.deepcopy(G2["CodeSpecTerminal"])
+        wide["props"]["code"] += "\n" + "W" * 90
+        over = copy.deepcopy(G2["FlowNetworkDiagram"])
+        over["props"]["edges"][3]["warning"] = " ".join(["Withdrawals"] * 14)
+        res = node(LAYOUT_JS, str(SRC / "layout.mjs"), json.dumps([nosrc, wide, over]))
+        self.assertIn("requires props.source", res[0]["error"])
+        self.assertIn("wider than the", res[1]["error"])
+        self.assertTrue("does not fit" in res[2]["error"] or "overlaps" in res[2]["error"], res[2])
+
+    def test_spec_parity_judges_story_labels(self):
+        import spec_parity_check as spc
+        shots = []
+        for i, n in enumerate(NAMES2):
+            s = copy.deepcopy(G2[n])
+            s["shot_id"] = f"E15_1{i}"
+            shots.append(s)
+        doc = {"shots": shots}
+        with tempfile.TemporaryDirectory() as td:
+            sl = Path(td) / "s.json"
+            out = Path(td) / "m.json"
+            sl.write_text(json.dumps(doc))
+            r = subprocess.run(["node", str(HERE / "build_manifest.mjs"),
+                                str(sl), str(out)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            man = json.loads(out.read_text())
+        div, checked = spc.check(doc, man)
+        self.assertEqual(div, [])
+        self.assertGreater(checked, 40)
+        bad = copy.deepcopy(doc)
+        bad["shots"][0]["props"]["nodes"][0]["nickname"] = "x"
+        bad["shots"][2]["props"]["highlights"][0]["annotation"]["footnote"] = "y"
+        div, _ = spc.check(bad, man)
+        self.assertTrue(any("nickname" in d for d in div), div)
+        self.assertTrue(any("footnote" in d for d in div), div)
+        drop = copy.deepcopy(man)
+        for sh in drop["shots"]:
+            for el in sh["elements"]:
+                if el.get("kind") == "story":
+                    el["geometry"]["labels"] = [lb for lb in el["geometry"]["labels"]
+                                                if lb.get("role") != "caption"]
+        div, _ = spc.check(doc, drop)
+        self.assertTrue(any("caption" in d and "never draws" in d for d in div), div)
 
 if __name__ == "__main__":
     r = unittest.main(exit=False, verbosity=1).result

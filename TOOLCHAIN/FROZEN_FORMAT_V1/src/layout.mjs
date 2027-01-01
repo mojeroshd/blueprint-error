@@ -21,7 +21,7 @@ import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultCamera } from './camera.mjs';
 import { textLockSpans } from './templates/storytelling/text-lock.mjs';
-import { STORY_FPS, createStoryGeometry, effectiveCues } from './templates/storytelling/story-geometry.mjs';
+import { STORY_FPS, createStoryGeometry, effectiveCues, flowTimeline, mapTimeline } from './templates/storytelling/story-geometry.mjs';
 import {
   ICONS, ICON_NAMES, STATUS_MARKS, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -888,7 +888,7 @@ const { buildHeroObject } = createHeroObjectBuilder({ measureText, LimitError, c
 // components (src/templates/storytelling/*.tsx import it from here),
 // so the boxes layout registers and judges are the boxes painted.
 const STORY_GEOMETRY = createStoryGeometry({ measureText, wrapText, FONT_METRICS, LimitError, G });
-export const STORY_TEMPLATES = new Set(['DossierCastGrid', 'PrimaryArtifactCard']);
+export const STORY_TEMPLATES = new Set(['DossierCastGrid', 'PrimaryArtifactCard', 'FlowNetworkDiagram', 'MapLocationZoom', 'CodeSpecTerminal']);
 /** Geometry of a DossierCastGrid (props as the component takes them). */
 export function dossierGeometry(props, env = { width: 1920, height: 1080 }) {
   return STORY_GEOMETRY.dossierGeometry(props, env, templateLimits('DossierCastGrid') ?? {});
@@ -896,6 +896,20 @@ export function dossierGeometry(props, env = { width: 1920, height: 1080 }) {
 /** Geometry of a PrimaryArtifactCard (props as the component takes them). */
 export function artifactGeometry(props, env = { width: 1920, height: 1080 }) {
   return STORY_GEOMETRY.artifactGeometry(props, env, templateLimits('PrimaryArtifactCard') ?? {});
+}
+// Second storytelling set (owner order 2027-01-01): the same shared
+// geometry for FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal.
+/** Geometry of a FlowNetworkDiagram (props as the component takes them). */
+export function flowGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.flowGeometry(props, env, templateLimits('FlowNetworkDiagram') ?? {});
+}
+/** Geometry of a MapLocationZoom (props as the component takes them). */
+export function mapGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.mapGeometry(props, env, templateLimits('MapLocationZoom') ?? {});
+}
+/** Geometry of a CodeSpecTerminal (props as the component takes them). */
+export function codeGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.codeGeometry(props, env, templateLimits('CodeSpecTerminal') ?? {});
 }
 
 // Pushes photo + chart plate + optional title (+ optional bottom
@@ -1178,7 +1192,8 @@ function storyRegistration(shot, el) {
   const boxes = [];
   if (g.grid) g.grid.cards.forEach((c, i) => boxes.push([`portrait-${i}`, c.portrait]));
   if (g.sequential) boxes.push(['portrait', g.sequential.portrait]);
-  if (g.card) boxes.push(['card', g.card]);
+  if (g.card && g.kind === 'PrimaryArtifactCard') boxes.push(['card', g.card]);
+  for (const sf of g.surfaces ?? []) boxes.push([sf.key, sf]);
   for (const [k, b] of boxes) {
     out.push({ id: `${el.id}:${k}`, shot_id: shot.shot_id, kind: 'story-surface', role: 'story-surface',
       space: 'frame', bbox: { x: b.x, y: b.y, w: b.w, h: b.h }, frames: el.frames, basis: 'story-geometry' });
@@ -5127,6 +5142,49 @@ function layoutStoryShot(shot, ctx, elements, L, credit) {
       });
     }
     geometry.cues = effectiveCues(p, n);
+  } else if (tpl === 'FlowNetworkDiagram') {
+    if (!p.source) throw new LimitError(`${sid}: FlowNetworkDiagram requires props.source (the attribution line — RULES S06: the flow is cited)`);
+    geometry = STORY_GEOMETRY.flowGeometry(p, env, L);
+    for (const k of ['startFrame']) frameCue(p[k], k);
+    for (const k of ['stepFrames', 'drawFrames']) {
+      if (p[k] !== undefined && !(Number.isInteger(p[k]) && p[k] > 0)) throw new LimitError(`${sid}: FlowNetworkDiagram ${k} must be a positive integer`);
+    }
+    const tl = flowTimeline(p);
+    if (tl.end >= dur) throw new LimitError(`${sid}: FlowNetworkDiagram last edge finishes drawing at frame ${tl.end}, not inside the shot (${dur} frames) — lengthen the shot or tighten stepFrames`);
+    if (p.spotlight !== undefined) {
+      if (!Array.isArray(p.spotlight)) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight must be a list of cues`);
+      const ids = new Set((p.nodes ?? []).map((nd) => nd.id));
+      let prev = -1;
+      p.spotlight.forEach((c, i) => {
+        frameCue(c.fromFrame, `spotlight[${i}].fromFrame`);
+        if (c.fromFrame <= prev) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight cues must run in strictly increasing fromFrame order`);
+        prev = c.fromFrame;
+        if (c.nodeId !== null && !ids.has(c.nodeId)) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight[${i}].nodeId ${JSON.stringify(c.nodeId)} is not a node (null = nobody)`);
+      });
+    }
+  } else if (tpl === 'MapLocationZoom') {
+    if (!p.source) throw new LimitError(`${sid}: MapLocationZoom requires props.source (the attribution line — RULES S06: the map is cited)`);
+    geometry = STORY_GEOMETRY.mapGeometry(p, env, L);
+    if (p.introFrames !== undefined && !(Number.isInteger(p.introFrames) && p.introFrames >= 0)) throw new LimitError(`${sid}: MapLocationZoom introFrames must be an integer >= 0`);
+    for (const [k, v] of [['travelFrames', p.travelFrames], ['holdFrames', p.holdFrames], ...(p.stops ?? []).map((st, i) => [`stops[${i}].holdFrames`, st.holdFrames])]) {
+      if (v !== undefined && !(Number.isInteger(v) && v > 0)) throw new LimitError(`${sid}: MapLocationZoom ${k} must be a positive integer`);
+    }
+    const tl = mapTimeline(p);
+    if (tl.end > dur) throw new LimitError(`${sid}: MapLocationZoom timeline ends at frame ${tl.end}, after the shot (${dur} frames) — the last stop must hold inside the shot`);
+  } else if (tpl === 'CodeSpecTerminal') {
+    if (!p.source) throw new LimitError(`${sid}: CodeSpecTerminal requires props.source (RULES S06: a real, cited code / spec excerpt)`);
+    geometry = STORY_GEOMETRY.codeGeometry(p, env, L);
+    frameCue(p.startFrame, 'startFrame');
+    if (p.lineRevealFrames !== undefined && !(Number.isInteger(p.lineRevealFrames) && p.lineRevealFrames > 0)) throw new LimitError(`${sid}: CodeSpecTerminal lineRevealFrames must be a positive integer`);
+    if ((p.reveal ?? 'lines') === 'lines') {
+      const n = geometry.rows.length;
+      const end = (p.startFrame ?? 8) + (n - 1) * (p.lineRevealFrames ?? 3) + 6;
+      if (end >= dur) throw new LimitError(`${sid}: CodeSpecTerminal line reveal ends at frame ${end}, not inside the shot (${dur} frames)`);
+    }
+    (p.highlights ?? []).forEach((h, i) => {
+      frameCue(h.fromFrame, `highlights[${i}].fromFrame`);
+      if (h.toFrame !== undefined && h.toFrame !== null && !(Number.isInteger(h.toFrame) && h.toFrame <= dur)) throw new LimitError(`${sid}: CodeSpecTerminal highlights[${i}].toFrame=${h.toFrame} must be an integer frame inside the shot (<= ${dur})`);
+    });
   } else {
     if (!p.source) throw new LimitError(`${sid}: PrimaryArtifactCard requires props.source (the attribution line)`);
     geometry = STORY_GEOMETRY.artifactGeometry(p, env, L);
@@ -6906,7 +6964,10 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'DossierCastGrid':
-    case 'PrimaryArtifactCard': {
+    case 'PrimaryArtifactCard':
+    case 'FlowNetworkDiagram':
+    case 'MapLocationZoom':
+    case 'CodeSpecTerminal': {
       layoutStoryShot(shot, ctx, elements, L, credit);
       break;
     }

@@ -13,3 +13,8 @@ export function layoutShotList(shotlist: any, env: {width: number; height: numbe
 export const STORY_TEMPLATES: Set<string>;
 export function dossierGeometry(props: any, env?: {width: number; height: number}): any;
 export function artifactGeometry(props: any, env?: {width: number; height: number}): any;
+// Second storytelling set (owner 2027-01-01): FlowNetworkDiagram /
+// MapLocationZoom / CodeSpecTerminal share the same geometry module.
+export function flowGeometry(props: any, env?: {width: number; height: number}): any;
+export function mapGeometry(props: any, env?: {width: number; height: number}): any;
+export function codeGeometry(props: any, env?: {width: number; height: number}): any;

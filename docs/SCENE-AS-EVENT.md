@@ -131,7 +131,7 @@ same-template run), that machine check also applies.
 | PhotoFull | kept-used | 0 | 0 | 2 | named place/object fills the frame, camera move |
 | PhotoCard | kept-used | 6 | 8 | 2 | named person/place + name card |
 | DocPage | kept-used | 4 | 1 | 0 | before Episode 10 only: document/schematic/memo is the evidence; 3–5 per episode, 1.5–2.0× push-in + highlight band (from E10 refused: QuoteCard + `props.source_chip`) |
-| MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map |
+| MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map (a raster map asset; for a locator / zoom map new shotlists prefer MapLocationZoom) |
 | NumberCard | kept-unused | 0 | 0 | 0 | static number, or count whose sweep fits its plate |
 | NumberCard2 | successor-used | 20 | 27 | 11 | real magnitude with comparison anchor; ~5 max, dimmed photo backing |
 | QuoteCard | kept-used | 4 | 2 | 1 | verbatim words from the record; 1–2 per episode (slideshow unless event); from E10 also every document quote, typeset, with a small `props.source_chip {file, citation}` |
@@ -142,6 +142,9 @@ same-template run), that machine check also applies.
 | HeroObject | kept-unused | 0 | 0 | 0 | the episode's hero object, 2.5D: a structural cross-section walking load -> stress -> crack -> failure, or a Living Ledger whose claim-bound entries flow between accounts |
 | DossierCastGrid | kept-unused | 0 | 0 | 0 | a people / cast breakdown: 2..5 named people (the inner circle, the board, the defendants), each with role, one key fact and an optional status badge; archival portrait optional (monogram fallback); timed spotlight cues walk the narration from person to person |
 | PrimaryArtifactCard | kept-unused | 0 | 0 | 0 | a primary artifact shown verbatim: a tweet/post, an email, a newspaper headline, or a court / engineering filing, with the spoken phrase highlighted on the artifact's exact words (never guessed) |
+| FlowNetworkDiagram | kept-unused | 0 | 0 | 0 | who-to-whom flow between 3..6 named parties: money or customer funds, a decision / approval chain, a load path through a structure, a network; edges draw one by one, the landed node is spotlit, one `broken` edge can stop short with a crimson X and its warning |
+| MapLocationZoom | kept-unused | 0 | 0 | 0 | the canonical locator / zoom map: 1..3 real places on embedded vector geography, the camera flies and zooms from region to city (street overlays optional), each held stop with a date / caption card |
+| CodeSpecTerminal | kept-unused | 0 | 0 | 0 | a real, cited code line, config flag, database record, spec / standard clause or terminal log shown verbatim, the spoken token marked on its exact line (never guessed), optional annotation |
 | AreaCompare | kept-unused | 0 | 0 | 0 | two magnitudes as areas (promised vs present) |
 | MoneyFlow2 | successor-unused | 0 | 0 | 0 | money flowing between named parties (Sankey) |
 | DualLineChart2 | successor-unused | 0 | 0 | 0 | two series diverging/converging |
@@ -161,12 +164,14 @@ same-template run), that machine check also applies.
 | UnitGrid | superseded | 0 | 0 | 0 | never from E14; use UnitGrid2 |
 | TimelineChart | superseded | 0 | 0 | 0 | never from E14; use TimelineChart2 |
 
-Kept templates: 23 (14 kept + 9 successors); banned 1,
-superseded 8 — 32 total (HeroObject 2026-12-30; DossierCastGrid and
-PrimaryArtifactCard 2027-01-01). No kept template is deleted: the
+Kept templates: 26 (17 kept + 9 successors); banned 1,
+superseded 8 — 35 total (HeroObject 2026-12-30; DossierCastGrid and
+PrimaryArtifactCard 2027-01-01; FlowNetworkDiagram, MapLocationZoom
+and CodeSpecTerminal 2027-01-01). No kept template is deleted: the
 unused ones (MapShot, NumberCard, AreaCompare, MoneyFlow2,
 DualLineChart2, WaterfallChart2, SlopeChart2, ShareDonut2,
-TimeBreakdown2, HeroObject, DossierCastGrid, PrimaryArtifactCard) each render from their golden sample (layout
+TimeBreakdown2, HeroObject, DossierCastGrid, PrimaryArtifactCard,
+FlowNetworkDiagram, MapLocationZoom, CodeSpecTerminal) each render from their golden sample (layout
 proof in CI; successors share their original's golden props
 under the successor name, the edge-grid contract) and are
 selection-listed above. Banned/superseded names stay in the
@@ -240,6 +245,61 @@ Both count toward the 4 distinct animated templates; neither is a
 motion/data-viz shot for the director's motion quota, and the
 artifact card (a document card, like QuoteCard) does not satisfy the
 animated-opening rule. Typed non-photo for the visual allowlist.
+
+## Storytelling templates, second set (FlowNetworkDiagram, MapLocationZoom, CodeSpecTerminal — owner order 2027-01-01)
+
+Three more self-painting structured graphics from
+`src/templates/storytelling/`, registered on the same contract as
+the cast and artifact cards: no shot `asset`, no free-text `credit`,
+`props.source` REQUIRED (the on-screen citation, RULES S06), no
+event props, integer frame cues at 30 fps inside the shot. Layout
+measures every box and wrapped line (`story-geometry.mjs`) and the
+component paints exactly those: 36 px essential text, 30 px source
+line, 64 px safe margin, no label painted over another label, node,
+pill or card (fail closed — shorten the copy).
+
+- **`FlowNetworkDiagram`** — pick it when the line is about WHO
+  passed WHAT to WHOM: money or customer funds moving between named
+  parties, a decision / approval chain, a load path through a
+  structure, a network of 3..6 entities where one link is the story.
+  `props = {kicker?, title?, nodes: [{id, label, role?, icon?, tone?,
+  x?, y?}] (3..6), edges: [{from, to, label?, value?, broken?,
+  warning?, curve?, tone?}] (1..8), layout? auto|manual, startFrame?,
+  stepFrames?, drawFrames?, revealNodes?, spotlight?: [{fromFrame,
+  nodeId|null}], source}`. Time `stepFrames` so each edge lands on the
+  word that names it; the last edge must finish inside the shot. Mark
+  the link that failed `broken` with a one-sentence `warning`. For
+  PROPORTIONAL amounts (how much of the whole went where) use
+  MoneyFlow2; this diagram is for the chain, not the shares.
+- **`MapLocationZoom`** — pick it for a located event, a move between
+  places or a zoom from region to city: the canonical locator / zoom
+  map of the storytelling family (it replaces the retired standalone
+  `LocatorMap`). `props = {kicker?, stops: [{name, lon, lat, zoom?,
+  date?, caption?, holdFrames?, pinTone?}] (1..3), introFrames?,
+  travelFrames?, holdFrames?, showRoutes?, showBorders?, overlays?:
+  [{kind road|river|border|area, points, label?}], source}`. Geography
+  is embedded vector data (Natural Earth 1:110m, public domain) — no
+  tiles, no network; street detail comes only from `overlays`. The
+  whole timeline (intro + travel + hold per stop) must end inside the
+  shot. New shotlists prefer it over `MapShot`; MapShot stays
+  registered, untouched, for sealed episodes (no gate changed).
+- **`CodeSpecTerminal`** — pick it when the evidence is a code line, a
+  config flag, a database record, a spec / standard clause or a
+  terminal log. `props = {kicker?, windowTitle, language, variant?
+  editor|terminal|spec, code, firstLineNumber?, highlights?: [{line,
+  fromFrame, toFrame?, match?, tone?, annotation?: {label?, title,
+  body?}}], reveal?, startFrame?, lineRevealFrames?,
+  maxVisibleLines?, source}`. `code` is the REAL excerpt, cited in
+  `source` (RULES S06: never invented or "illustrative" code — the
+  validator refuses a source or title that says so); `match` must be
+  an exact substring of its line (never guessed); each line must fit
+  the code column at 36 px (EB Garamond — the format has no
+  monospace face), so excerpt short lines.
+
+All three count toward the distinct animated templates; none is a
+motion/data-viz shot for the director's motion quota (gates
+unchanged); CodeSpecTerminal, a document-like card, does not satisfy
+the animated-opening rule. Typed non-photo for the visual allowlist.
 
 ## Hero Object template (HeroObject, owner order 2026-12-30)
 
