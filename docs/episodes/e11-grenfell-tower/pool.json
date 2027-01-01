@@ -44,6 +44,34 @@
     "identity_audit_ref": "e10-coded-001-node-v0.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.3219,
+    "y0": 0.1333,
+    "x1": 0.343,
+    "y1": 0.7931,
+    "lines": 1,
+    "line_pitch": 0.65972,
+    "line_pitch_x": 0.37109,
+    "line_boxes": [
+     [
+      0.3219,
+      0.1333,
+      0.343,
+      0.7931
+     ]
+    ],
+    "source_sha256": "5b88b842192fe387be56e7f7c73681e4c6b42aee5bddbf81a41e0e3ec51eae24",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 29773,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-002-ledger-v0.jpg": {
@@ -474,6 +502,112 @@
     "identity_audit_ref": "e10-coded-010-road-v0.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.4109,
+    "y0": 0.0833,
+    "x1": 0.5898,
+    "y1": 0.9139,
+    "lines": 14,
+    "line_pitch": 0.06528,
+    "line_pitch_x": 0.03672,
+    "line_boxes": [
+     [
+      0.4109,
+      0.0833,
+      0.5898,
+      0.0917
+     ],
+     [
+      0.4203,
+      0.1083,
+      0.5672,
+      0.1458
+     ],
+     [
+      0.4203,
+      0.1736,
+      0.5672,
+      0.2111
+     ],
+     [
+      0.4203,
+      0.2389,
+      0.5672,
+      0.2764
+     ],
+     [
+      0.4203,
+      0.3042,
+      0.5672,
+      0.3417
+     ],
+     [
+      0.4203,
+      0.3694,
+      0.5672,
+      0.4069
+     ],
+     [
+      0.4203,
+      0.4347,
+      0.5672,
+      0.4722
+     ],
+     [
+      0.4203,
+      0.5,
+      0.5672,
+      0.5375
+     ],
+     [
+      0.4203,
+      0.5653,
+      0.5672,
+      0.6028
+     ],
+     [
+      0.4203,
+      0.6306,
+      0.5672,
+      0.6681
+     ],
+     [
+      0.4203,
+      0.6958,
+      0.5672,
+      0.7333
+     ],
+     [
+      0.4203,
+      0.7611,
+      0.5672,
+      0.7986
+     ],
+     [
+      0.4203,
+      0.8264,
+      0.5672,
+      0.8639
+     ],
+     [
+      0.4109,
+      0.9097,
+      0.5898,
+      0.9139
+     ]
+    ],
+    "source_sha256": "05ae0587247b1e11537265b3eda15d78b196ef0662bc8ba68c9b54704e4a5719",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 8781,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "01-tower-1988-precladding.jpg": {
@@ -1009,6 +1143,47 @@
     "identity_audit_ref": "e10-coded-016-node-v2.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.3539,
+    "y0": 0.0139,
+    "x1": 0.6555,
+    "y1": 0.9889,
+    "lines": 1,
+    "line_pitch": 0.975,
+    "line_pitch_x": 0.54844,
+    "line_boxes": [
+     [
+      0.3539,
+      0.0139,
+      0.6555,
+      0.9889
+     ]
+    ],
+    "source_sha256": "fb858e561e42c8e5cb5bb5cca9477d5952a17d7f3190b58051251a54a45c95f7",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.3539,
+      0.4906
+     ],
+     "to": [
+      0.3539,
+      0.6555
+     ]
+    },
+    "furniture_px": 51124,
+    "region_edge_ink": [
+     "top"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-017-bridge-v1.jpg": {
@@ -1165,6 +1340,52 @@
     "identity_audit_ref": "e10-coded-018-node-v3.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.0844,
+    "y0": 0.1806,
+    "x1": 0.3055,
+    "y1": 0.9931,
+    "lines": 1,
+    "line_pitch": 0.8125,
+    "line_pitch_x": 0.45703,
+    "line_boxes": [
+     [
+      0.0844,
+      0.1806,
+      0.3055,
+      0.9931
+     ]
+    ],
+    "source_sha256": "f77b8534ffd1b4af202ee0189492be457804596b5c295d7b9e6bb8128beb9cba",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.0844,
+      0.1406
+     ],
+     "to": [
+      0.0844,
+      0.3055
+     ]
+    },
+    "furniture_px": 27760,
+    "region_edge_ink": [
+     "bottom",
+     "left"
+    ],
+    "partial": true,
+    "partial_edges": [
+     "bottom"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-019-bridge-v2.jpg": {
@@ -1322,6 +1543,156 @@
     "identity_audit_ref": "e10-coded-020-node-v4.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.1398,
+    "y0": 0.1111,
+    "x1": 0.3273,
+    "y1": 0.6986,
+    "lines": 6,
+    "line_pitch": 0.1,
+    "line_pitch_x": 0.05625,
+    "line_boxes": [
+     [
+      0.5938,
+      0.0069,
+      0.993,
+      0.5569
+     ],
+     [
+      0.1398,
+      0.1111,
+      0.3273,
+      0.1181
+     ],
+     [
+      0.1883,
+      0.1111,
+      0.2367,
+      0.2819
+     ],
+     [
+      0.2047,
+      0.1903,
+      0.2203,
+      0.2542
+     ],
+     [
+      0.6117,
+      0.2319,
+      0.6133,
+      0.2347
+     ],
+     [
+      0.2047,
+      0.2653,
+      0.2203,
+      0.3292
+     ],
+     [
+      0.2359,
+      0.2889,
+      0.2367,
+      0.3083
+     ],
+     [
+      0.2359,
+      0.3097,
+      0.2367,
+      0.4028
+     ],
+     [
+      0.2039,
+      0.3417,
+      0.2203,
+      0.4056
+     ],
+     [
+      0.2359,
+      0.4042,
+      0.2367,
+      0.4083
+     ],
+     [
+      0.2359,
+      0.4097,
+      0.2367,
+      0.5028
+     ],
+     [
+      0.2047,
+      0.4181,
+      0.2203,
+      0.4806
+     ],
+     [
+      0.2039,
+      0.4931,
+      0.2203,
+      0.5569
+     ],
+     [
+      0.2359,
+      0.5042,
+      0.2367,
+      0.5083
+     ],
+     [
+      0.2359,
+      0.5097,
+      0.2367,
+      0.6028
+     ],
+     [
+      0.2047,
+      0.5694,
+      0.2203,
+      0.6333
+     ],
+     [
+      0.2359,
+      0.6042,
+      0.2367,
+      0.6083
+     ],
+     [
+      0.2359,
+      0.6097,
+      0.2367,
+      0.6889
+     ],
+     [
+      0.1398,
+      0.6903,
+      0.3273,
+      0.6986
+     ]
+    ],
+    "source_sha256": "ce0cc8dc631b5a3078de1da8eba5174191d1e9186941307f464a8a523d4c9e5a",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.1883,
+      0.3273
+     ],
+     "to": [
+      0.1398,
+      0.3273
+     ]
+    },
+    "furniture_px": 16450,
+    "region_edge_ink": [
+     "top",
+     "right"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-021-review-v0.jpg": {
@@ -2521,6 +2892,133 @@
     "identity_audit_ref": "e10-coded-037-warning-v2.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.5062,
+    "y0": 0.5097,
+    "x1": 0.7047,
+    "y1": 0.7958,
+    "lines": 4,
+    "line_pitch": 0.09028,
+    "line_pitch_x": 0.05078,
+    "line_boxes": [
+     [
+      0.8906,
+      0.1111,
+      0.8914,
+      0.1125
+     ],
+     [
+      0.8906,
+      0.2222,
+      0.8914,
+      0.2236
+     ],
+     [
+      0.5062,
+      0.3069,
+      0.6977,
+      0.3153
+     ],
+     [
+      0.8906,
+      0.3333,
+      0.8914,
+      0.3347
+     ],
+     [
+      0.8906,
+      0.3903,
+      0.8914,
+      0.6097
+     ],
+     [
+      0.7812,
+      0.4042,
+      0.8445,
+      0.4056
+     ],
+     [
+      0.8438,
+      0.4125,
+      0.8445,
+      0.4139
+     ],
+     [
+      0.507,
+      0.5097,
+      0.5102,
+      0.5111
+     ],
+     [
+      0.5062,
+      0.6,
+      0.6977,
+      0.6014
+     ],
+     [
+      0.5062,
+      0.6111,
+      0.5117,
+      0.6972
+     ],
+     [
+      0.7516,
+      0.6111,
+      0.8125,
+      0.6125
+     ],
+     [
+      0.8133,
+      0.6111,
+      0.8453,
+      0.6972
+     ],
+     [
+      0.8906,
+      0.6111,
+      0.8914,
+      0.8167
+     ],
+     [
+      0.5062,
+      0.7056,
+      0.8445,
+      0.7069
+     ],
+     [
+      0.5062,
+      0.7944,
+      0.7703,
+      0.7958
+     ],
+     [
+      0.8906,
+      0.8889,
+      0.8914,
+      0.8903
+     ],
+     [
+      0.5062,
+      0.8917,
+      0.6969,
+      0.9014
+     ]
+    ],
+    "source_sha256": "bdd436dd10d35fa86b2b6369470cab8f6dc1b240e50ee686a5520bddf53649d6",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 31430,
+    "region_edge_ink": [
+     "top"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-038-capacity-v1.jpg": {
@@ -5232,6 +5730,161 @@
     "identity_audit_ref": "e10-coded-070-node-v4.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.1398,
+    "y0": 0.1111,
+    "x1": 0.3273,
+    "y1": 0.1181,
+    "lines": 1,
+    "line_pitch": 0.00694,
+    "line_pitch_x": 0.00391,
+    "line_boxes": [
+     [
+      0.1398,
+      0.1111,
+      0.3273,
+      0.1181
+     ],
+     [
+      0.1883,
+      0.1111,
+      0.2367,
+      0.1778
+     ],
+     [
+      0.2047,
+      0.1903,
+      0.2203,
+      0.2528
+     ],
+     [
+      0.2047,
+      0.2667,
+      0.2203,
+      0.3292
+     ],
+     [
+      0.2047,
+      0.3417,
+      0.2203,
+      0.4056
+     ],
+     [
+      0.2047,
+      0.4181,
+      0.2203,
+      0.4806
+     ],
+     [
+      0.6961,
+      0.4542,
+      0.6992,
+      0.4611
+     ],
+     [
+      0.7023,
+      0.4667,
+      0.7141,
+      0.4736
+     ],
+     [
+      0.9617,
+      0.4667,
+      0.993,
+      0.5
+     ],
+     [
+      0.243,
+      0.4778,
+      0.3281,
+      0.6986
+     ],
+     [
+      0.2047,
+      0.4931,
+      0.2203,
+      0.5569
+     ],
+     [
+      0.7352,
+      0.4931,
+      0.7367,
+      0.4958
+     ],
+     [
+      0.9008,
+      0.5,
+      0.9719,
+      0.5486
+     ],
+     [
+      0.7492,
+      0.5111,
+      0.7633,
+      0.5194
+     ],
+     [
+      0.7578,
+      0.5208,
+      0.7594,
+      0.5236
+     ],
+     [
+      0.7664,
+      0.525,
+      0.8984,
+      0.5486
+     ],
+     [
+      0.8766,
+      0.5403,
+      0.9,
+      0.5542
+     ],
+     [
+      0.8273,
+      0.5528,
+      0.8766,
+      0.5556
+     ],
+     [
+      0.2047,
+      0.5694,
+      0.2203,
+      0.6333
+     ],
+     [
+      0.1398,
+      0.6903,
+      0.2367,
+      0.6986
+     ]
+    ],
+    "source_sha256": "737339cda3d4afde9335bc3b4ffc1ee6cfcb9990f96e3c1f1c30dcc92238748a",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.243,
+      0.3273
+     ],
+     "to": [
+      0.1398,
+      0.3273
+     ]
+    },
+    "furniture_px": 16286,
+    "region_edge_ink": [
+     "right"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-071-capacity-v5.jpg": {
@@ -5257,6 +5910,118 @@
     "identity_audit_ref": "e10-coded-071-capacity-v5.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.5578,
+    "y0": 0.2736,
+    "x1": 0.7531,
+    "y1": 0.9278,
+    "lines": 14,
+    "line_pitch": 0.05139,
+    "line_pitch_x": 0.02891,
+    "line_boxes": [
+     [
+      0.5859,
+      0.2736,
+      0.725,
+      0.2806
+     ],
+     [
+      0.593,
+      0.2931,
+      0.7078,
+      0.3222
+     ],
+     [
+      0.593,
+      0.3431,
+      0.7078,
+      0.3736
+     ],
+     [
+      0.593,
+      0.3944,
+      0.7078,
+      0.425
+     ],
+     [
+      0.593,
+      0.4458,
+      0.7078,
+      0.475
+     ],
+     [
+      0.593,
+      0.4958,
+      0.7078,
+      0.5264
+     ],
+     [
+      0.593,
+      0.5472,
+      0.7078,
+      0.5778
+     ],
+     [
+      0.593,
+      0.5986,
+      0.7078,
+      0.6278
+     ],
+     [
+      0.5859,
+      0.6486,
+      0.7078,
+      0.6792
+     ],
+     [
+      0.5859,
+      0.6694,
+      0.5867,
+      0.9111
+     ],
+     [
+      0.593,
+      0.7,
+      0.7078,
+      0.7306
+     ],
+     [
+      0.593,
+      0.7514,
+      0.7086,
+      0.7819
+     ],
+     [
+      0.593,
+      0.8014,
+      0.7078,
+      0.8319
+     ],
+     [
+      0.593,
+      0.8528,
+      0.7078,
+      0.8833
+     ],
+     [
+      0.5578,
+      0.9181,
+      0.7531,
+      0.9278
+     ]
+    ],
+    "source_sha256": "57ad7b5b82d8ab2137a3688e9c01fa9aae6cc2d51042d6cfa963e3d982936588",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 5170,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-072-bridge-v0.jpg": {
@@ -6322,6 +7087,33 @@
     "identity_audit_ref": "e10-coded-081-parties-v5.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.4227,
+    "y0": 0.3361,
+    "x1": 0.8891,
+    "y1": 0.8625,
+    "lines": 1,
+    "line_pitch": 0.52639,
+    "line_pitch_x": 0.29609,
+    "line_boxes": [
+     [
+      0.4227,
+      0.3361,
+      0.8891,
+      0.8625
+     ]
+    ],
+    "source_sha256": "9ac87e23cfc57a060c05a1fbd89ee9d78df8cc161a417526434f099669dc3e6e",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-082-ledger-v1.jpg": {
@@ -6776,6 +7568,34 @@
     "identity_audit_ref": "e10-coded-088-steel-v0.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.3219,
+    "y0": 0.1333,
+    "x1": 0.343,
+    "y1": 0.7931,
+    "lines": 1,
+    "line_pitch": 0.65972,
+    "line_pitch_x": 0.37109,
+    "line_boxes": [
+     [
+      0.3219,
+      0.1333,
+      0.343,
+      0.7931
+     ]
+    ],
+    "source_sha256": "205e716258c5f53bf96aedcc4a77ccd9905f5f7ae749252931e8d8a063898419",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 29773,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "02-tower-after-fire-geograph.jpg": {
@@ -6875,6 +7695,34 @@
     "identity_audit_ref": "e10-coded-090-steel-v1.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.657,
+    "y0": 0.1333,
+    "x1": 0.6781,
+    "y1": 0.7931,
+    "lines": 1,
+    "line_pitch": 0.65972,
+    "line_pitch_x": 0.37109,
+    "line_boxes": [
+     [
+      0.657,
+      0.1333,
+      0.6781,
+      0.7931
+     ]
+    ],
+    "source_sha256": "3b1fb03dbdd415f368e72864fffa7dbd4404c7788d89e97cb5e9cddca054a717",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 29773,
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-091-road-v1.jpg": {
@@ -8778,6 +9626,37 @@
     "identity_audit_ref": "e10-coded-111-ledger-v4.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.1102,
+    "y0": 0.0069,
+    "x1": 0.5766,
+    "y1": 0.6681,
+    "lines": 1,
+    "line_pitch": 0.66111,
+    "line_pitch_x": 0.37188,
+    "line_boxes": [
+     [
+      0.1102,
+      0.0069,
+      0.993,
+      0.6681
+     ]
+    ],
+    "source_sha256": "3d1f427955f4f21bf001d03d7e24c2ab7be53a14901af3fc77c35ce8b2a3d1bb",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "region_edge_ink": [
+     "top",
+     "right"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-112-calendar-v3.jpg": {
@@ -9665,6 +10544,115 @@
     "identity_audit_ref": "e10-coded-120-road-v4.jpg",
     "checked_by": "e11-builder",
     "checked_on": "2026-12-30"
+   },
+   "text_block": {
+    "x0": 0.2453,
+    "y0": 0.0792,
+    "x1": 0.4406,
+    "y1": 0.7319,
+    "lines": 13,
+    "line_pitch": 0.05139,
+    "line_pitch_x": 0.02891,
+    "line_boxes": [
+     [
+      0.2734,
+      0.0792,
+      0.4125,
+      0.0861
+     ],
+     [
+      0.2805,
+      0.0986,
+      0.3953,
+      0.1278
+     ],
+     [
+      0.2805,
+      0.1486,
+      0.3953,
+      0.1792
+     ],
+     [
+      0.2805,
+      0.2,
+      0.6109,
+      0.2292
+     ],
+     [
+      0.2805,
+      0.2389,
+      0.6188,
+      0.2806
+     ],
+     [
+      0.2805,
+      0.3028,
+      0.6273,
+      0.3319
+     ],
+     [
+      0.2805,
+      0.3528,
+      0.6539,
+      0.3833
+     ],
+     [
+      0.2805,
+      0.4042,
+      0.7141,
+      0.4847
+     ],
+     [
+      0.7102,
+      0.4667,
+      0.993,
+      0.5569
+     ],
+     [
+      0.2805,
+      0.5056,
+      0.3953,
+      0.5361
+     ],
+     [
+      0.2805,
+      0.5569,
+      0.3953,
+      0.5861
+     ],
+     [
+      0.2805,
+      0.6083,
+      0.3953,
+      0.6375
+     ],
+     [
+      0.2805,
+      0.6583,
+      0.3953,
+      0.6889
+     ],
+     [
+      0.2453,
+      0.7236,
+      0.4406,
+      0.7319
+     ]
+    ],
+    "source_sha256": "ff9dc7cc328869e30efb26b3fcaf9a938ebca69462773ef56039511594391217",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "furniture_px": 5170,
+    "region_edge_ink": [
+     "right"
+    ],
+    "ocr_text": "no readable numeric text",
+    "numeric": false
    }
   },
   "e10-coded-121-warning-v3.jpg": {
@@ -11273,6 +12261,27 @@
     "ocr_text": "no readable numeric text",
     "numeric": false
    }
+  },
+  "03-tower-latimer-road-pre-crop.jpg": {
+   "file": "03-tower-latimer-road-pre-crop.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AGrenfell_Tower_from_Latimer_Road_Station_%288202486240%29.jpg",
+   "credit": "Ian Wright",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "E11_S014 \u2014 03-tower-latimer-road-pre-crop.jpg",
+   "subject": "03-tower-latimer-road-pre-crop.jpg",
+   "identity_as_read": "03-tower-latimer-road-pre-crop.jpg",
+   "identity": "03-tower-latimer-road-pre-crop.jpg",
+   "content_class": "photograph",
+   "visual_type": "photo",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGrenfell_Tower_from_Latimer_Road_Station_%288202486240%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AGrenfell_Tower_from_Latimer_Road_Station_%288202486240%29.jpg",
+   "width": 1421,
+   "height": 2304,
+   "sha256": "0434817c15e46aaff73cc38361ea2a5df42705e0b3786b443b19f9b5bfa162d6",
+   "inspected": "visually inspected 2026-12-30 (contact sheet)",
+   "notes": "Ian Wright"
   }
  }
 }

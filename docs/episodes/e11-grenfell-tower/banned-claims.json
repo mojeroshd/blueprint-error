@@ -2,62 +2,52 @@
  "patterns": [
   {
    "id": "B01",
-   "match": "cables carried the bridge",
+   "match": "resident was to blame",
    "negated_by": []
   },
   {
    "id": "B02",
-   "match": "materials caused the collapse",
+   "match": "panel was fireproof",
    "negated_by": []
   },
   {
    "id": "B03",
-   "match": "peer review checked the nodes",
+   "match": "wall passed bs 8414 as built",
    "negated_by": []
   },
   {
    "id": "B04",
-   "match": "Louis Berger designed the bridge",
+   "match": "class 0 proved the wall safe",
    "negated_by": []
   },
   {
    "id": "B05",
-   "match": "MCM peer-reviewed the design",
+   "match": "zinc panels were installed",
    "negated_by": []
   },
   {
    "id": "B06",
-   "match": "Bolton-Perez designed the bridge",
+   "match": "stay put was revoked at one thirty",
    "negated_by": []
   },
   {
    "id": "B07",
-   "match": "FDOT designed the bridge",
+   "match": "inquiry convicted",
    "negated_by": []
   },
   {
    "id": "B08",
-   "match": "nineteen weeks of warning",
+   "match": "arconic warned the market",
    "negated_by": []
   },
   {
    "id": "B09",
-   "match": "all eight lanes were closed",
+   "match": "building-wide alarm sounded",
    "negated_by": []
   },
   {
    "id": "B10",
-   "match": "560 kips each",
-   "negated_by": []
-  },
-  {
-   "id": "B11",
-   "match": "bad batch caused the failure",
-   "negated_by": []
-  },
-  {
-   "id": "B12",
-   "match": "FIGG closed the road",
+   "match": "seventy-two people were injured",
    "negated_by": []
   }
  ],
