@@ -400,6 +400,10 @@ SUPERSEDED_PHRASES = (
     # pacing rules replace the #25 allowlist's own floors.
     "the visual allowlist's photo floor",
     'the opening 0:00–1:30 averages',
+    # Cold review two-pass order (2026-12-31): the open-ended
+    # fix sweep became the one Pass-1 fix commit.
+    'on every verified finding',
+    'confirmed P0/P1 go into the fix sweep',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -958,6 +962,43 @@ class RulesDocumentation(unittest.TestCase):
             self.assertIn('RENDER CAP', text, name)
             self.assertIn('maximum 2 renders per episode', text, name)
             self.assertIn('new git commit', text, name)
+        # Cold review two-pass order (owner 2026-12-31, all
+        # current and future episodes, E10 included): the Neon
+        # High step always invokes the installed Gemini skill
+        # youtube-documentary-qa on both renders, triages every
+        # defect, fixes in ONE commit after Pass 1 and stops at
+        # the max-r2 ceiling (no automatic Render #3; a fixable
+        # P0 left after Pass 2 is escalated, never re-rendered).
+        skill = ' '.join((ROOT / 'docs/skills/cold-review/SKILL.md')
+                         .read_text(encoding='utf-8').split())
+        for needle in ('ALWAYS invokes the installed Gemini skill',
+                       '`youtube-documentary-qa`',
+                       '**Pass 1** on the 540p render',
+                       '**Pass 2** on the 1080p render',
+                       '**[FIXABLE IN CUT]**', '**[SYSTEMIC]**',
+                       'do NOT fix it in the episode',
+                       'ALL [FIXABLE IN CUT] P0 defects plus the top 3 '
+                       '[FIXABLE IN CUT] P1 defects',
+                       'in ONE single commit',
+                       'Hard max-r2 ceiling',
+                       'never an automatic Render #3',
+                       'escalated to the owner with its timestamps '
+                       'and the proposed fix, and no re-render happens',
+                       'P0/P1/P2', 'six pillars'):
+            self.assertIn(needle, skill, needle)
+        for name in ('docs/STAGE_RULES.md', 'docs/PRODUCTION-LINE.md',
+                     'HANDOFF.md', 'docs/RUNBOOK.md'):
+            text = ' '.join((ROOT / name).read_text(
+                encoding='utf-8').split())
+            for needle in ('youtube-documentary-qa', '[SYSTEMIC]',
+                           'never an automatic Render #3'):
+                self.assertIn(needle, text, (name, needle))
+        for name in ('docs/STAGE_RULES.md', 'docs/PRODUCTION-LINE.md'):
+            text = ' '.join((ROOT / name).read_text(
+                encoding='utf-8').split())
+            for needle in ('Pass 1', 'Pass 2', 'ONE single commit',
+                           'no re-render happens'):
+                self.assertIn(needle, text, (name, needle))
 
     def test_superseded_phrases_absent_from_active_prose(self):
         documents = {name: (ROOT / name).read_text(encoding='utf-8')

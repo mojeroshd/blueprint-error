@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use when the finished film (540p draft or 1080p final) is ready for its cold first-viewer review and its Tier-1 broadcast audit (six pillars, P0/P1/P2 timestamped defects) before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
+description: Use when the finished film (540p draft or 1080p final) is ready for its cold first-viewer review and its Tier-1 broadcast audit (the installed Gemini skill `youtube-documentary-qa` on BOTH renders — Pass 1 on the 540p render, Pass 2 on the 1080p render; six pillars, P0/P1/P2 timestamped defects, each triaged [FIXABLE IN CUT] or [SYSTEMIC]; one fix commit; max-r2 ceiling, never an automatic Render #3) before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
@@ -224,15 +224,21 @@ below has been checked on the file itself:
 
 ## The Tier-1 broadcast audit (owner order 2026-12-31)
 
-Every render — the **540p draft (Render #1)** and the **1080p final** —
-is audited against the Tier-1 broadcast documentary bar (PBS NOVA,
-BBC Horizon, HBO). The audit is a second, separate pass: it runs after
-the cold prompt's answer is in (so the cold read stays cold), in the
-same Gemini web `Neon` / `Thinking level: High` session on the same
-file, with the fixed audit prompt below appended verbatim, and then
-the coordinator frame- and audio-verifies every defect on the file.
-The audit never replaces the cold review, the stills review or the
-fresh-eyes factual pass.
+Every render — the **540p draft (Render #1)** and the **1080p final
+(Render #2)** — is audited against the Tier-1 broadcast documentary bar
+(PBS NOVA, BBC Horizon, HBO). The audit is a second, separate step: it
+runs after the cold prompt's answer is in (so the cold read stays
+cold), in the same Gemini web `Neon` / `Thinking level: High` session
+on the same file. The Neon High review step ALWAYS invokes the
+installed Gemini skill **`youtube-documentary-qa`** on the render,
+with the fixed audit prompt below appended verbatim, on BOTH renders —
+**Pass 1** on the 540p render and **Pass 2** on the 1080p render
+(owner order 2026-12-31; applies to every current and future episode,
+E10 included). A pass that ran without the skill is not a pass: the
+route failure is reported (see Triage rules) and the pass is re-run
+with it. The coordinator then frame- and audio-verifies every defect
+on the file. The audit never replaces the cold review, the stills
+review or the fresh-eyes factual pass.
 
 The six pillars, each judged over the whole film:
 
@@ -266,15 +272,20 @@ The six pillars, each judged over the whole film:
 
 Severity: **P0** — wrong fact, reversed polarity, dropped negation,
 broken audio/VO continuity, or anything that would embarrass the
-channel on air (blocks upload). **P1** — a visible or audible craft
-defect a Tier-1 editor would send back (fix before the 1080p final or
-before upload). **P2** — polish (log; fix when the shot is touched).
+channel on air (blocks upload; every fixable one goes into the Pass-1
+fix commit, and one still present after Pass 2 is escalated to the
+owner). **P1** — a visible or audible craft defect a Tier-1 editor
+would send back (the top 3 fixable ones go into the Pass-1 fix commit;
+the rest are logged). **P2** — polish (log; fix when the shot is
+touched).
 
-Output: one line per defect, `P<n> | mm:ss(-mm:ss) | pillar | what is
-wrong | what the Tier-1 version does`, sorted by timestamp, then a
-one-line verdict per pillar. "No defects" under a pillar is a complete
-answer for it. A P0 or P1 the coordinator confirms on the file goes
-into the fix sweep; the render cap (docs/STAGE_RULES.md) still holds.
+Output (the defect format): one line per defect, `P<n> | mm:ss(-mm:ss)
+| pillar | what is wrong | what the Tier-1 version does`, sorted by
+timestamp, then a one-line verdict per pillar. "No defects" under a
+pillar is a complete answer for it. In the triage the coordinator
+appends exactly one tag to every confirmed defect (see "Triage, the
+one fix commit and the max-r2 ceiling" below); what happens to it is
+decided there, and the render cap (docs/STAGE_RULES.md) still holds.
 
 The fixed audit prompt (verbatim; a separate artifact from the cold
 prompts — do not merge or paraphrase):
@@ -282,6 +293,33 @@ prompts — do not merge or paraphrase):
 ```
 Now audit the same video as a senior editor at PBS NOVA, BBC Horizon or HBO would before air. Judge six pillars: (1) narrative pacing; (2) visual and diagram integrity — accurate, episode-specific diagrams and true-scale charts, consistent left/right orientation, no generic stand-in imagery; (3) narration-to-screen factual and polarity sync — every figure, name, date and negation on screen matches what is said at that moment, and positive versus negative marks are correct; (4) voiceover continuity — one voice, pace, level and room throughout; (5) sound design and mix — narration clear over music, music shaped to the story, no repetitive or unmotivated effects; (6) immersion breakers. List every defect as: P0/P1/P2 | timestamp | pillar | what is wrong | what the broadcast version would do. P0 = factual, polarity or audio-continuity errors that must not air; P1 = visible or audible craft defects; P2 = polish. Sort by timestamp, then give a one-line verdict per pillar. Be specific; do not be polite.
 ```
+
+### Triage, the one fix commit and the max-r2 ceiling (owner order 2026-12-31)
+
+1. **Triage tag on every defect.** Every defect the coordinator
+   confirms on the file gets exactly one tag:
+   - **[FIXABLE IN CUT]** — fixable inside this episode: its
+     shotlist, copy, mix or assets.
+   - **[SYSTEMIC]** — needs a toolchain or rule change. Log it for
+     the owner (in the triage record and the delivery report, as a
+     between-episodes backlog item, docs/RULES.md C03) and do NOT fix
+     it in the episode.
+2. **Pass 1 → ONE fix commit.** After Pass 1 (the 540p render), fix
+   ALL [FIXABLE IN CUT] P0 defects plus the top 3 [FIXABLE IN CUT] P1
+   defects (ranked by viewer impact; ties go to the earlier
+   timestamp) in ONE single commit. The sweep-the-class rule
+   (HANDOFF.md) applies inside that commit to the classes of the
+   selected defects. Every other P1 is logged in the triage, not
+   fixed in this episode; a P2 is logged and fixed only where that
+   same commit already touches its shot.
+3. **Hard max-r2 ceiling.** The whole sequence is: 540p render →
+   Pass 1 → the one fix commit → 1080p render → Pass 2. There is
+   never an automatic Render #3. Any [FIXABLE IN CUT] P0 still
+   present after Pass 2 is escalated to the owner with its
+   timestamps and the proposed fix, and no re-render happens; only
+   an explicit written owner order can start another render (RENDER
+   CAP, docs/STAGE_RULES.md). Defects Pass 2 finds below P0 are
+   logged in the delivery report.
 
 ## Triage rules
 

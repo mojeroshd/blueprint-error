@@ -323,8 +323,15 @@ Fast path (`max-r2`, 2026-12-29; docs/STAGE_RULES.md "Render
 fast path"): Render #1 at `540p` (`render.yml` input
 `resolution: 540p`; draft film `final-540p-draft.mp4`, sent
 straight to Gemini web `Neon`, `Thinking level: High` — no
-480p proxy) → fix sweep → Render #2 at `1080p` (final Neon High
-review + YouTube Private upload). A 540p draft never uploads
+480p proxy; Pass 1 of the Neon High review, always through the
+installed Gemini skill `youtube-documentary-qa`) → the one fix
+commit (ALL [FIXABLE IN CUT] P0 + the top 3 [FIXABLE IN CUT] P1 in
+ONE single commit; [SYSTEMIC] defects logged for the owner, never
+fixed in the episode) → Render #2 at `1080p` (Pass 2, again through
+`youtube-documentary-qa`, + YouTube Private upload). Hard max-r2
+ceiling: never an automatic Render #3; a fixable P0 still present
+after Pass 2 is escalated to the owner with its timestamps and the
+proposed fix, and no re-render happens. A 540p draft never uploads
 and never seals; the ticks below bind the 1080p film.
 - [ ] `render_complete` — full render via GitHub Actions,
       deterministic encode (evidence: the full-render
@@ -342,9 +349,13 @@ and never seals; the ticks below bind the 1080p film.
       prompt to run), every finding triaged (F7; evidence:
       the cold-review triage whose hash the entry's review
       record binds). Every 540p and 1080p render also gets
-      the Tier-1 broadcast audit (docs/skills/cold-review:
-      six pillars, P0/P1/P2 timestamped defects, owner
-      2026-12-31); confirmed P0/P1 go into the fix sweep.
+      the Tier-1 broadcast audit through the installed
+      Gemini skill `youtube-documentary-qa` (Pass 1 on the
+      540p render, Pass 2 on the 1080p render;
+      docs/skills/cold-review: six pillars, P0/P1/P2
+      timestamped defects, each tagged [FIXABLE IN CUT] or
+      [SYSTEMIC], owner 2026-12-31); fixes follow the one
+      fix commit and the max-r2 ceiling above.
 
 RENDER CAP (owner order 2026-12-26, hard operational rule): maximum 2 renders per episode. After the first GREEN render, or after render #2 whatever its outcome, the agent STOPS automatically and dispatches no further `render.yml` run until the owner explicitly approves it in writing. Never dispatch `render.yml` without a new git commit carrying the fix the next render is meant to prove (re-running the same commit is not a fix round). A render dispatched against these limits is a process violation, whatever its verdict.
 
