@@ -129,7 +129,7 @@ S(4, None, card(P01, "EIGHT VEHICLES CRUSHED", "SW 8TH STREET", variant="tight")
 S(4, "Six", number("6", "KILLED", "C03", "Six", "PEOPLE KILLED", "killed"))
 S(5, None, chart("AreaCompare", "KILLED AND INJURED",
     {"before": el("KILLED", 6, "C03"), "after": el("INJURED", 10, "C03")},
-    "1 WORKER + 5 IN VEHICLES", "warning"))
+    "1+5 KILLED · 5+5 INJURED", "warning"))
 S(5, "Two", quote("2 WESTBOUND LANES CLOSED", "MAR 15 — 6 LANES OPEN", "lanes"))
 S(5, "but", chart("ShareDonut2", "LANES — 6 OF 8 OPEN",
     {"segments": [el("EAST OPEN", 5, "C02"), el("WEST OPEN", 1, "C02"),
@@ -153,17 +153,14 @@ S(9, "But", quote("NOT THE LOAD PATH", "PIPES DAMPED IT", "pylon"))
 S(10, None, hero(1, "CENTRAL TRUSS — 12 MEMBERS",
     [("load", "ONE CENTRAL TRUSS", 0.3), ("stress", "DECK TO CANOPY", 1.4)],
     section="central-truss", label="CENTRAL TRUSS"))
-S(10, "joining", codedcard("DECK TO CANOPY", "JOINING BELOW TO ABOVE", "truss"))
-S(11, None, codedcard("NO OTHER DESIGN", "NTSB HAR-19/02", "design"))
+S(10, "joining", quote("DECK TO CANOPY", "BELOW TO ABOVE", "truss"))
+S(11, None, quote("NO SECOND DESIGN", "NTSB HAR-19/02", "design"))
 S(11, "Here", quote("ONLY ONE LOAD PATH", "SINGLE CENTRAL TRUSS", "truss"))
-S(12, None, quote("FACTOR 1.00 USED", "NOT 1.05 MINIMUM", "scale"))
-S(12, "rather", chart("AreaCompare", "REDUNDANCY FACTOR",
-    {"before": el("USED", 1.00, "C07", "1.00"),
-     "after": el("AT LEAST 1.05", 1.05, "C07", "1.05")},
-    "AT LEAST 1.05 NONREDUNDANT", "scale"))
-S(13, None, quote("NOWHERE ELSE TO GO", "ONE LOAD PATH", "truss"))
+S(12, None, codedcard("FACTOR 1.00 USED", "NOT 1.05 MINIMUM", "scale"))
+S(12, "rather", quote("1.00 USED — 1.05 MINIMUM", "NONREDUNDANT MEMBER", "scale"))
+S(13, None, codedcard("NOWHERE ELSE TO GO", "ONE LOAD PATH", "truss"))
 # --- five parties
-S(14, None, quote("SIX PARTIES", "DIVIDED DUTY", "parties"))
+S(14, None, quote("SIX: FIU · FDOT · MCM · FIGG", "BOLTON-PEREZ · LOUIS BERGER", "parties"))
 S(14, "under", quote("FIU OWNS + ADMINISTERS", "LOCAL AGENCY PACT", "authority"))
 S(14, "Florida", codedcard("FDOT CONTROLS THE ROAD", "STATE OVERSIGHT", "authority"))
 S(15, None, quote("MCM BUILDS IT", "DESIGN-BUILD", "design"))
@@ -175,10 +172,8 @@ S(16, "designer", quote("FIGG · MCM · BOLTON-PEREZ · FIU · FDOT · LOUIS BER
 S(17, None, codedcard("EVERY LAYER FAILED", "NTSB HAR-19/02", "warning"))
 S(17, "beginning", quote("THE NODE MATH", "WHERE IT BROKE", "node"))
 # --- demand: nearly twice
-S(18, None, quote("DEMAND UNDERESTIMATED", "FIGG — NODE 11-12", "demand",
-    dg("chain", "DEMAND AT THE NODE",
-       ("DEMAND", "UNDERESTIMATED", "underestimated"), ("SHEAR", "MEMBER 11", "shear"),
-       ("HORIZONTALLY", "SHEAR", "horizontally"))))
+S(18, None, quote("DEMAND UNDERESTIMATED", "FIGG — NODE 11-12", "demand"))
+S(18, "shear", codedcard("HORIZONTAL SHEAR", "MEMBER 11 — DECK CONNECTION", "node"))
 S(18, "It", quote("SEVERAL FIGG MODELS", "STAGES + FULL SPAN", "design"))
 S(19, None, chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
     {"before": el("DESIGN MODELS", 1000, "C09", "<1,000"),
@@ -190,7 +185,7 @@ S(20, "about", chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
     {"before": el("OTHER MODEL", 2000, "C09", "~2,000"),
      "after": el("DESIGN MODELS", 1000, "C09", "<1,000")},
     "NOT USED", "demand"))
-S(20, ("FIGG",2), codedcard("HIGHER RESULT NOT USED", "FIGG LEFT NO RATIONALE", "demand"))
+S(20, ("FIGG",2), quote("HIGHER RESULT NOT USED", "NO RATIONALE GIVEN", "demand"))
 S(21, None, quote("FEDERAL CHECK: 1,835 KIPS", "AFTER THE COLLAPSE", "demand"))
 S(21, "roughly", chart("AreaCompare", "INTERFACE SHEAR DEMAND, KIPS",
     {"before": el("FEDERAL CHECK", 1835, "C10", "1,835"),
@@ -203,10 +198,8 @@ S(22, None, ("compare", "INTERFACE SHEAR DEMAND, KIPS",
      ("FEDERAL CHECK", 1835, "1,835", "C10", "twice")], "demand"))
 # --- capacity: credited, not present
 S(23, None, quote("CAPACITY OVERESTIMATED", "FIGG — NODE 11-12", "capacity"))
-S(23, "Resistance", quote("CLAMPING = FRICTION", "INTERFACE COMPRESSION", "node",
-    dg("chain", "HOW CLAMPING WORKS",
-       ("RESISTANCE", "CAPACITY", "Resistance"), ("CLAMPING", "FRICTION", "clamping"),
-       ("COMPRESSION", "VERTICAL", "vertical"))))
+S(23, "Resistance", quote("RESISTANCE FROM CLAMPING", "INTERFACE COMPRESSION", "node"))
+S(23, "vertical", codedcard("COMPRESSION TO FRICTION", "CLAMPING RESISTANCE", "node"))
 S(23, ("FIGG",2), chart("AreaCompare", "LOAD FACTOR USED",
     {"before": el("UPPER BOUND", 1.25, "C11", "1.25"),
      "after": el("LOWER BOUND", 0.90, "C11", "0.90")},
@@ -305,8 +298,8 @@ S(49, "too", quote("TOO LATE FOR THE INSPECTOR", "RODS — MAR 15", "inspection"
 S(50, None, codedcard("RUSHED WORK", "OVER AN OPEN ROAD", "road"))
 S(51, None, quote("NOBODY CLOSED THE ROAD", "SW 8TH — MAR 15", "closure"))
 S(51, "ordered", codedcard("NO SHORING ORDERED", "ROAD NOT CLEARED", "closure"))
-S(51, "Bolton-Perez", codedcard("WHO COULD CLOSE IT", "MCM · FIGG · BOLTON-PEREZ · FIU · FDOT", "authority"))
-S(52, None, codedcard("PLENARY AUTHORITY", "FDOT + FIU", "authority"))
+S(51, "Bolton-Perez", codedcard("WHO COULD CLOSE IT", "BOLTON-PEREZ · FIU · FDOT", "authority"))
+S(52, None, codedcard("PLENARY AUTHORITY", "FDOT — STATE RIGHT-OF-WAY", "authority"))
 S(52, "M", quote("CLOSURES REQUESTED BEFORE", "MCM + FIGG KNEW HOW", "closure"))
 S(53, None, quote("6 OF 8 LANES OPEN", "CONES ON 2 ONLY", "lanes"))
 S(53, "applied", codedcard("FINAL STRESS", "FAILING NODE UNDER LOAD", "fall"))
@@ -316,7 +309,7 @@ S(54, "less", card(P06, "LESS THAN TWO SECONDS", "ONTO STOPPED VEHICLES"))
 S(55, None, codedcard("FINAL FORCE", "RETENSIONING", "fall"))
 # --- ledger
 S(56, None, quote("FIVE NAMES ON SEVERITY", "PLUS A SIXTH", "ledger",
-    dg("web", "THE LEDGER",
+    dg("chain", "THE LEDGER",
        ("FIVE NAMES", "FAILED TO CLOSE", "names", "stamp"),
        ("OUTCOME", "FAILED — SIX DEAD", "outcome", "cross"),
        ("SIXTH NAME", "CHECK MISSING", "sixth", "stamp"))))
@@ -466,7 +459,6 @@ def _motif(kind, rnd):
         for i in range(1,5):
             d.line([(330+i*124,80),(330+i*124,640)],fill=GRID+(255,),width=3)
         d.ellipse([560,280,720,440],outline=AMBER+(255,),width=7)
-        d.line([(600,360),(645,405),(700,315)],fill=AMBER+(255,),width=8)
     def web():
         pts=[(300,170),(640,110),(980,170),(330,450),(640,500),(950,450)]
         for cx,cy in pts:
@@ -764,8 +756,8 @@ def build_shot(seq, cue_no, start, end, spec):
             # containment + focal-in-frame on this portrait crop;
             # eye containment itself passes and zoom (core) is
             # centred. Crop narrowed x0 0.20->0.30 for this.
-            "E10_123": (0.71, 0.50, 1.16, 1.0, 0, 0),
-            "E10_136": (0.23, 0.10, 1.16, 1.0, 0, 0),
+            "E10_125": (0.71, 0.50, 1.16, 1.0, 0, 0),
+            "E10_138": (0.23, 0.10, 1.16, 1.0, 0, 0),
         }
         if sid in PHOTO_FIX:
             _fx, _fy, _sf, _st, _tyf, _tyt = PHOTO_FIX[sid]
@@ -1007,7 +999,7 @@ def build_shot(seq, cue_no, start, end, spec):
             props["camera"] = {"name": "slow-push-in", "scaleFrom": 1.0,
                                "scaleTo": 1.0, "txFrom": 0, "txTo": 0,
                                "tyFrom": 0, "tyTo": 0}
-    if sid in ("E10_016", "E10_030", "E10_097"):
+    if sid in ("E10_016", "E10_030", "E10_099"):
         for k in ("quote", "attribution", "card", "caption"):
             if k in props: props[k]["out"] = round(dur - 0.45, 3)
     shot["props"] = props
@@ -1260,7 +1252,7 @@ def main():
                   int(_ev[0] + _ev[2]), int(_ev[1] + _ev[3]))
                  ).save(_cp, quality=90)
         _crop_sha = hashlib.sha256(_cp.read_bytes()).hexdigest()
-    rows.append({"shot_id": "E10_135", "kind": "false_face",
+    rows.append({"shot_id": "E10_137", "kind": "false_face",
                  "by": "e10-builder", "event": _ev,
                  "redetection": {"params_id": "gate-fixed/1",
                                  "outcome": "not_found"},

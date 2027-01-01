@@ -35,13 +35,13 @@
    "title": "The Math Was Wrong",
    "question": "How wrong was the node math?",
    "hero_shot": "E10_040",
-   "hero_hold_s": 6.72
+   "hero_hold_s": 3.14
   },
   {
    "id": "peer-review",
    "title": "Peer Review",
    "question": "Who checked the nodes?",
-   "hero_shot": "E10_063",
+   "hero_shot": "E10_065",
    "hero_hold_s": 2.28
   },
   {
@@ -55,21 +55,21 @@
    "id": "4-not-a-safety-issue",
    "title": "Not a Safety Issue",
    "question": "Who dismissed the cracks?",
-   "hero_shot": "E10_102",
+   "hero_shot": "E10_104",
    "hero_hold_s": 5.57
   },
   {
    "id": "5-retensioning",
    "title": "Retensioning Member 11",
    "question": "What delivered the final force?",
-   "hero_shot": "E10_114",
+   "hero_shot": "E10_116",
    "hero_hold_s": 2.781
   },
   {
    "id": "ending-ledger",
    "title": "The Ledger",
    "question": "Who failed to stop it?",
-   "hero_shot": "E10_138",
+   "hero_shot": "E10_140",
    "hero_hold_s": 5.56
   }
  ],
@@ -94,13 +94,13 @@
     "title": "The Math Was Wrong",
     "question": "How wrong was the node math?",
     "hero_shot": "E10_040",
-    "hero_hold_s": 6.72
+    "hero_hold_s": 3.14
    },
    {
     "id": "peer-review",
     "title": "Peer Review",
     "question": "Who checked the nodes?",
-    "hero_shot": "E10_063",
+    "hero_shot": "E10_065",
     "hero_hold_s": 2.28
    },
    {
@@ -114,21 +114,21 @@
     "id": "4-not-a-safety-issue",
     "title": "Not a Safety Issue",
     "question": "Who dismissed the cracks?",
-    "hero_shot": "E10_102",
+    "hero_shot": "E10_104",
     "hero_hold_s": 5.57
    },
    {
     "id": "5-retensioning",
     "title": "Retensioning Member 11",
     "question": "What delivered the final force?",
-    "hero_shot": "E10_114",
+    "hero_shot": "E10_116",
     "hero_hold_s": 2.781
    },
    {
     "id": "ending-ledger",
     "title": "The Ledger",
     "question": "Who failed to stop it?",
-    "hero_shot": "E10_138",
+    "hero_shot": "E10_140",
     "hero_hold_s": 5.56
    }
   ],
@@ -929,7 +929,7 @@
     },
     "source": "NTSB HAR-19/02",
     "caption": {
-     "text": "1 WORKER + 5 IN VEHICLES",
+     "text": "1+5 KILLED \u00b7 5+5 INJURED",
      "reveal": [
       0.35,
       0.75
@@ -1957,7 +1957,7 @@
    "start": 79.506,
    "end": 82.186,
    "duration_s": 2.68,
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "chapter": "1-one-load-path",
    "line": "The real structure was a single row of twelve concrete truss members down the center, joining deck below to canopy above.",
    "narration": {
@@ -1972,9 +1972,10 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "coded scene + typed card; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-015-truss-v0.jpg"
+    "file": "e10-coded-015-truss-v0.jpg",
+    "backing_dimmed": true
    },
    "asset_id": "e10-coded-015-truss-v0.jpg",
    "credit": "Blueprint Error",
@@ -2014,16 +2015,25 @@
       }
      ]
     },
-    "card": {
-     "title": "DECK TO CANOPY",
-     "subline": "JOINING BELOW TO ABOVE",
+    "quote": {
+     "text": "DECK TO CANOPY",
+     "origin": "authored",
      "reveal": [
       0.05,
-      0.3
+      0.2
      ],
-     "out": 2.3
+     "out": 2.63,
+     "zone": "lower"
     },
-    "band_none": "coded scene shown whole; no document passage"
+    "attribution": {
+     "text": "BELOW TO ABOVE",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 2.63
+    },
+    "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
@@ -2031,7 +2041,7 @@
    "start": 82.186,
    "end": 86.986,
    "duration_s": 4.8,
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "chapter": "1-one-load-path",
    "line": "Investigators found no other design like it. A conventional truss usually has two sides. Here there was essentially one load path.",
    "narration": {
@@ -2046,9 +2056,10 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "coded scene + typed card; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-016-design-v0.jpg"
+    "file": "e10-coded-016-design-v0.jpg",
+    "backing_dimmed": true
    },
    "asset_id": "e10-coded-016-design-v0.jpg",
    "credit": "Blueprint Error",
@@ -2088,16 +2099,25 @@
       }
      ]
     },
-    "card": {
-     "title": "NO OTHER DESIGN",
-     "subline": "NTSB HAR-19/02",
+    "quote": {
+     "text": "NO SECOND DESIGN",
+     "origin": "authored",
      "reveal": [
       0.05,
-      0.3
+      0.2
      ],
-     "out": 4.42
+     "out": 4.75,
+     "zone": "lower"
     },
-    "band_none": "coded scene shown whole; no document passage"
+    "attribution": {
+     "text": "NTSB HAR-19/02",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 4.75
+    },
+    "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
@@ -2189,7 +2209,7 @@
    "start": 89.466,
    "end": 93.426,
    "duration_s": 3.96,
-   "template": "QuoteCard",
+   "template": "PhotoCard",
    "chapter": "1-one-load-path",
    "line": "FIGG nevertheless treated it as redundant and used a redundancy factor of one point zero, rather than at least one point zero five for a nonredundant member.",
    "narration": {
@@ -2204,10 +2224,9 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard over coded scene; no scanned page",
+   "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-018-scale-v0.jpg",
-    "backing_dimmed": true
+    "file": "e10-coded-018-scale-v0.jpg"
    },
    "asset_id": "e10-coded-018-scale-v0.jpg",
    "credit": "Blueprint Error",
@@ -2247,25 +2266,16 @@
       }
      ]
     },
-    "quote": {
-     "text": "FACTOR 1.00 USED",
-     "origin": "authored",
+    "card": {
+     "title": "FACTOR 1.00 USED",
+     "subline": "NOT 1.05 MINIMUM",
      "reveal": [
       0.05,
-      0.2
+      0.3
      ],
-     "out": 3.91,
-     "zone": "lower"
+     "out": 3.58
     },
-    "attribution": {
-     "text": "NOT 1.05 MINIMUM",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 3.91
-    },
-    "band_none": "coded scene backing; typed quote is the evidence"
+    "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
@@ -2273,7 +2283,7 @@
    "start": 93.426,
    "end": 97.046,
    "duration_s": 3.62,
-   "template": "AreaCompare",
+   "template": "QuoteCard",
    "chapter": "1-one-load-path",
    "line": "FIGG nevertheless treated it as redundant and used a redundancy factor of one point zero, rather than at least one point zero five for a nonredundant member.",
    "narration": {
@@ -2288,14 +2298,27 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "coded chart over coded scene; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
     "file": "e10-coded-019-scale-v1.jpg",
     "backing_dimmed": true
    },
    "asset_id": "e10-coded-019-scale-v1.jpg",
-   "credit": null,
+   "credit": "Blueprint Error",
    "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
     "camera_path": {
      "keys": [
       {
@@ -2318,44 +2341,25 @@
       }
      ]
     },
-    "title": {
-     "text": "REDUNDANCY FACTOR",
+    "quote": {
+     "text": "1.00 USED \u2014 1.05 MINIMUM",
+     "origin": "authored",
      "reveal": [
       0.05,
-      0.3
-     ],
-     "out": 3.57
-    },
-    "source": "NTSB HAR-19/02",
-    "caption": {
-     "text": "AT LEAST 1.05 NONREDUNDANT",
-     "reveal": [
-      0.35,
-      0.75
-     ],
-     "out": 3.57
-    },
-    "chart": {
-     "before": {
-      "label": "USED",
-      "value": 1.0,
-      "claim": "C07",
-      "valueText": "1.00"
-     },
-     "after": {
-      "label": "AT LEAST 1.05",
-      "value": 1.05,
-      "claim": "C07",
-      "valueText": "1.05"
-     },
-     "reveal": [
-      0.25,
-      0.9
+      0.2
      ],
      "out": 3.57,
-     "align": "center"
+     "zone": "lower"
     },
-    "band_none": "chart carries the numbers; coded scene backing, no passage"
+    "attribution": {
+     "text": "NONREDUNDANT MEMBER",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 3.57
+    },
+    "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
@@ -2363,7 +2367,7 @@
    "start": 97.046,
    "end": 100.906,
    "duration_s": 3.86,
-   "template": "QuoteCard",
+   "template": "PhotoCard",
    "chapter": "1-one-load-path",
    "line": "If a critical node failed, the span had nowhere else to send its weight.",
    "narration": {
@@ -2378,10 +2382,9 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "typed QuoteCard over coded scene; no scanned page",
+   "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-020-truss-v2.jpg",
-    "backing_dimmed": true
+    "file": "e10-coded-020-truss-v2.jpg"
    },
    "asset_id": "e10-coded-020-truss-v2.jpg",
    "credit": "Blueprint Error",
@@ -2421,25 +2424,16 @@
       }
      ]
     },
-    "quote": {
-     "text": "NOWHERE ELSE TO GO",
-     "origin": "authored",
+    "card": {
+     "title": "NOWHERE ELSE TO GO",
+     "subline": "ONE LOAD PATH",
      "reveal": [
       0.05,
-      0.2
+      0.3
      ],
-     "out": 3.81,
-     "zone": "lower"
+     "out": 3.48
     },
-    "attribution": {
-     "text": "ONE LOAD PATH",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 3.81
-    },
-    "band_none": "coded scene backing; typed quote is the evidence"
+    "band_none": "coded scene shown whole; no document passage"
    }
   },
   {
@@ -2506,7 +2500,7 @@
      ]
     },
     "quote": {
-     "text": "SIX PARTIES",
+     "text": "SIX: FIU \u00b7 FDOT \u00b7 MCM \u00b7 FIGG",
      "origin": "authored",
      "reveal": [
       0.05,
@@ -2516,7 +2510,7 @@
      "zone": "lower"
     },
     "attribution": {
-     "text": "DIVIDED DUTY",
+     "text": "BOLTON-PEREZ \u00b7 LOUIS BERGER",
      "reveal": [
       0.05,
       0.2
@@ -3339,8 +3333,8 @@
   {
    "shot_id": "E10_040",
    "start": 140.252,
-   "end": 146.972,
-   "duration_s": 6.72,
+   "end": 143.392,
+   "duration_s": 3.14,
    "template": "QuoteCard",
    "chapter": "2-the-design-errors",
    "line": "FIGG first underestimated demand: the force trying to shear member eleven horizontally across its deck connection. It had several models for construction stages and the completed bridge.",
@@ -3365,17 +3359,39 @@
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.57,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 3.04,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
     },
     "quote": {
      "text": "DEMAND UNDERESTIMATED",
@@ -3384,7 +3400,7 @@
       0.05,
       0.2
      ],
-     "out": 6.67,
+     "out": 3.09,
      "zone": "lower"
     },
     "attribution": {
@@ -3393,65 +3409,87 @@
       0.05,
       0.2
      ],
-     "out": 6.67
-    },
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "DEMAND AT THE NODE",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "DEMAND",
-       "sub": "UNDERESTIMATED"
-      },
-      {
-       "text": "SHEAR",
-       "sub": "MEMBER 11"
-      },
-      {
-       "text": "HORIZONTALLY",
-       "sub": "SHEAR"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.14
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.86
-      }
-     ],
-     "steps": [
-      0.52,
-      3.14,
-      3.86
-     ],
-     "step_anchors": [
-      {
-       "word": "underestimated",
-       "onset_s": 0.52
-      },
-      {
-       "word": "shear",
-       "onset_s": 3.14
-      },
-      {
-       "word": "horizontally",
-       "onset_s": 3.86
-      }
-     ],
-     "out": 6.7
+     "out": 3.09
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
    "shot_id": "E10_041",
+   "start": 143.392,
+   "end": 146.972,
+   "duration_s": 3.58,
+   "template": "PhotoCard",
+   "chapter": "2-the-design-errors",
+   "line": "FIGG first underestimated demand: the force trying to shear member eleven horizontally across its deck connection. It had several models for construction stages and the completed bridge.",
+   "narration": {
+    "text": "FIGG first underestimated demand: the force trying to shear member eleven horizontally across its deck connection. It had several models for construction stages and the completed bridge.",
+    "word_count": 27,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "E10_S018"
+    ]
+   },
+   "visual_kind": "diagram",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "coded scene + typed card; no scanned page",
+   "asset": {
+    "file": "e10-coded-033-node-v4.jpg"
+   },
+   "asset_id": "e10-coded-033-node-v4.jpg",
+   "credit": "Blueprint Error",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.79,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 3.48,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    },
+    "card": {
+     "title": "HORIZONTAL SHEAR",
+     "subline": "MEMBER 11 \u2014 DECK CONNECTION",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 3.2
+    },
+    "band_none": "coded scene shown whole; no document passage"
+   }
+  },
+  {
+   "shot_id": "E10_042",
    "start": 146.972,
    "end": 150.712,
    "duration_s": 3.74,
@@ -3472,19 +3510,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-033-design-v3.jpg",
+    "file": "e10-coded-034-design-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-033-design-v3.jpg",
+   "asset_id": "e10-coded-034-design-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -3535,7 +3573,7 @@
    }
   },
   {
-   "shot_id": "E10_042",
+   "shot_id": "E10_043",
    "start": 150.712,
    "end": 153.632,
    "duration_s": 2.92,
@@ -3556,10 +3594,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-034-demand-v1.jpg",
+    "file": "e10-coded-035-demand-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-034-demand-v1.jpg",
+   "asset_id": "e10-coded-035-demand-v1.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -3625,7 +3663,7 @@
    }
   },
   {
-   "shot_id": "E10_043",
+   "shot_id": "E10_044",
    "start": 153.632,
    "end": 156.632,
    "duration_s": 3.0,
@@ -3646,20 +3684,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-035-node-v4.jpg",
+    "file": "e10-coded-036-node-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-035-node-v4.jpg",
+   "asset_id": "e10-coded-036-node-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -3709,7 +3747,7 @@
    }
   },
   {
-   "shot_id": "E10_044",
+   "shot_id": "E10_045",
    "start": 156.632,
    "end": 158.592,
    "duration_s": 1.96,
@@ -3730,17 +3768,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-036-demand-v2.jpg",
+    "file": "e10-coded-037-demand-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-036-demand-v2.jpg",
+   "asset_id": "e10-coded-037-demand-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
@@ -3793,7 +3831,7 @@
    }
   },
   {
-   "shot_id": "E10_045",
+   "shot_id": "E10_046",
    "start": 158.592,
    "end": 160.852,
    "duration_s": 2.26,
@@ -3814,10 +3852,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-037-demand-v3.jpg",
+    "file": "e10-coded-038-demand-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-037-demand-v3.jpg",
+   "asset_id": "e10-coded-038-demand-v3.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -3883,11 +3921,11 @@
    }
   },
   {
-   "shot_id": "E10_046",
+   "shot_id": "E10_047",
    "start": 160.852,
    "end": 164.272,
    "duration_s": 3.42,
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "chapter": "2-the-design-errors",
    "line": "Another FIGG model, for the completed bridge, produced about two thousand kips there. FIGG did not use that higher result and left no rationale.",
    "narration": {
@@ -3902,20 +3940,21 @@
    },
    "visual_kind": "diagram",
    "timing_status": "cues-from-words-2026-12-30",
-   "notes": "coded scene + typed card; no scanned page",
+   "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-038-demand-v4.jpg"
+    "file": "e10-coded-039-demand-v4.jpg",
+    "backing_dimmed": true
    },
-   "asset_id": "e10-coded-038-demand-v4.jpg",
+   "asset_id": "e10-coded-039-demand-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -3944,20 +3983,29 @@
       }
      ]
     },
-    "card": {
-     "title": "HIGHER RESULT NOT USED",
-     "subline": "FIGG LEFT NO RATIONALE",
+    "quote": {
+     "text": "HIGHER RESULT NOT USED",
+     "origin": "authored",
      "reveal": [
       0.05,
-      0.3
+      0.2
      ],
-     "out": 3.04
+     "out": 3.37,
+     "zone": "lower"
     },
-    "band_none": "coded scene shown whole; no document passage"
+    "attribution": {
+     "text": "NO RATIONALE GIVEN",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 3.37
+    },
+    "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
-   "shot_id": "E10_047",
+   "shot_id": "E10_048",
    "start": 164.272,
    "end": 166.732,
    "duration_s": 2.46,
@@ -3978,20 +4026,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-039-demand-v5.jpg",
+    "file": "e10-coded-040-demand-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-039-demand-v5.jpg",
+   "asset_id": "e10-coded-040-demand-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
-     "tyTo": 0
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -4041,7 +4089,7 @@
    }
   },
   {
-   "shot_id": "E10_048",
+   "shot_id": "E10_049",
    "start": 166.732,
    "end": 169.632,
    "duration_s": 2.9,
@@ -4062,10 +4110,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-040-demand-v0.jpg",
+    "file": "e10-coded-041-demand-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-040-demand-v0.jpg",
+   "asset_id": "e10-coded-041-demand-v0.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -4131,7 +4179,7 @@
    }
   },
   {
-   "shot_id": "E10_049",
+   "shot_id": "E10_050",
    "start": 169.632,
    "end": 173.512,
    "duration_s": 3.88,
@@ -4152,17 +4200,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-041-demand-v1.jpg",
+    "file": "e10-coded-042-demand-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-041-demand-v1.jpg",
+   "asset_id": "e10-coded-042-demand-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -3,
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
@@ -4215,7 +4263,7 @@
    }
   },
   {
-   "shot_id": "E10_050",
+   "shot_id": "E10_051",
    "start": 173.512,
    "end": 178.252,
    "duration_s": 4.74,
@@ -4286,7 +4334,7 @@
    }
   },
   {
-   "shot_id": "E10_051",
+   "shot_id": "E10_052",
    "start": 178.252,
    "end": 181.232,
    "duration_s": 2.98,
@@ -4307,19 +4355,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-042-capacity-v0.jpg",
+    "file": "e10-coded-043-capacity-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-042-capacity-v0.jpg",
+   "asset_id": "e10-coded-043-capacity-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -4370,10 +4418,10 @@
    }
   },
   {
-   "shot_id": "E10_052",
+   "shot_id": "E10_053",
    "start": 181.232,
-   "end": 186.972,
-   "duration_s": 5.74,
+   "end": 183.252,
+   "duration_s": 2.02,
    "template": "QuoteCard",
    "chapter": "2-the-design-errors",
    "line": "Then FIGG overestimated capacity. Resistance depended partly on clamping: vertical compression pressing member against deck, creating friction. FIGG used an upper-bound load factor of one point two five where a lower bound should have been investigated, and counted temporary pedestrian loading as permanent compression.",
@@ -4391,33 +4439,55 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-043-node-v5.jpg",
+    "file": "e10-coded-044-node-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-043-node-v5.jpg",
+   "asset_id": "e10-coded-044-node-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
+     "name": "push-in-tilt-up",
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.01,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 1.92,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    },
     "quote": {
-     "text": "CLAMPING = FRICTION",
+     "text": "RESISTANCE FROM CLAMPING",
      "origin": "authored",
      "reveal": [
       0.05,
       0.2
      ],
-     "out": 5.69,
+     "out": 1.97,
      "zone": "lower"
     },
     "attribution": {
@@ -4426,65 +4496,87 @@
       0.05,
       0.2
      ],
-     "out": 5.69
-    },
-    "diagram": {
-     "layout": "chain",
-     "purpose": "flow",
-     "title": "HOW CLAMPING WORKS",
-     "titleAt": 0.1,
-     "nodes": [
-      {
-       "text": "RESISTANCE",
-       "sub": "CAPACITY"
-      },
-      {
-       "text": "CLAMPING",
-       "sub": "FRICTION"
-      },
-      {
-       "text": "COMPRESSION",
-       "sub": "VERTICAL"
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.48
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.02
-      }
-     ],
-     "steps": [
-      0.0,
-      1.48,
-      2.02
-     ],
-     "step_anchors": [
-      {
-       "word": "Resistance",
-       "onset_s": 0.0
-      },
-      {
-       "word": "clamping",
-       "onset_s": 1.48
-      },
-      {
-       "word": "vertical",
-       "onset_s": 2.02
-      }
-     ],
-     "out": 5.72
+     "out": 1.97
     },
     "band_none": "coded scene backing; typed quote is the evidence"
    }
   },
   {
-   "shot_id": "E10_053",
+   "shot_id": "E10_054",
+   "start": 183.252,
+   "end": 186.972,
+   "duration_s": 3.72,
+   "template": "PhotoCard",
+   "chapter": "2-the-design-errors",
+   "line": "Then FIGG overestimated capacity. Resistance depended partly on clamping: vertical compression pressing member against deck, creating friction. FIGG used an upper-bound load factor of one point two five where a lower bound should have been investigated, and counted temporary pedestrian loading as permanent compression.",
+   "narration": {
+    "text": "Then FIGG overestimated capacity. Resistance depended partly on clamping: vertical compression pressing member against deck, creating friction. FIGG used an upper-bound load factor of one point two five where a lower bound should have been investigated, and counted temporary pedestrian loading as permanent compression.",
+    "word_count": 44,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "E10_S023"
+    ]
+   },
+   "visual_kind": "diagram",
+   "timing_status": "cues-from-words-2026-12-30",
+   "notes": "coded scene + typed card; no scanned page",
+   "asset": {
+    "file": "e10-coded-045-node-v1.jpg"
+   },
+   "asset_id": "e10-coded-045-node-v1.jpg",
+   "credit": "Blueprint Error",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.02,
+       "x": -1,
+       "y": 0
+      },
+      {
+       "at": 1.86,
+       "scale": 1.12,
+       "x": 2,
+       "y": 1
+      },
+      {
+       "at": 3.62,
+       "scale": 1.2,
+       "x": 4,
+       "y": 0
+      }
+     ]
+    },
+    "card": {
+     "title": "COMPRESSION TO FRICTION",
+     "subline": "CLAMPING RESISTANCE",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 3.34
+    },
+    "band_none": "coded scene shown whole; no document passage"
+   }
+  },
+  {
+   "shot_id": "E10_055",
    "start": 186.972,
    "end": 190.802,
    "duration_s": 3.83,
@@ -4505,10 +4597,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-044-capacity-v1.jpg",
+    "file": "e10-coded-046-capacity-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-044-capacity-v1.jpg",
+   "asset_id": "e10-coded-046-capacity-v1.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -4574,7 +4666,7 @@
    }
   },
   {
-   "shot_id": "E10_054",
+   "shot_id": "E10_056",
    "start": 190.802,
    "end": 193.172,
    "duration_s": 2.37,
@@ -4595,18 +4687,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-045-capacity-v2.jpg",
+    "file": "e10-coded-047-capacity-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-045-capacity-v2.jpg",
+   "asset_id": "e10-coded-047-capacity-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -4658,7 +4750,7 @@
    }
   },
   {
-   "shot_id": "E10_055",
+   "shot_id": "E10_057",
    "start": 193.172,
    "end": 196.752,
    "duration_s": 3.58,
@@ -4679,19 +4771,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-046-capacity-v3.jpg",
+    "file": "e10-coded-048-capacity-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-046-capacity-v3.jpg",
+   "asset_id": "e10-coded-048-capacity-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -4742,7 +4834,7 @@
    }
   },
   {
-   "shot_id": "E10_056",
+   "shot_id": "E10_058",
    "start": 196.752,
    "end": 201.992,
    "duration_s": 5.24,
@@ -4763,10 +4855,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-047-capacity-v4.jpg",
+    "file": "e10-coded-049-capacity-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-047-capacity-v4.jpg",
+   "asset_id": "e10-coded-049-capacity-v4.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -4832,7 +4924,7 @@
    }
   },
   {
-   "shot_id": "E10_057",
+   "shot_id": "E10_059",
    "start": 201.992,
    "end": 205.578,
    "duration_s": 3.586,
@@ -4853,19 +4945,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-048-steel-v0.jpg",
+    "file": "e10-coded-050-steel-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-048-steel-v0.jpg",
+   "asset_id": "e10-coded-050-steel-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -4916,7 +5008,7 @@
    }
   },
   {
-   "shot_id": "E10_058",
+   "shot_id": "E10_060",
    "start": 205.578,
    "end": 209.498,
    "duration_s": 3.92,
@@ -4941,13 +5033,13 @@
    "credit": null,
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -4981,7 +5073,7 @@
    }
   },
   {
-   "shot_id": "E10_059",
+   "shot_id": "E10_061",
    "start": 209.498,
    "end": 215.018,
    "duration_s": 5.52,
@@ -5002,10 +5094,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-049-steel-v1.jpg",
+    "file": "e10-coded-051-steel-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-049-steel-v1.jpg",
+   "asset_id": "e10-coded-051-steel-v1.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -5071,7 +5163,7 @@
    }
   },
   {
-   "shot_id": "E10_060",
+   "shot_id": "E10_062",
    "start": 215.018,
    "end": 217.678,
    "duration_s": 2.66,
@@ -5096,12 +5188,12 @@
    "credit": null,
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -5136,7 +5228,7 @@
    }
   },
   {
-   "shot_id": "E10_061",
+   "shot_id": "E10_063",
    "start": 217.678,
    "end": 220.018,
    "duration_s": 2.34,
@@ -5157,20 +5249,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-050-node-v0.jpg",
+    "file": "e10-coded-052-node-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-050-node-v0.jpg",
+   "asset_id": "e10-coded-052-node-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -5220,7 +5312,7 @@
    }
   },
   {
-   "shot_id": "E10_062",
+   "shot_id": "E10_064",
    "start": 220.018,
    "end": 225.658,
    "duration_s": 5.64,
@@ -5241,19 +5333,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-051-node-v1.jpg",
+    "file": "e10-coded-053-node-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-051-node-v1.jpg",
+   "asset_id": "e10-coded-053-node-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -5304,7 +5396,7 @@
    }
   },
   {
-   "shot_id": "E10_063",
+   "shot_id": "E10_065",
    "start": 225.658,
    "end": 227.938,
    "duration_s": 2.28,
@@ -5325,19 +5417,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-052-review-v1.jpg"
+    "file": "e10-coded-054-review-v1.jpg"
    },
-   "asset_id": "e10-coded-052-review-v1.jpg",
+   "asset_id": "e10-coded-054-review-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -5378,7 +5470,7 @@
    }
   },
   {
-   "shot_id": "E10_064",
+   "shot_id": "E10_066",
    "start": 227.938,
    "end": 230.938,
    "duration_s": 3.0,
@@ -5399,18 +5491,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-053-review-v2.jpg",
+    "file": "e10-coded-055-review-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-053-review-v2.jpg",
+   "asset_id": "e10-coded-055-review-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -5462,7 +5554,7 @@
    }
   },
   {
-   "shot_id": "E10_065",
+   "shot_id": "E10_067",
    "start": 230.938,
    "end": 233.878,
    "duration_s": 2.94,
@@ -5483,19 +5575,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-054-review-v3.jpg",
+    "file": "e10-coded-056-review-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-054-review-v3.jpg",
+   "asset_id": "e10-coded-056-review-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -5546,7 +5638,7 @@
    }
   },
   {
-   "shot_id": "E10_066",
+   "shot_id": "E10_068",
    "start": 233.878,
    "end": 238.338,
    "duration_s": 4.46,
@@ -5567,10 +5659,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-055-fee-v0.jpg",
+    "file": "e10-coded-057-fee-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-055-fee-v0.jpg",
+   "asset_id": "e10-coded-057-fee-v0.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -5636,7 +5728,7 @@
    }
   },
   {
-   "shot_id": "E10_067",
+   "shot_id": "E10_069",
    "start": 238.338,
    "end": 243.558,
    "duration_s": 5.22,
@@ -5657,19 +5749,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-056-calendar-v0.jpg",
+    "file": "e10-coded-058-calendar-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-056-calendar-v0.jpg",
+   "asset_id": "e10-coded-058-calendar-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -5720,7 +5812,7 @@
    }
   },
   {
-   "shot_id": "E10_068",
+   "shot_id": "E10_070",
    "start": 243.558,
    "end": 246.138,
    "duration_s": 2.58,
@@ -5741,20 +5833,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-057-review-v4.jpg",
+    "file": "e10-coded-059-review-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-057-review-v4.jpg",
+   "asset_id": "e10-coded-059-review-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -5804,7 +5896,7 @@
    }
   },
   {
-   "shot_id": "E10_069",
+   "shot_id": "E10_071",
    "start": 246.138,
    "end": 248.518,
    "duration_s": 2.38,
@@ -5825,17 +5917,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-058-review-v5.jpg"
+    "file": "e10-coded-060-review-v5.jpg"
    },
-   "asset_id": "e10-coded-058-review-v5.jpg",
+   "asset_id": "e10-coded-060-review-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -5878,7 +5970,7 @@
    }
   },
   {
-   "shot_id": "E10_070",
+   "shot_id": "E10_072",
    "start": 248.518,
    "end": 251.398,
    "duration_s": 2.88,
@@ -5899,19 +5991,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-059-review-v0.jpg",
+    "file": "e10-coded-061-review-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-059-review-v0.jpg",
+   "asset_id": "e10-coded-061-review-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -5962,7 +6054,7 @@
    }
   },
   {
-   "shot_id": "E10_071",
+   "shot_id": "E10_073",
    "start": 251.398,
    "end": 254.158,
    "duration_s": 2.76,
@@ -5983,19 +6075,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-060-node-v2.jpg"
+    "file": "e10-coded-062-node-v4.jpg"
    },
-   "asset_id": "e10-coded-060-node-v2.jpg",
+   "asset_id": "e10-coded-062-node-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -6036,7 +6128,7 @@
    }
   },
   {
-   "shot_id": "E10_072",
+   "shot_id": "E10_074",
    "start": 254.158,
    "end": 258.078,
    "duration_s": 3.92,
@@ -6057,19 +6149,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-061-review-v1.jpg",
+    "file": "e10-coded-063-review-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-061-review-v1.jpg",
+   "asset_id": "e10-coded-063-review-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -6120,7 +6212,7 @@
    }
   },
   {
-   "shot_id": "E10_073",
+   "shot_id": "E10_075",
    "start": 258.078,
    "end": 261.538,
    "duration_s": 3.46,
@@ -6141,20 +6233,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-062-review-v2.jpg",
+    "file": "e10-coded-064-review-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-062-review-v2.jpg",
+   "asset_id": "e10-coded-064-review-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -6204,7 +6296,7 @@
    }
   },
   {
-   "shot_id": "E10_074",
+   "shot_id": "E10_076",
    "start": 261.538,
    "end": 264.658,
    "duration_s": 3.12,
@@ -6283,7 +6375,7 @@
    }
   },
   {
-   "shot_id": "E10_075",
+   "shot_id": "E10_077",
    "start": 264.658,
    "end": 267.938,
    "duration_s": 3.28,
@@ -6304,19 +6396,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-063-node-v3.jpg",
+    "file": "e10-coded-065-node-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-063-node-v3.jpg",
+   "asset_id": "e10-coded-065-node-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -6367,7 +6459,7 @@
    }
   },
   {
-   "shot_id": "E10_076",
+   "shot_id": "E10_078",
    "start": 267.938,
    "end": 272.802,
    "duration_s": 4.864,
@@ -6388,10 +6480,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-064-review-v3.jpg",
+    "file": "e10-coded-066-review-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-064-review-v3.jpg",
+   "asset_id": "e10-coded-066-review-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
@@ -6510,18 +6602,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "narration seam beat (part 1 -> part 2 breath)",
    "asset": {
-    "file": "e10-coded-065-node-cross-section.jpg"
+    "file": "e10-coded-067-node-cross-section.jpg"
    },
-   "asset_id": "e10-coded-065-node-cross-section.jpg",
+   "asset_id": "e10-coded-067-node-cross-section.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -6541,7 +6633,7 @@
    }
   },
   {
-   "shot_id": "E10_078",
+   "shot_id": "E10_080",
    "start": 274.402,
    "end": 277.302,
    "duration_s": 2.9,
@@ -6562,20 +6654,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-066-crack-v0.jpg",
+    "file": "e10-coded-068-crack-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-066-crack-v0.jpg",
+   "asset_id": "e10-coded-068-crack-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -6625,7 +6717,7 @@
    }
   },
   {
-   "shot_id": "E10_079",
+   "shot_id": "E10_081",
    "start": 277.302,
    "end": 279.602,
    "duration_s": 2.3,
@@ -6646,17 +6738,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-067-concrete-v0.jpg"
+    "file": "e10-coded-069-concrete-v0.jpg"
    },
-   "asset_id": "e10-coded-067-concrete-v0.jpg",
+   "asset_id": "e10-coded-069-concrete-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -6699,7 +6791,7 @@
    }
   },
   {
-   "shot_id": "E10_080",
+   "shot_id": "E10_082",
    "start": 279.602,
    "end": 281.462,
    "duration_s": 1.86,
@@ -6720,19 +6812,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-068-inspection-v1.jpg",
+    "file": "e10-coded-070-inspection-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-068-inspection-v1.jpg",
+   "asset_id": "e10-coded-070-inspection-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -6783,7 +6875,7 @@
    }
   },
   {
-   "shot_id": "E10_081",
+   "shot_id": "E10_083",
    "start": 281.462,
    "end": 285.762,
    "duration_s": 4.3,
@@ -6804,20 +6896,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-069-crack-v1.jpg",
+    "file": "e10-coded-071-crack-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-069-crack-v1.jpg",
+   "asset_id": "e10-coded-071-crack-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -6867,7 +6959,7 @@
    }
   },
   {
-   "shot_id": "E10_082",
+   "shot_id": "E10_084",
    "start": 285.762,
    "end": 287.802,
    "duration_s": 2.04,
@@ -6888,18 +6980,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-070-calendar-v1.jpg"
+    "file": "e10-coded-072-calendar-v1.jpg"
    },
-   "asset_id": "e10-coded-070-calendar-v1.jpg",
+   "asset_id": "e10-coded-072-calendar-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -6941,7 +7033,7 @@
    }
   },
   {
-   "shot_id": "E10_083",
+   "shot_id": "E10_085",
    "start": 287.802,
    "end": 291.302,
    "duration_s": 3.5,
@@ -6962,20 +7054,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-071-bridge-v5.jpg",
+    "file": "e10-coded-073-bridge-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-071-bridge-v5.jpg",
+   "asset_id": "e10-coded-073-bridge-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -7025,7 +7117,7 @@
    }
   },
   {
-   "shot_id": "E10_084",
+   "shot_id": "E10_086",
    "start": 291.302,
    "end": 294.462,
    "duration_s": 3.16,
@@ -7046,18 +7138,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-072-crack-v2.jpg",
+    "file": "e10-coded-074-crack-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-072-crack-v2.jpg",
+   "asset_id": "e10-coded-074-crack-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -7109,7 +7201,7 @@
    }
   },
   {
-   "shot_id": "E10_085",
+   "shot_id": "E10_087",
    "start": 294.462,
    "end": 301.902,
    "duration_s": 7.44,
@@ -7130,10 +7222,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "HeroObject cross_section node-11-12 stage 2",
    "asset": {
-    "file": "e10-coded-073-node-v4.jpg",
+    "file": "e10-coded-075-node-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-073-node-v4.jpg",
+   "asset_id": "e10-coded-075-node-v0.jpg",
    "credit": null,
    "props": {
     "source": "NTSB HAR-19/02",
@@ -7186,7 +7278,7 @@
    }
   },
   {
-   "shot_id": "E10_086",
+   "shot_id": "E10_088",
    "start": 301.902,
    "end": 304.982,
    "duration_s": 3.08,
@@ -7207,20 +7299,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "document QuoteCard, readable source excerpt; no scanned page",
    "asset": {
-    "file": "e10-coded-074-inspection-v2.jpg",
+    "file": "e10-coded-076-inspection-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-074-inspection-v2.jpg",
+   "asset_id": "e10-coded-076-inspection-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -7287,7 +7379,7 @@
    }
   },
   {
-   "shot_id": "E10_087",
+   "shot_id": "E10_089",
    "start": 304.982,
    "end": 307.822,
    "duration_s": 2.84,
@@ -7308,19 +7400,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-075-inspection-v3.jpg",
+    "file": "e10-coded-077-inspection-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-075-inspection-v3.jpg",
+   "asset_id": "e10-coded-077-inspection-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -7371,7 +7463,7 @@
    }
   },
   {
-   "shot_id": "E10_088",
+   "shot_id": "E10_090",
    "start": 307.822,
    "end": 311.322,
    "duration_s": 3.5,
@@ -7392,19 +7484,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-076-concrete-v1.jpg"
+    "file": "e10-coded-078-concrete-v1.jpg"
    },
-   "asset_id": "e10-coded-076-concrete-v1.jpg",
+   "asset_id": "e10-coded-078-concrete-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -7445,7 +7537,7 @@
    }
   },
   {
-   "shot_id": "E10_089",
+   "shot_id": "E10_091",
    "start": 311.322,
    "end": 316.282,
    "duration_s": 4.96,
@@ -7466,18 +7558,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-077-move-v0.jpg",
+    "file": "e10-coded-079-move-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-077-move-v0.jpg",
+   "asset_id": "e10-coded-079-move-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -7529,7 +7621,7 @@
    }
   },
   {
-   "shot_id": "E10_090",
+   "shot_id": "E10_092",
    "start": 316.282,
    "end": 321.702,
    "duration_s": 5.42,
@@ -7604,7 +7696,7 @@
    }
   },
   {
-   "shot_id": "E10_091",
+   "shot_id": "E10_093",
    "start": 321.702,
    "end": 326.182,
    "duration_s": 4.48,
@@ -7625,20 +7717,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-078-node-v5.jpg",
+    "file": "e10-coded-080-node-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-078-node-v5.jpg",
+   "asset_id": "e10-coded-080-node-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -7688,7 +7780,7 @@
    }
   },
   {
-   "shot_id": "E10_092",
+   "shot_id": "E10_094",
    "start": 326.182,
    "end": 329.382,
    "duration_s": 3.2,
@@ -7709,19 +7801,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-079-closure-v0.jpg",
+    "file": "e10-coded-081-closure-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-079-closure-v0.jpg",
+   "asset_id": "e10-coded-081-closure-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -7772,7 +7864,7 @@
    }
   },
   {
-   "shot_id": "E10_093",
+   "shot_id": "E10_095",
    "start": 329.382,
    "end": 334.402,
    "duration_s": 5.02,
@@ -7793,19 +7885,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-080-lanes-v2.jpg"
+    "file": "e10-coded-082-lanes-v2.jpg"
    },
-   "asset_id": "e10-coded-080-lanes-v2.jpg",
+   "asset_id": "e10-coded-082-lanes-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -7846,7 +7938,7 @@
    }
   },
   {
-   "shot_id": "E10_094",
+   "shot_id": "E10_096",
    "start": 334.402,
    "end": 338.662,
    "duration_s": 4.26,
@@ -7867,18 +7959,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-081-rod-v0.jpg",
+    "file": "e10-coded-083-rod-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-081-rod-v0.jpg",
+   "asset_id": "e10-coded-083-rod-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -7930,7 +8022,7 @@
    }
   },
   {
-   "shot_id": "E10_095",
+   "shot_id": "E10_097",
    "start": 338.662,
    "end": 340.342,
    "duration_s": 1.68,
@@ -7951,19 +8043,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-082-rod-v1.jpg",
+    "file": "e10-coded-084-rod-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-082-rod-v1.jpg",
+   "asset_id": "e10-coded-084-rod-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -8014,7 +8106,7 @@
    }
   },
   {
-   "shot_id": "E10_096",
+   "shot_id": "E10_098",
    "start": 340.342,
    "end": 342.942,
    "duration_s": 2.6,
@@ -8035,20 +8127,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-083-crack-v3.jpg",
+    "file": "e10-coded-085-crack-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-083-crack-v3.jpg",
+   "asset_id": "e10-coded-085-crack-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -8098,7 +8190,7 @@
    }
   },
   {
-   "shot_id": "E10_097",
+   "shot_id": "E10_099",
    "start": 342.942,
    "end": 345.003,
    "duration_s": 2.061,
@@ -8119,18 +8211,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-084-inspection-v4.jpg"
+    "file": "e10-coded-086-inspection-v4.jpg"
    },
-   "asset_id": "e10-coded-084-inspection-v4.jpg",
+   "asset_id": "e10-coded-086-inspection-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -8172,7 +8264,7 @@
    }
   },
   {
-   "shot_id": "E10_098",
+   "shot_id": "E10_100",
    "start": 345.003,
    "end": 349.283,
    "duration_s": 4.28,
@@ -8197,13 +8289,13 @@
    "credit": null,
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -8237,7 +8329,7 @@
    }
   },
   {
-   "shot_id": "E10_099",
+   "shot_id": "E10_101",
    "start": 349.283,
    "end": 354.643,
    "duration_s": 5.36,
@@ -8258,18 +8350,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "document QuoteCard, readable source excerpt; no scanned page",
    "asset": {
-    "file": "e10-coded-085-crack-v4.jpg",
+    "file": "e10-coded-087-crack-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-085-crack-v4.jpg",
+   "asset_id": "e10-coded-087-crack-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -8338,7 +8430,7 @@
    }
   },
   {
-   "shot_id": "E10_100",
+   "shot_id": "E10_102",
    "start": 354.643,
    "end": 358.663,
    "duration_s": 4.02,
@@ -8359,18 +8451,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-086-warning-v2.jpg"
+    "file": "e10-coded-088-warning-v2.jpg"
    },
-   "asset_id": "e10-coded-086-warning-v2.jpg",
+   "asset_id": "e10-coded-088-warning-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -8412,7 +8504,7 @@
    }
   },
   {
-   "shot_id": "E10_101",
+   "shot_id": "E10_103",
    "start": 358.663,
    "end": 363.583,
    "duration_s": 4.92,
@@ -8433,20 +8525,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-087-warning-v3.jpg",
+    "file": "e10-coded-089-warning-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-087-warning-v3.jpg",
+   "asset_id": "e10-coded-089-warning-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -8496,7 +8588,7 @@
    }
   },
   {
-   "shot_id": "E10_102",
+   "shot_id": "E10_104",
    "start": 363.583,
    "end": 369.153,
    "duration_s": 5.57,
@@ -8517,18 +8609,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-088-inspection-v5.jpg"
+    "file": "e10-coded-090-inspection-v5.jpg"
    },
-   "asset_id": "e10-coded-088-inspection-v5.jpg",
+   "asset_id": "e10-coded-090-inspection-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -8570,7 +8662,7 @@
    }
   },
   {
-   "shot_id": "E10_103",
+   "shot_id": "E10_105",
    "start": 369.153,
    "end": 371.983,
    "duration_s": 2.83,
@@ -8591,19 +8683,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-089-warning-v4.jpg"
+    "file": "e10-coded-091-warning-v4.jpg"
    },
-   "asset_id": "e10-coded-089-warning-v4.jpg",
+   "asset_id": "e10-coded-091-warning-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -8644,7 +8736,7 @@
    }
   },
   {
-   "shot_id": "E10_104",
+   "shot_id": "E10_106",
    "start": 371.983,
    "end": 376.883,
    "duration_s": 4.9,
@@ -8665,18 +8757,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-090-inspection-v0.jpg",
+    "file": "e10-coded-092-inspection-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-090-inspection-v0.jpg",
+   "asset_id": "e10-coded-092-inspection-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -8728,7 +8820,7 @@
    }
   },
   {
-   "shot_id": "E10_105",
+   "shot_id": "E10_107",
    "start": 376.883,
    "end": 380.803,
    "duration_s": 3.92,
@@ -8749,19 +8841,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "document QuoteCard, readable source excerpt; no scanned page",
    "asset": {
-    "file": "e10-coded-091-inspection-v1.jpg",
+    "file": "e10-coded-093-inspection-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-091-inspection-v1.jpg",
+   "asset_id": "e10-coded-093-inspection-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -8829,7 +8921,7 @@
    }
   },
   {
-   "shot_id": "E10_106",
+   "shot_id": "E10_108",
    "start": 380.803,
    "end": 384.303,
    "duration_s": 3.5,
@@ -8850,19 +8942,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-092-inspection-v2.jpg"
+    "file": "e10-coded-094-inspection-v2.jpg"
    },
-   "asset_id": "e10-coded-092-inspection-v2.jpg",
+   "asset_id": "e10-coded-094-inspection-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -8903,7 +8995,7 @@
    }
   },
   {
-   "shot_id": "E10_107",
+   "shot_id": "E10_109",
    "start": 384.303,
    "end": 386.943,
    "duration_s": 2.64,
@@ -8924,19 +9016,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-093-crack-v5.jpg",
+    "file": "e10-coded-095-crack-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-093-crack-v5.jpg",
+   "asset_id": "e10-coded-095-crack-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -8987,7 +9079,7 @@
    }
   },
   {
-   "shot_id": "E10_108",
+   "shot_id": "E10_110",
    "start": 386.943,
    "end": 391.703,
    "duration_s": 4.76,
@@ -9008,10 +9100,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded chart over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-094-crack-v0.jpg",
+    "file": "e10-coded-096-crack-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-094-crack-v0.jpg",
+   "asset_id": "e10-coded-096-crack-v0.jpg",
    "credit": null,
    "props": {
     "camera_path": {
@@ -9077,7 +9169,7 @@
    }
   },
   {
-   "shot_id": "E10_109",
+   "shot_id": "E10_111",
    "start": 391.703,
    "end": 394.483,
    "duration_s": 2.78,
@@ -9098,17 +9190,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-095-steel-v2.jpg"
+    "file": "e10-coded-097-steel-v2.jpg"
    },
-   "asset_id": "e10-coded-095-steel-v2.jpg",
+   "asset_id": "e10-coded-097-steel-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -9151,7 +9243,7 @@
    }
   },
   {
-   "shot_id": "E10_110",
+   "shot_id": "E10_112",
    "start": 394.483,
    "end": 398.183,
    "duration_s": 3.7,
@@ -9172,18 +9264,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-096-steel-v3.jpg"
+    "file": "e10-coded-098-steel-v3.jpg"
    },
-   "asset_id": "e10-coded-096-steel-v3.jpg",
+   "asset_id": "e10-coded-098-steel-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -9225,7 +9317,7 @@
    }
   },
   {
-   "shot_id": "E10_111",
+   "shot_id": "E10_113",
    "start": 398.183,
    "end": 403.623,
    "duration_s": 5.44,
@@ -9246,20 +9338,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-097-crack-v1.jpg",
+    "file": "e10-coded-099-crack-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-097-crack-v1.jpg",
+   "asset_id": "e10-coded-099-crack-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -9309,7 +9401,7 @@
    }
   },
   {
-   "shot_id": "E10_112",
+   "shot_id": "E10_114",
    "start": 403.623,
    "end": 408.243,
    "duration_s": 4.62,
@@ -9330,19 +9422,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-098-parties-v3.jpg",
+    "file": "e10-coded-100-parties-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-098-parties-v3.jpg",
+   "asset_id": "e10-coded-100-parties-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -9393,7 +9485,7 @@
    }
   },
   {
-   "shot_id": "E10_113",
+   "shot_id": "E10_115",
    "start": 408.243,
    "end": 410.583,
    "duration_s": 2.34,
@@ -9414,19 +9506,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-099-warning-v5.jpg"
+    "file": "e10-coded-101-warning-v5.jpg"
    },
-   "asset_id": "e10-coded-099-warning-v5.jpg",
+   "asset_id": "e10-coded-101-warning-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -9467,7 +9559,7 @@
    }
   },
   {
-   "shot_id": "E10_114",
+   "shot_id": "E10_116",
    "start": 410.583,
    "end": 413.364,
    "duration_s": 2.781,
@@ -9488,18 +9580,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-100-rod-v2.jpg",
+    "file": "e10-coded-102-rod-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-100-rod-v2.jpg",
+   "asset_id": "e10-coded-102-rod-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -9551,7 +9643,7 @@
    }
   },
   {
-   "shot_id": "E10_115",
+   "shot_id": "E10_117",
    "start": 413.364,
    "end": 417.724,
    "duration_s": 4.36,
@@ -9572,19 +9664,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-101-rod-v3.jpg",
+    "file": "e10-coded-103-rod-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-101-rod-v3.jpg",
+   "asset_id": "e10-coded-103-rod-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -9635,7 +9727,7 @@
    }
   },
   {
-   "shot_id": "E10_116",
+   "shot_id": "E10_118",
    "start": 417.724,
    "end": 420.264,
    "duration_s": 2.54,
@@ -9660,13 +9752,13 @@
    "credit": null,
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -9699,7 +9791,7 @@
    }
   },
   {
-   "shot_id": "E10_117",
+   "shot_id": "E10_119",
    "start": 420.264,
    "end": 423.584,
    "duration_s": 3.32,
@@ -9720,19 +9812,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-102-rod-v4.jpg",
+    "file": "e10-coded-104-rod-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-102-rod-v4.jpg",
+   "asset_id": "e10-coded-104-rod-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -9783,7 +9875,7 @@
    }
   },
   {
-   "shot_id": "E10_118",
+   "shot_id": "E10_120",
    "start": 423.584,
    "end": 425.504,
    "duration_s": 1.92,
@@ -9804,19 +9896,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-103-rod-v5.jpg"
+    "file": "e10-coded-105-rod-v5.jpg"
    },
-   "asset_id": "e10-coded-103-rod-v5.jpg",
+   "asset_id": "e10-coded-105-rod-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -9857,7 +9949,7 @@
    }
   },
   {
-   "shot_id": "E10_119",
+   "shot_id": "E10_121",
    "start": 425.504,
    "end": 427.924,
    "duration_s": 2.42,
@@ -9878,18 +9970,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-104-review-v4.jpg",
+    "file": "e10-coded-106-review-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-104-review-v4.jpg",
+   "asset_id": "e10-coded-106-review-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -9941,7 +10033,7 @@
    }
   },
   {
-   "shot_id": "E10_120",
+   "shot_id": "E10_122",
    "start": 427.924,
    "end": 432.204,
    "duration_s": 4.28,
@@ -9962,18 +10054,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-105-review-v5.jpg"
+    "file": "e10-coded-107-review-v5.jpg"
    },
-   "asset_id": "e10-coded-105-review-v5.jpg",
+   "asset_id": "e10-coded-107-review-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -10015,7 +10107,7 @@
    }
   },
   {
-   "shot_id": "E10_121",
+   "shot_id": "E10_123",
    "start": 432.204,
    "end": 435.904,
    "duration_s": 3.7,
@@ -10036,20 +10128,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-106-bridge-v0.jpg",
+    "file": "e10-coded-108-bridge-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-106-bridge-v0.jpg",
+   "asset_id": "e10-coded-108-bridge-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -10099,7 +10191,7 @@
    }
   },
   {
-   "shot_id": "E10_122",
+   "shot_id": "E10_124",
    "start": 435.904,
    "end": 439.564,
    "duration_s": 3.66,
@@ -10120,18 +10212,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-107-crack-v2.jpg"
+    "file": "e10-coded-109-crack-v2.jpg"
    },
-   "asset_id": "e10-coded-107-crack-v2.jpg",
+   "asset_id": "e10-coded-109-crack-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -10173,7 +10265,7 @@
    }
   },
   {
-   "shot_id": "E10_123",
+   "shot_id": "E10_125",
    "start": 439.564,
    "end": 442.384,
    "duration_s": 2.82,
@@ -10194,20 +10286,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-108-steel-v4.jpg",
+    "file": "e10-coded-110-steel-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-108-steel-v4.jpg",
+   "asset_id": "e10-coded-110-steel-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -10257,7 +10349,7 @@
    }
   },
   {
-   "shot_id": "E10_124",
+   "shot_id": "E10_126",
    "start": 442.384,
    "end": 444.824,
    "duration_s": 2.44,
@@ -10278,18 +10370,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-109-inspection-v3.jpg",
+    "file": "e10-coded-111-inspection-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-109-inspection-v3.jpg",
+   "asset_id": "e10-coded-111-inspection-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -10341,7 +10433,7 @@
    }
   },
   {
-   "shot_id": "E10_125",
+   "shot_id": "E10_127",
    "start": 444.824,
    "end": 448.264,
    "duration_s": 3.44,
@@ -10362,19 +10454,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-110-inspection-v4.jpg",
+    "file": "e10-coded-112-inspection-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-110-inspection-v4.jpg",
+   "asset_id": "e10-coded-112-inspection-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -10425,7 +10517,7 @@
    }
   },
   {
-   "shot_id": "E10_126",
+   "shot_id": "E10_128",
    "start": 448.264,
    "end": 451.364,
    "duration_s": 3.1,
@@ -10446,19 +10538,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-111-road-v1.jpg"
+    "file": "e10-coded-113-road-v1.jpg"
    },
-   "asset_id": "e10-coded-111-road-v1.jpg",
+   "asset_id": "e10-coded-113-road-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -10499,7 +10591,7 @@
    }
   },
   {
-   "shot_id": "E10_127",
+   "shot_id": "E10_129",
    "start": 451.364,
    "end": 455.404,
    "duration_s": 4.04,
@@ -10520,19 +10612,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-112-closure-v1.jpg",
+    "file": "e10-coded-114-closure-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-112-closure-v1.jpg",
+   "asset_id": "e10-coded-114-closure-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -10583,7 +10675,7 @@
    }
   },
   {
-   "shot_id": "E10_128",
+   "shot_id": "E10_130",
    "start": 455.404,
    "end": 458.924,
    "duration_s": 3.52,
@@ -10604,19 +10696,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-113-closure-v2.jpg"
+    "file": "e10-coded-115-closure-v2.jpg"
    },
-   "asset_id": "e10-coded-113-closure-v2.jpg",
+   "asset_id": "e10-coded-115-closure-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -10657,7 +10749,7 @@
    }
   },
   {
-   "shot_id": "E10_129",
+   "shot_id": "E10_131",
    "start": 458.924,
    "end": 462.664,
    "duration_s": 3.74,
@@ -10678,17 +10770,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-114-authority-v2.jpg"
+    "file": "e10-coded-116-authority-v2.jpg"
    },
-   "asset_id": "e10-coded-114-authority-v2.jpg",
+   "asset_id": "e10-coded-116-authority-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -10720,7 +10812,7 @@
     },
     "card": {
      "title": "WHO COULD CLOSE IT",
-     "subline": "MCM \u00b7 FIGG \u00b7 BOLTON-PEREZ \u00b7 FIU \u00b7 FDOT",
+     "subline": "BOLTON-PEREZ \u00b7 FIU \u00b7 FDOT",
      "reveal": [
       0.05,
       0.3
@@ -10731,7 +10823,7 @@
    }
   },
   {
-   "shot_id": "E10_130",
+   "shot_id": "E10_132",
    "start": 462.664,
    "end": 468.024,
    "duration_s": 5.36,
@@ -10752,18 +10844,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-115-authority-v3.jpg"
+    "file": "e10-coded-117-authority-v3.jpg"
    },
-   "asset_id": "e10-coded-115-authority-v3.jpg",
+   "asset_id": "e10-coded-117-authority-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -10794,7 +10886,7 @@
     },
     "card": {
      "title": "PLENARY AUTHORITY",
-     "subline": "FDOT + FIU",
+     "subline": "FDOT \u2014 STATE RIGHT-OF-WAY",
      "reveal": [
       0.05,
       0.3
@@ -10805,7 +10897,7 @@
    }
   },
   {
-   "shot_id": "E10_131",
+   "shot_id": "E10_133",
    "start": 468.024,
    "end": 472.084,
    "duration_s": 4.06,
@@ -10826,20 +10918,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-116-closure-v3.jpg",
+    "file": "e10-coded-118-closure-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-116-closure-v3.jpg",
+   "asset_id": "e10-coded-118-closure-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -10889,7 +10981,7 @@
    }
   },
   {
-   "shot_id": "E10_132",
+   "shot_id": "E10_134",
    "start": 472.084,
    "end": 474.584,
    "duration_s": 2.5,
@@ -10910,19 +11002,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-117-lanes-v3.jpg",
+    "file": "e10-coded-119-lanes-v3.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-117-lanes-v3.jpg",
+   "asset_id": "e10-coded-119-lanes-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -10973,7 +11065,7 @@
    }
   },
   {
-   "shot_id": "E10_133",
+   "shot_id": "E10_135",
    "start": 474.584,
    "end": 477.824,
    "duration_s": 3.24,
@@ -10994,19 +11086,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-118-fall-v0.jpg"
+    "file": "e10-coded-120-fall-v0.jpg"
    },
-   "asset_id": "e10-coded-118-fall-v0.jpg",
+   "asset_id": "e10-coded-120-fall-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -11047,7 +11139,7 @@
    }
   },
   {
-   "shot_id": "E10_134",
+   "shot_id": "E10_136",
    "start": 477.824,
    "end": 481.744,
    "duration_s": 3.92,
@@ -11068,18 +11160,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-119-fall-v1.jpg",
+    "file": "e10-coded-121-fall-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-119-fall-v1.jpg",
+   "asset_id": "e10-coded-121-fall-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -11131,7 +11223,7 @@
    }
   },
   {
-   "shot_id": "E10_135",
+   "shot_id": "E10_137",
    "start": 481.744,
    "end": 486.204,
    "duration_s": 4.46,
@@ -11152,10 +11244,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "HeroObject cross_section node-11-12 stage 3",
    "asset": {
-    "file": "e10-coded-120-node-v0.jpg",
+    "file": "e10-coded-122-node-v2.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-120-node-v0.jpg",
+   "asset_id": "e10-coded-122-node-v2.jpg",
    "credit": null,
    "props": {
     "source": "NTSB HAR-19/02",
@@ -11213,7 +11305,7 @@
    }
   },
   {
-   "shot_id": "E10_136",
+   "shot_id": "E10_138",
    "start": 486.204,
    "end": 489.164,
    "duration_s": 2.96,
@@ -11288,7 +11380,7 @@
    }
   },
   {
-   "shot_id": "E10_137",
+   "shot_id": "E10_139",
    "start": 489.164,
    "end": 492.844,
    "duration_s": 3.68,
@@ -11309,18 +11401,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-121-fall-v2.jpg"
+    "file": "e10-coded-123-fall-v2.jpg"
    },
-   "asset_id": "e10-coded-121-fall-v2.jpg",
+   "asset_id": "e10-coded-123-fall-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -11362,7 +11454,7 @@
    }
   },
   {
-   "shot_id": "E10_138",
+   "shot_id": "E10_140",
    "start": 492.844,
    "end": 498.404,
    "duration_s": 5.56,
@@ -11383,10 +11475,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-122-ledger-v0.jpg",
+    "file": "e10-coded-124-ledger-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-122-ledger-v0.jpg",
+   "asset_id": "e10-coded-124-ledger-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
@@ -11421,7 +11513,7 @@
      "out": 5.51
     },
     "diagram": {
-     "layout": "web",
+     "layout": "chain",
      "purpose": "flow",
      "title": "THE LEDGER",
      "titleAt": 0.1,
@@ -11458,11 +11550,6 @@
        "at": 2.44
       },
       {
-       "from": 0,
-       "to": 2,
-       "at": 3.4
-      },
-      {
        "from": 1,
        "to": 2,
        "at": 3.4
@@ -11493,7 +11580,7 @@
    }
   },
   {
-   "shot_id": "E10_139",
+   "shot_id": "E10_141",
    "start": 498.404,
    "end": 501.484,
    "duration_s": 3.08,
@@ -11514,17 +11601,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-123-demand-v2.jpg"
+    "file": "e10-coded-125-demand-v2.jpg"
    },
-   "asset_id": "e10-coded-123-demand-v2.jpg",
+   "asset_id": "e10-coded-125-demand-v2.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -11567,7 +11654,7 @@
    }
   },
   {
-   "shot_id": "E10_140",
+   "shot_id": "E10_142",
    "start": 501.484,
    "end": 504.684,
    "duration_s": 3.2,
@@ -11588,19 +11675,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-124-capacity-v5.jpg",
+    "file": "e10-coded-126-capacity-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-124-capacity-v5.jpg",
+   "asset_id": "e10-coded-126-capacity-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -11651,7 +11738,7 @@
    }
   },
   {
-   "shot_id": "E10_141",
+   "shot_id": "E10_143",
    "start": 504.684,
    "end": 510.144,
    "duration_s": 5.46,
@@ -11672,20 +11759,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-125-review-v0.jpg",
+    "file": "e10-coded-127-review-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-125-review-v0.jpg",
+   "asset_id": "e10-coded-127-review-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -11735,7 +11822,7 @@
    }
   },
   {
-   "shot_id": "E10_142",
+   "shot_id": "E10_144",
    "start": 510.144,
    "end": 513.604,
    "duration_s": 3.46,
@@ -11756,18 +11843,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-126-crack-v3.jpg"
+    "file": "e10-coded-128-crack-v3.jpg"
    },
-   "asset_id": "e10-coded-126-crack-v3.jpg",
+   "asset_id": "e10-coded-128-crack-v3.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
@@ -11809,7 +11896,7 @@
    }
   },
   {
-   "shot_id": "E10_143",
+   "shot_id": "E10_145",
    "start": 513.604,
    "end": 516.644,
    "duration_s": 3.04,
@@ -11830,20 +11917,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-127-crack-v4.jpg",
+    "file": "e10-coded-129-crack-v4.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-127-crack-v4.jpg",
+   "asset_id": "e10-coded-129-crack-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -11893,7 +11980,7 @@
    }
   },
   {
-   "shot_id": "E10_144",
+   "shot_id": "E10_146",
    "start": 516.644,
    "end": 522.124,
    "duration_s": 5.48,
@@ -11914,17 +12001,17 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-128-ledger-v1.jpg"
+    "file": "e10-coded-130-ledger-v1.jpg"
    },
-   "asset_id": "e10-coded-128-ledger-v1.jpg",
+   "asset_id": "e10-coded-130-ledger-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -11967,7 +12054,7 @@
    }
   },
   {
-   "shot_id": "E10_145",
+   "shot_id": "E10_147",
    "start": 522.124,
    "end": 525.104,
    "duration_s": 2.98,
@@ -11988,18 +12075,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "coded scene + typed card; no scanned page",
    "asset": {
-    "file": "e10-coded-129-closure-v4.jpg"
+    "file": "e10-coded-131-closure-v4.jpg"
    },
-   "asset_id": "e10-coded-129-closure-v4.jpg",
+   "asset_id": "e10-coded-131-closure-v4.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.16,
+     "scaleTo": 1.03,
      "txFrom": -3,
-     "txTo": 4,
-     "tyFrom": 0,
+     "txTo": 3,
+     "tyFrom": 4,
      "tyTo": 0
     },
     "focal": {
@@ -12041,7 +12128,7 @@
    }
   },
   {
-   "shot_id": "E10_146",
+   "shot_id": "E10_148",
    "start": 525.104,
    "end": 528.184,
    "duration_s": 3.08,
@@ -12062,20 +12149,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-130-closure-v5.jpg",
+    "file": "e10-coded-132-closure-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-130-closure-v5.jpg",
+   "asset_id": "e10-coded-132-closure-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.17,
-     "txFrom": 5,
-     "txTo": -5,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4
     },
     "focal": {
      "x": 0.5,
@@ -12125,7 +12212,7 @@
    }
   },
   {
-   "shot_id": "E10_147",
+   "shot_id": "E10_149",
    "start": 528.184,
    "end": 530.744,
    "duration_s": 2.56,
@@ -12200,7 +12287,7 @@
    }
   },
   {
-   "shot_id": "E10_148",
+   "shot_id": "E10_150",
    "start": 530.744,
    "end": 534.744,
    "duration_s": 4.0,
@@ -12221,20 +12308,20 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-131-crack-v5.jpg",
+    "file": "e10-coded-133-crack-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-131-crack-v5.jpg",
+   "asset_id": "e10-coded-133-crack-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.0,
      "scaleTo": 1.14,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -3,
+     "txTo": 4,
      "tyFrom": 0,
-     "tyTo": 4
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
@@ -12284,7 +12371,7 @@
    }
   },
   {
-   "shot_id": "E10_149",
+   "shot_id": "E10_151",
    "start": 534.744,
    "end": 537.984,
    "duration_s": 3.24,
@@ -12305,18 +12392,18 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-132-closure-v0.jpg",
+    "file": "e10-coded-134-closure-v0.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-132-closure-v0.jpg",
+   "asset_id": "e10-coded-134-closure-v0.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.02,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.17,
+     "txFrom": 5,
+     "txTo": -5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -12368,7 +12455,7 @@
    }
   },
   {
-   "shot_id": "E10_150",
+   "shot_id": "E10_152",
    "start": 537.984,
    "end": 542.804,
    "duration_s": 4.82,
@@ -12443,7 +12530,7 @@
    }
   },
   {
-   "shot_id": "E10_151",
+   "shot_id": "E10_153",
    "start": 542.804,
    "end": 547.344,
    "duration_s": 4.54,
@@ -12464,10 +12551,10 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "document QuoteCard, readable source excerpt; no scanned page",
    "asset": {
-    "file": "e10-coded-133-closure-v1.jpg",
+    "file": "e10-coded-135-closure-v1.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-133-closure-v1.jpg",
+   "asset_id": "e10-coded-135-closure-v1.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
@@ -12586,7 +12673,7 @@
    }
   },
   {
-   "shot_id": "E10_152",
+   "shot_id": "E10_154",
    "start": 547.344,
    "end": 550.824,
    "duration_s": 3.48,
@@ -12607,19 +12694,19 @@
    "timing_status": "cues-from-words-2026-12-30",
    "notes": "typed QuoteCard over coded scene; no scanned page",
    "asset": {
-    "file": "e10-coded-134-inspection-v5.jpg",
+    "file": "e10-coded-136-inspection-v5.jpg",
     "backing_dimmed": true
    },
-   "asset_id": "e10-coded-134-inspection-v5.jpg",
+   "asset_id": "e10-coded-136-inspection-v5.jpg",
    "credit": "Blueprint Error",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.16,
-     "scaleTo": 1.03,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 4,
+     "name": "slow-push-in",
+     "scaleFrom": 1.02,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
